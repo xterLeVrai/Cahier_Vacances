@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ff8a3d" />
+  <meta name="description" content="Cap sur la Rentrée ! — Cahier de vacances interactif (CE2, CM1, CM2) avec Milo le Renard." />
+  <title>Cap sur la Rentrée ! — Cahier de vacances</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/game.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header id="app-header" class="app-header hidden" aria-label="En-tête"></header>
+    <main id="main-content" class="main-content" tabindex="-1"></main>
+    <footer id="app-footer" class="app-footer">
+      <div class="footer-actions">
+        <button id="btn-export-save" class="btn-ghost btn-sm" type="button" title="Exporter la progression">
+          Exporter sauvegarde
+        </button>
+        <label class="btn-ghost btn-sm file-label" title="Importer une sauvegarde">
+          Importer sauvegarde
+          <input id="input-import-save" type="file" accept="application/json,.json" hidden />
+        </label>
+        <button id="btn-parent-mode" class="btn-ghost btn-sm" type="button" title="Accès réservé aux parents">
+          🔒 Mode Parent
+        </button>
+      </div>
+      <span class="footer-brand">Cap sur la Rentrée ! • Programme officiel Éducation nationale</span>
+    </footer>
+  </div>
+
+  <!-- Conteneur de modales -->
+  <div id="modal-root" class="modal-backdrop hidden" role="dialog" aria-modal="true"></div>
+
+  <!-- Toast de notification -->
+  <div id="toast-root" class="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "grade": "cm1",
+  "label": "CM1",
+  "description": "Approfondissement : fractions, conjugaison, histoire de France.",
+  "subjects": [
+    { "id": "francais", "name": "Français", "icon": "📚" },
+    { "id": "maths", "name": "Mathématiques", "icon": "📐" },
+    { "id": "sciences_hg", "name": "Sciences & Histoire-Géo", "icon": "🌍" },
+    { "id": "anglais", "name": "Anglais", "icon": "🇬🇧" }
+  ],
+  "exercises": []
+}

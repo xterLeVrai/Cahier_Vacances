@@ -1,0 +1,328 @@
+/* Accueil */
+.home-hero {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  background: linear-gradient(135deg, #fff4e6 0%, #ffffff 100%);
+  border: 2px solid #ffd8b8;
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  flex-wrap: wrap;
+}
+
+.home-hero-text {
+  flex: 1;
+  min-width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.home-title {
+  font-size: clamp(1.7rem, 3.5vw, 2.3rem);
+  color: var(--brand-orange-dark);
+  line-height: 1.15;
+}
+
+.name-input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.input-field {
+  min-height: 46px;
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-subtle);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: #fff;
+}
+
+.grade-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+  position: relative;
+}
+
+.grade-badge {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--brand-orange-dark);
+}
+
+/* Matières & Niveaux */
+.subject-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.subject-icon {
+  font-size: 2rem;
+  width: 54px;
+  height: 54px;
+  border-radius: var(--radius-md);
+  background: var(--bg-accent-soft);
+  display: grid;
+  place-items: center;
+}
+
+.level-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* Arène de jeu */
+.game-topbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.game-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.question-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.question-text {
+  font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+  font-weight: 800;
+  color: var(--text-primary);
+  flex: 1;
+}
+
+.question-illustration {
+  width: 110px;
+  height: 110px;
+  border-radius: var(--radius-md);
+  background: var(--bg-accent-soft);
+  border: 2px solid #ffe1c4;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+/* QCM */
+.qcm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+@media (max-width: 560px) {
+  .qcm-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.choice-btn {
+  min-height: 60px;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-subtle);
+  background: var(--bg-surface);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  cursor: pointer;
+  text-align: left;
+  transition: all var(--transition-fast);
+}
+
+.choice-btn:hover:not(:disabled) {
+  border-color: var(--brand-orange);
+  background: var(--bg-accent-soft);
+}
+
+.choice-btn.is-correct {
+  border-color: var(--success);
+  background: var(--success-bg);
+  color: #12613f;
+}
+
+.choice-btn.is-wrong {
+  border-color: var(--warning);
+  background: var(--warning-bg);
+  color: #8f4a07;
+}
+
+/* Texte à trous */
+.fill-blank-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  padding: 18px;
+  background: var(--bg-muted);
+  border-radius: var(--radius-md);
+}
+
+.fill-input {
+  min-width: 160px;
+  max-width: 240px;
+  text-align: center;
+  font-size: 1.15rem;
+}
+
+/* Association de paires */
+.matching-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.matching-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.match-item {
+  min-height: 54px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-subtle);
+  background: var(--bg-surface);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.match-item.is-selected {
+  border-color: var(--brand-blue);
+  background: #e8f1ff;
+  transform: scale(1.02);
+}
+
+.match-item.pair-0 { border-color: #3b82f6; background: #e8f1ff; }
+.match-item.pair-1 { border-color: #8b5cf6; background: #f2ebff; }
+.match-item.pair-2 { border-color: #20a497; background: #e2f7f4; }
+.match-item.pair-3 { border-color: #ff8a3d; background: #fff0e2; }
+
+/* Indice & Feedback */
+.hint-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: #eef6ff;
+  border: 2px solid #c2dcff;
+  color: #1f497d;
+  font-weight: 600;
+}
+
+.feedback-banner {
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.feedback-banner.ok {
+  background: var(--success-bg);
+  border: 2px solid #9ad9bd;
+  color: #12613f;
+}
+
+.feedback-banner.ko {
+  background: var(--warning-bg);
+  border: 2px solid #f7cb94;
+  color: #854608;
+}
+
+/* Trophées & Mascotte */
+.trophies-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 20px;
+}
+
+.mascot-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  position: sticky;
+  top: 16px;
+  align-self: start;
+}
+
+.badges-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 12px;
+}
+
+.badge-card {
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-subtle);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+}
+
+.badge-card.locked {
+  opacity: 0.48;
+  filter: grayscale(0.8);
+}
+
+.accessory-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.accessory-btn {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--border-subtle);
+  background: var(--bg-surface);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.accessory-btn.active {
+  border-color: var(--brand-orange);
+  background: var(--bg-accent-soft);
+}
+
+@media (max-width: 780px) {
+  .trophies-layout {
+    grid-template-columns: 1fr;
+  }
+  .mascot-stage {
+    position: static;
+  }
+  .matching-grid {
+    gap: 10px;
+  }
+}

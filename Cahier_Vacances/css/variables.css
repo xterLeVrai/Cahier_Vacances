@@ -1,0 +1,40 @@
+:root {
+  /* Palette estivale & chaleureuse */
+  --bg-page: #fffaf2;
+  --bg-surface: #ffffff;
+  --bg-muted: #f5efe4;
+  --bg-accent-soft: #fff0e2;
+
+  --text-primary: #262338;
+  --text-secondary: #5c5773;
+  --text-muted: #8a849e;
+
+  --brand-orange: #ff8a3d;
+  --brand-orange-dark: #e66f22;
+  --brand-teal: #20a497;
+  --brand-teal-dark: #168277;
+  --brand-blue: #3b82f6;
+  --brand-purple: #8b5cf6;
+  --brand-gold: #f5b700;
+
+  --success: #22a06b;
+  --success-bg: #e6f7ef;
+  --warning: #e07a16;
+  --warning-bg: #fff3e0;
+  --danger: #d94848;
+  --danger-bg: #fdecec;
+
+  --border-subtle: #e7dfd1;
+  --shadow-sm: 0 2px 8px rgba(38, 35, 56, 0.06);
+  --shadow-md: 0 8px 24px rgba(38, 35, 56, 0.09);
+  --shadow-lg: 0 14px 36px rgba(38, 35, 56, 0.13);
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  --font-sans: 'Nunito', 'Quicksand', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --transition-fast: 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-med: 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}

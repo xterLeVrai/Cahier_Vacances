@@ -1,0 +1,3376 @@
+{
+  "grade": "cm2",
+  "label": "CM2",
+  "description": "Cap sur le collège : maîtrise de la langue, mathématiques, sciences, histoire-géo et anglais.",
+  "subjects": [
+    {
+      "id": "francais",
+      "name": "Français",
+      "icon": "📚"
+    },
+    {
+      "id": "maths",
+      "name": "Mathématiques",
+      "icon": "📐"
+    },
+    {
+      "id": "sciences_hg",
+      "name": "Sciences & Histoire-Géo",
+      "icon": "🌍"
+    },
+    {
+      "id": "anglais",
+      "name": "Anglais",
+      "icon": "🇬🇧"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "cm2-fr-fac-01",
+      "subject": "francais",
+      "difficulty": "facile",
+      "type": "qcm",
+      "question": "Dans la phrase « Le petit chat dort sur le canapé », quelle est la nature du mot « petit » ?",
+      "illustration": "🐱",
+      "choices": [
+        "Un nom commun",
+        "Un adjectif qualificatif",
+        "Un verbe",
+        "Un pronom"
+      ],
+      "answerIndex": 1,
+      "hint": "Ce mot précise comment est le chat.",
+      "explanation": "« Petit » qualifie le nom « chat » : c'est un adjectif qualificatif."
+    },
+    {
+      "id": "cm2-fr-fac-02",
+      "subject": "francais",
+      "difficulty": "facile",
+      "type": "fill_blank",
+      "question": "Conjugue le verbe « chanter » au présent avec « nous » :",
+      "promptBefore": "Nous",
+      "promptAfter": "une chanson joyeuse.",
+      "acceptedAnswers": [
+        "chantons"
+      ],
+      "caseSensitive": false,
+      "hint": "Au présent, avec « nous », les verbes en -er se terminent par « -ons ».",
+      "explanation": "Les verbes du 1er groupe prennent la terminaison -ons avec « nous » : nous chantons."
+    },
+    {
+      "id": "cm2-fr-fac-03",
+      "subject": "francais",
+      "difficulty": "facile",
+      "type": "qcm",
+      "question": "Choisis le bon homophone : « Juliette et Léo ... partis à la plage. »",
+      "illustration": "🏖️",
+      "choices": [
+        "son",
+        "sont",
+        "s'ont",
+        "sonts"
+      ],
+      "answerIndex": 1,
+      "hint": "Peux-tu remplacer ce mot par « étaient » ?",
+      "explanation": "On peut dire « étaient partis » : il s'agit du verbe être au présent, « sont »."
+    },
+    {
+      "id": "cm2-fr-fac-04",
+      "subject": "francais",
+      "difficulty": "facile",
+      "type": "matching",
+      "question": "Associe chaque mot à son synonyme :",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "rapide",
+          "right": "véloce"
+        },
+        {
+          "id": "p2",
+          "left": "immense",
+          "right": "géant"
+        },
+        {
+          "id": "p3",
+          "left": "joyeux",
+          "right": "content"
+        },
+        {
+          "id": "p4",
+          "left": "silencieux",
+          "right": "calme"
+        }
+      ],
+      "hint": "Deux synonymes ont presque le même sens.",
+      "explanation": "Rapide = véloce, immense = géant, joyeux = content, silencieux = calme."
+    },
+    {
+      "id": "cm2-fr-fac-05",
+      "subject": "francais",
+      "difficulty": "facile",
+      "type": "fill_blank",
+      "question": "Écris le pluriel du nom « un cheval » :",
+      "promptBefore": "Des",
+      "promptAfter": "galopent dans le pré.",
+      "acceptedAnswers": [
+        "chevaux"
+      ],
+      "caseSensitive": false,
+      "hint": "Les noms en -al font souvent leur pluriel en -aux.",
+      "explanation": "Le pluriel de « cheval » est « chevaux »."
+    },
+    {
+      "id": "cm2-fr-fac-06",
+      "subject": "francais",
+      "difficulty": "facile",
+      "type": "qcm",
+      "question": "Quel est le sujet du verbe dans : « Sous les arbres poussent de jolis champignons » ?",
+      "illustration": "🍄",
+      "choices": [
+        "Sous les arbres",
+        "les arbres",
+        "de jolis champignons",
+        "poussent"
+      ],
+      "answerIndex": 2,
+      "hint": "Pose la question « Qu'est-ce qui pousse ? » (attention au sujet inversé !).",
+      "explanation": "« De jolis champignons » fait l'action de pousser : c'est un sujet placé après le verbe."
+    },
+    {
+      "id": "cm2-fr-fac-07",
+      "subject": "francais",
+      "difficulty": "facile",
+      "type": "fill_blank",
+      "question": "Complète avec « et » ou « est » :",
+      "promptBefore": "Le soleil",
+      "promptAfter": "brillant aujourd'hui.",
+      "acceptedAnswers": [
+        "est"
+      ],
+      "caseSensitive": false,
+      "hint": "Peux-tu remplacer par « était » ?",
+      "explanation": "« Le soleil était brillant » fonctionne : c'est le verbe être « est »."
+    },
+    {
+      "id": "cm2-fr-fac-08",
+      "subject": "francais",
+      "difficulty": "facile",
+      "type": "matching",
+      "question": "Associe chaque mot à son contraire (antonyme) :",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "monter",
+          "right": "descendre"
+        },
+        {
+          "id": "p2",
+          "left": "léger",
+          "right": "lourd"
+        },
+        {
+          "id": "p3",
+          "left": "épais",
+          "right": "mince"
+        },
+        {
+          "id": "p4",
+          "left": "allumer",
+          "right": "éteindre"
+        }
+      ],
+      "hint": "Cherche le mot qui veut dire exactement l'opposé.",
+      "explanation": "Monter/descendre, léger/lourd, épais/mince, allumer/éteindre."
+    },
+    {
+      "id": "cm2-fr-fac-09",
+      "subject": "francais",
+      "difficulty": "facile",
+      "type": "qcm",
+      "question": "Lequel de ces mots est un nom propre ?",
+      "illustration": "🗼",
+      "choices": [
+        "rivière",
+        "France",
+        "montagne",
+        "capitale"
+      ],
+      "answerIndex": 1,
+      "hint": "Un nom propre désigne un lieu ou une personne unique et prend une majuscule.",
+      "explanation": "« France » est un nom propre de pays et commence par une majuscule."
+    },
+    {
+      "id": "cm2-fr-fac-10",
+      "subject": "francais",
+      "difficulty": "facile",
+      "type": "fill_blank",
+      "question": "Écris le pluriel du nom « un hibou » :",
+      "promptBefore": "Des",
+      "promptAfter": "chantent dans la forêt.",
+      "acceptedAnswers": [
+        "hiboux"
+      ],
+      "caseSensitive": false,
+      "hint": "Fait partie des 7 noms en -ou qui prennent un -x au pluriel !",
+      "explanation": "Bijou, caillou, chou, genou, hibou, joujou, pou prennent un -x au pluriel : des hiboux."
+    },
+    {
+      "id": "cm2-fr-moy-01",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "type": "qcm",
+      "question": "Dans « Les élèves écoutent attentivement la maîtresse », quelle est la fonction de « la maîtresse » ?",
+      "illustration": "🏫",
+      "choices": [
+        "Sujet",
+        "COD (Complément d'Objet Direct)",
+        "COI",
+        "Complément circonstanciel"
+      ],
+      "answerIndex": 1,
+      "hint": "Pose la question : « Les élèves écoutent qui ? »",
+      "explanation": "On répond à la question « qui ? » directement après le verbe : « la maîtresse » est COD."
+    },
+    {
+      "id": "cm2-fr-moy-02",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "type": "fill_blank",
+      "question": "Conjugue le verbe « finir » à l'imparfait avec « vous » :",
+      "promptBefore": "Vous",
+      "promptAfter": "toujours vos exercices à l'heure.",
+      "acceptedAnswers": [
+        "finissiez"
+      ],
+      "caseSensitive": false,
+      "hint": "Pense au « -iss- » des verbes du 2e groupe avant la terminaison -iez.",
+      "explanation": "À l'imparfait, « finir » avec « vous » donne « vous finissiez »."
+    },
+    {
+      "id": "cm2-fr-moy-03",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "type": "matching",
+      "question": "Associe chaque préfixe au mot qu'il permet de former pour dire le contraire :",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "possible",
+          "right": "impossible"
+        },
+        {
+          "id": "p2",
+          "left": "heureux",
+          "right": "malheureux"
+        },
+        {
+          "id": "p3",
+          "left": "lisible",
+          "right": "illisible"
+        },
+        {
+          "id": "p4",
+          "left": "brancher",
+          "right": "débrancher"
+        }
+      ],
+      "hint": "Observe la première lettre du mot de base (m devant b ou p !).",
+      "explanation": "On forme des antonymes avec les préfixes im-, mal-, il- et dé-."
+    },
+    {
+      "id": "cm2-fr-moy-04",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "type": "qcm",
+      "question": "Quelle phrase est correctement accordée ?",
+      "illustration": "🌺",
+      "choices": [
+        "Les fleurs que j'ai cueilli sont parfumées.",
+        "Les fleurs que j'ai cueillis sont parfumées.",
+        "Les fleurs que j'ai cueillies sont parfumées.",
+        "Les fleurs que j'ai cueillie sont parfumées."
+      ],
+      "answerIndex": 2,
+      "hint": "Le COD « Les fleurs » (féminin pluriel) est placé avant « j'ai ».",
+      "explanation": "Avec « avoir », le participe passé s'accorde avec le COD placé avant : « cueillies »."
+    },
+    {
+      "id": "cm2-fr-moy-05",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "type": "fill_blank",
+      "question": "Complète avec « a » ou « à » :",
+      "promptBefore": "Milo",
+      "promptAfter": "trouvé une carte au trésor.",
+      "acceptedAnswers": [
+        "a"
+      ],
+      "caseSensitive": false,
+      "hint": "Peux-tu remplacer par « avait » ?",
+      "explanation": "On peut dire « Milo avait trouvé » : c'est le verbe avoir « a », sans accent."
+    },
+    {
+      "id": "cm2-fr-moy-06",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "type": "qcm",
+      "question": "Quel est le type de cette phrase : « Range immédiatement ta chambre ! » ?",
+      "illustration": "🧹",
+      "choices": [
+        "Déclarative",
+        "Interrogative",
+        "Injonctive (impérative)",
+        "Exclamative"
+      ],
+      "answerIndex": 2,
+      "hint": "Le verbe est à l'impératif et donne un ordre.",
+      "explanation": "Une phrase qui donne un ordre ou un conseil est une phrase injonctive (impérative)."
+    },
+    {
+      "id": "cm2-fr-moy-07",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "type": "fill_blank",
+      "question": "Conjugue le verbe « prendre » au présent avec « ils » :",
+      "promptBefore": "Ils",
+      "promptAfter": "le train de 8 heures.",
+      "acceptedAnswers": [
+        "prennent"
+      ],
+      "caseSensitive": false,
+      "hint": "Attention, le « n » est doublé avec « ils ».",
+      "explanation": "Au présent, « prendre » avec « ils » s'écrit « ils prennent »."
+    },
+    {
+      "id": "cm2-fr-moy-08",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "type": "matching",
+      "question": "Associe chaque mot de la même famille au mot « terre » ou « mer » :",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "atterrir",
+          "right": "famille de terre"
+        },
+        {
+          "id": "p2",
+          "left": "terrestre",
+          "right": "radical terr-"
+        },
+        {
+          "id": "p3",
+          "left": "marin",
+          "right": "famille de mer"
+        },
+        {
+          "id": "p4",
+          "left": "amerrir",
+          "right": "se poser sur l'eau"
+        }
+      ],
+      "hint": "Observe le radical : terr- pour terre, mar-/mer- pour mer.",
+      "explanation": "Atterrir et terrestre viennent de « terre » ; marin et amerrir viennent de « mer »."
+    },
+    {
+      "id": "cm2-fr-moy-09",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "type": "qcm",
+      "question": "Choisis le bon homophone : « Les enfants rangent ... affaires avant de partir. »",
+      "illustration": "🎒",
+      "choices": [
+        "leur",
+        "leurs",
+        "l'heure",
+        "leure"
+      ],
+      "answerIndex": 1,
+      "hint": "« Affaires » est au pluriel !",
+      "explanation": "Devant un nom pluriel (« affaires »), le déterminant possessif prend un -s : « leurs »."
+    },
+    {
+      "id": "cm2-fr-moy-10",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "type": "fill_blank",
+      "question": "Conjugue « être » au futur simple avec « tu » :",
+      "promptBefore": "Demain, tu",
+      "promptAfter": "en vacances !",
+      "acceptedAnswers": [
+        "seras"
+      ],
+      "caseSensitive": false,
+      "hint": "Au futur, le radical de « être » est « ser- ».",
+      "explanation": "Avec « tu », le futur simple de « être » est « tu seras »."
+    },
+    {
+      "id": "cm2-fr-dif-01",
+      "subject": "francais",
+      "difficulty": "difficile",
+      "type": "qcm",
+      "question": "À quel temps et quel mode est conjugué le verbe dans : « Demain, nous partirons tôt » ?",
+      "illustration": "🧭",
+      "choices": [
+        "Passé composé de l'indicatif",
+        "Futur simple de l'indicatif",
+        "Imparfait de l'indicatif",
+        "Conditionnel présent"
+      ],
+      "answerIndex": 1,
+      "hint": "L'indice de temps « Demain » indique une action à venir.",
+      "explanation": "« Partirons » est conjugué au futur simple de l'indicatif."
+    },
+    {
+      "id": "cm2-fr-dif-02",
+      "subject": "francais",
+      "difficulty": "difficile",
+      "type": "fill_blank",
+      "question": "Conjugue le verbe « aller » au passé simple à la 3e personne du singulier :",
+      "promptBefore": "Soudain, le renard",
+      "promptAfter": "se cacher derrière le buisson.",
+      "acceptedAnswers": [
+        "alla"
+      ],
+      "caseSensitive": false,
+      "hint": "Au passé simple, « il » prend la terminaison « -a » pour les verbes en -er (et aller).",
+      "explanation": "Au passé simple, « aller » avec « il » se conjugue « il alla »."
+    },
+    {
+      "id": "cm2-fr-dif-03",
+      "subject": "francais",
+      "difficulty": "difficile",
+      "type": "matching",
+      "question": "Associe chaque groupe nominal ou mot à sa fonction dans « Hier, Juliette a offert un livre à son frère » :",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Hier",
+          "right": "Complément circonstanciel de temps"
+        },
+        {
+          "id": "p2",
+          "left": "Juliette",
+          "right": "Sujet"
+        },
+        {
+          "id": "p3",
+          "left": "un livre",
+          "right": "COD"
+        },
+        {
+          "id": "p4",
+          "left": "à son frère",
+          "right": "COI"
+        }
+      ],
+      "hint": "« Hier » indique quand ; « à son frère » répond à « à qui ? ».",
+      "explanation": "Hier (CCT), Juliette (sujet), un livre (COD), à son frère (COI)."
+    },
+    {
+      "id": "cm2-fr-dif-04",
+      "subject": "francais",
+      "difficulty": "difficile",
+      "type": "qcm",
+      "question": "Quelle phrase contient une figure de style appelée « métaphore » ?",
+      "illustration": "✨",
+      "choices": [
+        "Il court comme un guépard.",
+        "Cet enfant est un vrai lion.",
+        "Le vent souffle très fort.",
+        "La mer est bleue aujourd'hui."
+      ],
+      "answerIndex": 1,
+      "hint": "La métaphore compare deux choses sans utiliser de mot de comparaison comme « comme ».",
+      "explanation": "« Cet enfant est un vrai lion » est une métaphore (pas de « comme »)."
+    },
+    {
+      "id": "cm2-fr-dif-05",
+      "subject": "francais",
+      "difficulty": "difficile",
+      "type": "fill_blank",
+      "question": "Accorde correctement l'adjectif « frais » avec « des eaux » :",
+      "promptBefore": "Nous buvons des eaux",
+      "promptAfter": "en été.",
+      "acceptedAnswers": [
+        "fraîches",
+        "fraiches"
+      ],
+      "caseSensitive": false,
+      "hint": "« Eau » est féminin ; « des eaux » est donc féminin pluriel.",
+      "explanation": "Le féminin pluriel de « frais » est « fraîches »."
+    },
+    {
+      "id": "cm2-fr-dif-06",
+      "subject": "francais",
+      "difficulty": "difficile",
+      "type": "qcm",
+      "question": "Dans « Ces gâteaux semblent délicieux », quelle est la fonction de « délicieux » ?",
+      "illustration": "🧁",
+      "choices": [
+        "COD",
+        "Épithète",
+        "Attribut du sujet",
+        "Complément du nom"
+      ],
+      "answerIndex": 2,
+      "hint": "« Sembler » est un verbe d'état, comme « être » ou « paraître ».",
+      "explanation": "Placé après le verbe d'état « semblent », « délicieux » est attribut du sujet « Ces gâteaux »."
+    },
+    {
+      "id": "cm2-fr-dif-07",
+      "subject": "francais",
+      "difficulty": "difficile",
+      "type": "fill_blank",
+      "question": "Conjugue « faire » au passé simple avec « ils » :",
+      "promptBefore": "Les explorateurs",
+      "promptAfter": "une grande découverte.",
+      "acceptedAnswers": [
+        "firent"
+      ],
+      "caseSensitive": false,
+      "hint": "Au passé simple, « faire » avec « il » donne « il fit ».",
+      "explanation": "Au passé simple, « ils firent »."
+    },
+    {
+      "id": "cm2-fr-dif-08",
+      "subject": "francais",
+      "difficulty": "difficile",
+      "type": "matching",
+      "question": "Associe chaque phrase à sa nature (simple ou complexe) :",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Le train arrive en gare.",
+          "right": "Phrase simple (1 verbe conjugué)"
+        },
+        {
+          "id": "p2",
+          "left": "Il pleut et le vent souffle.",
+          "right": "Propositions coordonnées"
+        },
+        {
+          "id": "p3",
+          "left": "Je lis le livre que tu m'as prêté.",
+          "right": "Proposition subordonnée"
+        },
+        {
+          "id": "p4",
+          "left": "Il rit, elle chante.",
+          "right": "Propositions juxtaposées"
+        }
+      ],
+      "hint": "Juxtaposées = séparées par une virgule ; coordonnées = reliées par et/mais/donc...",
+      "explanation": "On distingue phrase simple (1 verbe) et phrase complexe (juxtaposition, coordination, subordination)."
+    },
+    {
+      "id": "cm2-fr-dif-09",
+      "subject": "francais",
+      "difficulty": "difficile",
+      "type": "qcm",
+      "question": "Quelle phrase est écrite sans faute d'orthographe ?",
+      "illustration": "✍️",
+      "choices": [
+        "Quels beaux paysages nous avons vus !",
+        "Quelles beaux paysages nous avons vu !",
+        "Quel beaux paysages nous avons vus !",
+        "Quels beaux paysages nous avons vue !"
+      ],
+      "answerIndex": 0,
+      "hint": "« Paysages » est masculin pluriel, et c'est le COD placé avant « avons ».",
+      "explanation": "« Quels » (masc. plur.) et « vus » (accordé avec le COD « beaux paysages ») sont corrects."
+    },
+    {
+      "id": "cm2-fr-dif-10",
+      "subject": "francais",
+      "difficulty": "difficile",
+      "type": "fill_blank",
+      "question": "Complète avec « quel », « quelle », « quels », « quelles » ou « qu'elle » :",
+      "promptBefore": "Je pense",
+      "promptAfter": "réussira son défi.",
+      "acceptedAnswers": [
+        "qu'elle"
+      ],
+      "caseSensitive": false,
+      "hint": "Peux-tu remplacer par « qu'il » ?",
+      "explanation": "On peut dire « Je pense qu'il réussira » : on écrit donc « qu'elle »."
+    },
+    {
+      "id": "cm2-ma-fac-01",
+      "subject": "maths",
+      "difficulty": "facile",
+      "type": "qcm",
+      "question": "Combien font 8 × 7 ?",
+      "illustration": "✖️",
+      "choices": [
+        "54",
+        "56",
+        "58",
+        "64"
+      ],
+      "answerIndex": 1,
+      "hint": "Tu peux calculer (8 × 5) + (8 × 2) = 40 + 16.",
+      "explanation": "8 × 7 = 56."
+    },
+    {
+      "id": "cm2-ma-fac-02",
+      "subject": "maths",
+      "difficulty": "facile",
+      "type": "fill_blank",
+      "question": "Complète la suite logique : 250 — 500 — 750 — ...",
+      "promptBefore": "Le nombre suivant est :",
+      "promptAfter": "",
+      "acceptedAnswers": [
+        "1000",
+        "1 000"
+      ],
+      "caseSensitive": false,
+      "hint": "On ajoute 250 à chaque étape.",
+      "explanation": "750 + 250 = 1 000."
+    },
+    {
+      "id": "cm2-ma-fac-03",
+      "subject": "maths",
+      "difficulty": "facile",
+      "type": "matching",
+      "question": "Associe chaque figure géométrique à son nombre de côtés :",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Triangle",
+          "right": "3 côtés"
+        },
+        {
+          "id": "p2",
+          "left": "Carré",
+          "right": "4 côtés"
+        },
+        {
+          "id": "p3",
+          "left": "Pentagone",
+          "right": "5 côtés"
+        },
+        {
+          "id": "p4",
+          "left": "Hexagone",
+          "right": "6 côtés"
+        }
+      ],
+      "hint": "« Penta » signifie 5 et « Hexa » signifie 6.",
+      "explanation": "Triangle (3), Carré (4), Pentagone (5), Hexagone (6)."
+    },
+    {
+      "id": "cm2-ma-fac-04",
+      "subject": "maths",
+      "difficulty": "facile",
+      "type": "qcm",
+      "question": "Dans le nombre 45 812, quel est le chiffre des centaines ?",
+      "illustration": "🔢",
+      "choices": [
+        "4",
+        "5",
+        "8",
+        "1"
+      ],
+      "answerIndex": 2,
+      "hint": "Lis les rangs en partant de la droite : unités (2), dizaines (1), centaines...",
+      "explanation": "Le chiffre des centaines est 8 (800)."
+    },
+    {
+      "id": "cm2-ma-fac-05",
+      "subject": "maths",
+      "difficulty": "facile",
+      "type": "fill_blank",
+      "question": "Convertis 3 mètres en centimètres :",
+      "promptBefore": "3 m =",
+      "promptAfter": "cm",
+      "acceptedAnswers": [
+        "300"
+      ],
+      "caseSensitive": false,
+      "hint": "1 mètre = 100 centimètres.",
+      "explanation": "3 × 100 = 300 cm."
+    },
+    {
+      "id": "cm2-ma-fac-06",
+      "subject": "maths",
+      "difficulty": "facile",
+      "type": "qcm",
+      "question": "Combien font 1 000 − 350 ?",
+      "illustration": "➖",
+      "choices": [
+        "550",
+        "650",
+        "750",
+        "600"
+      ],
+      "answerIndex": 1,
+      "hint": "350 + 50 = 400, puis 400 + 600 = 1 000.",
+      "explanation": "1 000 − 350 = 650."
+    },
+    {
+      "id": "cm2-ma-fac-07",
+      "subject": "maths",
+      "difficulty": "facile",
+      "type": "fill_blank",
+      "question": "Quel est le résultat de 48 ÷ 6 ?",
+      "promptBefore": "48 ÷ 6 =",
+      "promptAfter": "",
+      "acceptedAnswers": [
+        "8"
+      ],
+      "caseSensitive": false,
+      "hint": "Cherche dans la table de 6 : 6 × ? = 48.",
+      "explanation": "6 × 8 = 48, donc 48 ÷ 6 = 8."
+    },
+    {
+      "id": "cm2-ma-fac-08",
+      "subject": "maths",
+      "difficulty": "facile",
+      "type": "matching",
+      "question": "Associe chaque durée à son équivalent :",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "1 heure",
+          "right": "60 minutes"
+        },
+        {
+          "id": "p2",
+          "left": "1/2 heure",
+          "right": "30 minutes"
+        },
+        {
+          "id": "p3",
+          "left": "1/4 d'heure",
+          "right": "15 minutes"
+        },
+        {
+          "id": "p4",
+          "left": "1 journée",
+          "right": "24 heures"
+        }
+      ],
+      "hint": "Une heure contient 60 minutes.",
+      "explanation": "1 h = 60 min, 1/2 h = 30 min, 1/4 h = 15 min, 1 jour = 24 h."
+    },
+    {
+      "id": "cm2-ma-fac-09",
+      "subject": "maths",
+      "difficulty": "facile",
+      "type": "qcm",
+      "question": "Comment s'écrit en chiffres « trois cent quatre mille vingt » ?",
+      "illustration": "✏️",
+      "choices": [
+        "304 020",
+        "340 020",
+        "304 200",
+        "300 420"
+      ],
+      "answerIndex": 0,
+      "hint": "Classe des mille : 304 ; classe des unités : 020.",
+      "explanation": "304 mille et 20 unités s'écrit 304 020."
+    },
+    {
+      "id": "cm2-ma-fac-10",
+      "subject": "maths",
+      "difficulty": "facile",
+      "type": "fill_blank",
+      "question": "Quel est le quadruple de 15 ?",
+      "promptBefore": "15 × 4 =",
+      "promptAfter": "",
+      "acceptedAnswers": [
+        "60"
+      ],
+      "caseSensitive": false,
+      "hint": "Double 15 (30), puis double encore une fois !",
+      "explanation": "15 × 4 = 60."
+    },
+    {
+      "id": "cm2-ma-moy-01",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "type": "qcm",
+      "question": "Quel est le périmètre d'un rectangle de longueur 8 cm et de largeur 5 cm ?",
+      "illustration": "📏",
+      "choices": [
+        "13 cm",
+        "26 cm",
+        "40 cm",
+        "20 cm"
+      ],
+      "answerIndex": 1,
+      "hint": "Le périmètre est la somme des 4 côtés : (L + l) × 2.",
+      "explanation": "(8 + 5) × 2 = 13 × 2 = 26 cm."
+    },
+    {
+      "id": "cm2-ma-moy-02",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "type": "fill_blank",
+      "question": "Calcule la somme suivante : 3,4 + 2,5 =",
+      "promptBefore": "3,4 + 2,5 =",
+      "promptAfter": "",
+      "acceptedAnswers": [
+        "5,9",
+        "5.9"
+      ],
+      "caseSensitive": false,
+      "hint": "Additionne les dixièmes (4 + 5) puis les unités (3 + 2).",
+      "explanation": "3,4 + 2,5 = 5,9."
+    },
+    {
+      "id": "cm2-ma-moy-03",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "type": "matching",
+      "question": "Associe chaque fraction à son écriture décimale :",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "1 / 2",
+          "right": "0,5"
+        },
+        {
+          "id": "p2",
+          "left": "1 / 4",
+          "right": "0,25"
+        },
+        {
+          "id": "p3",
+          "left": "3 / 4",
+          "right": "0,75"
+        },
+        {
+          "id": "p4",
+          "left": "1 / 10",
+          "right": "0,1"
+        }
+      ],
+      "hint": "Pense à partager 1 gâteau ou 1 euro (100 centimes).",
+      "explanation": "1/2 = 0,5 ; 1/4 = 0,25 ; 3/4 = 0,75 ; 1/10 = 0,1."
+    },
+    {
+      "id": "cm2-ma-moy-04",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "type": "qcm",
+      "question": "Un film commence à 14 h 35 et dure 1 h 40. À quelle heure se termine-t-il ?",
+      "illustration": "⏰",
+      "choices": [
+        "15 h 75",
+        "16 h 05",
+        "16 h 15",
+        "15 h 55"
+      ],
+      "answerIndex": 2,
+      "hint": "Ajoute d'abord 1 h (15 h 35), puis 25 min pour arriver à 16 h, puis les 15 min restantes.",
+      "explanation": "14 h 35 + 1 h 40 = 16 h 15."
+    },
+    {
+      "id": "cm2-ma-moy-05",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "type": "fill_blank",
+      "question": "Quel est le double de 1,75 ?",
+      "promptBefore": "1,75 × 2 =",
+      "promptAfter": "",
+      "acceptedAnswers": [
+        "3,5",
+        "3.5",
+        "3,50",
+        "3.50"
+      ],
+      "caseSensitive": false,
+      "hint": "Double d'abord 1 (2), puis double 0,75 (1,50).",
+      "explanation": "2 + 1,50 = 3,5."
+    },
+    {
+      "id": "cm2-ma-moy-06",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "type": "qcm",
+      "question": "Quel nombre décimal est le plus grand ?",
+      "illustration": "⚖️",
+      "choices": [
+        "4,09",
+        "4,1",
+        "4,099",
+        "4,05"
+      ],
+      "answerIndex": 1,
+      "hint": "Compare chiffre par chiffre : regarde d'abord les dixièmes (le premier chiffre après la virgule).",
+      "explanation": "4,1 = 4,100, ce qui est plus grand que 4,099, 4,09 et 4,05."
+    },
+    {
+      "id": "cm2-ma-moy-07",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "type": "fill_blank",
+      "question": "Calcule les 3/4 de 20 :",
+      "promptBefore": "3/4 de 20 =",
+      "promptAfter": "",
+      "acceptedAnswers": [
+        "15"
+      ],
+      "caseSensitive": false,
+      "hint": "Divise d'abord 20 par 4 (1/4), puis multiplie par 3.",
+      "explanation": "20 ÷ 4 = 5, et 5 × 3 = 15."
+    },
+    {
+      "id": "cm2-ma-moy-08",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "type": "matching",
+      "question": "Associe chaque solide à sa description :",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Cube",
+          "right": "6 faces carrées"
+        },
+        {
+          "id": "p2",
+          "left": "Pavé droit",
+          "right": "6 faces rectangulaires"
+        },
+        {
+          "id": "p3",
+          "left": "Cylindre",
+          "right": "2 bases circulaires"
+        },
+        {
+          "id": "p4",
+          "left": "Sphère",
+          "right": "Aucune face plane"
+        }
+      ],
+      "hint": "Pense à un dé (cube), une boîte à chaussures (pavé) et un ballon (sphère).",
+      "explanation": "Cube (6 carrés), Pavé droit (6 rectangles), Cylindre (2 disques), Sphère (aucune face plane)."
+    },
+    {
+      "id": "cm2-ma-moy-09",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "type": "qcm",
+      "question": "Deux droites qui se coupent en formant un angle droit sont dites :",
+      "illustration": "📐",
+      "choices": [
+        "Parallèles",
+        "Perpendiculaires",
+        "Symétriques",
+        "Sécantes obliques"
+      ],
+      "answerIndex": 1,
+      "hint": "On les trace avec une équerre.",
+      "explanation": "Deux droites qui forment un angle droit (90°) sont perpendiculaires."
+    },
+    {
+      "id": "cm2-ma-moy-10",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "type": "fill_blank",
+      "question": "Convertis 1,5 litre en millilitres :",
+      "promptBefore": "1,5 L =",
+      "promptAfter": "mL",
+      "acceptedAnswers": [
+        "1500",
+        "1 500"
+      ],
+      "caseSensitive": false,
+      "hint": "1 litre = 1 000 millilitres.",
+      "explanation": "1,5 × 1 000 = 1 500 mL."
+    },
+    {
+      "id": "cm2-ma-dif-01",
+      "subject": "maths",
+      "difficulty": "difficile",
+      "type": "qcm",
+      "question": "4 cahiers identiques coûtent 10 €. Combien coûtent 6 de ces cahiers ?",
+      "illustration": "📓",
+      "choices": [
+        "12 €",
+        "14 €",
+        "15 €",
+        "16 €"
+      ],
+      "answerIndex": 2,
+      "hint": "Trouve d'abord le prix d'un cahier (10 ÷ 4 = 2,50 €), ou celui de 2 cahiers (5 €).",
+      "explanation": "2 cahiers coûtent 5 €, donc 6 cahiers (3 × 2) coûtent 3 × 5 = 15 €."
+    },
+    {
+      "id": "cm2-ma-dif-02",
+      "subject": "maths",
+      "difficulty": "difficile",
+      "type": "fill_blank",
+      "question": "Calcule l'aire d'un carré de côté 9 cm :",
+      "promptBefore": "Aire =",
+      "promptAfter": "cm²",
+      "acceptedAnswers": [
+        "81"
+      ],
+      "caseSensitive": false,
+      "hint": "L'aire d'un carré est égale à côté × côté.",
+      "explanation": "9 × 9 = 81 cm²."
+    },
+    {
+      "id": "cm2-ma-dif-03",
+      "subject": "maths",
+      "difficulty": "difficile",
+      "type": "matching",
+      "question": "Associe chaque calcul à son résultat :",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "2,4 × 10",
+          "right": "24"
+        },
+        {
+          "id": "p2",
+          "left": "2,4 × 100",
+          "right": "240"
+        },
+        {
+          "id": "p3",
+          "left": "24 ÷ 10",
+          "right": "2,4"
+        },
+        {
+          "id": "p4",
+          "left": "24 ÷ 100",
+          "right": "0,24"
+        }
+      ],
+      "hint": "Multiplier par 10 décale la virgule d'un rang vers la droite ; diviser par 10 la décale vers la gauche.",
+      "explanation": "2,4 × 10 = 24 ; 2,4 × 100 = 240 ; 24 ÷ 10 = 2,4 ; 24 ÷ 100 = 0,24."
+    },
+    {
+      "id": "cm2-ma-dif-04",
+      "subject": "maths",
+      "difficulty": "difficile",
+      "type": "qcm",
+      "question": "Dans une classe de 24 élèves, 25 % portent des lunettes. Combien d'élèves portent des lunettes ?",
+      "illustration": "👓",
+      "choices": [
+        "4 élèves",
+        "6 élèves",
+        "8 élèves",
+        "12 élèves"
+      ],
+      "answerIndex": 1,
+      "hint": "25 %, c'est un quart (÷ 4).",
+      "explanation": "25 % de 24 = 24 ÷ 4 = 6 élèves."
+    },
+    {
+      "id": "cm2-ma-dif-05",
+      "subject": "maths",
+      "difficulty": "difficile",
+      "type": "fill_blank",
+      "question": "Convertis 2,5 kg en grammes :",
+      "promptBefore": "2,5 kg =",
+      "promptAfter": "g",
+      "acceptedAnswers": [
+        "2500",
+        "2 500"
+      ],
+      "caseSensitive": false,
+      "hint": "1 kg = 1 000 g.",
+      "explanation": "2,5 × 1 000 = 2 500 g."
+    },
+    {
+      "id": "cm2-ma-dif-06",
+      "subject": "maths",
+      "difficulty": "difficile",
+      "type": "qcm",
+      "question": "Quelle est l'aire d'un triangle rectangle dont les côtés de l'angle droit mesurent 6 cm et 4 cm ?",
+      "illustration": "🔺",
+      "choices": [
+        "10 cm²",
+        "12 cm²",
+        "24 cm²",
+        "20 cm²"
+      ],
+      "answerIndex": 1,
+      "hint": "Un triangle rectangle est la moitié d'un rectangle : (6 × 4) ÷ 2.",
+      "explanation": "(6 × 4) ÷ 2 = 24 ÷ 2 = 12 cm²."
+    },
+    {
+      "id": "cm2-ma-dif-07",
+      "subject": "maths",
+      "difficulty": "difficile",
+      "type": "fill_blank",
+      "question": "Calcule : 10 − 2,75 =",
+      "promptBefore": "10 − 2,75 =",
+      "promptAfter": "",
+      "acceptedAnswers": [
+        "7,25",
+        "7.25"
+      ],
+      "caseSensitive": false,
+      "hint": "Combien manque-t-il à 2,75 pour arriver à 3 ? Puis de 3 à 10 ?",
+      "explanation": "2,75 + 0,25 = 3, et 3 + 7 = 10, donc 10 − 2,75 = 7,25."
+    },
+    {
+      "id": "cm2-ma-dif-08",
+      "subject": "maths",
+      "difficulty": "difficile",
+      "type": "matching",
+      "question": "Associe chaque pourcentage à sa fraction équivalente :",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "50 %",
+          "right": "1 / 2"
+        },
+        {
+          "id": "p2",
+          "left": "25 %",
+          "right": "1 / 4"
+        },
+        {
+          "id": "p3",
+          "left": "75 %",
+          "right": "3 / 4"
+        },
+        {
+          "id": "p4",
+          "left": "10 %",
+          "right": "1 / 10"
+        }
+      ],
+      "hint": "Pourcent signifie « sur 100 » : 50/100 = 1/2.",
+      "explanation": "50 % = 1/2, 25 % = 1/4, 75 % = 3/4, 10 % = 1/10."
+    },
+    {
+      "id": "cm2-ma-dif-09",
+      "subject": "maths",
+      "difficulty": "difficile",
+      "type": "qcm",
+      "question": "Un vélo à 120 € bénéficie d'une réduction de 10 %. Quel est son nouveau prix ?",
+      "illustration": "🚲",
+      "choices": [
+        "110 €",
+        "108 €",
+        "100 €",
+        "112 €"
+      ],
+      "answerIndex": 1,
+      "hint": "Calcule 10 % de 120 € (120 ÷ 10 = 12 €), puis soustrais cette réduction.",
+      "explanation": "10 % de 120 € = 12 €. Nouveau prix : 120 − 12 = 108 €."
+    },
+    {
+      "id": "cm2-ma-dif-10",
+      "subject": "maths",
+      "difficulty": "difficile",
+      "type": "fill_blank",
+      "question": "Dans une division euclidienne, on divise 53 par 7. Quel est le reste ?",
+      "promptBefore": "53 = (7 × 7) +",
+      "promptAfter": "",
+      "acceptedAnswers": [
+        "4"
+      ],
+      "caseSensitive": false,
+      "hint": "7 × 7 = 49. Combien manque-t-il pour aller à 53 ?",
+      "explanation": "53 − 49 = 4. Le quotient est 7 et le reste est 4."
+    },
+    {
+      "id": "cm2-sh-fac-01",
+      "subject": "sciences_hg",
+      "difficulty": "facile",
+      "type": "qcm",
+      "question": "Quelle planète est la plus proche du Soleil ?",
+      "illustration": "☀️",
+      "choices": [
+        "Vénus",
+        "La Terre",
+        "Mercure",
+        "Mars"
+      ],
+      "answerIndex": 2,
+      "hint": "Son nom commence par un M, mais ce n'est pas Mars !",
+      "explanation": "L'ordre depuis le Soleil est : Mercure, Vénus, Terre, Mars, Jupiter, Saturne, Uranus, Neptune."
+    },
+    {
+      "id": "cm2-sh-fac-02",
+      "subject": "sciences_hg",
+      "difficulty": "facile",
+      "type": "fill_blank",
+      "question": "En quelle année a eu lieu la prise de la Bastille (début de la Révolution française) ?",
+      "promptBefore": "La prise de la Bastille a eu lieu le 14 juillet",
+      "promptAfter": "",
+      "acceptedAnswers": [
+        "1789"
+      ],
+      "caseSensitive": false,
+      "hint": "C'est à la fin du XVIIIe siècle (17..).",
+      "explanation": "Le 14 juillet 1789 marque la prise de la Bastille et le début de la Révolution française."
+    },
+    {
+      "id": "cm2-sh-fac-03",
+      "subject": "sciences_hg",
+      "difficulty": "facile",
+      "type": "matching",
+      "question": "Associe chaque état de l'eau à un exemple :",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "État solide",
+          "right": "Glaçon"
+        },
+        {
+          "id": "p2",
+          "left": "État liquide",
+          "right": "Eau du robinet"
+        },
+        {
+          "id": "p3",
+          "left": "État gazeux",
+          "right": "Vapeur d'eau"
+        },
+        {
+          "id": "p4",
+          "left": "Fusion",
+          "right": "La glace qui fond"
+        }
+      ],
+      "hint": "L'eau existe sous 3 états : solide, liquide et gazeux.",
+      "explanation": "Glaçon (solide), eau (liquide), vapeur (gazeux) et fusion (passage de solide à liquide)."
+    },
+    {
+      "id": "cm2-sh-fac-04",
+      "subject": "sciences_hg",
+      "difficulty": "facile",
+      "type": "qcm",
+      "question": "Quel est le plus long fleuve coulant entièrement en France ?",
+      "illustration": "🌊",
+      "choices": [
+        "La Seine",
+        "Le Rhône",
+        "La Loire",
+        "La Garonne"
+      ],
+      "answerIndex": 2,
+      "hint": "Il passe près des célèbres châteaux d'Amboise et de Chambord.",
+      "explanation": "La Loire mesure environ 1 006 km et coule entièrement en France."
+    },
+    {
+      "id": "cm2-sh-fac-05",
+      "subject": "sciences_hg",
+      "difficulty": "facile",
+      "type": "fill_blank",
+      "question": "Combien de jours dure une rotation complète de la Terre autour du Soleil (une année) ?",
+      "promptBefore": "La Terre met environ",
+      "promptAfter": "jours pour faire le tour du Soleil.",
+      "acceptedAnswers": [
+        "365",
+        "365,25"
+      ],
+      "caseSensitive": false,
+      "hint": "C'est le nombre de jours d'une année normale.",
+      "explanation": "La révolution de la Terre autour du Soleil dure environ 365 jours (et 6 heures)."
+    },
+    {
+      "id": "cm2-sh-fac-06",
+      "subject": "sciences_hg",
+      "difficulty": "facile",
+      "type": "qcm",
+      "question": "Quel organe permet de pomper le sang dans tout le corps humain ?",
+      "illustration": "❤️",
+      "choices": [
+        "Les poumons",
+        "Le cœur",
+        "L'estomac",
+        "Le cerveau"
+      ],
+      "answerIndex": 1,
+      "hint": "Tu peux sentir ses battements en posant ta main sur ta poitrine.",
+      "explanation": "Le cœur est un muscle qui propulse le sang dans les vaisseaux sanguins."
+    },
+    {
+      "id": "cm2-sh-fac-07",
+      "subject": "sciences_hg",
+      "difficulty": "facile",
+      "type": "fill_blank",
+      "question": "Comment s'appelle le texte fondamental adopté en août 1789 qui affirme que « les hommes naissent et demeurent libres et égaux en droits » ?",
+      "promptBefore": "La Déclaration des",
+      "promptAfter": "de l'homme et du citoyen.",
+      "acceptedAnswers": [
+        "droits"
+      ],
+      "caseSensitive": false,
+      "hint": "Le mot manquant est dans la phrase « libres et égaux en ... ».",
+      "explanation": "Il s'agit de la Déclaration des droits de l'homme et du citoyen (1789)."
+    },
+    {
+      "id": "cm2-sh-fac-08",
+      "subject": "sciences_hg",
+      "difficulty": "facile",
+      "type": "matching",
+      "question": "Associe chaque massif montagneux français à sa localisation :",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Les Alpes",
+          "right": "Sud-Est (Mont-Blanc)"
+        },
+        {
+          "id": "p2",
+          "left": "Les Pyrénées",
+          "right": "Frontière avec l'Espagne"
+        },
+        {
+          "id": "p3",
+          "left": "Le Massif central",
+          "right": "Centre-Sud (volcans d'Auvergne)"
+        },
+        {
+          "id": "p4",
+          "left": "Les Vosges",
+          "right": "Nord-Est"
+        }
+      ],
+      "hint": "Le Mont-Blanc est le plus haut sommet des Alpes.",
+      "explanation": "Alpes (Sud-Est), Pyrénées (Sud-Ouest), Massif central (Centre-Sud), Vosges (Nord-Est)."
+    },
+    {
+      "id": "cm2-sh-fac-09",
+      "subject": "sciences_hg",
+      "difficulty": "facile",
+      "type": "qcm",
+      "question": "Parmi ces sources d'énergie, laquelle est renouvelable ?",
+      "illustration": "🌬️",
+      "choices": [
+        "Le pétrole",
+        "Le charbon",
+        "L'énergie éolienne (vent)",
+        "Le gaz naturel"
+      ],
+      "answerIndex": 2,
+      "hint": "Une énergie renouvelable ne s'épuise pas à l'échelle humaine.",
+      "explanation": "Le vent (énergie éolienne) est une énergie renouvelable, contrairement aux énergies fossiles."
+    },
+    {
+      "id": "cm2-sh-fac-10",
+      "subject": "sciences_hg",
+      "difficulty": "facile",
+      "type": "fill_blank",
+      "question": "Quelle est la devise de la République française ?",
+      "promptBefore": "Liberté, Égalité,",
+      "promptAfter": "",
+      "acceptedAnswers": [
+        "Fraternité",
+        "fraternite"
+      ],
+      "caseSensitive": false,
+      "hint": "Elle est inscrite sur les frontons des mairies et des écoles publiques.",
+      "explanation": "La devise de la République française est « Liberté, Égalité, Fraternité »."
+    },
+    {
+      "id": "cm2-sh-moy-01",
+      "subject": "sciences_hg",
+      "difficulty": "moyen",
+      "type": "qcm",
+      "question": "Qui a été couronné Empereur des Français en 1804 ?",
+      "illustration": "👑",
+      "choices": [
+        "Louis XVI",
+        "Napoléon Bonaparte",
+        "Charles de Gaulle",
+        "Louis XIV"
+      ],
+      "answerIndex": 1,
+      "hint": "Il a aussi créé le Code civil et les lycées.",
+      "explanation": "Napoléon Bonaparte devient Napoléon Ier, Empereur des Français, en 1804."
+    },
+    {
+      "id": "cm2-sh-moy-02",
+      "subject": "sciences_hg",
+      "difficulty": "moyen",
+      "type": "fill_blank",
+      "question": "Dans une chaîne alimentaire, comment appelle-t-on les êtres vivants capables de fabriquer leur propre matière grâce au soleil (les plantes) ?",
+      "promptBefore": "Les végétaux sont des",
+      "promptAfter": "primaires.",
+      "acceptedAnswers": [
+        "producteurs"
+      ],
+      "caseSensitive": false,
+      "hint": "Ce mot vient du verbe « produire ».",
+      "explanation": "Les plantes sont des producteurs primaires ; les animaux sont des consommateurs."
+    },
+    {
+      "id": "cm2-sh-moy-03",
+      "subject": "sciences_hg",
+      "difficulty": "moyen",
+      "type": "matching",
+      "question": "Associe chaque grande invention du XIXe siècle à son usage :",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Machine à vapeur",
+          "right": "Trains et usines"
+        },
+        {
+          "id": "p2",
+          "left": "Vaccin contre la rage",
+          "right": "Louis Pasteur"
+        },
+        {
+          "id": "p3",
+          "left": "Téléphone",
+          "right": "Communiquer à distance"
+        },
+        {
+          "id": "p4",
+          "left": "Cinématographe",
+          "right": "Frères Lumière"
+        }
+      ],
+      "hint": "Louis Pasteur a sauvé de nombreuses vies grâce à la vaccination.",
+      "explanation": "La Révolution industrielle a vu naître la machine à vapeur, le vaccin (Pasteur), le téléphone et le cinéma."
+    },
+    {
+      "id": "cm2-sh-moy-04",
+      "subject": "sciences_hg",
+      "difficulty": "moyen",
+      "type": "qcm",
+      "question": "Lequel de ces territoires est un département et région d'outre-mer (DROM) situé dans l'océan Indien ?",
+      "illustration": "🏝️",
+      "choices": [
+        "La Guadeloupe",
+        "La Martinique",
+        "La Réunion",
+        "La Guyane"
+      ],
+      "answerIndex": 2,
+      "hint": "Les trois autres sont en Amérique / aux Antilles.",
+      "explanation": "La Réunion (et Mayotte) sont situées dans l'océan Indien."
+    },
+    {
+      "id": "cm2-sh-moy-05",
+      "subject": "sciences_hg",
+      "difficulty": "moyen",
+      "type": "fill_blank",
+      "question": "À quelle température l'eau pure gèle-t-elle (passe de liquide à solide) ?",
+      "promptBefore": "L'eau gèle à",
+      "promptAfter": "°C.",
+      "acceptedAnswers": [
+        "0"
+      ],
+      "caseSensitive": false,
+      "hint": "C'est le point zéro du thermomètre Celsius.",
+      "explanation": "L'eau pure gèle à 0 °C et bout à 100 °C."
+    },
+    {
+      "id": "cm2-sh-moy-06",
+      "subject": "sciences_hg",
+      "difficulty": "moyen",
+      "type": "qcm",
+      "question": "En quelle année les femmes ont-elles obtenu le droit de vote en France ?",
+      "illustration": "🗳️",
+      "choices": [
+        "1789",
+        "1848",
+        "1944",
+        "1968"
+      ],
+      "answerIndex": 2,
+      "hint": "C'était à la Libération, à la fin de la Seconde Guerre mondiale.",
+      "explanation": "Les femmes obtiennent le droit de vote en France en avril 1944 (et votent pour la 1re fois en 1945)."
+    },
+    {
+      "id": "cm2-sh-moy-07",
+      "subject": "sciences_hg",
+      "difficulty": "moyen",
+      "type": "fill_blank",
+      "question": "Quel gaz présent dans l'air est indispensable à notre respiration ?",
+      "promptBefore": "Nous inspirons du",
+      "promptAfter": "pour vivre.",
+      "acceptedAnswers": [
+        "dioxygène",
+        "dioxygene",
+        "oxygène",
+        "oxygene"
+      ],
+      "caseSensitive": false,
+      "hint": "Son symbole chimique est O₂.",
+      "explanation": "Nos poumons absorbent le dioxygène (O₂) de l'air et rejettent du dioxyde de carbone."
+    },
+    {
+      "id": "cm2-sh-moy-08",
+      "subject": "sciences_hg",
+      "difficulty": "moyen",
+      "type": "matching",
+      "question": "Associe chaque ville européenne à son pays :",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Berlin",
+          "right": "Allemagne"
+        },
+        {
+          "id": "p2",
+          "left": "Madrid",
+          "right": "Espagne"
+        },
+        {
+          "id": "p3",
+          "left": "Rome",
+          "right": "Italie"
+        },
+        {
+          "id": "p4",
+          "left": "Bruxelles",
+          "right": "Belgique"
+        }
+      ],
+      "hint": "Ce sont toutes des capitales de pays membres de l'Union européenne.",
+      "explanation": "Berlin (Allemagne), Madrid (Espagne), Rome (Italie), Bruxelles (Belgique)."
+    },
+    {
+      "id": "cm2-sh-moy-09",
+      "subject": "sciences_hg",
+      "difficulty": "moyen",
+      "type": "qcm",
+      "question": "Dans un circuit électrique simple, quel matériau laisse passer le courant (conducteur) ?",
+      "illustration": "💡",
+      "choices": [
+        "Le bois sec",
+        "Le plastique",
+        "Le cuivre",
+        "Le verre"
+      ],
+      "answerIndex": 2,
+      "hint": "C'est un métal utilisé à l'intérieur des fils électriques.",
+      "explanation": "Les métaux comme le cuivre sont conducteurs ; le bois, le plastique et le verre sont isolants."
+    },
+    {
+      "id": "cm2-sh-moy-10",
+      "subject": "sciences_hg",
+      "difficulty": "moyen",
+      "type": "fill_blank",
+      "question": "Quelle loi de 1881-1882 a rendu l'école primaire gratuite, laïque et obligatoire ?",
+      "promptBefore": "Les lois de Jules",
+      "promptAfter": "",
+      "acceptedAnswers": [
+        "Ferry"
+      ],
+      "caseSensitive": false,
+      "hint": "Beaucoup d'écoles en France portent son nom !",
+      "explanation": "Jules Ferry a fait voter les lois rendant l'école primaire gratuite, laïque et obligatoire."
+    },
+    {
+      "id": "cm2-sh-dif-01",
+      "subject": "sciences_hg",
+      "difficulty": "difficile",
+      "type": "qcm",
+      "question": "Quelles sont les dates exactes de la Première Guerre mondiale ?",
+      "illustration": "🕊️",
+      "choices": [
+        "1914 - 1918",
+        "1939 - 1945",
+        "1870 - 1871",
+        "1958 - 1962"
+      ],
+      "answerIndex": 0,
+      "hint": "L'armistice a été signé le 11 novembre 1918.",
+      "explanation": "La Première Guerre mondiale a duré d'août 1914 au 11 novembre 1918."
+    },
+    {
+      "id": "cm2-sh-dif-02",
+      "subject": "sciences_hg",
+      "difficulty": "difficile",
+      "type": "fill_blank",
+      "question": "Qui a lancé l'Appel du 18 juin 1940 depuis Londres pour appeler à la Résistance ?",
+      "promptBefore": "Le général Charles de",
+      "promptAfter": "",
+      "acceptedAnswers": [
+        "Gaulle"
+      ],
+      "caseSensitive": false,
+      "hint": "Il deviendra plus tard le premier président de la Ve République.",
+      "explanation": "Le général de Gaulle a lancé l'Appel du 18 juin 1940 sur les ondes de la BBC."
+    },
+    {
+      "id": "cm2-sh-dif-03",
+      "subject": "sciences_hg",
+      "difficulty": "difficile",
+      "type": "matching",
+      "question": "Associe chaque personnalité historique à son action majeure :",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Jean Moulin",
+          "right": "Unification de la Résistance"
+        },
+        {
+          "id": "p2",
+          "left": "Marie Curie",
+          "right": "Découverte du radium (2 prix Nobel)"
+        },
+        {
+          "id": "p3",
+          "left": "Simone Veil",
+          "right": "Droits des femmes & Parlement européen"
+        },
+        {
+          "id": "p4",
+          "left": "Victor Schœlcher",
+          "right": "Abolition de l'esclavage (1848)"
+        }
+      ],
+      "hint": "Marie Curie est la seule femme à avoir reçu deux prix Nobel.",
+      "explanation": "Jean Moulin (Résistance), Marie Curie (Sciences), Simone Veil (Droits/Europe), Victor Schœlcher (1848)."
+    },
+    {
+      "id": "cm2-sh-dif-04",
+      "subject": "sciences_hg",
+      "difficulty": "difficile",
+      "type": "qcm",
+      "question": "En quelle année a été fondée la Ve République en France ?",
+      "illustration": "🏛️",
+      "choices": [
+        "1945",
+        "1958",
+        "1981",
+        "1992"
+      ],
+      "answerIndex": 1,
+      "hint": "C'est l'année où Charles de Gaulle fait adopter une nouvelle Constitution.",
+      "explanation": "La Constitution de la Ve République a été adoptée en 1958."
+    },
+    {
+      "id": "cm2-sh-dif-05",
+      "subject": "sciences_hg",
+      "difficulty": "difficile",
+      "type": "fill_blank",
+      "question": "Combien de pays composent aujourd'hui l'Union européenne ?",
+      "promptBefore": "L'Union européenne compte",
+      "promptAfter": "États membres.",
+      "acceptedAnswers": [
+        "27"
+      ],
+      "caseSensitive": false,
+      "hint": "Ils étaient 28 avant le départ du Royaume-Uni (Brexit).",
+      "explanation": "Depuis 2020, l'Union européenne rassemble 27 pays membres."
+    },
+    {
+      "id": "cm2-sh-dif-06",
+      "subject": "sciences_hg",
+      "difficulty": "difficile",
+      "type": "qcm",
+      "question": "Comment s'appelle le phénomène par lequel les plantes fabriquent leur nourriture grâce à la lumière ?",
+      "illustration": "🌿",
+      "choices": [
+        "La germination",
+        "La photosynthèse",
+        "La pollinisation",
+        "L'évaporation"
+      ],
+      "answerIndex": 1,
+      "hint": "« Photo » signifie lumière en grec.",
+      "explanation": "Grâce à la photosynthèse, les plantes utilisent la lumière, l'eau et le CO₂ pour grandir."
+    },
+    {
+      "id": "cm2-sh-dif-07",
+      "subject": "sciences_hg",
+      "difficulty": "difficile",
+      "type": "fill_blank",
+      "question": "En quelle année le traité de Rome a-t-il créé la Communauté économique européenne (ancêtre de l'UE) ?",
+      "promptBefore": "Le traité de Rome a été signé en",
+      "promptAfter": "",
+      "acceptedAnswers": [
+        "1957"
+      ],
+      "caseSensitive": false,
+      "hint": "Un an avant la naissance de la Ve République en France.",
+      "explanation": "Six pays fondateurs (dont la France) ont signé le traité de Rome en 1957."
+    },
+    {
+      "id": "cm2-sh-dif-08",
+      "subject": "sciences_hg",
+      "difficulty": "difficile",
+      "type": "matching",
+      "question": "Associe chaque étape de la digestion à son organe :",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Mastication et salive",
+          "right": "Bouche"
+        },
+        {
+          "id": "p2",
+          "left": "Descente des aliments",
+          "right": "Œsophage"
+        },
+        {
+          "id": "p3",
+          "left": "Brassage avec des sucs acides",
+          "right": "Estomac"
+        },
+        {
+          "id": "p4",
+          "left": "Passage des nutriments dans le sang",
+          "right": "Intestin grêle"
+        }
+      ],
+      "hint": "Suis le trajet des aliments du haut vers le bas !",
+      "explanation": "Bouche → œsophage → estomac → intestin grêle (absorption des nutriments)."
+    },
+    {
+      "id": "cm2-sh-dif-09",
+      "subject": "sciences_hg",
+      "difficulty": "difficile",
+      "type": "qcm",
+      "question": "Pourquoi les saisons existent-elles sur Terre ?",
+      "illustration": "🌍",
+      "choices": [
+        "Parce que le Soleil s'allume et s'éteint",
+        "À cause de l'inclinaison de l'axe de rotation de la Terre",
+        "Parce que la Lune cache le Soleil",
+        "À cause des marées"
+      ],
+      "answerIndex": 1,
+      "hint": "L'axe de la Terre est penché d'environ 23°.",
+      "explanation": "L'inclinaison de l'axe de la Terre fait varier la durée du jour et l'ensoleillement au cours de l'année."
+    },
+    {
+      "id": "cm2-sh-dif-10",
+      "subject": "sciences_hg",
+      "difficulty": "difficile",
+      "type": "fill_blank",
+      "question": "Quel traité signé en 1992 a créé l'Union européenne et préparé l'euro ?",
+      "promptBefore": "Le traité de",
+      "promptAfter": "",
+      "acceptedAnswers": [
+        "Maastricht"
+      ],
+      "caseSensitive": false,
+      "hint": "C'est le nom d'une ville des Pays-Bas commençant par M.",
+      "explanation": "Le traité de Maastricht (1992) fonde l'Union européenne et la monnaie unique."
+    },
+    {
+      "id": "cm2-en-fac-01",
+      "subject": "anglais",
+      "difficulty": "facile",
+      "type": "qcm",
+      "question": "Comment dit-on « Bonjour » le matin en anglais ?",
+      "illustration": "🌅",
+      "choices": [
+        "Good night",
+        "Good morning",
+        "Goodbye",
+        "Good evening"
+      ],
+      "answerIndex": 1,
+      "hint": "« Morning » veut dire matin.",
+      "explanation": "« Good morning » s'utilise le matin ; « Good evening » le soir."
+    },
+    {
+      "id": "cm2-en-fac-02",
+      "subject": "anglais",
+      "difficulty": "facile",
+      "type": "fill_blank",
+      "question": "Écris le nombre « 12 » en anglais :",
+      "promptBefore": "10 (ten), 11 (eleven), 12 (",
+      "promptAfter": ")",
+      "acceptedAnswers": [
+        "twelve"
+      ],
+      "caseSensitive": false,
+      "hint": "Il commence par « tw- ».",
+      "explanation": "12 se dit « twelve » en anglais."
+    },
+    {
+      "id": "cm2-en-fac-03",
+      "subject": "anglais",
+      "difficulty": "facile",
+      "type": "matching",
+      "question": "Associe chaque couleur anglaise à sa traduction :",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Red",
+          "right": "Rouge"
+        },
+        {
+          "id": "p2",
+          "left": "Yellow",
+          "right": "Jaune"
+        },
+        {
+          "id": "p3",
+          "left": "Green",
+          "right": "Vert"
+        },
+        {
+          "id": "p4",
+          "left": "Purple",
+          "right": "Violet"
+        }
+      ],
+      "hint": "Pense à la couleur des feux tricolores : red, yellow, green.",
+      "explanation": "Red = rouge, Yellow = jaune, Green = vert, Purple = violet."
+    },
+    {
+      "id": "cm2-en-fac-04",
+      "subject": "anglais",
+      "difficulty": "facile",
+      "type": "qcm",
+      "question": "Quel animal est « a rabbit » ?",
+      "illustration": "🐾",
+      "choices": [
+        "Un chien",
+        "Un lapin",
+        "Un oiseau",
+        "Une tortue"
+      ],
+      "answerIndex": 1,
+      "hint": "Il a de longues oreilles et adore les carottes !",
+      "explanation": "« A rabbit » signifie « un lapin »."
+    },
+    {
+      "id": "cm2-en-fac-05",
+      "subject": "anglais",
+      "difficulty": "facile",
+      "type": "fill_blank",
+      "question": "Complète la présentation : « My ... is Juliette. »",
+      "promptBefore": "My",
+      "promptAfter": "is Juliette.",
+      "acceptedAnswers": [
+        "name"
+      ],
+      "caseSensitive": false,
+      "hint": "Comment dit-on « prénom / nom » en anglais ?",
+      "explanation": "« My name is... » signifie « Je m'appelle... »."
+    },
+    {
+      "id": "cm2-en-fac-06",
+      "subject": "anglais",
+      "difficulty": "facile",
+      "type": "qcm",
+      "question": "Quel jour de la semaine est « Wednesday » ?",
+      "illustration": "📅",
+      "choices": [
+        "Lundi",
+        "Mardi",
+        "Mercredi",
+        "Jeudi"
+      ],
+      "answerIndex": 2,
+      "hint": "Monday, Tuesday, Wednesday...",
+      "explanation": "Wednesday est le mercredi."
+    },
+    {
+      "id": "cm2-en-fac-07",
+      "subject": "anglais",
+      "difficulty": "facile",
+      "type": "fill_blank",
+      "question": "Écris « merci » en anglais :",
+      "promptBefore": "Thank",
+      "promptAfter": "!",
+      "acceptedAnswers": [
+        "you"
+      ],
+      "caseSensitive": false,
+      "hint": "Un tout petit mot de 3 lettres.",
+      "explanation": "« Thank you! » signifie « Merci ! »."
+    },
+    {
+      "id": "cm2-en-fac-08",
+      "subject": "anglais",
+      "difficulty": "facile",
+      "type": "matching",
+      "question": "Associe chaque membre de la famille à sa traduction :",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Mother",
+          "right": "Mère"
+        },
+        {
+          "id": "p2",
+          "left": "Father",
+          "right": "Père"
+        },
+        {
+          "id": "p3",
+          "left": "Sister",
+          "right": "Sœur"
+        },
+        {
+          "id": "p4",
+          "left": "Brother",
+          "right": "Frère"
+        }
+      ],
+      "hint": "Mother/Father = parents ; Sister/Brother = enfants.",
+      "explanation": "Mother (mère), Father (père), Sister (sœur), Brother (frère)."
+    },
+    {
+      "id": "cm2-en-fac-09",
+      "subject": "anglais",
+      "difficulty": "facile",
+      "type": "qcm",
+      "question": "Que veut dire « It is sunny » ?",
+      "illustration": "☀️",
+      "choices": [
+        "Il pleut",
+        "Il fait froid",
+        "Il y a du soleil",
+        "Il neige"
+      ],
+      "answerIndex": 2,
+      "hint": "« Sun » signifie soleil.",
+      "explanation": "« It is sunny » veut dire « Il fait beau / il y a du soleil »."
+    },
+    {
+      "id": "cm2-en-fac-10",
+      "subject": "anglais",
+      "difficulty": "facile",
+      "type": "fill_blank",
+      "question": "Complète la phrase avec le verbe « être » (am / is / are) :",
+      "promptBefore": "I",
+      "promptAfter": "ten years old.",
+      "acceptedAnswers": [
+        "am"
+      ],
+      "caseSensitive": false,
+      "hint": "Avec « I » (je), on utilise toujours la même forme courte.",
+      "explanation": "« I am ten years old » = « J'ai dix ans »."
+    },
+    {
+      "id": "cm2-en-moy-01",
+      "subject": "anglais",
+      "difficulty": "moyen",
+      "type": "qcm",
+      "question": "Comment demande-t-on « Quel âge as-tu ? » en anglais ?",
+      "illustration": "🎂",
+      "choices": [
+        "Who are you?",
+        "How old are you?",
+        "Where are you?",
+        "How are you?"
+      ],
+      "answerIndex": 1,
+      "hint": "On utilise le mot « old » (âgé).",
+      "explanation": "« How old are you? » signifie « Quel âge as-tu ? »."
+    },
+    {
+      "id": "cm2-en-moy-02",
+      "subject": "anglais",
+      "difficulty": "moyen",
+      "type": "fill_blank",
+      "question": "Complète avec « have » ou « has » :",
+      "promptBefore": "She",
+      "promptAfter": "a blue bike.",
+      "acceptedAnswers": [
+        "has"
+      ],
+      "caseSensitive": false,
+      "hint": "Avec « he / she / it », le verbe « to have » change de terminaison.",
+      "explanation": "À la 3e personne du singulier, on dit « She has a blue bike »."
+    },
+    {
+      "id": "cm2-en-moy-03",
+      "subject": "anglais",
+      "difficulty": "moyen",
+      "type": "matching",
+      "question": "Associe chaque préposition de lieu à sa traduction :",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "In",
+          "right": "Dans"
+        },
+        {
+          "id": "p2",
+          "left": "On",
+          "right": "Sur"
+        },
+        {
+          "id": "p3",
+          "left": "Under",
+          "right": "Sous"
+        },
+        {
+          "id": "p4",
+          "left": "Behind",
+          "right": "Derrière"
+        }
+      ],
+      "hint": "The cat is on the table = Le chat est sur la table.",
+      "explanation": "In (dans), On (sur), Under (sous), Behind (derrière)."
+    },
+    {
+      "id": "cm2-en-moy-04",
+      "subject": "anglais",
+      "difficulty": "moyen",
+      "type": "qcm",
+      "question": "Quelle saison correspond à « Autumn » ?",
+      "illustration": "🍂",
+      "choices": [
+        "Le printemps",
+        "L'été",
+        "L'automne",
+        "L'hiver"
+      ],
+      "answerIndex": 2,
+      "hint": "Le mot ressemble beaucoup au français !",
+      "explanation": "Spring (printemps), Summer (été), Autumn (automne), Winter (hiver)."
+    },
+    {
+      "id": "cm2-en-moy-05",
+      "subject": "anglais",
+      "difficulty": "moyen",
+      "type": "fill_blank",
+      "question": "Écris le nombre « 20 » en anglais :",
+      "promptBefore": "18 (eighteen), 19 (nineteen), 20 (",
+      "promptAfter": ")",
+      "acceptedAnswers": [
+        "twenty"
+      ],
+      "caseSensitive": false,
+      "hint": "Il commence par « tw- », comme twelve.",
+      "explanation": "20 se dit « twenty » en anglais."
+    },
+    {
+      "id": "cm2-en-moy-06",
+      "subject": "anglais",
+      "difficulty": "moyen",
+      "type": "qcm",
+      "question": "Que signifie « I can swim » ?",
+      "illustration": "🏊",
+      "choices": [
+        "J'aime nager",
+        "Je sais nager",
+        "Je ne nage pas",
+        "Je veux nager"
+      ],
+      "answerIndex": 1,
+      "hint": "L'auxiliaire « can » exprime la capacité (savoir faire / pouvoir).",
+      "explanation": "« I can swim » signifie « Je sais nager » (ou « Je peux nager »)."
+    },
+    {
+      "id": "cm2-en-moy-07",
+      "subject": "anglais",
+      "difficulty": "moyen",
+      "type": "fill_blank",
+      "question": "Complète la forme négative : « I ... like spiders. »",
+      "promptBefore": "I",
+      "promptAfter": "like spiders.",
+      "acceptedAnswers": [
+        "don't",
+        "do not"
+      ],
+      "caseSensitive": false,
+      "hint": "Au présent simple, la négation avec « I » utilise « do not » ou sa forme contractée.",
+      "explanation": "« I don't like spiders » = « Je n'aime pas les araignées »."
+    },
+    {
+      "id": "cm2-en-moy-08",
+      "subject": "anglais",
+      "difficulty": "moyen",
+      "type": "matching",
+      "question": "Associe chaque aliment anglais à sa traduction :",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Apple",
+          "right": "Pomme"
+        },
+        {
+          "id": "p2",
+          "left": "Cheese",
+          "right": "Fromage"
+        },
+        {
+          "id": "p3",
+          "left": "Bread",
+          "right": "Pain"
+        },
+        {
+          "id": "p4",
+          "left": "Strawberry",
+          "right": "Fraise"
+        }
+      ],
+      "hint": "Say cheese! = Dis fromage pour la photo.",
+      "explanation": "Apple (pomme), Cheese (fromage), Bread (pain), Strawberry (fraise)."
+    },
+    {
+      "id": "cm2-en-moy-09",
+      "subject": "anglais",
+      "difficulty": "moyen",
+      "type": "qcm",
+      "question": "Quelle heure est-il quand on dit « It's half past three » ?",
+      "illustration": "🕒",
+      "choices": [
+        "3 h 00",
+        "3 h 15",
+        "3 h 30",
+        "3 h 45"
+      ],
+      "answerIndex": 2,
+      "hint": "« Half » veut dire la moitié (30 minutes).",
+      "explanation": "« Half past three » signifie « trois heures et demie » (3 h 30)."
+    },
+    {
+      "id": "cm2-en-moy-10",
+      "subject": "anglais",
+      "difficulty": "moyen",
+      "type": "fill_blank",
+      "question": "Complète la question : « ... is my schoolbag? » (Où est mon cartable ?)",
+      "promptBefore": "",
+      "promptAfter": "is my schoolbag?",
+      "acceptedAnswers": [
+        "Where"
+      ],
+      "caseSensitive": false,
+      "hint": "Le mot interrogatif pour demander le lieu commence par Wh-.",
+      "explanation": "« Where » signifie « Où »."
+    },
+    {
+      "id": "cm2-en-dif-01",
+      "subject": "anglais",
+      "difficulty": "difficile",
+      "type": "qcm",
+      "question": "Complète correctement : « Look! Milo ... in the garden right now. »",
+      "illustration": "🦊",
+      "choices": [
+        "plays",
+        "is playing",
+        "play",
+        "playing"
+      ],
+      "answerIndex": 1,
+      "hint": "« Right now » (en ce moment) demande le présent en BE + -ING.",
+      "explanation": "Pour une action qui se déroule en ce moment, on utilise « is playing »."
+    },
+    {
+      "id": "cm2-en-dif-02",
+      "subject": "anglais",
+      "difficulty": "difficile",
+      "type": "fill_blank",
+      "question": "Écris le pluriel irrégulier de « child » (enfant) :",
+      "promptBefore": "One child, two",
+      "promptAfter": "",
+      "acceptedAnswers": [
+        "children"
+      ],
+      "caseSensitive": false,
+      "hint": "On ajoute « -ren » à la fin !",
+      "explanation": "Le pluriel de « child » est « children » (sans s)."
+    },
+    {
+      "id": "cm2-en-dif-03",
+      "subject": "anglais",
+      "difficulty": "difficile",
+      "type": "matching",
+      "question": "Associe chaque question en anglais à sa réponse logique :",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "What time is it?",
+          "right": "It's ten o'clock."
+        },
+        {
+          "id": "p2",
+          "left": "Where do you live?",
+          "right": "I live in Lyon."
+        },
+        {
+          "id": "p3",
+          "left": "What's the weather like?",
+          "right": "It's windy and cold."
+        },
+        {
+          "id": "p4",
+          "left": "Do you have a pet?",
+          "right": "Yes, I have a cat."
+        }
+      ],
+      "hint": "Repère les mots-clés : time (heure), live (habiter), weather (météo), pet (animal).",
+      "explanation": "Chaque question correspond à son thème : heure, lieu, météo, animal de compagnie."
+    },
+    {
+      "id": "cm2-en-dif-04",
+      "subject": "anglais",
+      "difficulty": "difficile",
+      "type": "qcm",
+      "question": "Comment dit-on « Quelle est ta matière préférée ? » en anglais ?",
+      "illustration": "📚",
+      "choices": [
+        "What is your favourite subject?",
+        "What is your favourite colour?",
+        "Where is your school?",
+        "How many subjects do you have?"
+      ],
+      "answerIndex": 0,
+      "hint": "« Subject » signifie matière scolaire.",
+      "explanation": "« What is your favourite subject? » = « Quelle est ta matière préférée ? »."
+    },
+    {
+      "id": "cm2-en-dif-05",
+      "subject": "anglais",
+      "difficulty": "difficile",
+      "type": "fill_blank",
+      "question": "Écris « 45 » en toutes lettres en anglais :",
+      "promptBefore": "45 =",
+      "promptAfter": "",
+      "acceptedAnswers": [
+        "forty-five",
+        "forty five"
+      ],
+      "caseSensitive": false,
+      "hint": "Attention : 40 s'écrit « forty » (sans u !), suivi d'un tiret et de « five ».",
+      "explanation": "45 s'écrit « forty-five »."
+    },
+    {
+      "id": "cm2-en-dif-06",
+      "subject": "anglais",
+      "difficulty": "difficile",
+      "type": "qcm",
+      "question": "Choisis l'adjectif possessif correct : « Tom loves ... dog. » (le chien de Tom)",
+      "illustration": "🐕",
+      "choices": [
+        "her",
+        "his",
+        "my",
+        "their"
+      ],
+      "answerIndex": 1,
+      "hint": "En anglais, on choisit « his » pour un garçon et « her » pour une fille.",
+      "explanation": "Tom étant un garçon, on utilise « his » : « Tom loves his dog »."
+    },
+    {
+      "id": "cm2-en-dif-07",
+      "subject": "anglais",
+      "difficulty": "difficile",
+      "type": "fill_blank",
+      "question": "Traduis le verbe « écrire » en anglais :",
+      "promptBefore": "To",
+      "promptAfter": "a letter (écrire une lettre)",
+      "acceptedAnswers": [
+        "write"
+      ],
+      "caseSensitive": false,
+      "hint": "Il commence par un « w » muet !",
+      "explanation": "« To write » signifie « écrire »."
+    },
+    {
+      "id": "cm2-en-dif-08",
+      "subject": "anglais",
+      "difficulty": "difficile",
+      "type": "matching",
+      "question": "Associe chaque lieu de la ville à son nom anglais :",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Library",
+          "right": "Bibliothèque"
+        },
+        {
+          "id": "p2",
+          "left": "Bakery",
+          "right": "Boulangerie"
+        },
+        {
+          "id": "p3",
+          "left": "Train station",
+          "right": "Gare"
+        },
+        {
+          "id": "p4",
+          "left": "Swimming pool",
+          "right": "Piscine"
+        }
+      ],
+      "hint": "Attention au faux-ami : « library » n'est pas une librairie, mais une bibliothèque !",
+      "explanation": "Library (bibliothèque), Bakery (boulangerie), Train station (gare), Swimming pool (piscine)."
+    },
+    {
+      "id": "cm2-en-dif-09",
+      "subject": "anglais",
+      "difficulty": "difficile",
+      "type": "qcm",
+      "question": "Quelle heure est-il quand on dit « It's a quarter to eight » ?",
+      "illustration": "🕗",
+      "choices": [
+        "7 h 15",
+        "7 h 45",
+        "8 h 15",
+        "8 h 45"
+      ],
+      "answerIndex": 1,
+      "hint": "« To eight » signifie « avant huit heures » (8 heures moins le quart).",
+      "explanation": "« A quarter to eight » = 8 heures moins le quart, soit 7 h 45."
+    },
+    {
+      "id": "cm2-en-dif-10",
+      "subject": "anglais",
+      "difficulty": "difficile",
+      "type": "fill_blank",
+      "question": "Complète avec « There is » ou « There are » :",
+      "promptBefore": "",
+      "promptAfter": "five books on the desk.",
+      "acceptedAnswers": [
+        "There are"
+      ],
+      "caseSensitive": false,
+      "hint": "« Five books » est au pluriel.",
+      "explanation": "Devant un nom pluriel (« five books »), on utilise « There are »."
+    },
+    {
+      "id": "cm2-francais-moyen-ext-01",
+      "type": "qcm",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "question": "Dans la phrase « Les randonneurs observent les marmottes », quelle est la fonction du groupe « les marmottes » ?",
+      "illustration": "🏔️",
+      "choices": [
+        "Sujet",
+        "Complément d'objet direct (COD)",
+        "Complément d'objet indirect (COI)",
+        "Complément circonstanciel de lieu"
+      ],
+      "answerIndex": 1,
+      "hint": "Pose la question « quoi ? » juste après le verbe « observent ».",
+      "explanation": "« Les marmottes » répond à la question « observent quoi ? » sans préposition : c'est un COD."
+    },
+    {
+      "id": "cm2-francais-moyen-ext-02",
+      "type": "fill_blank",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "question": "Conjugue le verbe « finir » au passé simple à la 3e personne du pluriel.",
+      "promptBefore": "Hier soir, les élèves ",
+      "promptAfter": " leur affiche avant la sonnerie.",
+      "acceptedAnswers": [
+        "finirent"
+      ],
+      "caseSensitive": false,
+      "hint": "Les verbes du 2e groupe se terminent par -irent à la 3e personne du pluriel au passé simple.",
+      "explanation": "Au passé simple, « finir » avec « ils/elles » donne « finirent »."
+    },
+    {
+      "id": "cm2-francais-moyen-ext-03",
+      "type": "matching",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "question": "Associe chaque homophone grammatical à sa nature ou son remplacement.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "a",
+          "right": "verbe avoir (avait)"
+        },
+        {
+          "id": "p2",
+          "left": "à",
+          "right": "préposition"
+        },
+        {
+          "id": "p3",
+          "left": "son",
+          "right": "déterminant possessif (mon)"
+        },
+        {
+          "id": "p4",
+          "left": "sont",
+          "right": "verbe être (étaient)"
+        }
+      ],
+      "hint": "Essaie de passer la phrase à l'imparfait pour repérer les verbes.",
+      "explanation": "« a » et « sont » sont des verbes conjugués, tandis que « à » est une préposition et « son » un déterminant."
+    },
+    {
+      "id": "cm2-francais-moyen-ext-04",
+      "type": "qcm",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "question": "Quelle phrase contient un attribut du sujet ?",
+      "illustration": "🎭",
+      "choices": [
+        "Le chat attrape une souris.",
+        "Ce roman semble passionnant.",
+        "Nous partons à la montagne.",
+        "Elle écrit une longue lettre."
+      ],
+      "answerIndex": 1,
+      "hint": "Cherche un verbe d'état comme « être », « paraître » ou « sembler ».",
+      "explanation": "Après le verbe d'état « semble », « passionnant » qualifie le sujet « Ce roman » : c'est un attribut du sujet."
+    },
+    {
+      "id": "cm2-francais-moyen-ext-05",
+      "type": "fill_blank",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "question": "Accorde correctement le participe passé du verbe « partir ».",
+      "promptBefore": "Mes cousines sont ",
+      "promptAfter": " très tôt ce matin.",
+      "acceptedAnswers": [
+        "parties"
+      ],
+      "caseSensitive": false,
+      "hint": "Avec l'auxiliaire « être », le participe passé s'accorde en genre et en nombre avec le sujet.",
+      "explanation": "Le sujet « Mes cousines » est féminin pluriel, donc on écrit « parties »."
+    },
+    {
+      "id": "cm2-francais-moyen-ext-06",
+      "type": "matching",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "question": "Associe chaque mot à son niveau de langue.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "bagnole",
+          "right": "familier"
+        },
+        {
+          "id": "p2",
+          "left": "voiture",
+          "right": "courant"
+        },
+        {
+          "id": "p3",
+          "left": "véhicule",
+          "right": "soutenu"
+        },
+        {
+          "id": "p4",
+          "left": "bouquin",
+          "right": "familier (livre)"
+        }
+      ],
+      "hint": "Demande-toi si tu utiliserais ce mot avec un ami, à l'école ou dans un texte officiel.",
+      "explanation": "Les registres familier, courant et soutenu permettent d'adapter son vocabulaire à la situation."
+    },
+    {
+      "id": "cm2-francais-moyen-ext-07",
+      "type": "qcm",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "question": "Dans « Ils ont téléphoné à leur grand-mère », quelle est la fonction de « à leur grand-mère » ?",
+      "illustration": "📞",
+      "choices": [
+        "COD",
+        "COI",
+        "Sujet",
+        "Complément de temps"
+      ],
+      "answerIndex": 1,
+      "hint": "Observe la préposition « à » juste avant le groupe nominal.",
+      "explanation": "« À leur grand-mère » répond à la question « à qui ? » après le verbe : c'est un COI."
+    },
+    {
+      "id": "cm2-francais-moyen-ext-08",
+      "type": "fill_blank",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "question": "Conjugue le verbe « venir » au plus-que-parfait à la 1re personne du singulier.",
+      "promptBefore": "J'",
+      "promptAfter": " te voir avant ton départ.",
+      "acceptedAnswers": [
+        "étais venu",
+        "étais venue"
+      ],
+      "caseSensitive": false,
+      "hint": "Le plus-que-parfait se forme avec l'auxiliaire à l'imparfait + le participe passé.",
+      "explanation": "Avec « venir », on utilise l'auxiliaire « être » à l'imparfait : « j'étais venu(e) »."
+    },
+    {
+      "id": "cm2-francais-moyen-ext-09",
+      "type": "matching",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "question": "Associe chaque préfixe à son sens principal.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "re-",
+          "right": "faire de nouveau"
+        },
+        {
+          "id": "p2",
+          "left": "pré-",
+          "right": "avant"
+        },
+        {
+          "id": "p3",
+          "left": "in- / im-",
+          "right": "contraire"
+        },
+        {
+          "id": "p4",
+          "left": "télé-",
+          "right": "à distance"
+        }
+      ],
+      "hint": "Pense à des exemples connus comme « refaire », « préhistoire », « impossible » et « téléphone ».",
+      "explanation": "Le préfixe se place devant le radical et modifie le sens du mot."
+    },
+    {
+      "id": "cm2-francais-moyen-ext-10",
+      "type": "qcm",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "question": "Quel est le pluriel correct du nom « un journal » ?",
+      "illustration": "📰",
+      "choices": [
+        "des journals",
+        "des journaux",
+        "des journales",
+        "des journau"
+      ],
+      "answerIndex": 1,
+      "hint": "La plupart des noms en -al forment leur pluriel en -aux.",
+      "explanation": "« Un journal » fait « des journaux » au pluriel."
+    },
+    {
+      "id": "cm2-francais-moyen-ext-11",
+      "type": "fill_blank",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "question": "Complète avec « ces » ou « ses ».",
+      "promptBefore": "Léo a rangé ",
+      "promptAfter": " cahiers dans son cartable.",
+      "acceptedAnswers": [
+        "ses"
+      ],
+      "caseSensitive": false,
+      "hint": "Si ce sont les cahiers de Léo, tu peux remplacer par « les siens ».",
+      "explanation": "« Ses » est un déterminant possessif qui indique l'appartenance."
+    },
+    {
+      "id": "cm2-francais-moyen-ext-12",
+      "type": "matching",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "question": "Associe chaque complément circonstanciel à ce qu'il exprime.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "demain matin",
+          "right": "temps"
+        },
+        {
+          "id": "p2",
+          "left": "dans le jardin",
+          "right": "lieu"
+        },
+        {
+          "id": "p3",
+          "left": "avec prudence",
+          "right": "manière"
+        },
+        {
+          "id": "p4",
+          "left": "à cause du vent",
+          "right": "cause"
+        }
+      ],
+      "hint": "Pose les questions « quand ? », « où ? », « comment ? » et « pourquoi ? ».",
+      "explanation": "Les compléments circonstanciels précisent les circonstances de l'action et sont souvent déplaçables."
+    },
+    {
+      "id": "cm2-francais-moyen-ext-13",
+      "type": "qcm",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "question": "Comment se conjugue le verbe « aller » à l'impératif présent, 2e personne du singulier ?",
+      "illustration": "🧭",
+      "choices": [
+        "Vas !",
+        "Va !",
+        "Allons !",
+        "Allez !"
+      ],
+      "answerIndex": 1,
+      "hint": "À l'impératif présent, « aller » perd son -s final avec « tu » (sauf devant « y »).",
+      "explanation": "On écrit « Va ! » sans -s à l'impératif présent."
+    },
+    {
+      "id": "cm2-francais-moyen-ext-14",
+      "type": "fill_blank",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "question": "Conjugue le verbe « prendre » au futur simple à la 1re personne du pluriel.",
+      "promptBefore": "Demain, nous ",
+      "promptAfter": " le train de 8 heures.",
+      "acceptedAnswers": [
+        "prendrons"
+      ],
+      "caseSensitive": false,
+      "hint": "Au futur simple, « nous » se termine toujours par -ons.",
+      "explanation": "Le verbe « prendre » au futur simple avec « nous » donne « prendrons »."
+    },
+    {
+      "id": "cm2-francais-moyen-ext-15",
+      "type": "matching",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "question": "Associe chaque mot à son synonyme.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "immense",
+          "right": "gigantesque"
+        },
+        {
+          "id": "p2",
+          "left": "rapide",
+          "right": "véloce"
+        },
+        {
+          "id": "p3",
+          "left": "triste",
+          "right": "mélancolique"
+        },
+        {
+          "id": "p4",
+          "left": "courageux",
+          "right": "brave"
+        }
+      ],
+      "hint": "Deux synonymes ont un sens très proche et la même classe grammaticale.",
+      "explanation": "Ces paires d'adjectifs expriment la même idée avec des nuances."
+    },
+    {
+      "id": "cm2-francais-moyen-ext-16",
+      "type": "qcm",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "question": "Quelle est la nature du mot « rapidement » dans « Il court rapidement » ?",
+      "illustration": "🏃",
+      "choices": [
+        "Adjectif qualificatif",
+        "Adverbe",
+        "Préposition",
+        "Nom commun"
+      ],
+      "answerIndex": 1,
+      "hint": "Ce mot est invariable et précise comment se déroule l'action du verbe.",
+      "explanation": "« Rapidement » est un adverbe de manière, formé sur l'adjectif « rapide »."
+    },
+    {
+      "id": "cm2-francais-moyen-ext-17",
+      "type": "fill_blank",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "question": "Complète avec « ou » ou « où ».",
+      "promptBefore": "Sais-tu ",
+      "promptAfter": " se trouve la bibliothèque municipale ?",
+      "acceptedAnswers": [
+        "où"
+      ],
+      "caseSensitive": false,
+      "hint": "Si le mot indique un lieu, il prend un accent grave.",
+      "explanation": "« Où » avec accent grave désigne un lieu et ne peut pas être remplacé par « ou bien »."
+    },
+    {
+      "id": "cm2-francais-moyen-ext-18",
+      "type": "matching",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "question": "Associe chaque verbe conjugué à son temps.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "nous chantions",
+          "right": "imparfait"
+        },
+        {
+          "id": "p2",
+          "left": "ils chantèrent",
+          "right": "passé simple"
+        },
+        {
+          "id": "p3",
+          "left": "tu as chanté",
+          "right": "passé composé"
+        },
+        {
+          "id": "p4",
+          "left": "vous chanterez",
+          "right": "futur simple"
+        }
+      ],
+      "hint": "Observe les terminaisons (-ions, -èrent, -erez) et la présence d'un auxiliaire.",
+      "explanation": "Chaque temps de l'indicatif possède ses propres terminaisons ou sa construction composée."
+    },
+    {
+      "id": "cm2-francais-moyen-ext-19",
+      "type": "qcm",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "question": "Dans le groupe nominal « une petite maison en bois », quel est le nom noyau ?",
+      "illustration": "🏡",
+      "choices": [
+        "petite",
+        "maison",
+        "bois",
+        "une"
+      ],
+      "answerIndex": 1,
+      "hint": "C'est le mot principal autour duquel s'organisent le déterminant et les expansions.",
+      "explanation": "« Maison » est le nom noyau ; « petite » est épithète et « en bois » est complément du nom."
+    },
+    {
+      "id": "cm2-francais-moyen-ext-20",
+      "type": "fill_blank",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "question": "Écris le verbe « faire » au passé simple à la 3e personne du singulier.",
+      "promptBefore": "Soudain, le magicien ",
+      "promptAfter": " apparaître une colombe.",
+      "acceptedAnswers": [
+        "fit"
+      ],
+      "caseSensitive": false,
+      "hint": "C'est une forme très courte en 3 lettres.",
+      "explanation": "Au passé simple, « faire » à la 3e personne du singulier se conjugue « il/elle fit »."
+    },
+    {
+      "id": "cm2-francais-moyen-ext-21",
+      "type": "matching",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "question": "Associe chaque phrase à son type.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Le soleil se lève à l'est.",
+          "right": "déclarative"
+        },
+        {
+          "id": "p2",
+          "left": "As-tu terminé ton dessin ?",
+          "right": "interrogative"
+        },
+        {
+          "id": "p3",
+          "left": "Range ton bureau maintenant.",
+          "right": "impérative"
+        },
+        {
+          "id": "p4",
+          "left": "Quel magnifique spectacle !",
+          "right": "exclamative"
+        }
+      ],
+      "hint": "Regarde la ponctuation finale et le mode du verbe.",
+      "explanation": "Les types de phrases permettent d'informer, questionner, donner un ordre ou exprimer une émotion."
+    },
+    {
+      "id": "cm2-francais-moyen-ext-22",
+      "type": "qcm",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "question": "Quel mot n'appartient PAS au champ lexical de la mer ?",
+      "illustration": "🌊",
+      "choices": [
+        "marée",
+        "phare",
+        "glacier",
+        "navire"
+      ],
+      "answerIndex": 2,
+      "hint": "Un de ces mots évoque plutôt la haute montagne.",
+      "explanation": "« Glacier » appartient au champ lexical de la montagne, contrairement aux trois autres."
+    },
+    {
+      "id": "cm2-francais-moyen-ext-23",
+      "type": "fill_blank",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "question": "Accorde l'adjectif « beau » au masculin pluriel.",
+      "promptBefore": "Nous avons admiré de ",
+      "promptAfter": " paysages.",
+      "acceptedAnswers": [
+        "beaux"
+      ],
+      "caseSensitive": false,
+      "hint": "Les adjectifs en -eau prennent un -x au masculin pluriel.",
+      "explanation": "Au masculin pluriel, « beau » devient « beaux »."
+    },
+    {
+      "id": "cm2-francais-moyen-ext-24",
+      "type": "matching",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "question": "Associe chaque mot à son antonyme (contraire).",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "augmenter",
+          "right": "diminuer"
+        },
+        {
+          "id": "p2",
+          "left": "opaque",
+          "right": "transparent"
+        },
+        {
+          "id": "p3",
+          "left": "construire",
+          "right": "détruire"
+        },
+        {
+          "id": "p4",
+          "left": "généreux",
+          "right": "avare"
+        }
+      ],
+      "hint": "Cherche le mot qui exprime exactement l'idée opposée.",
+      "explanation": "Les antonymes sont des mots de sens contraire appartenant à la même classe grammaticale."
+    },
+    {
+      "id": "cm2-francais-moyen-ext-25",
+      "type": "qcm",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "question": "Dans la phrase « Quand la pluie cesse, les oiseaux chantent », combien y a-t-il de propositions ?",
+      "illustration": "🐦",
+      "choices": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answerIndex": 1,
+      "hint": "Compte le nombre de verbes conjugués dans la phrase.",
+      "explanation": "Il y a deux verbes conjugués (« cesse » et « chantent »), donc deux propositions."
+    },
+    {
+      "id": "cm2-maths-moyen-ext-01",
+      "type": "qcm",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "question": "Quel est le chiffre des centièmes dans le nombre 47,835 ?",
+      "illustration": "🔢",
+      "choices": [
+        "8",
+        "3",
+        "5",
+        "7"
+      ],
+      "answerIndex": 1,
+      "hint": "Après la virgule, on trouve dans l'ordre : dixièmes, centièmes, millièmes.",
+      "explanation": "Dans 47,835, le 8 est aux dixièmes, le 3 aux centièmes et le 5 aux millièmes."
+    },
+    {
+      "id": "cm2-maths-moyen-ext-02",
+      "type": "fill_blank",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "question": "Calcule le résultat de la multiplication suivante.",
+      "promptBefore": "3,45 × 100 = ",
+      "promptAfter": "",
+      "acceptedAnswers": [
+        "345",
+        "345,0",
+        "345,00"
+      ],
+      "caseSensitive": false,
+      "hint": "Multiplier par 100 revient à décaler la virgule de 2 rangs vers la droite.",
+      "explanation": "En décalant la virgule de deux rangs vers la droite, 3,45 × 100 = 345."
+    },
+    {
+      "id": "cm2-maths-moyen-ext-03",
+      "type": "matching",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "question": "Associe chaque fraction décimale à son écriture décimale.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "1/2",
+          "right": "0,5"
+        },
+        {
+          "id": "p2",
+          "left": "1/4",
+          "right": "0,25"
+        },
+        {
+          "id": "p3",
+          "left": "3/4",
+          "right": "0,75"
+        },
+        {
+          "id": "p4",
+          "left": "1/10",
+          "right": "0,1"
+        }
+      ],
+      "hint": "Pense au partage d'un euro (100 centimes) en 2, 4 ou 10 parts égales.",
+      "explanation": "Ces équivalences entre fractions usuelles et nombres décimaux sont très utiles en calcul."
+    },
+    {
+      "id": "cm2-maths-moyen-ext-04",
+      "type": "qcm",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "question": "Quel est le périmètre d'un rectangle de longueur 8 cm et de largeur 5 cm ?",
+      "illustration": "📏",
+      "choices": [
+        "13 cm",
+        "26 cm",
+        "40 cm",
+        "20 cm"
+      ],
+      "answerIndex": 1,
+      "hint": "Le périmètre d'un rectangle vaut 2 × (longueur + largeur).",
+      "explanation": "2 × (8 + 5) = 2 × 13 = 26 cm."
+    },
+    {
+      "id": "cm2-maths-moyen-ext-05",
+      "type": "fill_blank",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "question": "Convertis 2,5 km en mètres.",
+      "promptBefore": "2,5 km = ",
+      "promptAfter": " m",
+      "acceptedAnswers": [
+        "2500",
+        "2 500"
+      ],
+      "caseSensitive": false,
+      "hint": "1 kilomètre correspond à 1 000 mètres.",
+      "explanation": "2,5 × 1 000 = 2 500 m."
+    },
+    {
+      "id": "cm2-maths-moyen-ext-06",
+      "type": "matching",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "question": "Associe chaque triangle à sa définition.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Triangle équilatéral",
+          "right": "3 côtés de même longueur"
+        },
+        {
+          "id": "p2",
+          "left": "Triangle isocèle",
+          "right": "2 côtés de même longueur"
+        },
+        {
+          "id": "p3",
+          "left": "Triangle rectangle",
+          "right": "1 angle droit"
+        },
+        {
+          "id": "p4",
+          "left": "Triangle quelconque",
+          "right": "aucune propriété particulière"
+        }
+      ],
+      "hint": "Observe les noms : « équi- » signifie égal et « rectangle » évoque l'angle droit.",
+      "explanation": "On classe les triangles selon la longueur de leurs côtés et la présence d'un angle droit."
+    },
+    {
+      "id": "cm2-maths-moyen-ext-07",
+      "type": "qcm",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "question": "Quelle est l'aire d'un carré de côté 6 cm ?",
+      "illustration": "🟦",
+      "choices": [
+        "12 cm²",
+        "24 cm²",
+        "36 cm²",
+        "18 cm²"
+      ],
+      "answerIndex": 2,
+      "hint": "Pour l'aire d'un carré, on multiplie le côté par lui-même.",
+      "explanation": "6 × 6 = 36 cm²."
+    },
+    {
+      "id": "cm2-maths-moyen-ext-08",
+      "type": "fill_blank",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "question": "Calcule 15,6 + 4,7.",
+      "promptBefore": "15,6 + 4,7 = ",
+      "promptAfter": "",
+      "acceptedAnswers": [
+        "20,3",
+        "20.3"
+      ],
+      "caseSensitive": false,
+      "hint": "Additionne d'abord les dixièmes (0,6 + 0,7 = 1,3), puis ajoute les unités.",
+      "explanation": "15,6 + 4,7 = 20,3."
+    },
+    {
+      "id": "cm2-maths-moyen-ext-09",
+      "type": "matching",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "question": "Associe chaque durée à son équivalent en minutes.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "1 h 15 min",
+          "right": "75 min"
+        },
+        {
+          "id": "p2",
+          "left": "1 h 30 min",
+          "right": "90 min"
+        },
+        {
+          "id": "p3",
+          "left": "2 h 10 min",
+          "right": "130 min"
+        },
+        {
+          "id": "p4",
+          "left": "0 h 45 min",
+          "right": "45 min"
+        }
+      ],
+      "hint": "Souviens-toi qu'une heure contient 60 minutes.",
+      "explanation": "Pour convertir en minutes, on multiplie le nombre d'heures par 60 puis on ajoute les minutes restantes."
+    },
+    {
+      "id": "cm2-maths-moyen-ext-10",
+      "type": "qcm",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "question": "Dans la division euclidienne de 53 par 6, quels sont le quotient et le reste ?",
+      "illustration": "➗",
+      "choices": [
+        "Quotient 8 et reste 5",
+        "Quotient 9 et reste 1",
+        "Quotient 8 et reste 3",
+        "Quotient 7 et reste 11"
+      ],
+      "answerIndex": 0,
+      "hint": "Cherche le plus grand multiple de 6 inférieur à 53 dans la table de 6.",
+      "explanation": "6 × 8 = 48 et 53 − 48 = 5. Le quotient est 8 et le reste est 5."
+    },
+    {
+      "id": "cm2-maths-moyen-ext-11",
+      "type": "fill_blank",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "question": "Un paquet de 4 cahiers coûte 6 €. Combien coûtent 12 cahiers au même tarif ?",
+      "promptBefore": "12 cahiers coûtent ",
+      "promptAfter": " €.",
+      "acceptedAnswers": [
+        "18"
+      ],
+      "caseSensitive": false,
+      "hint": "12 cahiers, c'est 3 fois plus que 4 cahiers.",
+      "explanation": "Par proportionnalité, 3 × 6 € = 18 €."
+    },
+    {
+      "id": "cm2-maths-moyen-ext-12",
+      "type": "matching",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "question": "Associe chaque solide à une de ses caractéristiques.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Cube",
+          "right": "6 faces carrées"
+        },
+        {
+          "id": "p2",
+          "left": "Pavé droit",
+          "right": "6 faces rectangulaires"
+        },
+        {
+          "id": "p3",
+          "left": "Cylindre",
+          "right": "2 bases circulaires"
+        },
+        {
+          "id": "p4",
+          "left": "Pyramide à base carrée",
+          "right": "4 faces triangulaires et 1 carré"
+        }
+      ],
+      "hint": "Imagine chaque solide comme un objet du quotidien (dé, boîte, boîte de conserve, pyramide).",
+      "explanation": "On reconnaît un solide grâce à la forme et au nombre de ses faces."
+    },
+    {
+      "id": "cm2-maths-moyen-ext-13",
+      "type": "qcm",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "question": "Quel est le résultat de 50 % de 80 ?",
+      "illustration": "💯",
+      "choices": [
+        "20",
+        "40",
+        "50",
+        "60"
+      ],
+      "answerIndex": 1,
+      "hint": "50 % correspond exactement à la moitié d'une quantité.",
+      "explanation": "La moitié de 80 est 40."
+    },
+    {
+      "id": "cm2-maths-moyen-ext-14",
+      "type": "fill_blank",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "question": "Divise 480 par 10.",
+      "promptBefore": "480 ÷ 10 = ",
+      "promptAfter": "",
+      "acceptedAnswers": [
+        "48"
+      ],
+      "caseSensitive": false,
+      "hint": "Diviser un nombre entier terminé par 0 par 10 revient à supprimer ce zéro.",
+      "explanation": "480 ÷ 10 = 48."
+    },
+    {
+      "id": "cm2-maths-moyen-ext-15",
+      "type": "matching",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "question": "Associe chaque grand nombre écrit en lettres à son écriture en chiffres.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "deux millions",
+          "right": "2 000 000"
+        },
+        {
+          "id": "p2",
+          "left": "deux cent mille",
+          "right": "200 000"
+        },
+        {
+          "id": "p3",
+          "left": "vingt mille",
+          "right": "20 000"
+        },
+        {
+          "id": "p4",
+          "left": "deux millions vingt mille",
+          "right": "2 020 000"
+        }
+      ],
+      "hint": "Regroupe les chiffres par classes de 3 (unités, milliers, millions).",
+      "explanation": "Les espaces entre les classes facilitent la lecture des grands nombres."
+    },
+    {
+      "id": "cm2-maths-moyen-ext-16",
+      "type": "qcm",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "question": "Quel nombre décimal est le plus grand ?",
+      "illustration": "⚖️",
+      "choices": [
+        "4,25",
+        "4,3",
+        "4,099",
+        "4,29"
+      ],
+      "answerIndex": 1,
+      "hint": "Compare d'abord la partie entière, puis le chiffre des dixièmes.",
+      "explanation": "4,3 = 4,300, qui est supérieur à 4,29, 4,25 et 4,099."
+    },
+    {
+      "id": "cm2-maths-moyen-ext-17",
+      "type": "fill_blank",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "question": "Calcule le quart de 100.",
+      "promptBefore": "Le quart de 100 est égal à ",
+      "promptAfter": ".",
+      "acceptedAnswers": [
+        "25"
+      ],
+      "caseSensitive": false,
+      "hint": "Pour trouver le quart, divise par 4 (ou prends la moitié de la moitié).",
+      "explanation": "100 ÷ 4 = 25."
+    },
+    {
+      "id": "cm2-maths-moyen-ext-18",
+      "type": "matching",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "question": "Associe chaque unité de mesure à ce qu'elle mesure.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "kilogramme (kg)",
+          "right": "masse"
+        },
+        {
+          "id": "p2",
+          "left": "litre (L)",
+          "right": "contenance"
+        },
+        {
+          "id": "p3",
+          "left": "mètre carré (m²)",
+          "right": "aire"
+        },
+        {
+          "id": "p4",
+          "left": "kilomètre (km)",
+          "right": "longueur"
+        }
+      ],
+      "hint": "Pense à ce que tu achètes ou mesures avec chacune de ces unités.",
+      "explanation": "Chaque grandeur physique possède ses unités propres."
+    },
+    {
+      "id": "cm2-maths-moyen-ext-19",
+      "type": "qcm",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "question": "Deux droites qui se coupent en formant un angle droit sont dites :",
+      "illustration": "📐",
+      "choices": [
+        "parallèles",
+        "perpendiculaires",
+        "symétriques",
+        "alignées"
+      ],
+      "answerIndex": 1,
+      "hint": "On vérifie cette propriété avec une équerre.",
+      "explanation": "Deux droites qui forment un angle droit (90°) sont perpendiculaires."
+    },
+    {
+      "id": "cm2-maths-moyen-ext-20",
+      "type": "fill_blank",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "question": "Calcule la soustraction : 10 − 3,4.",
+      "promptBefore": "10 − 3,4 = ",
+      "promptAfter": "",
+      "acceptedAnswers": [
+        "6,6",
+        "6.6"
+      ],
+      "caseSensitive": false,
+      "hint": "De 3,4 à 4 il y a 0,6, puis de 4 à 10 il y a 6.",
+      "explanation": "10 − 3,4 = 6,6."
+    },
+    {
+      "id": "cm2-maths-moyen-ext-21",
+      "type": "matching",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "question": "Associe chaque calcul à son résultat.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "7 × 8",
+          "right": "56"
+        },
+        {
+          "id": "p2",
+          "left": "9 × 6",
+          "right": "54"
+        },
+        {
+          "id": "p3",
+          "left": "8 × 8",
+          "right": "64"
+        },
+        {
+          "id": "p4",
+          "left": "7 × 9",
+          "right": "63"
+        }
+      ],
+      "hint": "Prends ton temps pour vérifier chaque table de multiplication.",
+      "explanation": "Bien connaître ses tables permet de calculer vite et juste."
+    },
+    {
+      "id": "cm2-maths-moyen-ext-22",
+      "type": "qcm",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "question": "Un film commence à 14 h 35 et dure 1 h 40. À quelle heure se termine-t-il ?",
+      "illustration": "🎬",
+      "choices": [
+        "15 h 75",
+        "16 h 15",
+        "16 h 05",
+        "15 h 55"
+      ],
+      "answerIndex": 1,
+      "hint": "Ajoute d'abord 1 heure, puis ajoute 40 minutes en passant par l'heure pile.",
+      "explanation": "14 h 35 + 1 h = 15 h 35 ; puis 15 h 35 + 25 min = 16 h 00 ; + 15 min = 16 h 15."
+    },
+    {
+      "id": "cm2-maths-moyen-ext-23",
+      "type": "fill_blank",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "question": "Convertis 350 cL en litres.",
+      "promptBefore": "350 cL = ",
+      "promptAfter": " L",
+      "acceptedAnswers": [
+        "3,5",
+        "3.5",
+        "3,50",
+        "3.50"
+      ],
+      "caseSensitive": false,
+      "hint": "1 litre = 100 centilitres, donc on divise par 100.",
+      "explanation": "350 ÷ 100 = 3,5 L."
+    },
+    {
+      "id": "cm2-maths-moyen-ext-24",
+      "type": "matching",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "question": "Associe chaque fraction à une fraction qui lui est égale.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "1/2",
+          "right": "5/10"
+        },
+        {
+          "id": "p2",
+          "left": "2/3",
+          "right": "4/6"
+        },
+        {
+          "id": "p3",
+          "left": "3/5",
+          "right": "6/10"
+        },
+        {
+          "id": "p4",
+          "left": "1/4",
+          "right": "2/8"
+        }
+      ],
+      "hint": "On obtient une fraction égale en multipliant le numérateur et le dénominateur par le même nombre.",
+      "explanation": "Multiplier haut et bas par le même nombre ne change pas la valeur d'une fraction."
+    },
+    {
+      "id": "cm2-maths-moyen-ext-25",
+      "type": "qcm",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "question": "Quel est le quotient décimal exact de 9 ÷ 2 ?",
+      "illustration": "🍰",
+      "choices": [
+        "4,2",
+        "4,5",
+        "4,25",
+        "5,5"
+      ],
+      "answerIndex": 1,
+      "hint": "Partage 9 gâteaux en 2 parts égales.",
+      "explanation": "La moitié de 9 est 4,5 car 4,5 × 2 = 9."
+    }
+  ]
+}

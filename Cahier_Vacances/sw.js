@@ -1,0 +1,61 @@
+const CACHE_NAME = 'cap-rentree-v3';
+
+const ASSETS_TO_CACHE = [
+  './',
+  './index.html',
+  './manifest.json',
+  './assets/icons/favicon.svg',
+  './css/variables.css',
+  './css/layout.css',
+  './css/components.css',
+  './css/game.css',
+  './data/ce2.json',
+  './data/cm1.json',
+  './data/cm2.json',
+  './js/app.js',
+  './js/storage/saveManager.js',
+  './js/engine/dataLoader.js',
+  './js/engine/validators.js',
+  './js/engine/quizEngine.js',
+  './js/engine/rewardsEngine.js',
+  './js/ui/mascotRenderer.js',
+  './js/ui/screenHome.js',
+  './js/ui/screenHub.js',
+  './js/ui/screenLevels.js',
+  './js/ui/screenGame.js',
+  './js/ui/screenSummary.js',
+  './js/ui/screenTrophies.js',
+  './js/ui/modalParent.js'
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS_TO_CACHE))
+  );
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    )
+  );
+  self.clients.claim();
+});
+
+// Stratégie Network-First : toujours à jour en ligne, et fonctionne hors-ligne via le cache
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+  event.respondWith(
+    fetch(event.request)
+      .then((response) => {
+        if (response && response.status === 200 && response.type === 'basic') {
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+        }
+        return response;
+      })
+      .catch(() => caches.match(event.request))
+  );
+});

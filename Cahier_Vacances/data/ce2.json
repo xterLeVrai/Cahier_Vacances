@@ -1,0 +1,4285 @@
+{
+  "grade": "ce2",
+  "label": "CE2",
+  "description": "Consolidation des bases : lecture, grammaire, calcul, questionner le monde et anglais.",
+  "subjects": [
+    {
+      "id": "francais",
+      "name": "Français",
+      "icon": "📚"
+    },
+    {
+      "id": "maths",
+      "name": "Mathématiques",
+      "icon": "📐"
+    },
+    {
+      "id": "sciences_hg",
+      "name": "Sciences & Histoire-Géo",
+      "icon": "🌍"
+    },
+    {
+      "id": "anglais",
+      "name": "Anglais",
+      "icon": "🇬🇧"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ce2-fr-fac-01",
+      "type": "qcm",
+      "subject": "francais",
+      "difficulty": "facile",
+      "question": "Dans la phrase « Le chien aboie fort », quel mot est le verbe ?",
+      "illustration": "🐶",
+      "choices": [
+        "Le",
+        "chien",
+        "aboie",
+        "fort"
+      ],
+      "answerIndex": 2,
+      "hint": "Le verbe indique l'action que fait le chien.",
+      "explanation": "« Aboie » est le verbe (action d'aboyer)."
+    },
+    {
+      "id": "ce2-fr-fac-02",
+      "type": "fill_blank",
+      "subject": "francais",
+      "difficulty": "facile",
+      "question": "Complète avec « a » ou « à » :",
+      "promptBefore": "Lucas",
+      "promptAfter": "un joli vélo rouge.",
+      "acceptedAnswers": [
+        "a"
+      ],
+      "caseSensitive": false,
+      "hint": "Peux-tu remplacer par « avait » ?",
+      "explanation": "On peut dire « Lucas avait un joli vélo » : c'est le verbe avoir « a »."
+    },
+    {
+      "id": "ce2-fr-fac-03",
+      "type": "matching",
+      "subject": "francais",
+      "difficulty": "facile",
+      "question": "Associe chaque mot à sa nature :",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "une",
+          "right": "Déterminant"
+        },
+        {
+          "id": "p2",
+          "left": "pomme",
+          "right": "Nom commun"
+        },
+        {
+          "id": "p3",
+          "left": "rouge",
+          "right": "Adjectif"
+        },
+        {
+          "id": "p4",
+          "left": "manger",
+          "right": "Verbe"
+        }
+      ],
+      "hint": "Un nom désigne une chose ; l'adjectif dit comment elle est.",
+      "explanation": "Une (déterminant), pomme (nom), rouge (adjectif), manger (verbe)."
+    },
+    {
+      "id": "ce2-fr-fac-04",
+      "type": "qcm",
+      "subject": "francais",
+      "difficulty": "facile",
+      "question": "Quel mot est rangé en premier dans l'ordre alphabétique ?",
+      "illustration": "🔤",
+      "choices": [
+        "chat",
+        "ballon",
+        "arbre",
+        "dauphin"
+      ],
+      "answerIndex": 2,
+      "hint": "Regarde la première lettre de chaque mot.",
+      "explanation": "« Arbre » commence par la lettre A, la première de l'alphabet."
+    },
+    {
+      "id": "ce2-fr-fac-05",
+      "type": "fill_blank",
+      "subject": "francais",
+      "difficulty": "facile",
+      "question": "Écris le pluriel de « un chat » :",
+      "promptBefore": "Deux",
+      "promptAfter": "dorment au soleil.",
+      "acceptedAnswers": [
+        "chats"
+      ],
+      "caseSensitive": false,
+      "hint": "En général, on ajoute un -s au pluriel.",
+      "explanation": "Le pluriel de « chat » est « chats »."
+    },
+    {
+      "id": "ce2-fr-fac-06",
+      "type": "qcm",
+      "subject": "francais",
+      "difficulty": "facile",
+      "question": "Quelle phrase est à la forme négative ?",
+      "illustration": "🚫",
+      "choices": [
+        "Tu aimes les fraises.",
+        "Il fait beau aujourd'hui.",
+        "Je ne regarde pas la télévision.",
+        "Nous allons à l'école."
+      ],
+      "answerIndex": 2,
+      "hint": "Cherche les deux petits mots « ne ... pas ».",
+      "explanation": "« Je ne regarde pas... » contient la négation « ne ... pas »."
+    },
+    {
+      "id": "ce2-fr-fac-07",
+      "type": "fill_blank",
+      "subject": "francais",
+      "difficulty": "facile",
+      "question": "Conjugue le verbe « marcher » au présent avec « je » :",
+      "promptBefore": "Je",
+      "promptAfter": "dans la forêt.",
+      "acceptedAnswers": [
+        "marche"
+      ],
+      "caseSensitive": false,
+      "hint": "Avec « je », les verbes en -er se terminent par -e au présent.",
+      "explanation": "« Je marche »."
+    },
+    {
+      "id": "ce2-fr-fac-08",
+      "type": "matching",
+      "subject": "francais",
+      "difficulty": "facile",
+      "question": "Associe chaque mot à son contraire :",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "grand",
+          "right": "petit"
+        },
+        {
+          "id": "p2",
+          "left": "chaud",
+          "right": "froid"
+        },
+        {
+          "id": "p3",
+          "left": "jour",
+          "right": "nuit"
+        },
+        {
+          "id": "p4",
+          "left": "ouvert",
+          "right": "fermé"
+        }
+      ],
+      "hint": "Trouve le mot qui veut dire l'opposé.",
+      "explanation": "Grand/petit, chaud/froid, jour/nuit, ouvert/fermé."
+    },
+    {
+      "id": "ce2-fr-fac-09",
+      "type": "qcm",
+      "subject": "francais",
+      "difficulty": "facile",
+      "question": "Quel signe de ponctuation termine une question ?",
+      "illustration": "❓",
+      "choices": [
+        "Un point (.)",
+        "Un point d'exclamation (!)",
+        "Un point d'interrogation (?)",
+        "Une virgule (,)"
+      ],
+      "answerIndex": 2,
+      "hint": "« Interroger » veut dire poser une question.",
+      "explanation": "Une phrase interrogative se termine par un point d'interrogation (?)."
+    },
+    {
+      "id": "ce2-fr-fac-10",
+      "type": "fill_blank",
+      "subject": "francais",
+      "difficulty": "facile",
+      "question": "Complète avec « et » ou « est » :",
+      "promptBefore": "J'aime le chocolat",
+      "promptAfter": "la vanille.",
+      "acceptedAnswers": [
+        "et"
+      ],
+      "caseSensitive": false,
+      "hint": "Peux-tu remplacer par « et puis » ?",
+      "explanation": "On peut dire « le chocolat et puis la vanille » : on écrit « et »."
+    },
+    {
+      "id": "ce2-fr-fac-11",
+      "type": "qcm",
+      "subject": "francais",
+      "difficulty": "facile",
+      "question": "Dans la phrase « Le petit lapin mange une carotte », quel est le verbe ?",
+      "illustration": "🐰",
+      "choices": [
+        "lapin",
+        "petit",
+        "mange",
+        "carotte"
+      ],
+      "answerIndex": 2,
+      "hint": "Le verbe indique l'action que fait le lapin.",
+      "explanation": "« Mange » est le verbe conjugué : c'est l'action réalisée par le sujet."
+    },
+    {
+      "id": "ce2-fr-fac-12",
+      "type": "fill_blank",
+      "subject": "francais",
+      "difficulty": "facile",
+      "question": "Écris le pluriel du nom « un cheval ».",
+      "promptBefore": "Dans le pré, je vois trois ",
+      "promptAfter": ".",
+      "acceptedAnswers": [
+        "chevaux"
+      ],
+      "caseSensitive": false,
+      "hint": "Les noms terminés par -al font souvent leur pluriel en -aux.",
+      "explanation": "Au pluriel, « un cheval » devient « des chevaux »."
+    },
+    {
+      "id": "ce2-fr-fac-13",
+      "type": "matching",
+      "subject": "francais",
+      "difficulty": "facile",
+      "question": "Associe chaque mot à son contraire.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "chaud",
+          "right": "froid"
+        },
+        {
+          "id": "p2",
+          "left": "grand",
+          "right": "petit"
+        },
+        {
+          "id": "p3",
+          "left": "ouvert",
+          "right": "fermé"
+        },
+        {
+          "id": "p4",
+          "left": "content",
+          "right": "triste"
+        }
+      ],
+      "hint": "Cherche le mot qui veut dire exactement l'inverse.",
+      "explanation": "Deux mots contraires (antonymes) expriment des idées opposées."
+    },
+    {
+      "id": "ce2-fr-fac-14",
+      "type": "qcm",
+      "subject": "francais",
+      "difficulty": "facile",
+      "question": "Quel déterminant convient devant le nom « école » ?",
+      "illustration": "🏫",
+      "choices": [
+        "le",
+        "l'",
+        "les",
+        "un"
+      ],
+      "answerIndex": 1,
+      "hint": "« École » est un nom féminin singulier qui commence par une voyelle.",
+      "explanation": "Devant une voyelle, « la » s'élide en « l' » : on écrit « l'école »."
+    },
+    {
+      "id": "ce2-fr-fac-15",
+      "type": "fill_blank",
+      "subject": "francais",
+      "difficulty": "facile",
+      "question": "Écris le mot manquant pour former le féminin de « un boulanger ».",
+      "promptBefore": "La ",
+      "promptAfter": " prépare du pain chaud.",
+      "acceptedAnswers": [
+        "boulangère"
+      ],
+      "caseSensitive": false,
+      "hint": "Les noms en -er font leur féminin en -ère.",
+      "explanation": "Le féminin de « boulanger » est « boulangère »."
+    },
+    {
+      "id": "ce2-fr-fac-16",
+      "type": "matching",
+      "subject": "francais",
+      "difficulty": "facile",
+      "question": "Associe chaque phrase à sa ponctuation finale.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Où est mon stylo",
+          "right": "?"
+        },
+        {
+          "id": "p2",
+          "left": "Le ciel est bleu",
+          "right": "."
+        },
+        {
+          "id": "p3",
+          "left": "Quelle belle surprise",
+          "right": "!"
+        },
+        {
+          "id": "p4",
+          "left": "Viens-tu jouer",
+          "right": "? (question)"
+        }
+      ],
+      "hint": "Une question se termine par « ? » et une émotion forte par « ! ».",
+      "explanation": "La ponctuation finale indique le type de la phrase."
+    },
+    {
+      "id": "ce2-fr-fac-17",
+      "type": "qcm",
+      "subject": "francais",
+      "difficulty": "facile",
+      "question": "Dans quel ordre alphabétique ces mots sont-ils bien rangés ?",
+      "illustration": "🔤",
+      "choices": [
+        "ballon - arbre - cahier",
+        "arbre - ballon - cahier",
+        "cahier - ballon - arbre",
+        "arbre - cahier - ballon"
+      ],
+      "answerIndex": 1,
+      "hint": "Regarde la première lettre de chaque mot : A, B, C.",
+      "explanation": "A vient avant B, qui vient avant C : arbre, ballon, cahier."
+    },
+    {
+      "id": "ce2-fr-fac-18",
+      "type": "fill_blank",
+      "subject": "francais",
+      "difficulty": "facile",
+      "question": "Complète avec « a » ou « à ».",
+      "promptBefore": "Lucas ",
+      "promptAfter": " un nouveau vélo rouge.",
+      "acceptedAnswers": [
+        "a"
+      ],
+      "caseSensitive": false,
+      "hint": "Si tu peux remplacer par « avait », écris « a » sans accent.",
+      "explanation": "On peut dire « Lucas avait un nouveau vélo », donc c'est le verbe « a »."
+    },
+    {
+      "id": "ce2-fr-moy-01",
+      "type": "qcm",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "question": "Dans « Les oiseaux chantent dans le jardin », quel est le sujet ?",
+      "illustration": "🐦",
+      "choices": [
+        "chantent",
+        "Les oiseaux",
+        "le jardin",
+        "dans"
+      ],
+      "answerIndex": 1,
+      "hint": "Pose la question : « Qui est-ce qui chante ? »",
+      "explanation": "« Les oiseaux » font l'action de chanter : c'est le sujet."
+    },
+    {
+      "id": "ce2-fr-moy-02",
+      "type": "fill_blank",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "question": "Conjugue « avoir » au présent avec « nous » :",
+      "promptBefore": "Nous",
+      "promptAfter": "un nouveau cahier.",
+      "acceptedAnswers": [
+        "avons"
+      ],
+      "caseSensitive": false,
+      "hint": "J'ai, tu as, il a, nous ...",
+      "explanation": "Au présent, « nous avons »."
+    },
+    {
+      "id": "ce2-fr-moy-03",
+      "type": "matching",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "question": "Associe chaque pronom personnel au verbe « être » au présent :",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Je",
+          "right": "suis"
+        },
+        {
+          "id": "p2",
+          "left": "Tu",
+          "right": "es"
+        },
+        {
+          "id": "p3",
+          "left": "Nous",
+          "right": "sommes"
+        },
+        {
+          "id": "p4",
+          "left": "Ils",
+          "right": "sont"
+        }
+      ],
+      "hint": "Récite le verbe être au présent.",
+      "explanation": "Je suis, tu es, nous sommes, ils sont."
+    },
+    {
+      "id": "ce2-fr-moy-04",
+      "type": "qcm",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "question": "Quel groupe nominal est au féminin pluriel ?",
+      "illustration": "🌸",
+      "choices": [
+        "le beau jardin",
+        "les grandes fleurs",
+        "une petite maison",
+        "des garçons joyeux"
+      ],
+      "answerIndex": 1,
+      "hint": "On dit « une fleur » (féminin) et « les » (pluriel).",
+      "explanation": "« Les grandes fleurs » est au féminin pluriel."
+    },
+    {
+      "id": "ce2-fr-moy-05",
+      "type": "fill_blank",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "question": "Conjugue « jouer » au futur avec « demain, tu ... » :",
+      "promptBefore": "Demain, tu",
+      "promptAfter": "au parc.",
+      "acceptedAnswers": [
+        "joueras"
+      ],
+      "caseSensitive": false,
+      "hint": "Au futur, avec « tu », la terminaison est « -as ».",
+      "explanation": "Au futur simple : « tu joueras »."
+    },
+    {
+      "id": "ce2-fr-moy-06",
+      "type": "qcm",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "question": "Complète avec « on » ou « ont » : « Les enfants ... gagné la course ! »",
+      "illustration": "🏅",
+      "choices": [
+        "on",
+        "ont",
+        "ons",
+        "on't"
+      ],
+      "answerIndex": 1,
+      "hint": "Peux-tu remplacer par « avaient » ?",
+      "explanation": "On peut dire « Les enfants avaient gagné » : c'est le verbe avoir « ont »."
+    },
+    {
+      "id": "ce2-fr-moy-07",
+      "type": "fill_blank",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "question": "Écris la lettre manquante devant le « p » : « une la...pe »",
+      "promptBefore": "une",
+      "promptAfter": "sur le bureau.",
+      "acceptedAnswers": [
+        "lampe"
+      ],
+      "caseSensitive": false,
+      "hint": "Devant m, b, p, on écrit un « m » au lieu d'un « n » !",
+      "explanation": "Devant la lettre p, on met un m : « une lampe »."
+    },
+    {
+      "id": "ce2-fr-moy-08",
+      "type": "matching",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "question": "Associe chaque mot à un mot de la même famille :",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "dent",
+          "right": "dentiste"
+        },
+        {
+          "id": "p2",
+          "left": "fleur",
+          "right": "fleuriste"
+        },
+        {
+          "id": "p3",
+          "left": "jardin",
+          "right": "jardinier"
+        },
+        {
+          "id": "p4",
+          "left": "chant",
+          "right": "chanteur"
+        }
+      ],
+      "hint": "Les mots de la même famille partagent le même radical.",
+      "explanation": "Dent/dentiste, fleur/fleuriste, jardin/jardinier, chant/chanteur."
+    },
+    {
+      "id": "ce2-fr-moy-09",
+      "type": "qcm",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "question": "Dans quel mot entend-on le son [s] comme dans « serpent » ?",
+      "illustration": "🐍",
+      "choices": [
+        "maison",
+        "poisson",
+        "rose",
+        "valise"
+      ],
+      "answerIndex": 1,
+      "hint": "Entre deux voyelles, il faut deux « s » pour faire le son [s] !",
+      "explanation": "Dans « poisson », « ss » fait le son [s] (alors qu'un seul s entre deux voyelles fait [z])."
+    },
+    {
+      "id": "ce2-fr-moy-10",
+      "type": "fill_blank",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "question": "Accorde l'adjectif « vert » avec « des pommes » :",
+      "promptBefore": "Des pommes",
+      "promptAfter": "et croquantes.",
+      "acceptedAnswers": [
+        "vertes"
+      ],
+      "caseSensitive": false,
+      "hint": "« Pommes » est féminin pluriel : ajoute -e puis -s.",
+      "explanation": "Au féminin pluriel, « vert » devient « vertes »."
+    },
+    {
+      "id": "ce2-fr-moy-11",
+      "type": "fill_blank",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "question": "Conjugue le verbe « jouer » au présent avec « nous ».",
+      "promptBefore": "À la récréation, nous ",
+      "promptAfter": " au ballon.",
+      "acceptedAnswers": [
+        "jouons"
+      ],
+      "caseSensitive": false,
+      "hint": "Avec « nous », la terminaison du présent est -ons.",
+      "explanation": "Au présent, les verbes du 1er groupe prennent -ons avec « nous » : « nous jouons »."
+    },
+    {
+      "id": "ce2-fr-moy-12",
+      "type": "matching",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "question": "Associe chaque pronom personnel au verbe « être » au présent.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "je",
+          "right": "suis"
+        },
+        {
+          "id": "p2",
+          "left": "tu",
+          "right": "es"
+        },
+        {
+          "id": "p3",
+          "left": "nous",
+          "right": "sommes"
+        },
+        {
+          "id": "p4",
+          "left": "ils",
+          "right": "sont"
+        }
+      ],
+      "hint": "Récite la conjugaison du verbe « être » au présent dans ta tête.",
+      "explanation": "Je suis, tu es, nous sommes, ils sont : ce sont les formes du verbe « être » au présent."
+    },
+    {
+      "id": "ce2-fr-moy-13",
+      "type": "qcm",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "question": "Quel est le féminin de l'adjectif « heureux » ?",
+      "illustration": "😊",
+      "choices": [
+        "heureuse",
+        "heureuxe",
+        "heureusse",
+        "heureus"
+      ],
+      "answerIndex": 0,
+      "hint": "Les adjectifs en -eux font leur féminin en -euse.",
+      "explanation": "Au féminin, « heureux » devient « heureuse »."
+    },
+    {
+      "id": "ce2-fr-moy-14",
+      "type": "fill_blank",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "question": "Complète avec « et » ou « est ».",
+      "promptBefore": "Le chat ",
+      "promptAfter": " couché sur le tapis.",
+      "acceptedAnswers": [
+        "est"
+      ],
+      "caseSensitive": false,
+      "hint": "Essaie de remplacer par « était » : si la phrase a du sens, c'est le verbe « est ».",
+      "explanation": "On peut dire « Le chat était couché », donc il faut écrire « est »."
+    },
+    {
+      "id": "ce2-fr-moy-15",
+      "type": "qcm",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "question": "Dans « Mes amis préparent un gâteau », quel est le sujet du verbe « préparent » ?",
+      "illustration": "🎂",
+      "choices": [
+        "un gâteau",
+        "préparent",
+        "Mes amis",
+        "gâteau"
+      ],
+      "answerIndex": 2,
+      "hint": "Pose la question « Qui est-ce qui prépare un gâteau ? ».",
+      "explanation": "« Mes amis » fait l'action de préparer : c'est le sujet du verbe."
+    },
+    {
+      "id": "ce2-fr-moy-16",
+      "type": "fill_blank",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "question": "Conjugue le verbe « avoir » au présent avec « vous ».",
+      "promptBefore": "Vous ",
+      "promptAfter": " de la chance aujourd'hui !",
+      "acceptedAnswers": [
+        "avez"
+      ],
+      "caseSensitive": false,
+      "hint": "Avec « vous », on entend le son [é] écrit -ez.",
+      "explanation": "Au présent, « avoir » avec « vous » se conjugue « vous avez »."
+    },
+    {
+      "id": "ce2-fr-moy-17",
+      "type": "matching",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "question": "Associe chaque mot à sa famille de mots.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "dentiste",
+          "right": "dent"
+        },
+        {
+          "id": "p2",
+          "left": "jardinier",
+          "right": "jardin"
+        },
+        {
+          "id": "p3",
+          "left": "terrestre",
+          "right": "terre"
+        },
+        {
+          "id": "p4",
+          "left": "laiterie",
+          "right": "lait"
+        }
+      ],
+      "hint": "Cherche le petit mot (radical) caché au début de chaque mot.",
+      "explanation": "Les mots d'une même famille partagent un radical commun et un lien de sens."
+    },
+    {
+      "id": "ce2-fr-moy-18",
+      "type": "qcm",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "question": "Quelle phrase est à la forme négative ?",
+      "illustration": "🚫",
+      "choices": [
+        "Il mange une pomme.",
+        "Elle ne regarde pas la télévision.",
+        "Nous aimons la musique.",
+        "Tu dessines un dragon."
+      ],
+      "answerIndex": 1,
+      "hint": "Cherche les deux petits mots de négation « ne ... pas ».",
+      "explanation": "La présence de « ne ... pas » autour du verbe indique une phrase négative."
+    },
+    {
+      "id": "ce2-fr-dif-01",
+      "type": "qcm",
+      "subject": "francais",
+      "difficulty": "difficile",
+      "question": "À quel temps est conjugué le verbe dans : « Autrefois, les chevaliers portaient des armures » ?",
+      "illustration": "🛡️",
+      "choices": [
+        "Présent",
+        "Futur simple",
+        "Imparfait",
+        "Passé composé"
+      ],
+      "answerIndex": 2,
+      "hint": "« Autrefois » indique une habitude dans le passé, et la terminaison est « -aient ».",
+      "explanation": "« Portaient » est conjugué à l'imparfait."
+    },
+    {
+      "id": "ce2-fr-dif-02",
+      "type": "fill_blank",
+      "subject": "francais",
+      "difficulty": "difficile",
+      "question": "Conjugue le verbe « aller » au présent avec « vous » :",
+      "promptBefore": "Vous",
+      "promptAfter": "à la piscine chaque mardi.",
+      "acceptedAnswers": [
+        "allez"
+      ],
+      "caseSensitive": false,
+      "hint": "Je vais, tu vas, il va, nous allons, vous ...",
+      "explanation": "Avec « vous », « aller » au présent donne « vous allez »."
+    },
+    {
+      "id": "ce2-fr-dif-03",
+      "type": "matching",
+      "subject": "francais",
+      "difficulty": "difficile",
+      "question": "Associe chaque début de phrase à sa suite au passé composé :",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "J'ai",
+          "right": "mangé une pomme"
+        },
+        {
+          "id": "p2",
+          "left": "Nous avons",
+          "right": "joué au ballon"
+        },
+        {
+          "id": "p3",
+          "left": "Tu as",
+          "right": "lu un livre"
+        },
+        {
+          "id": "p4",
+          "left": "Elles sont",
+          "right": "parties en vacances"
+        }
+      ],
+      "hint": "Observe les accords et les auxiliaires avoir / être.",
+      "explanation": "Au passé composé, on utilise l'auxiliaire avoir ou être + le participe passé."
+    },
+    {
+      "id": "ce2-fr-dif-04",
+      "type": "qcm",
+      "subject": "francais",
+      "difficulty": "difficile",
+      "question": "Choisis le bon homophone : « Léo range ... cahier dans ... sac. »",
+      "illustration": "🎒",
+      "choices": [
+        "sont / sont",
+        "son / son",
+        "son / sont",
+        "sont / son"
+      ],
+      "answerIndex": 1,
+      "hint": "Peux-tu remplacer par « mon » ?",
+      "explanation": "« Mon cahier dans mon sac » fonctionne : c'est « son / son »."
+    },
+    {
+      "id": "ce2-fr-dif-05",
+      "type": "fill_blank",
+      "subject": "francais",
+      "difficulty": "difficile",
+      "question": "Écris le pluriel du nom « un gâteau » :",
+      "promptBefore": "La pâtissière prépare des",
+      "promptAfter": "au chocolat.",
+      "acceptedAnswers": [
+        "gâteaux",
+        "gateaux"
+      ],
+      "caseSensitive": false,
+      "hint": "Les noms en -eau prennent un -x au pluriel.",
+      "explanation": "Le pluriel de « gâteau » est « gâteaux »."
+    },
+    {
+      "id": "ce2-fr-dif-06",
+      "type": "qcm",
+      "subject": "francais",
+      "difficulty": "difficile",
+      "question": "Dans la phrase « Hier, nous avons visité le musée », quel groupe indique le temps ?",
+      "illustration": "🏛️",
+      "choices": [
+        "nous",
+        "avons visité",
+        "Hier",
+        "le musée"
+      ],
+      "answerIndex": 2,
+      "hint": "Pose la question « Quand avons-nous visité le musée ? »",
+      "explanation": "« Hier » indique le moment où se passe l'action."
+    },
+    {
+      "id": "ce2-fr-dif-07",
+      "type": "fill_blank",
+      "subject": "francais",
+      "difficulty": "difficile",
+      "question": "Conjugue le verbe « faire » au présent avec « ils » :",
+      "promptBefore": "Ils",
+      "promptAfter": "un château de sable.",
+      "acceptedAnswers": [
+        "font"
+      ],
+      "caseSensitive": false,
+      "hint": "Je fais, tu fais, il fait, nous faisons, vous faites, ils ...",
+      "explanation": "Au présent, « ils font »."
+    },
+    {
+      "id": "ce2-fr-dif-08",
+      "type": "matching",
+      "subject": "francais",
+      "difficulty": "difficile",
+      "question": "Associe chaque verbe à son infinitif :",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "je vais",
+          "right": "aller"
+        },
+        {
+          "id": "p2",
+          "left": "tu prends",
+          "right": "prendre"
+        },
+        {
+          "id": "p3",
+          "left": "il vient",
+          "right": "venir"
+        },
+        {
+          "id": "p4",
+          "left": "nous disons",
+          "right": "dire"
+        }
+      ],
+      "hint": "L'infinitif est la forme du verbe dans le dictionnaire.",
+      "explanation": "Vais → aller, prends → prendre, vient → venir, disons → dire."
+    },
+    {
+      "id": "ce2-fr-dif-09",
+      "type": "qcm",
+      "subject": "francais",
+      "difficulty": "difficile",
+      "question": "Quel mot est mal orthographié ?",
+      "illustration": "📝",
+      "choices": [
+        "un éléphant",
+        "un garçon",
+        "une girafe",
+        "un cittroën"
+      ],
+      "answerIndex": 3,
+      "hint": "Un mot a deux « t » et un tréma là où il n'en faut pas !",
+      "explanation": "On écrit « citron » (et non cittroën)."
+    },
+    {
+      "id": "ce2-fr-dif-10",
+      "type": "fill_blank",
+      "subject": "francais",
+      "difficulty": "difficile",
+      "question": "Complète avec « c'est » ou « s'est » :",
+      "promptBefore": "Regarde,",
+      "promptAfter": "un magnifique arc-en-ciel !",
+      "acceptedAnswers": [
+        "c'est"
+      ],
+      "caseSensitive": false,
+      "hint": "Peux-tu remplacer par « cela est » ?",
+      "explanation": "On peut dire « cela est un arc-en-ciel » : on écrit « c'est »."
+    },
+    {
+      "id": "ce2-fr-dif-11",
+      "type": "matching",
+      "subject": "francais",
+      "difficulty": "difficile",
+      "question": "Associe chaque verbe à l'infinitif à sa forme au futur simple avec « je ».",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "aller",
+          "right": "j'irai"
+        },
+        {
+          "id": "p2",
+          "left": "faire",
+          "right": "je ferai"
+        },
+        {
+          "id": "p3",
+          "left": "avoir",
+          "right": "j'aurai"
+        },
+        {
+          "id": "p4",
+          "left": "être",
+          "right": "je serai"
+        }
+      ],
+      "hint": "Ces quatre verbes changent de radical au futur simple.",
+      "explanation": "Au futur simple avec « je », on écrit j'irai, je ferai, j'aurai et je serai."
+    },
+    {
+      "id": "ce2-fr-dif-12",
+      "type": "qcm",
+      "subject": "francais",
+      "difficulty": "difficile",
+      "question": "Dans la phrase « Les fleurs rouges poussent vite », quel est l'adjectif qualificatif ?",
+      "illustration": "🌷",
+      "choices": [
+        "fleurs",
+        "rouges",
+        "poussent",
+        "vite"
+      ],
+      "answerIndex": 1,
+      "hint": "Cherche le mot qui décrit comment sont les fleurs.",
+      "explanation": "« Rouges » est un adjectif qualificatif qui s'accorde avec le nom « fleurs »."
+    },
+    {
+      "id": "ce2-fr-dif-13",
+      "type": "fill_blank",
+      "subject": "francais",
+      "difficulty": "difficile",
+      "question": "Conjugue le verbe « finir » à l'imparfait avec « ils ».",
+      "promptBefore": "Autrefois, ils ",
+      "promptAfter": " toujours leurs devoirs avant le dîner.",
+      "acceptedAnswers": [
+        "finissaient"
+      ],
+      "caseSensitive": false,
+      "hint": "N'oublie pas le -iss- des verbes du 2e groupe avant la terminaison -aient.",
+      "explanation": "À l'imparfait, « finir » avec « ils » se conjugue « finissaient »."
+    },
+    {
+      "id": "ce2-fr-dif-14",
+      "type": "matching",
+      "subject": "francais",
+      "difficulty": "difficile",
+      "question": "Associe chaque mot à sa classe grammaticale.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "cahier",
+          "right": "nom commun"
+        },
+        {
+          "id": "p2",
+          "left": "rapidement",
+          "right": "adverbe"
+        },
+        {
+          "id": "p3",
+          "left": "joli",
+          "right": "adjectif"
+        },
+        {
+          "id": "p4",
+          "left": "chante",
+          "right": "verbe"
+        }
+      ],
+      "hint": "Demande-toi si le mot désigne un objet, une action, une qualité ou une manière.",
+      "explanation": "Reconnaître la nature des mots aide à bien les accorder dans la phrase."
+    },
+    {
+      "id": "ce2-fr-dif-15",
+      "type": "fill_blank",
+      "subject": "francais",
+      "difficulty": "difficile",
+      "question": "Complète avec « on » ou « ont ».",
+      "promptBefore": "Les enfants ",
+      "promptAfter": " construit une cabane dans le jardin.",
+      "acceptedAnswers": [
+        "ont"
+      ],
+      "caseSensitive": false,
+      "hint": "Essaie de remplacer par « avaient » pour savoir si c'est le verbe avoir.",
+      "explanation": "On peut dire « Les enfants avaient construit », donc on écrit « ont »."
+    },
+    {
+      "id": "ce2-fr-dif-16",
+      "type": "matching",
+      "subject": "francais",
+      "difficulty": "difficile",
+      "question": "Associe chaque verbe au passé composé à son sujet.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "j'",
+          "right": "ai mangé"
+        },
+        {
+          "id": "p2",
+          "left": "tu",
+          "right": "as fini"
+        },
+        {
+          "id": "p3",
+          "left": "nous",
+          "right": "avons joué"
+        },
+        {
+          "id": "p4",
+          "left": "elles",
+          "right": "ont chanté"
+        }
+      ],
+      "hint": "Vérifie l'accord de l'auxiliaire « avoir » avec le pronom sujet.",
+      "explanation": "Au passé composé, l'auxiliaire se conjugue au présent selon le sujet."
+    },
+    {
+      "id": "ce2-fr-dif-17",
+      "type": "qcm",
+      "subject": "francais",
+      "difficulty": "difficile",
+      "question": "Quel est le pluriel correct de « un hibou » ?",
+      "illustration": "🦉",
+      "choices": [
+        "des hibous",
+        "des hiboux",
+        "des hibou",
+        "des hibousses"
+      ],
+      "answerIndex": 1,
+      "hint": "« Hibou » fait partie des 7 noms en -ou qui prennent un -x au pluriel.",
+      "explanation": "Bijou, caillou, chou, genou, hibou, joujou et pou prennent un -x au pluriel."
+    },
+    {
+      "id": "ce2-fr-dif-18",
+      "type": "fill_blank",
+      "subject": "francais",
+      "difficulty": "difficile",
+      "question": "Écris l'infinitif du verbe conjugué « nous prenons ».",
+      "promptBefore": "L'infinitif de « prenons » est ",
+      "promptAfter": ".",
+      "acceptedAnswers": [
+        "prendre"
+      ],
+      "caseSensitive": false,
+      "hint": "Complète la phrase : « Il faut ... ».",
+      "explanation": "« Prenons » est une forme conjuguée du verbe « prendre »."
+    },
+    {
+      "id": "ce2-ma-fac-01",
+      "type": "qcm",
+      "subject": "maths",
+      "difficulty": "facile",
+      "question": "Combien font 6 × 4 ?",
+      "illustration": "✖️",
+      "choices": [
+        "20",
+        "24",
+        "28",
+        "18"
+      ],
+      "answerIndex": 1,
+      "hint": "6 × 4, c'est le double de 6 × 2 (12).",
+      "explanation": "6 × 4 = 24."
+    },
+    {
+      "id": "ce2-ma-fac-02",
+      "type": "fill_blank",
+      "subject": "maths",
+      "difficulty": "facile",
+      "question": "Calcule : 45 + 23 =",
+      "promptBefore": "45 + 23 =",
+      "promptAfter": "",
+      "acceptedAnswers": [
+        "68"
+      ],
+      "caseSensitive": false,
+      "hint": "Additionne les dizaines (40 + 20) puis les unités (5 + 3).",
+      "explanation": "60 + 8 = 68."
+    },
+    {
+      "id": "ce2-ma-fac-03",
+      "type": "matching",
+      "subject": "maths",
+      "difficulty": "facile",
+      "question": "Associe chaque nombre à son double :",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "6",
+          "right": "12"
+        },
+        {
+          "id": "p2",
+          "left": "15",
+          "right": "30"
+        },
+        {
+          "id": "p3",
+          "left": "25",
+          "right": "50"
+        },
+        {
+          "id": "p4",
+          "left": "40",
+          "right": "80"
+        }
+      ],
+      "hint": "Le double d'un nombre, c'est ce nombre multiplié par 2.",
+      "explanation": "6→12, 15→30, 25→50, 40→80."
+    },
+    {
+      "id": "ce2-ma-fac-04",
+      "type": "qcm",
+      "subject": "maths",
+      "difficulty": "facile",
+      "question": "Dans le nombre 742, quel est le chiffre des dizaines ?",
+      "illustration": "🔢",
+      "choices": [
+        "7",
+        "4",
+        "2",
+        "74"
+      ],
+      "answerIndex": 1,
+      "hint": "7 centaines, ... dizaines, 2 unités.",
+      "explanation": "Dans 742, le chiffre des dizaines est 4."
+    },
+    {
+      "id": "ce2-ma-fac-05",
+      "type": "fill_blank",
+      "subject": "maths",
+      "difficulty": "facile",
+      "question": "Complète la suite : 100 — 200 — 300 — ...",
+      "promptBefore": "Le nombre suivant est :",
+      "promptAfter": "",
+      "acceptedAnswers": [
+        "400"
+      ],
+      "caseSensitive": false,
+      "hint": "On ajoute 100 à chaque fois.",
+      "explanation": "300 + 100 = 400."
+    },
+    {
+      "id": "ce2-ma-fac-06",
+      "type": "qcm",
+      "subject": "maths",
+      "difficulty": "facile",
+      "question": "Combien d'angles droits possède un carré ?",
+      "illustration": "🟦",
+      "choices": [
+        "2",
+        "3",
+        "4",
+        "6"
+      ],
+      "answerIndex": 2,
+      "hint": "Regarde les quatre coins d'un carré.",
+      "explanation": "Un carré a 4 côtés égaux et 4 angles droits."
+    },
+    {
+      "id": "ce2-ma-fac-07",
+      "type": "fill_blank",
+      "subject": "maths",
+      "difficulty": "facile",
+      "question": "Calcule : 100 − 30 =",
+      "promptBefore": "100 − 30 =",
+      "promptAfter": "",
+      "acceptedAnswers": [
+        "70"
+      ],
+      "caseSensitive": false,
+      "hint": "10 dizaines moins 3 dizaines.",
+      "explanation": "100 − 30 = 70."
+    },
+    {
+      "id": "ce2-ma-fac-08",
+      "type": "matching",
+      "subject": "maths",
+      "difficulty": "facile",
+      "question": "Associe chaque écriture en lettres à son nombre :",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "cent vingt",
+          "right": "120"
+        },
+        {
+          "id": "p2",
+          "left": "deux cent cinq",
+          "right": "205"
+        },
+        {
+          "id": "p3",
+          "left": "cinq cents",
+          "right": "500"
+        },
+        {
+          "id": "p4",
+          "left": "mille",
+          "right": "1 000"
+        }
+      ],
+      "hint": "Lis bien les centaines, dizaines et unités.",
+      "explanation": "120, 205, 500 et 1 000."
+    },
+    {
+      "id": "ce2-ma-fac-09",
+      "type": "qcm",
+      "subject": "maths",
+      "difficulty": "facile",
+      "question": "Combien font 7 × 10 ?",
+      "illustration": "🔟",
+      "choices": [
+        "17",
+        "70",
+        "700",
+        "71"
+      ],
+      "answerIndex": 1,
+      "hint": "Pour multiplier par 10, on ajoute un zéro à droite.",
+      "explanation": "7 × 10 = 70."
+    },
+    {
+      "id": "ce2-ma-fac-10",
+      "type": "fill_blank",
+      "subject": "maths",
+      "difficulty": "facile",
+      "question": "Quelle est la moitié de 50 ?",
+      "promptBefore": "La moitié de 50 est :",
+      "promptAfter": "",
+      "acceptedAnswers": [
+        "25"
+      ],
+      "caseSensitive": false,
+      "hint": "Partage 50 en deux parts égales.",
+      "explanation": "25 + 25 = 50, donc la moitié de 50 est 25."
+    },
+    {
+      "id": "ce2-ma-fac-11",
+      "type": "qcm",
+      "subject": "maths",
+      "difficulty": "facile",
+      "question": "Combien font 45 + 30 ?",
+      "illustration": "➕",
+      "choices": [
+        "65",
+        "75",
+        "85",
+        "70"
+      ],
+      "answerIndex": 1,
+      "hint": "Ajoute 3 dizaines à 45.",
+      "explanation": "45 + 30 = 75."
+    },
+    {
+      "id": "ce2-ma-fac-12",
+      "type": "fill_blank",
+      "subject": "maths",
+      "difficulty": "facile",
+      "question": "Écris le double de 14.",
+      "promptBefore": "Le double de 14 est ",
+      "promptAfter": ".",
+      "acceptedAnswers": [
+        "28"
+      ],
+      "caseSensitive": false,
+      "hint": "Pour trouver le double, ajoute 14 + 14.",
+      "explanation": "14 + 14 = 28."
+    },
+    {
+      "id": "ce2-ma-fac-13",
+      "type": "matching",
+      "subject": "maths",
+      "difficulty": "facile",
+      "question": "Associe chaque addition à son résultat.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "8 + 7",
+          "right": "15"
+        },
+        {
+          "id": "p2",
+          "left": "9 + 9",
+          "right": "18"
+        },
+        {
+          "id": "p3",
+          "left": "12 + 8",
+          "right": "20"
+        },
+        {
+          "id": "p4",
+          "left": "6 + 7",
+          "right": "13"
+        }
+      ],
+      "hint": "Utilise les doubles ou le passage à la dizaine pour calculer plus vite.",
+      "explanation": "8+7=15, 9+9=18, 12+8=20 et 6+7=13."
+    },
+    {
+      "id": "ce2-ma-fac-14",
+      "type": "qcm",
+      "subject": "maths",
+      "difficulty": "facile",
+      "question": "Combien de côtés possède un hexagone ?",
+      "illustration": "⬡",
+      "choices": [
+        "4",
+        "5",
+        "6",
+        "8"
+      ],
+      "answerIndex": 2,
+      "hint": "Pense aux alvéoles d'une ruche d'abeilles.",
+      "explanation": "Un hexagone est un polygone qui possède exactement 6 côtés."
+    },
+    {
+      "id": "ce2-ma-fac-15",
+      "type": "fill_blank",
+      "subject": "maths",
+      "difficulty": "facile",
+      "question": "Écris la moitié de 20.",
+      "promptBefore": "La moitié de 20 est ",
+      "promptAfter": ".",
+      "acceptedAnswers": [
+        "10"
+      ],
+      "caseSensitive": false,
+      "hint": "Partage 20 en deux parts égales.",
+      "explanation": "10 + 10 = 20, donc la moitié de 20 est 10."
+    },
+    {
+      "id": "ce2-ma-fac-16",
+      "type": "matching",
+      "subject": "maths",
+      "difficulty": "facile",
+      "question": "Associe chaque nombre en lettres à son écriture en chiffres.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "trois cents",
+          "right": "300"
+        },
+        {
+          "id": "p2",
+          "left": "trois cent vingt",
+          "right": "320"
+        },
+        {
+          "id": "p3",
+          "left": "trois cent deux",
+          "right": "302"
+        },
+        {
+          "id": "p4",
+          "left": "trois cent douze",
+          "right": "312"
+        }
+      ],
+      "hint": "Fais bien attention à la place des dizaines et des unités.",
+      "explanation": "Le zéro indique qu'il n'y a pas de dizaine dans 302 ni d'unité dans 320."
+    },
+    {
+      "id": "ce2-ma-fac-17",
+      "type": "qcm",
+      "subject": "maths",
+      "difficulty": "facile",
+      "question": "Combien font 5 × 4 ?",
+      "illustration": "✖️",
+      "choices": [
+        "15",
+        "20",
+        "25",
+        "9"
+      ],
+      "answerIndex": 1,
+      "hint": "Compte de 5 en 5 quatre fois : 5, 10, 15...",
+      "explanation": "5 × 4 = 20."
+    },
+    {
+      "id": "ce2-ma-fac-18",
+      "type": "fill_blank",
+      "subject": "maths",
+      "difficulty": "facile",
+      "question": "Calcule 50 − 20.",
+      "promptBefore": "50 − 20 = ",
+      "promptAfter": "",
+      "acceptedAnswers": [
+        "30"
+      ],
+      "caseSensitive": false,
+      "hint": "Enlève 2 dizaines à 5 dizaines.",
+      "explanation": "5 dizaines − 2 dizaines = 3 dizaines, soit 30."
+    },
+    {
+      "id": "ce2-ma-moy-01",
+      "type": "qcm",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "question": "Combien font 8 × 9 ?",
+      "illustration": "✖️",
+      "choices": [
+        "64",
+        "72",
+        "81",
+        "63"
+      ],
+      "answerIndex": 1,
+      "hint": "8 × 10 = 80, enlève 8 !",
+      "explanation": "8 × 9 = 72."
+    },
+    {
+      "id": "ce2-ma-moy-02",
+      "type": "fill_blank",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "question": "Convertis 2 mètres en centimètres :",
+      "promptBefore": "2 m =",
+      "promptAfter": "cm",
+      "acceptedAnswers": [
+        "200"
+      ],
+      "caseSensitive": false,
+      "hint": "1 m = 100 cm.",
+      "explanation": "2 m = 200 cm."
+    },
+    {
+      "id": "ce2-ma-moy-03",
+      "type": "matching",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "question": "Associe chaque unité de mesure à ce qu'elle mesure :",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Kilomètre (km)",
+          "right": "Distance entre deux villes"
+        },
+        {
+          "id": "p2",
+          "left": "Kilogramme (kg)",
+          "right": "Masse d'un cartable"
+        },
+        {
+          "id": "p3",
+          "left": "Litre (L)",
+          "right": "Contenance d'une bouteille"
+        },
+        {
+          "id": "p4",
+          "left": "Minute (min)",
+          "right": "Durée d'une récréation"
+        }
+      ],
+      "hint": "Longueur, masse, contenance ou durée ?",
+      "explanation": "km (longueur), kg (masse), L (contenance), min (durée)."
+    },
+    {
+      "id": "ce2-ma-moy-04",
+      "type": "qcm",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "question": "Léo achète 3 cahiers à 4 € chacun. Il paie avec un billet de 20 €. Combien lui rend-on ?",
+      "illustration": "💶",
+      "choices": [
+        "8 €",
+        "12 €",
+        "16 €",
+        "6 €"
+      ],
+      "answerIndex": 0,
+      "hint": "Calcule d'abord le prix des 3 cahiers (3 × 4), puis retire-le de 20.",
+      "explanation": "3 × 4 = 12 €. On lui rend 20 − 12 = 8 €."
+    },
+    {
+      "id": "ce2-ma-moy-05",
+      "type": "fill_blank",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "question": "Calcule : 350 + 250 =",
+      "promptBefore": "350 + 250 =",
+      "promptAfter": "",
+      "acceptedAnswers": [
+        "600"
+      ],
+      "caseSensitive": false,
+      "hint": "50 + 50 = 100 !",
+      "explanation": "300 + 200 + 100 = 600."
+    },
+    {
+      "id": "ce2-ma-moy-06",
+      "type": "qcm",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "question": "Quel nombre est compris entre 1 490 et 1 510 ?",
+      "illustration": "🎯",
+      "choices": [
+        "1 489",
+        "1 502",
+        "1 515",
+        "1 405"
+      ],
+      "answerIndex": 1,
+      "hint": "Cherche un nombre plus grand que 1 490 et plus petit que 1 510.",
+      "explanation": "1 490 < 1 502 < 1 510."
+    },
+    {
+      "id": "ce2-ma-moy-07",
+      "type": "fill_blank",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "question": "Combien de minutes y a-t-il dans 1 heure et demie ?",
+      "promptBefore": "1 h 30 =",
+      "promptAfter": "minutes",
+      "acceptedAnswers": [
+        "90"
+      ],
+      "caseSensitive": false,
+      "hint": "1 heure = 60 minutes, et une demi-heure = 30 minutes.",
+      "explanation": "60 + 30 = 90 minutes."
+    },
+    {
+      "id": "ce2-ma-moy-08",
+      "type": "matching",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "question": "Associe chaque figure à son nom :",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "3 côtés",
+          "right": "Triangle"
+        },
+        {
+          "id": "p2",
+          "left": "4 côtés égaux et 4 angles droits",
+          "right": "Carré"
+        },
+        {
+          "id": "p3",
+          "left": "4 côtés, côtés opposés égaux",
+          "right": "Rectangle"
+        },
+        {
+          "id": "p4",
+          "left": "Ligne courbe fermée autour d'un centre",
+          "right": "Cercle"
+        }
+      ],
+      "hint": "Compte les côtés et observe les angles.",
+      "explanation": "Triangle (3), Carré (4 égaux), Rectangle (4), Cercle."
+    },
+    {
+      "id": "ce2-ma-moy-09",
+      "type": "qcm",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "question": "Quel est le résultat de 24 × 100 ?",
+      "illustration": "💯",
+      "choices": [
+        "240",
+        "2 400",
+        "24 000",
+        "124"
+      ],
+      "answerIndex": 1,
+      "hint": "Multiplier par 100 ajoute deux zéros à droite.",
+      "explanation": "24 × 100 = 2 400."
+    },
+    {
+      "id": "ce2-ma-moy-10",
+      "type": "fill_blank",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "question": "Calcule : 85 − 27 =",
+      "promptBefore": "85 − 27 =",
+      "promptAfter": "",
+      "acceptedAnswers": [
+        "58"
+      ],
+      "caseSensitive": false,
+      "hint": "Enlève d'abord 20 (65), puis enlève 7.",
+      "explanation": "85 − 20 = 65 ; 65 − 7 = 58."
+    },
+    {
+      "id": "ce2-ma-moy-11",
+      "type": "fill_blank",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "question": "Calcule 7 × 6.",
+      "promptBefore": "7 × 6 = ",
+      "promptAfter": "",
+      "acceptedAnswers": [
+        "42"
+      ],
+      "caseSensitive": false,
+      "hint": "Tu peux faire 7 × 5 = 35, puis ajouter 7.",
+      "explanation": "7 × 6 = 42."
+    },
+    {
+      "id": "ce2-ma-moy-12",
+      "type": "matching",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "question": "Associe chaque mesure de longueur à son équivalent.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "1 m",
+          "right": "100 cm"
+        },
+        {
+          "id": "p2",
+          "left": "1 cm",
+          "right": "10 mm"
+        },
+        {
+          "id": "p3",
+          "left": "1 km",
+          "right": "1 000 m"
+        },
+        {
+          "id": "p4",
+          "left": "2 m",
+          "right": "200 cm"
+        }
+      ],
+      "hint": "Rappelle-toi les relations entre mètre, centimètre, millimètre et kilomètre.",
+      "explanation": "1 m = 100 cm, 1 cm = 10 mm et 1 km = 1 000 m."
+    },
+    {
+      "id": "ce2-ma-moy-13",
+      "type": "qcm",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "question": "Quel est le chiffre des centaines dans le nombre 4 728 ?",
+      "illustration": "🔢",
+      "choices": [
+        "4",
+        "7",
+        "2",
+        "8"
+      ],
+      "answerIndex": 1,
+      "hint": "En partant de la droite : unités, dizaines, centaines, milliers.",
+      "explanation": "Dans 4 728, 8 est aux unités, 2 aux dizaines, 7 aux centaines et 4 aux milliers."
+    },
+    {
+      "id": "ce2-ma-moy-14",
+      "type": "fill_blank",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "question": "Calcule 100 − 37.",
+      "promptBefore": "100 − 37 = ",
+      "promptAfter": "",
+      "acceptedAnswers": [
+        "63"
+      ],
+      "caseSensitive": false,
+      "hint": "De 37 à 40 il y a 3, puis de 40 à 100 il y a 60.",
+      "explanation": "37 + 63 = 100, donc 100 − 37 = 63."
+    },
+    {
+      "id": "ce2-ma-moy-15",
+      "type": "qcm",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "question": "Quelle figure possède 4 côtés de même longueur et 4 angles droits ?",
+      "illustration": "🟦",
+      "choices": [
+        "Un triangle",
+        "Un carré",
+        "Un cercle",
+        "Un pentagone"
+      ],
+      "answerIndex": 1,
+      "hint": "C'est un quadrilatère très régulier.",
+      "explanation": "Le carré a 4 côtés égaux et 4 angles droits."
+    },
+    {
+      "id": "ce2-ma-moy-16",
+      "type": "fill_blank",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "question": "Calcule 8 × 4.",
+      "promptBefore": "8 × 4 = ",
+      "promptAfter": "",
+      "acceptedAnswers": [
+        "32"
+      ],
+      "caseSensitive": false,
+      "hint": "Multiplier par 4, c'est prendre le double du double.",
+      "explanation": "Le double de 8 est 16, et le double de 16 est 32."
+    },
+    {
+      "id": "ce2-ma-moy-17",
+      "type": "matching",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "question": "Associe chaque somme d'argent à son total en euros.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "2 billets de 10 €",
+          "right": "20 €"
+        },
+        {
+          "id": "p2",
+          "left": "1 billet de 20 € + 1 billet de 5 €",
+          "right": "25 €"
+        },
+        {
+          "id": "p3",
+          "left": "3 billets de 5 €",
+          "right": "15 €"
+        },
+        {
+          "id": "p4",
+          "left": "5 pièces de 2 €",
+          "right": "10 €"
+        }
+      ],
+      "hint": "Additionne ou multiplie la valeur de chaque billet ou pièce.",
+      "explanation": "Bien compter les billets et les pièces aide dans la vie quotidienne."
+    },
+    {
+      "id": "ce2-ma-moy-18",
+      "type": "qcm",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "question": "Quel nombre vient juste après 1 999 ?",
+      "illustration": "🎯",
+      "choices": [
+        "1 990",
+        "2 000",
+        "2 001",
+        "1 100"
+      ],
+      "answerIndex": 1,
+      "hint": "Ajoute 1 à 1 999.",
+      "explanation": "1 999 + 1 = 2 000."
+    },
+    {
+      "id": "ce2-ma-dif-01",
+      "type": "qcm",
+      "subject": "maths",
+      "difficulty": "difficile",
+      "question": "Un rectangle mesure 7 cm de long et 4 cm de large. Quel est son périmètre ?",
+      "illustration": "📏",
+      "choices": [
+        "11 cm",
+        "22 cm",
+        "28 cm",
+        "14 cm"
+      ],
+      "answerIndex": 1,
+      "hint": "Additionne les 4 côtés : 7 + 4 + 7 + 4.",
+      "explanation": "7 + 4 + 7 + 4 = 22 cm."
+    },
+    {
+      "id": "ce2-ma-dif-02",
+      "type": "fill_blank",
+      "subject": "maths",
+      "difficulty": "difficile",
+      "question": "Calcule : 23 × 4 =",
+      "promptBefore": "23 × 4 =",
+      "promptAfter": "",
+      "acceptedAnswers": [
+        "92"
+      ],
+      "caseSensitive": false,
+      "hint": "Calcule (20 × 4) + (3 × 4).",
+      "explanation": "80 + 12 = 92."
+    },
+    {
+      "id": "ce2-ma-dif-03",
+      "type": "matching",
+      "subject": "maths",
+      "difficulty": "difficile",
+      "question": "Associe chaque calcul à son résultat :",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "7 × 8",
+          "right": "56"
+        },
+        {
+          "id": "p2",
+          "left": "9 × 6",
+          "right": "54"
+        },
+        {
+          "id": "p3",
+          "left": "8 × 8",
+          "right": "64"
+        },
+        {
+          "id": "p4",
+          "left": "7 × 7",
+          "right": "49"
+        }
+      ],
+      "hint": "Révise tes tables de 6, 7, 8 et 9.",
+      "explanation": "7×8=56, 9×6=54, 8×8=64, 7×7=49."
+    },
+    {
+      "id": "ce2-ma-dif-04",
+      "type": "qcm",
+      "subject": "maths",
+      "difficulty": "difficile",
+      "question": "Dans une boîte il y a 36 bonbons. On les partage équitablement entre 4 enfants. Combien chacun en aura-t-il ?",
+      "illustration": "🍬",
+      "choices": [
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "answerIndex": 2,
+      "hint": "4 × ? = 36.",
+      "explanation": "36 ÷ 4 = 9 bonbons par enfant."
+    },
+    {
+      "id": "ce2-ma-dif-05",
+      "type": "fill_blank",
+      "subject": "maths",
+      "difficulty": "difficile",
+      "question": "Convertis 3 kg et 500 g en grammes :",
+      "promptBefore": "3 kg 500 g =",
+      "promptAfter": "g",
+      "acceptedAnswers": [
+        "3500",
+        "3 500"
+      ],
+      "caseSensitive": false,
+      "hint": "1 kg = 1 000 g.",
+      "explanation": "3 000 g + 500 g = 3 500 g."
+    },
+    {
+      "id": "ce2-ma-dif-06",
+      "type": "qcm",
+      "subject": "maths",
+      "difficulty": "difficile",
+      "question": "Le bus part à 9 h 40 et le trajet dure 35 minutes. À quelle heure arrive-t-il ?",
+      "illustration": "🚌",
+      "choices": [
+        "10 h 05",
+        "10 h 15",
+        "10 h 25",
+        "9 h 75"
+      ],
+      "answerIndex": 1,
+      "hint": "Ajoute 20 min pour arriver à 10 h, puis les 15 min restantes.",
+      "explanation": "9 h 40 + 35 min = 10 h 15."
+    },
+    {
+      "id": "ce2-ma-dif-07",
+      "type": "fill_blank",
+      "subject": "maths",
+      "difficulty": "difficile",
+      "question": "Calcule : 1 000 − 425 =",
+      "promptBefore": "1 000 − 425 =",
+      "promptAfter": "",
+      "acceptedAnswers": [
+        "575"
+      ],
+      "caseSensitive": false,
+      "hint": "425 + 75 = 500, et 500 + 500 = 1 000.",
+      "explanation": "1 000 − 425 = 575."
+    },
+    {
+      "id": "ce2-ma-dif-08",
+      "type": "matching",
+      "subject": "maths",
+      "difficulty": "difficile",
+      "question": "Associe chaque nombre à sa moitié :",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "120",
+          "right": "60"
+        },
+        {
+          "id": "p2",
+          "left": "300",
+          "right": "150"
+        },
+        {
+          "id": "p3",
+          "left": "84",
+          "right": "42"
+        },
+        {
+          "id": "p4",
+          "left": "1 000",
+          "right": "500"
+        }
+      ],
+      "hint": "Divise chaque nombre par 2.",
+      "explanation": "120→60, 300→150, 84→42, 1000→500."
+    },
+    {
+      "id": "ce2-ma-dif-09",
+      "type": "qcm",
+      "subject": "maths",
+      "difficulty": "difficile",
+      "question": "Comment s'appelle un solide qui a 6 faces carrées toutes identiques ?",
+      "illustration": "🎲",
+      "choices": [
+        "Une pyramide",
+        "Un cube",
+        "Un cylindre",
+        "Un cône"
+      ],
+      "answerIndex": 1,
+      "hint": "Pense à un dé à jouer !",
+      "explanation": "Un cube a 6 faces carrées identiques."
+    },
+    {
+      "id": "ce2-ma-dif-10",
+      "type": "fill_blank",
+      "subject": "maths",
+      "difficulty": "difficile",
+      "question": "Un fermier range 42 œufs dans des boîtes de 6. Combien de boîtes remplit-il ?",
+      "promptBefore": "Il remplit",
+      "promptAfter": "boîtes.",
+      "acceptedAnswers": [
+        "7"
+      ],
+      "caseSensitive": false,
+      "hint": "6 × ? = 42.",
+      "explanation": "6 × 7 = 42, donc 7 boîtes."
+    },
+    {
+      "id": "ce2-ma-dif-11",
+      "type": "matching",
+      "subject": "maths",
+      "difficulty": "difficile",
+      "question": "Associe chaque problème de partage à sa réponse.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "24 billes partagées en 4",
+          "right": "6 billes"
+        },
+        {
+          "id": "p2",
+          "left": "35 bonbons partagés en 5",
+          "right": "7 bonbons"
+        },
+        {
+          "id": "p3",
+          "left": "36 cartes partagées en 4",
+          "right": "9 cartes"
+        },
+        {
+          "id": "p4",
+          "left": "27 images partagées en 3",
+          "right": "9 images"
+        }
+      ],
+      "hint": "Utilise tes tables de multiplication à l'envers.",
+      "explanation": "Partager équitablement revient à chercher combien de fois le diviseur tient dans le total."
+    },
+    {
+      "id": "ce2-ma-dif-12",
+      "type": "qcm",
+      "subject": "maths",
+      "difficulty": "difficile",
+      "question": "Un car part à 9 h 45 et arrive à 10 h 20. Combien de temps a duré le trajet ?",
+      "illustration": "🚌",
+      "choices": [
+        "25 minutes",
+        "35 minutes",
+        "45 minutes",
+        "55 minutes"
+      ],
+      "answerIndex": 1,
+      "hint": "Compte d'abord de 9 h 45 à 10 h 00, puis ajoute les 20 minutes.",
+      "explanation": "15 minutes jusqu'à 10 h 00 + 20 minutes = 35 minutes."
+    },
+    {
+      "id": "ce2-ma-dif-13",
+      "type": "fill_blank",
+      "subject": "maths",
+      "difficulty": "difficile",
+      "question": "Calcule 23 × 4.",
+      "promptBefore": "23 × 4 = ",
+      "promptAfter": "",
+      "acceptedAnswers": [
+        "92"
+      ],
+      "caseSensitive": false,
+      "hint": "Décompose : (20 × 4) + (3 × 4).",
+      "explanation": "20 × 4 = 80 et 3 × 4 = 12, donc 80 + 12 = 92."
+    },
+    {
+      "id": "ce2-ma-dif-14",
+      "type": "matching",
+      "subject": "maths",
+      "difficulty": "difficile",
+      "question": "Associe chaque solide à son nombre de faces.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Cube",
+          "right": "6 faces carrées"
+        },
+        {
+          "id": "p2",
+          "left": "Pyramide à base carrée",
+          "right": "5 faces"
+        },
+        {
+          "id": "p3",
+          "left": "Prisme à base triangulaire",
+          "right": "5 faces (2 triangles, 3 rectangles)"
+        },
+        {
+          "id": "p4",
+          "left": "Pavé droit",
+          "right": "6 faces rectangulaires"
+        }
+      ],
+      "hint": "Compte les faces du dessous, du dessus et des côtés.",
+      "explanation": "Chaque polyèdre se distingue par le nombre et la forme de ses faces."
+    },
+    {
+      "id": "ce2-ma-dif-15",
+      "type": "fill_blank",
+      "subject": "maths",
+      "difficulty": "difficile",
+      "question": "Convertis 3 kg en grammes.",
+      "promptBefore": "3 kg = ",
+      "promptAfter": " g",
+      "acceptedAnswers": [
+        "3000",
+        "3 000"
+      ],
+      "caseSensitive": false,
+      "hint": "1 kilogramme est égal à 1 000 grammes.",
+      "explanation": "3 × 1 000 = 3 000 g."
+    },
+    {
+      "id": "ce2-ma-dif-16",
+      "type": "matching",
+      "subject": "maths",
+      "difficulty": "difficile",
+      "question": "Associe chaque multiplication à son résultat.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "9 × 7",
+          "right": "63"
+        },
+        {
+          "id": "p2",
+          "left": "8 × 6",
+          "right": "48"
+        },
+        {
+          "id": "p3",
+          "left": "7 × 7",
+          "right": "49"
+        },
+        {
+          "id": "p4",
+          "left": "9 × 8",
+          "right": "72"
+        }
+      ],
+      "hint": "Vérifie bien les tables de 7, 8 et 9.",
+      "explanation": "9×7=63, 8×6=48, 7×7=49 et 9×8=72."
+    },
+    {
+      "id": "ce2-ma-dif-17",
+      "type": "qcm",
+      "subject": "maths",
+      "difficulty": "difficile",
+      "question": "Lina achète 3 cahiers à 4 € chacun et une trousse à 7 €. Combien paie-t-elle en tout ?",
+      "illustration": "🛒",
+      "choices": [
+        "14 €",
+        "19 €",
+        "21 €",
+        "15 €"
+      ],
+      "answerIndex": 1,
+      "hint": "Calcule d'abord le prix des 3 cahiers, puis ajoute celui de la trousse.",
+      "explanation": "3 × 4 € = 12 €, puis 12 € + 7 € = 19 €."
+    },
+    {
+      "id": "ce2-ma-dif-18",
+      "type": "fill_blank",
+      "subject": "maths",
+      "difficulty": "difficile",
+      "question": "Quel est le périmètre d'un carré dont chaque côté mesure 7 cm ?",
+      "promptBefore": "Le périmètre de ce carré est de ",
+      "promptAfter": " cm.",
+      "acceptedAnswers": [
+        "28"
+      ],
+      "caseSensitive": false,
+      "hint": "Un carré a 4 côtés égaux : multiplie 7 par 4.",
+      "explanation": "4 × 7 cm = 28 cm."
+    },
+    {
+      "id": "ce2-sh-fac-01",
+      "type": "qcm",
+      "subject": "sciences_hg",
+      "difficulty": "facile",
+      "question": "De quoi une plante verte a-t-elle besoin pour grandir ?",
+      "illustration": "🌱",
+      "choices": [
+        "D'obscurité totale",
+        "D'eau et de lumière",
+        "De chocolat",
+        "De glace"
+      ],
+      "answerIndex": 1,
+      "hint": "Pense à ce qu'on lui donne quand on l'arrose près d'une fenêtre.",
+      "explanation": "Les plantes ont besoin d'eau, de lumière (et de sels minéraux)."
+    },
+    {
+      "id": "ce2-sh-fac-02",
+      "type": "fill_blank",
+      "subject": "sciences_hg",
+      "difficulty": "facile",
+      "question": "Combien y a-t-il de mois dans une année ?",
+      "promptBefore": "Une année compte",
+      "promptAfter": "mois.",
+      "acceptedAnswers": [
+        "12"
+      ],
+      "caseSensitive": false,
+      "hint": "De janvier à décembre...",
+      "explanation": "Il y a 12 mois dans une année."
+    },
+    {
+      "id": "ce2-sh-fac-03",
+      "type": "matching",
+      "subject": "sciences_hg",
+      "difficulty": "facile",
+      "question": "Associe chaque saison à son caractéristique :",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Printemps",
+          "right": "Les fleurs poussent"
+        },
+        {
+          "id": "p2",
+          "left": "Été",
+          "right": "Les jours sont les plus longs"
+        },
+        {
+          "id": "p3",
+          "left": "Automne",
+          "right": "Les feuilles tombent"
+        },
+        {
+          "id": "p4",
+          "left": "Hiver",
+          "right": "Il fait froid et il peut neiger"
+        }
+      ],
+      "hint": "Observe la nature au fil des 4 saisons.",
+      "explanation": "Printemps (fleurs), Été (chaleur/jours longs), Automne (feuilles), Hiver (froid)."
+    },
+    {
+      "id": "ce2-sh-fac-04",
+      "type": "qcm",
+      "subject": "sciences_hg",
+      "difficulty": "facile",
+      "question": "Quel instrument indique toujours le Nord grâce à son aiguille aimantée ?",
+      "illustration": "🧭",
+      "choices": [
+        "Un thermomètre",
+        "Une boussole",
+        "Une règle",
+        "Un chronomètre"
+      ],
+      "answerIndex": 1,
+      "hint": "Les explorateurs l'utilisent pour s'orienter.",
+      "explanation": "La boussole permet de trouver le Nord."
+    },
+    {
+      "id": "ce2-sh-fac-05",
+      "type": "fill_blank",
+      "subject": "sciences_hg",
+      "difficulty": "facile",
+      "question": "Comment s'appelle la planète sur laquelle nous vivons ?",
+      "promptBefore": "Nous habitons sur la planète",
+      "promptAfter": ".",
+      "acceptedAnswers": [
+        "Terre"
+      ],
+      "caseSensitive": false,
+      "hint": "On l'appelle aussi la planète bleue.",
+      "explanation": "Nous vivons sur la Terre."
+    },
+    {
+      "id": "ce2-sh-fac-06",
+      "type": "qcm",
+      "subject": "sciences_hg",
+      "difficulty": "facile",
+      "question": "Lequel de ces éléments est un être vivant ?",
+      "illustration": "🌳",
+      "choices": [
+        "Un caillou",
+        "Un arbre",
+        "Une chaise",
+        "De l'eau"
+      ],
+      "answerIndex": 1,
+      "hint": "Un être vivant naît, grandit, se nourrit et meurt.",
+      "explanation": "L'arbre est un végétal, donc un être vivant."
+    },
+    {
+      "id": "ce2-sh-fac-07",
+      "type": "fill_blank",
+      "subject": "sciences_hg",
+      "difficulty": "facile",
+      "question": "Quelle est la capitale de la France ?",
+      "promptBefore": "La capitale de la France est",
+      "promptAfter": ".",
+      "acceptedAnswers": [
+        "Paris"
+      ],
+      "caseSensitive": false,
+      "hint": "On y trouve la tour Eiffel !",
+      "explanation": "Paris est la capitale de la France."
+    },
+    {
+      "id": "ce2-sh-fac-08",
+      "type": "matching",
+      "subject": "sciences_hg",
+      "difficulty": "facile",
+      "question": "Associe chaque point cardinal à sa position :",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Nord",
+          "right": "En haut de la carte"
+        },
+        {
+          "id": "p2",
+          "left": "Sud",
+          "right": "En bas de la carte"
+        },
+        {
+          "id": "p3",
+          "left": "Est",
+          "right": "À droite (où le soleil se lève)"
+        },
+        {
+          "id": "p4",
+          "left": "Ouest",
+          "right": "À gauche (où le soleil se couche)"
+        }
+      ],
+      "hint": "Pense au mot « NOSE » ou au lever du soleil à l'Est.",
+      "explanation": "Nord (haut), Sud (bas), Est (droite), Ouest (gauche)."
+    },
+    {
+      "id": "ce2-sh-fac-09",
+      "type": "qcm",
+      "subject": "sciences_hg",
+      "difficulty": "facile",
+      "question": "Sous quelle forme trouve-t-on l'eau quand il fait très froid (en dessous de 0 °C) ?",
+      "illustration": "❄️",
+      "choices": [
+        "Liquide",
+        "Glace (solide)",
+        "Vapeur",
+        "Nuage"
+      ],
+      "answerIndex": 1,
+      "hint": "C'est ce qu'on met dans le congélateur pour faire des glaçons.",
+      "explanation": "En dessous de 0 °C, l'eau devient solide : c'est la glace."
+    },
+    {
+      "id": "ce2-sh-fac-10",
+      "type": "fill_blank",
+      "subject": "sciences_hg",
+      "difficulty": "facile",
+      "question": "À quelle période de l'Histoire vivaient les hommes des cavernes (Lascaux) ?",
+      "promptBefore": "Ils vivaient pendant la",
+      "promptAfter": ".",
+      "acceptedAnswers": [
+        "Préhistoire",
+        "prehistoire"
+      ],
+      "caseSensitive": false,
+      "hint": "C'est la période avant l'invention de l'écriture.",
+      "explanation": "Les peintures de Lascaux datent de la Préhistoire."
+    },
+    {
+      "id": "ce2-sh-fac-11",
+      "type": "qcm",
+      "subject": "sciences_hg",
+      "difficulty": "facile",
+      "question": "Quelle saison vient juste après l'hiver ?",
+      "illustration": "🌸",
+      "choices": [
+        "L'été",
+        "L'automne",
+        "Le printemps",
+        "L'hiver"
+      ],
+      "answerIndex": 2,
+      "hint": "C'est la saison où les fleurs bourgeonnent et où les jours rallongent.",
+      "explanation": "L'ordre des saisons est : printemps, été, automne, hiver."
+    },
+    {
+      "id": "ce2-sh-fac-12",
+      "type": "fill_blank",
+      "subject": "sciences_hg",
+      "difficulty": "facile",
+      "question": "De quoi une plante verte a-t-elle besoin avec la lumière pour grandir ?",
+      "promptBefore": "Pour vivre, une plante a besoin de lumière et d'",
+      "promptAfter": ".",
+      "acceptedAnswers": [
+        "eau"
+      ],
+      "caseSensitive": false,
+      "hint": "On arrose les plantes pour la leur apporter.",
+      "explanation": "Les plantes vertes ont besoin d'eau, de lumière et de sels minéraux pour se développer."
+    },
+    {
+      "id": "ce2-sh-fac-13",
+      "type": "matching",
+      "subject": "sciences_hg",
+      "difficulty": "facile",
+      "question": "Associe chaque animal à son régime alimentaire.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Vache",
+          "right": "herbivore"
+        },
+        {
+          "id": "p2",
+          "left": "Lion",
+          "right": "carnivore"
+        },
+        {
+          "id": "p3",
+          "left": "Ours",
+          "right": "omnivore"
+        },
+        {
+          "id": "p4",
+          "left": "Lapin",
+          "right": "herbivore (végétarien)"
+        }
+      ],
+      "hint": "Herbivore = végétaux, carnivore = viande, omnivore = les deux.",
+      "explanation": "Les animaux sont classés selon ce qu'ils mangent principalement."
+    },
+    {
+      "id": "ce2-sh-fac-14",
+      "type": "qcm",
+      "subject": "sciences_hg",
+      "difficulty": "facile",
+      "question": "Sur une boussole, quelle lettre indique le Nord ?",
+      "illustration": "🧭",
+      "choices": [
+        "S",
+        "E",
+        "O",
+        "N"
+      ],
+      "answerIndex": 3,
+      "hint": "C'est la première lettre du mot Nord.",
+      "explanation": "Les quatre points cardinaux sont Nord (N), Sud (S), Est (E) et Ouest (O)."
+    },
+    {
+      "id": "ce2-sh-fac-15",
+      "type": "fill_blank",
+      "subject": "sciences_hg",
+      "difficulty": "facile",
+      "question": "Combien y a-t-il de mois dans une année ?",
+      "promptBefore": "Une année compte ",
+      "promptAfter": " mois.",
+      "acceptedAnswers": [
+        "12",
+        "douze"
+      ],
+      "caseSensitive": false,
+      "hint": "Compte de janvier jusqu'à décembre.",
+      "explanation": "Il y a 12 mois dans une année."
+    },
+    {
+      "id": "ce2-sh-fac-16",
+      "type": "matching",
+      "subject": "sciences_hg",
+      "difficulty": "facile",
+      "question": "Associe chaque sens à l'organe correspondant.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "La vue",
+          "right": "les yeux"
+        },
+        {
+          "id": "p2",
+          "left": "L'ouïe",
+          "right": "les oreilles"
+        },
+        {
+          "id": "p3",
+          "left": "L'odorat",
+          "right": "le nez"
+        },
+        {
+          "id": "p4",
+          "left": "Le goût",
+          "right": "la langue"
+        }
+      ],
+      "hint": "Pense à quelle partie de ton corps tu utilises pour voir, entendre, sentir et goûter.",
+      "explanation": "Nos organes sensoriels nous permettent de percevoir le monde qui nous entoure."
+    },
+    {
+      "id": "ce2-sh-fac-17",
+      "type": "qcm",
+      "subject": "sciences_hg",
+      "difficulty": "facile",
+      "question": "Quel animal est un mammifère ?",
+      "illustration": "🐬",
+      "choices": [
+        "La grenouille",
+        "Le dauphin",
+        "Le requin",
+        "L'aigle"
+      ],
+      "answerIndex": 1,
+      "hint": "Il allaite ses petits et respire de l'air à la surface.",
+      "explanation": "Le dauphin est un mammifère marin qui allaite ses petits."
+    },
+    {
+      "id": "ce2-sh-fac-18",
+      "type": "fill_blank",
+      "subject": "sciences_hg",
+      "difficulty": "facile",
+      "question": "Quelle est la capitale de la France ?",
+      "promptBefore": "La capitale de la France est ",
+      "promptAfter": ".",
+      "acceptedAnswers": [
+        "Paris"
+      ],
+      "caseSensitive": false,
+      "hint": "On y trouve la tour Eiffel.",
+      "explanation": "Paris est la capitale de la France."
+    },
+    {
+      "id": "ce2-sh-moy-01",
+      "type": "qcm",
+      "subject": "sciences_hg",
+      "difficulty": "moyen",
+      "question": "Comment appelle-t-on un animal qui ne mange que des végétaux ?",
+      "illustration": "🐄",
+      "choices": [
+        "Carnivore",
+        "Herbivore",
+        "Omnivore",
+        "Insectivore"
+      ],
+      "answerIndex": 1,
+      "hint": "Ce mot commence comme « herbe ».",
+      "explanation": "Un animal qui mange des plantes est un herbivore."
+    },
+    {
+      "id": "ce2-sh-moy-02",
+      "type": "fill_blank",
+      "subject": "sciences_hg",
+      "difficulty": "moyen",
+      "question": "Quel célèbre chef gaulois a résisté à Jules César à Alésia ?",
+      "promptBefore": "Il s'appelait",
+      "promptAfter": ".",
+      "acceptedAnswers": [
+        "Vercingétorix",
+        "vercingetorix"
+      ],
+      "caseSensitive": false,
+      "hint": "Son nom se termine par -ix, comme Astérix !",
+      "explanation": "Vercingétorix a mené les Gaulois face aux Romains de Jules César."
+    },
+    {
+      "id": "ce2-sh-moy-03",
+      "type": "matching",
+      "subject": "sciences_hg",
+      "difficulty": "moyen",
+      "question": "Associe chaque grande période de l'Histoire à son repère :",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Préhistoire",
+          "right": "Maîtrise du feu"
+        },
+        {
+          "id": "p2",
+          "left": "Antiquité",
+          "right": "Gaulois et Romains"
+        },
+        {
+          "id": "p3",
+          "left": "Moyen Âge",
+          "right": "Châteaux forts et chevaliers"
+        },
+        {
+          "id": "p4",
+          "left": "Temps modernes",
+          "right": "Christophe Colomb (1492)"
+        }
+      ],
+      "hint": "Suis l'ordre chronologique de la frise historique.",
+      "explanation": "Préhistoire → Antiquité → Moyen Âge → Temps modernes."
+    },
+    {
+      "id": "ce2-sh-moy-04",
+      "type": "qcm",
+      "subject": "sciences_hg",
+      "difficulty": "moyen",
+      "question": "Combien y a-t-il de continents sur Terre ?",
+      "illustration": "🗺️",
+      "choices": [
+        "4",
+        "6",
+        "10",
+        "12"
+      ],
+      "answerIndex": 1,
+      "hint": "Afrique, Amérique, Antarctique, Asie, Europe, Océanie.",
+      "explanation": "On compte généralement 6 continents."
+    },
+    {
+      "id": "ce2-sh-moy-05",
+      "type": "fill_blank",
+      "subject": "sciences_hg",
+      "difficulty": "moyen",
+      "question": "Quel appareil mesure la température ?",
+      "promptBefore": "On mesure la température avec un",
+      "promptAfter": ".",
+      "acceptedAnswers": [
+        "thermomètre",
+        "thermometre"
+      ],
+      "caseSensitive": false,
+      "hint": "« Thermo » veut dire chaleur.",
+      "explanation": "Le thermomètre mesure la température en degrés Celsius (°C)."
+    },
+    {
+      "id": "ce2-sh-moy-06",
+      "type": "qcm",
+      "subject": "sciences_hg",
+      "difficulty": "moyen",
+      "question": "Pourquoi le jour et la nuit alternent-ils toutes les 24 heures ?",
+      "illustration": "🌗",
+      "choices": [
+        "La Terre tourne sur elle-même",
+        "Le Soleil tourne autour de la Terre",
+        "La Lune cache le Soleil chaque soir",
+        "Les nuages bloquent la lumière"
+      ],
+      "answerIndex": 0,
+      "hint": "La Terre fait un tour complet sur elle-même en 24 h.",
+      "explanation": "C'est la rotation de la Terre sur elle-même qui crée l'alternance jour/nuit."
+    },
+    {
+      "id": "ce2-sh-moy-07",
+      "type": "fill_blank",
+      "subject": "sciences_hg",
+      "difficulty": "moyen",
+      "question": "Quel océan borde l'ouest de la France ?",
+      "promptBefore": "L'océan",
+      "promptAfter": ".",
+      "acceptedAnswers": [
+        "Atlantique"
+      ],
+      "caseSensitive": false,
+      "hint": "Il commence par un A.",
+      "explanation": "La côte ouest de la France donne sur l'océan Atlantique."
+    },
+    {
+      "id": "ce2-sh-moy-08",
+      "type": "matching",
+      "subject": "sciences_hg",
+      "difficulty": "moyen",
+      "question": "Associe chaque type d'aliment à son rôle principal pour le corps :",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Fruits et légumes",
+          "right": "Vitamines et fibres"
+        },
+        {
+          "id": "p2",
+          "left": "Produits laitiers",
+          "right": "Calcium pour les os"
+        },
+        {
+          "id": "p3",
+          "left": "Viande, poisson, œufs",
+          "right": "Protéines pour les muscles"
+        },
+        {
+          "id": "p4",
+          "left": "Pain, pâtes, riz",
+          "right": "Énergie (féculents)"
+        }
+      ],
+      "hint": "Manger équilibré, c'est varier ces familles d'aliments.",
+      "explanation": "Chaque famille d'aliments apporte ce dont le corps a besoin."
+    },
+    {
+      "id": "ce2-sh-moy-09",
+      "type": "qcm",
+      "subject": "sciences_hg",
+      "difficulty": "moyen",
+      "question": "Quel est le nom de la période qui a commencé en 1789 et dans laquelle nous vivons encore ?",
+      "illustration": "⏳",
+      "choices": [
+        "L'Antiquité",
+        "Le Moyen Âge",
+        "L'Époque contemporaine",
+        "La Préhistoire"
+      ],
+      "answerIndex": 2,
+      "hint": "« Contemporaine » veut dire de notre temps.",
+      "explanation": "L'Époque contemporaine va de 1789 à nos jours."
+    },
+    {
+      "id": "ce2-sh-moy-10",
+      "type": "fill_blank",
+      "subject": "sciences_hg",
+      "difficulty": "moyen",
+      "question": "Dans quel sens coule toujours une rivière ?",
+      "promptBefore": "De l'amont vers l'",
+      "promptAfter": ".",
+      "acceptedAnswers": [
+        "aval"
+      ],
+      "caseSensitive": false,
+      "hint": "Le mot contraire d'amont (la montagne) est ...",
+      "explanation": "L'eau descend toujours de l'amont (source) vers l'aval (mer)."
+    },
+    {
+      "id": "ce2-sh-moy-11",
+      "type": "fill_blank",
+      "subject": "sciences_hg",
+      "difficulty": "moyen",
+      "question": "À quelle température l'eau pure gèle-t-elle ?",
+      "promptBefore": "L'eau se transforme en glace à ",
+      "promptAfter": " °C.",
+      "acceptedAnswers": [
+        "0",
+        "zéro",
+        "zero"
+      ],
+      "caseSensitive": false,
+      "hint": "C'est le tout début de l'échelle des températures positives.",
+      "explanation": "À pression normale, l'eau pure gèle à 0 °C."
+    },
+    {
+      "id": "ce2-sh-moy-12",
+      "type": "matching",
+      "subject": "sciences_hg",
+      "difficulty": "moyen",
+      "question": "Associe chaque état de l'eau à un exemple.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "État solide",
+          "right": "glaçon"
+        },
+        {
+          "id": "p2",
+          "left": "État liquide",
+          "right": "rivière"
+        },
+        {
+          "id": "p3",
+          "left": "État gazeux",
+          "right": "vapeur d'eau"
+        },
+        {
+          "id": "p4",
+          "left": "Précipitation solide",
+          "right": "neige"
+        }
+      ],
+      "hint": "Pense à la forme de l'eau dans le congélateur, le robinet et une casserole qui bout.",
+      "explanation": "L'eau existe sur Terre sous trois états : solide, liquide et gazeux."
+    },
+    {
+      "id": "ce2-sh-moy-13",
+      "type": "qcm",
+      "subject": "sciences_hg",
+      "difficulty": "moyen",
+      "question": "Combien de temps met la Terre pour faire un tour complet sur elle-même ?",
+      "illustration": "🌍",
+      "choices": [
+        "12 heures",
+        "24 heures",
+        "7 jours",
+        "365 jours"
+      ],
+      "answerIndex": 1,
+      "hint": "C'est ce mouvement qui explique l'alternance du jour et de la nuit.",
+      "explanation": "La Terre tourne sur elle-même en 24 heures, soit une journée."
+    },
+    {
+      "id": "ce2-sh-moy-14",
+      "type": "fill_blank",
+      "subject": "sciences_hg",
+      "difficulty": "moyen",
+      "question": "Comment appelle-t-on la période de l'Histoire où vivaient les chevaliers et les châteaux forts ?",
+      "promptBefore": "Les chevaliers vivaient au ",
+      "promptAfter": ".",
+      "acceptedAnswers": [
+        "Moyen Âge",
+        "Moyen Age",
+        "moyen-âge",
+        "moyen-age"
+      ],
+      "caseSensitive": false,
+      "hint": "Cette grande période se situe entre l'Antiquité et les Temps modernes.",
+      "explanation": "Le Moyen Âge s'étend du Ve au XVe siècle."
+    },
+    {
+      "id": "ce2-sh-moy-15",
+      "type": "qcm",
+      "subject": "sciences_hg",
+      "difficulty": "moyen",
+      "question": "Combien d'années dure un siècle ?",
+      "illustration": "⏳",
+      "choices": [
+        "10 ans",
+        "50 ans",
+        "100 ans",
+        "1 000 ans"
+      ],
+      "answerIndex": 2,
+      "hint": "Pense au mot « cent ».",
+      "explanation": "Un siècle dure 100 ans (un millénaire dure 1 000 ans)."
+    },
+    {
+      "id": "ce2-sh-moy-16",
+      "type": "fill_blank",
+      "subject": "sciences_hg",
+      "difficulty": "moyen",
+      "question": "À quelle température l'eau bout-elle ?",
+      "promptBefore": "L'eau liquide bout à ",
+      "promptAfter": " °C.",
+      "acceptedAnswers": [
+        "100",
+        "cent"
+      ],
+      "caseSensitive": false,
+      "hint": "C'est un nombre rond à trois chiffres.",
+      "explanation": "À pression normale, l'eau bout à 100 °C et se transforme en vapeur."
+    },
+    {
+      "id": "ce2-sh-moy-17",
+      "type": "matching",
+      "subject": "sciences_hg",
+      "difficulty": "moyen",
+      "question": "Associe chaque déchet à sa poubelle de tri habituelle.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Bouteille en verre",
+          "right": "conteneur à verre"
+        },
+        {
+          "id": "p2",
+          "left": "Carton d'emballage",
+          "right": "bac jaune (recyclage)"
+        },
+        {
+          "id": "p3",
+          "left": "Épluchures de légumes",
+          "right": "compost"
+        },
+        {
+          "id": "p4",
+          "left": "Pile usagée",
+          "right": "point de collecte spécial"
+        }
+      ],
+      "hint": "Le verre, le carton, les déchets organiques et les piles ne se recyclent pas de la même façon.",
+      "explanation": "Trier ses déchets permet de recycler les matériaux et de protéger l'environnement."
+    },
+    {
+      "id": "ce2-sh-moy-18",
+      "type": "qcm",
+      "subject": "sciences_hg",
+      "difficulty": "moyen",
+      "question": "Quel instrument permet de mesurer la température ?",
+      "illustration": "🌡️",
+      "choices": [
+        "Une règle",
+        "Un thermomètre",
+        "Une balance",
+        "Un chronomètre"
+      ],
+      "answerIndex": 1,
+      "hint": "On l'utilise pour connaître la météo ou vérifier si on a de la fièvre.",
+      "explanation": "Le thermomètre mesure la température en degrés Celsius (°C)."
+    },
+    {
+      "id": "ce2-sh-dif-01",
+      "type": "qcm",
+      "subject": "sciences_hg",
+      "difficulty": "difficile",
+      "question": "Dans une chaîne alimentaire : Herbe → Lapin → Renard, que signifie la flèche « → » ?",
+      "illustration": "🦊",
+      "choices": [
+        "« court après »",
+        "« est mangé par »",
+        "« mange »",
+        "« habite avec »"
+      ],
+      "answerIndex": 1,
+      "hint": "L'herbe ne mange pas le lapin !",
+      "explanation": "La flèche signifie « est mangé par » : l'herbe est mangée par le lapin, qui est mangé par le renard."
+    },
+    {
+      "id": "ce2-sh-dif-02",
+      "type": "fill_blank",
+      "subject": "sciences_hg",
+      "difficulty": "difficile",
+      "question": "Comment appelle-t-on l'endroit où un fleuve se jette dans la mer ?",
+      "promptBefore": "C'est l'",
+      "promptAfter": "du fleuve.",
+      "acceptedAnswers": [
+        "embouchure"
+      ],
+      "caseSensitive": false,
+      "hint": "Ce mot rappelle le mot « bouche ».",
+      "explanation": "L'embouchure est l'endroit où le fleuve rejoint la mer ou l'océan."
+    },
+    {
+      "id": "ce2-sh-dif-03",
+      "type": "matching",
+      "subject": "sciences_hg",
+      "difficulty": "difficile",
+      "question": "Associe chaque invention ou découverte à son époque :",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Invention de l'écriture",
+          "right": "Passage à l'Antiquité"
+        },
+        {
+          "id": "p2",
+          "left": "Imprimerie (Gutenberg)",
+          "right": "Fin du Moyen Âge / Renaissance"
+        },
+        {
+          "id": "p3",
+          "left": "Premiers pas sur la Lune",
+          "right": "1969 (Époque contemporaine)"
+        },
+        {
+          "id": "p4",
+          "left": "Outils en pierre taillée",
+          "right": "Préhistoire"
+        }
+      ],
+      "hint": "L'écriture marque la fin de la Préhistoire.",
+      "explanation": "Chaque invention marque une grande étape de l'histoire humaine."
+    },
+    {
+      "id": "ce2-sh-dif-04",
+      "type": "qcm",
+      "subject": "sciences_hg",
+      "difficulty": "difficile",
+      "question": "Quelles sont les trois fonctions des dents ?",
+      "illustration": "🦷",
+      "choices": [
+        "Couper, déchirer, broyer",
+        "Parler, chanter, respirer",
+        "Sentir, goûter, avaler",
+        "Voir, entendre, toucher"
+      ],
+      "answerIndex": 0,
+      "hint": "Incisives (couper), canines (déchirer), molaires (broyer).",
+      "explanation": "Les incisives coupent, les canines déchirent et les molaires broient les aliments."
+    },
+    {
+      "id": "ce2-sh-dif-05",
+      "type": "fill_blank",
+      "subject": "sciences_hg",
+      "difficulty": "difficile",
+      "question": "Quel célèbre roi de France a fait construire le château de Versailles ?",
+      "promptBefore": "Le roi",
+      "promptAfter": "(le Roi-Soleil).",
+      "acceptedAnswers": [
+        "Louis XIV",
+        "Louis 14"
+      ],
+      "caseSensitive": false,
+      "hint": "C'est le quatorzième roi nommé Louis.",
+      "explanation": "Louis XIV, le Roi-Soleil, a fait construire le château de Versailles."
+    },
+    {
+      "id": "ce2-sh-dif-06",
+      "type": "qcm",
+      "subject": "sciences_hg",
+      "difficulty": "difficile",
+      "question": "Comment appelle-t-on la transformation de l'eau liquide en vapeur d'eau sous l'effet de la chaleur ?",
+      "illustration": "💨",
+      "choices": [
+        "La solidification",
+        "La fusion",
+        "L'évaporation",
+        "La condensation"
+      ],
+      "answerIndex": 2,
+      "hint": "On retrouve le mot « vapeur » dedans.",
+      "explanation": "L'évaporation transforme l'eau liquide en gaz (vapeur d'eau)."
+    },
+    {
+      "id": "ce2-sh-dif-07",
+      "type": "fill_blank",
+      "subject": "sciences_hg",
+      "difficulty": "difficile",
+      "question": "Combien de millimètres contient 1 mètre ?",
+      "promptBefore": "1 m =",
+      "promptAfter": "mm",
+      "acceptedAnswers": [
+        "1000",
+        "1 000"
+      ],
+      "caseSensitive": false,
+      "hint": "« Milli » veut dire mille.",
+      "explanation": "1 m = 1 000 mm."
+    },
+    {
+      "id": "ce2-sh-dif-08",
+      "type": "matching",
+      "subject": "sciences_hg",
+      "difficulty": "difficile",
+      "question": "Associe chaque grande ville française à sa région géographique :",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Marseille",
+          "right": "Bord de la Méditerranée (Sud)"
+        },
+        {
+          "id": "p2",
+          "left": "Lille",
+          "right": "Nord de la France"
+        },
+        {
+          "id": "p3",
+          "left": "Bordeaux",
+          "right": "Sud-Ouest"
+        },
+        {
+          "id": "p4",
+          "left": "Strasbourg",
+          "right": "Est (Alsace)"
+        }
+      ],
+      "hint": "Situe ces 4 grandes villes sur la carte de France.",
+      "explanation": "Marseille (Sud), Lille (Nord), Bordeaux (Sud-Ouest), Strasbourg (Est)."
+    },
+    {
+      "id": "ce2-sh-dif-09",
+      "type": "qcm",
+      "subject": "sciences_hg",
+      "difficulty": "difficile",
+      "question": "Quel organe relie deux os pour permettre au corps de bouger (ex. le genou, le coude) ?",
+      "illustration": "🦴",
+      "choices": [
+        "Un muscle",
+        "Une articulation",
+        "Un poumon",
+        "Une veine"
+      ],
+      "answerIndex": 1,
+      "hint": "Le genou, le coude et le poignet sont des...",
+      "explanation": "Les articulations permettent aux os de bouger les uns par rapport aux autres."
+    },
+    {
+      "id": "ce2-sh-dif-10",
+      "type": "fill_blank",
+      "subject": "sciences_hg",
+      "difficulty": "difficile",
+      "question": "Comment s'appelle la ligne imaginaire qui coupe la Terre en deux hémisphères (Nord et Sud) ?",
+      "promptBefore": "L'",
+      "promptAfter": ".",
+      "acceptedAnswers": [
+        "équateur",
+        "equateur"
+      ],
+      "caseSensitive": false,
+      "hint": "Il commence par Éq- (comme égal).",
+      "explanation": "L'équateur sépare l'hémisphère Nord et l'hémisphère Sud."
+    },
+    {
+      "id": "ce2-sh-dif-11",
+      "type": "matching",
+      "subject": "sciences_hg",
+      "difficulty": "difficile",
+      "question": "Associe chaque période historique à un élément marquant.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Préhistoire",
+          "right": "peintures rupestres (Lascaux)"
+        },
+        {
+          "id": "p2",
+          "left": "Antiquité",
+          "right": "invention de l'écriture et Romains"
+        },
+        {
+          "id": "p3",
+          "left": "Moyen Âge",
+          "right": "châteaux forts et cathédrales"
+        },
+        {
+          "id": "p4",
+          "left": "Époque contemporaine",
+          "right": "trains, avions et ordinateurs"
+        }
+      ],
+      "hint": "Place ces éléments du plus ancien au plus récent sur la frise chronologique.",
+      "explanation": "La frise chronologique permet de repérer les grandes périodes de l'Histoire."
+    },
+    {
+      "id": "ce2-sh-dif-12",
+      "type": "qcm",
+      "subject": "sciences_hg",
+      "difficulty": "difficile",
+      "question": "Dans un circuit électrique simple, quel matériau laisse passer le courant électrique ?",
+      "illustration": "💡",
+      "choices": [
+        "Le plastique",
+        "Le bois sec",
+        "Le cuivre",
+        "Le verre"
+      ],
+      "answerIndex": 2,
+      "hint": "Les métaux sont de bons conducteurs d'électricité.",
+      "explanation": "Le cuivre est un métal conducteur, contrairement au plastique, au bois sec et au verre qui sont isolants."
+    },
+    {
+      "id": "ce2-sh-dif-13",
+      "type": "fill_blank",
+      "subject": "sciences_hg",
+      "difficulty": "difficile",
+      "question": "Quel est le nom du continent où se trouve la France ?",
+      "promptBefore": "La France est située sur le continent européen, appelé l'",
+      "promptAfter": ".",
+      "acceptedAnswers": [
+        "Europe"
+      ],
+      "caseSensitive": false,
+      "hint": "Son nom commence par un E majuscule.",
+      "explanation": "La France métropolitaine se trouve en Europe de l'Ouest."
+    },
+    {
+      "id": "ce2-sh-dif-14",
+      "type": "matching",
+      "subject": "sciences_hg",
+      "difficulty": "difficile",
+      "question": "Associe chaque type de paysage à une caractéristique.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Littoral",
+          "right": "bord de mer et plages"
+        },
+        {
+          "id": "p2",
+          "left": "Montagne",
+          "right": "sommets élevés et vallées"
+        },
+        {
+          "id": "p3",
+          "left": "Campagne",
+          "right": "champs, forêts et villages"
+        },
+        {
+          "id": "p4",
+          "left": "Ville",
+          "right": "immeubles et nombreux habitants"
+        }
+      ],
+      "hint": "Imagine ce que tu vois autour de toi dans chacun de ces lieux.",
+      "explanation": "On observe différents paysages en France : urbains, ruraux, montagnards et littoraux."
+    },
+    {
+      "id": "ce2-sh-dif-15",
+      "type": "fill_blank",
+      "subject": "sciences_hg",
+      "difficulty": "difficile",
+      "question": "Comment s'appelle l'étoile autour de laquelle tourne la Terre ?",
+      "promptBefore": "La Terre tourne autour du ",
+      "promptAfter": ".",
+      "acceptedAnswers": [
+        "Soleil"
+      ],
+      "caseSensitive": false,
+      "hint": "Il nous éclaire et nous réchauffe chaque jour.",
+      "explanation": "La Terre effectue un tour complet autour du Soleil en une année (365 jours)."
+    },
+    {
+      "id": "ce2-sh-dif-16",
+      "type": "matching",
+      "subject": "sciences_hg",
+      "difficulty": "difficile",
+      "question": "Associe chaque fleuve français à une grande ville qu'il traverse.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "La Seine",
+          "right": "Paris"
+        },
+        {
+          "id": "p2",
+          "left": "Le Rhône",
+          "right": "Lyon"
+        },
+        {
+          "id": "p3",
+          "left": "La Garonne",
+          "right": "Bordeaux"
+        },
+        {
+          "id": "p4",
+          "left": "La Loire",
+          "right": "Nantes"
+        }
+      ],
+      "hint": "Pense aux grands fleuves sur la carte de France.",
+      "explanation": "La Seine, le Rhône, la Garonne et la Loire sont quatre grands fleuves français."
+    },
+    {
+      "id": "ce2-sh-dif-17",
+      "type": "qcm",
+      "subject": "sciences_hg",
+      "difficulty": "difficile",
+      "question": "Dans une chaîne alimentaire, par quoi commence-t-elle presque toujours ?",
+      "illustration": "🌿",
+      "choices": [
+        "Un carnivore",
+        "Un végétal",
+        "Un oiseau",
+        "Un insecte"
+      ],
+      "answerIndex": 1,
+      "hint": "Les herbivores ont besoin de manger ce premier maillon.",
+      "explanation": "Une chaîne alimentaire commence généralement par un végétal (producteur)."
+    },
+    {
+      "id": "ce2-sh-dif-18",
+      "type": "fill_blank",
+      "subject": "sciences_hg",
+      "difficulty": "difficile",
+      "question": "Comment appelle-t-on le changement d'état de l'eau qui passe de solide (glace) à liquide ?",
+      "promptBefore": "Quand la glace fond, c'est la ",
+      "promptAfter": ".",
+      "acceptedAnswers": [
+        "fusion"
+      ],
+      "caseSensitive": false,
+      "hint": "Ce mot commence par « fu- ».",
+      "explanation": "Le passage de l'état solide à l'état liquide s'appelle la fusion."
+    },
+    {
+      "id": "ce2-en-fac-01",
+      "type": "qcm",
+      "subject": "anglais",
+      "difficulty": "facile",
+      "question": "Comment dit-on « Au revoir » en anglais ?",
+      "illustration": "👋",
+      "choices": [
+        "Hello",
+        "Goodbye",
+        "Please",
+        "Sorry"
+      ],
+      "answerIndex": 1,
+      "hint": "On dit aussi « Bye-bye » !",
+      "explanation": "« Goodbye » veut dire « Au revoir »."
+    },
+    {
+      "id": "ce2-en-fac-02",
+      "type": "fill_blank",
+      "subject": "anglais",
+      "difficulty": "facile",
+      "question": "Écris le chiffre « 5 » en anglais :",
+      "promptBefore": "1 (one), 2 (two), 3 (three), 4 (four), 5 (",
+      "promptAfter": ")",
+      "acceptedAnswers": [
+        "five"
+      ],
+      "caseSensitive": false,
+      "hint": "Donne-moi cinq : « High ... ! »",
+      "explanation": "5 se dit « five » en anglais."
+    },
+    {
+      "id": "ce2-en-fac-03",
+      "type": "matching",
+      "subject": "anglais",
+      "difficulty": "facile",
+      "question": "Associe chaque couleur anglaise à sa traduction :",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Blue",
+          "right": "Bleu"
+        },
+        {
+          "id": "p2",
+          "left": "Pink",
+          "right": "Rose"
+        },
+        {
+          "id": "p3",
+          "left": "Black",
+          "right": "Noir"
+        },
+        {
+          "id": "p4",
+          "left": "White",
+          "right": "Blanc"
+        }
+      ],
+      "hint": "Blue = bleu, Black = noir.",
+      "explanation": "Blue (bleu), Pink (rose), Black (noir), White (blanc)."
+    },
+    {
+      "id": "ce2-en-fac-04",
+      "type": "qcm",
+      "subject": "anglais",
+      "difficulty": "facile",
+      "question": "Quel animal est « a cat » ?",
+      "illustration": "🐱",
+      "choices": [
+        "Un chien",
+        "Un chat",
+        "Un poisson",
+        "Un cheval"
+      ],
+      "answerIndex": 1,
+      "hint": "Il fait « miaou » !",
+      "explanation": "« A cat » signifie « un chat »."
+    },
+    {
+      "id": "ce2-en-fac-05",
+      "type": "fill_blank",
+      "subject": "anglais",
+      "difficulty": "facile",
+      "question": "Comment dit-on « Oui » en anglais ?",
+      "promptBefore": "Oui =",
+      "promptAfter": "",
+      "acceptedAnswers": [
+        "yes"
+      ],
+      "caseSensitive": false,
+      "hint": "Un petit mot de 3 lettres qui commence par Y.",
+      "explanation": "« Yes » veut dire « Oui »."
+    },
+    {
+      "id": "ce2-en-fac-06",
+      "type": "qcm",
+      "subject": "anglais",
+      "difficulty": "facile",
+      "question": "Que veut dire « Sit down » en classe ?",
+      "illustration": "🪑",
+      "choices": [
+        "Lève-toi",
+        "Assieds-toi",
+        "Écoute",
+        "Ouvre ton livre"
+      ],
+      "answerIndex": 1,
+      "hint": "« Down » indique vers le bas.",
+      "explanation": "« Sit down » signifie « Assieds-toi »."
+    },
+    {
+      "id": "ce2-en-fac-07",
+      "type": "fill_blank",
+      "subject": "anglais",
+      "difficulty": "facile",
+      "question": "Écris le chiffre « 10 » en anglais :",
+      "promptBefore": "8 (eight), 9 (nine), 10 (",
+      "promptAfter": ")",
+      "acceptedAnswers": [
+        "ten"
+      ],
+      "caseSensitive": false,
+      "hint": "Un mot de 3 lettres commençant par T.",
+      "explanation": "10 se dit « ten »."
+    },
+    {
+      "id": "ce2-en-fac-08",
+      "type": "matching",
+      "subject": "anglais",
+      "difficulty": "facile",
+      "question": "Associe chaque animal anglais à sa traduction :",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Dog",
+          "right": "Chien"
+        },
+        {
+          "id": "p2",
+          "left": "Bird",
+          "right": "Oiseau"
+        },
+        {
+          "id": "p3",
+          "left": "Fish",
+          "right": "Poisson"
+        },
+        {
+          "id": "p4",
+          "left": "Mouse",
+          "right": "Souris"
+        }
+      ],
+      "hint": "Pense à Mickey Mouse !",
+      "explanation": "Dog (chien), Bird (oiseau), Fish (poisson), Mouse (souris)."
+    },
+    {
+      "id": "ce2-en-fac-09",
+      "type": "qcm",
+      "subject": "anglais",
+      "difficulty": "facile",
+      "question": "Comment dit-on « S'il te plaît » en anglais ?",
+      "illustration": "🙏",
+      "choices": [
+        "Thank you",
+        "Please",
+        "Hello",
+        "Great"
+      ],
+      "answerIndex": 1,
+      "hint": "Il commence par Pl-.",
+      "explanation": "« Please » signifie « S'il te plaît / s'il vous plaît »."
+    },
+    {
+      "id": "ce2-en-fac-10",
+      "type": "fill_blank",
+      "subject": "anglais",
+      "difficulty": "facile",
+      "question": "Complète la couleur du soleil : « The sun is ... »",
+      "promptBefore": "The sun is",
+      "promptAfter": ".",
+      "acceptedAnswers": [
+        "yellow"
+      ],
+      "caseSensitive": false,
+      "hint": "Comment dit-on « jaune » en anglais ?",
+      "explanation": "« Yellow » veut dire « jaune »."
+    },
+    {
+      "id": "ce2-en-fac-11",
+      "type": "qcm",
+      "subject": "anglais",
+      "difficulty": "facile",
+      "question": "Comment dit-on « bonjour » le matin en anglais ?",
+      "illustration": "☀️",
+      "choices": [
+        "Good night",
+        "Good morning",
+        "Goodbye",
+        "Thank you"
+      ],
+      "answerIndex": 1,
+      "hint": "« Morning » signifie « matin ».",
+      "explanation": "« Good morning » s'utilise pour dire bonjour le matin."
+    },
+    {
+      "id": "ce2-en-fac-12",
+      "type": "fill_blank",
+      "subject": "anglais",
+      "difficulty": "facile",
+      "question": "Écris le nombre 5 en anglais.",
+      "promptBefore": "One, two, three, four, ",
+      "promptAfter": ".",
+      "acceptedAnswers": [
+        "five"
+      ],
+      "caseSensitive": false,
+      "hint": "Ce mot commence par la lettre F.",
+      "explanation": "5 se dit « five » en anglais."
+    },
+    {
+      "id": "ce2-en-fac-13",
+      "type": "matching",
+      "subject": "anglais",
+      "difficulty": "facile",
+      "question": "Associe chaque couleur anglaise à sa traduction en français.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "red",
+          "right": "rouge"
+        },
+        {
+          "id": "p2",
+          "left": "blue",
+          "right": "bleu"
+        },
+        {
+          "id": "p3",
+          "left": "green",
+          "right": "vert"
+        },
+        {
+          "id": "p4",
+          "left": "yellow",
+          "right": "jaune"
+        }
+      ],
+      "hint": "Ce sont les quatre couleurs de base en anglais.",
+      "explanation": "Red = rouge, blue = bleu, green = vert, yellow = jaune."
+    },
+    {
+      "id": "ce2-en-fac-14",
+      "type": "qcm",
+      "subject": "anglais",
+      "difficulty": "facile",
+      "question": "Quel animal est « a dog » ?",
+      "illustration": "🐶",
+      "choices": [
+        "Un chat",
+        "Un chien",
+        "Un oiseau",
+        "Un poisson"
+      ],
+      "answerIndex": 1,
+      "hint": "C'est le meilleur ami de l'homme !",
+      "explanation": "« A dog » signifie « un chien »."
+    },
+    {
+      "id": "ce2-en-fac-15",
+      "type": "fill_blank",
+      "subject": "anglais",
+      "difficulty": "facile",
+      "question": "Comment dit-on « merci » en anglais ?",
+      "promptBefore": "To say « merci », I say: ",
+      "promptAfter": " you.",
+      "acceptedAnswers": [
+        "thank"
+      ],
+      "caseSensitive": false,
+      "hint": "Ce mot commence par « th- ».",
+      "explanation": "« Thank you » signifie « merci » en anglais."
+    },
+    {
+      "id": "ce2-en-fac-16",
+      "type": "matching",
+      "subject": "anglais",
+      "difficulty": "facile",
+      "question": "Associe chaque animal anglais à sa traduction.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "cat",
+          "right": "chat"
+        },
+        {
+          "id": "p2",
+          "left": "bird",
+          "right": "oiseau"
+        },
+        {
+          "id": "p3",
+          "left": "fish",
+          "right": "poisson"
+        },
+        {
+          "id": "p4",
+          "left": "rabbit",
+          "right": "lapin"
+        }
+      ],
+      "hint": "Ce sont des animaux familiers très courants.",
+      "explanation": "Cat = chat, bird = oiseau, fish = poisson, rabbit = lapin."
+    },
+    {
+      "id": "ce2-en-fac-17",
+      "type": "qcm",
+      "subject": "anglais",
+      "difficulty": "facile",
+      "question": "Que signifie « Goodbye » ?",
+      "illustration": "👋",
+      "choices": [
+        "Bonjour",
+        "Au revoir",
+        "S'il te plaît",
+        "Pardon"
+      ],
+      "answerIndex": 1,
+      "hint": "On le dit quand on quitte quelqu'un.",
+      "explanation": "« Goodbye » veut dire « au revoir »."
+    },
+    {
+      "id": "ce2-en-fac-18",
+      "type": "fill_blank",
+      "subject": "anglais",
+      "difficulty": "facile",
+      "question": "Écris le nombre 10 en anglais.",
+      "promptBefore": "Eight, nine, ",
+      "promptAfter": ".",
+      "acceptedAnswers": [
+        "ten"
+      ],
+      "caseSensitive": false,
+      "hint": "C'est un mot court de 3 lettres.",
+      "explanation": "10 se dit « ten » en anglais."
+    },
+    {
+      "id": "ce2-en-moy-01",
+      "type": "qcm",
+      "subject": "anglais",
+      "difficulty": "moyen",
+      "question": "Que veut dire « Open your book » ?",
+      "illustration": "📖",
+      "choices": [
+        "Ferme ton livre",
+        "Ouvre ton livre",
+        "Prends ton stylo",
+        "Regarde le tableau"
+      ],
+      "answerIndex": 1,
+      "hint": "« Open » ressemble au mot « ouvert ».",
+      "explanation": "« Open your book » = « Ouvre ton livre »."
+    },
+    {
+      "id": "ce2-en-moy-02",
+      "type": "fill_blank",
+      "subject": "anglais",
+      "difficulty": "moyen",
+      "question": "Réponds à « How are you? » si tu vas très bien : « I am ... »",
+      "promptBefore": "I am",
+      "promptAfter": ", thank you!",
+      "acceptedAnswers": [
+        "fine",
+        "good",
+        "happy",
+        "great"
+      ],
+      "caseSensitive": false,
+      "hint": "On dit souvent « I'm fine » ou « I'm happy ».",
+      "explanation": "« I am fine, thank you! » signifie « Je vais bien, merci ! »."
+    },
+    {
+      "id": "ce2-en-moy-03",
+      "type": "matching",
+      "subject": "anglais",
+      "difficulty": "moyen",
+      "question": "Associe chaque partie du visage à sa traduction :",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Eyes",
+          "right": "Yeux"
+        },
+        {
+          "id": "p2",
+          "left": "Nose",
+          "right": "Nez"
+        },
+        {
+          "id": "p3",
+          "left": "Mouth",
+          "right": "Bouche"
+        },
+        {
+          "id": "p4",
+          "left": "Ears",
+          "right": "Oreilles"
+        }
+      ],
+      "hint": "Head, shoulders, knees and toes... Eyes and ears and mouth and nose!",
+      "explanation": "Eyes (yeux), Nose (nez), Mouth (bouche), Ears (oreilles)."
+    },
+    {
+      "id": "ce2-en-moy-04",
+      "type": "qcm",
+      "subject": "anglais",
+      "difficulty": "moyen",
+      "question": "Quel jour vient juste après « Friday » ?",
+      "illustration": "📅",
+      "choices": [
+        "Thursday",
+        "Saturday",
+        "Monday",
+        "Sunday"
+      ],
+      "answerIndex": 1,
+      "hint": "Friday = vendredi. Quel jour vient après vendredi ?",
+      "explanation": "Après Friday (vendredi) vient Saturday (samedi)."
+    },
+    {
+      "id": "ce2-en-moy-05",
+      "type": "fill_blank",
+      "subject": "anglais",
+      "difficulty": "moyen",
+      "question": "Écris le nombre « 15 » en anglais :",
+      "promptBefore": "13 (thirteen), 14 (fourteen), 15 (",
+      "promptAfter": ")",
+      "acceptedAnswers": [
+        "fifteen"
+      ],
+      "caseSensitive": false,
+      "hint": "Attention : on écrit « fif- » + « teen » (pas fiveteen).",
+      "explanation": "15 se dit « fifteen »."
+    },
+    {
+      "id": "ce2-en-moy-06",
+      "type": "qcm",
+      "subject": "anglais",
+      "difficulty": "moyen",
+      "question": "Que signifie « It's raining » ?",
+      "illustration": "🌧️",
+      "choices": [
+        "Il fait chaud",
+        "Il pleut",
+        "Il y a du vent",
+        "Il fait nuit"
+      ],
+      "answerIndex": 1,
+      "hint": "« Rain » signifie la pluie.",
+      "explanation": "« It's raining » veut dire « Il pleut »."
+    },
+    {
+      "id": "ce2-en-moy-07",
+      "type": "fill_blank",
+      "subject": "anglais",
+      "difficulty": "moyen",
+      "question": "Traduis « un stylo » en anglais :",
+      "promptBefore": "a",
+      "promptAfter": "",
+      "acceptedAnswers": [
+        "pen"
+      ],
+      "caseSensitive": false,
+      "hint": "Un petit mot de 3 lettres.",
+      "explanation": "« A pen » signifie « un stylo »."
+    },
+    {
+      "id": "ce2-en-moy-08",
+      "type": "matching",
+      "subject": "anglais",
+      "difficulty": "moyen",
+      "question": "Associe chaque fruit anglais à sa traduction :",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Banana",
+          "right": "Banane"
+        },
+        {
+          "id": "p2",
+          "left": "Orange",
+          "right": "Orange"
+        },
+        {
+          "id": "p3",
+          "left": "Pear",
+          "right": "Poire"
+        },
+        {
+          "id": "p4",
+          "left": "Cherry",
+          "right": "Cerise"
+        }
+      ],
+      "hint": "Cherry = cerise, Pear = poire.",
+      "explanation": "Banana (banane), Orange (orange), Pear (poire), Cherry (cerise)."
+    },
+    {
+      "id": "ce2-en-moy-09",
+      "type": "qcm",
+      "subject": "anglais",
+      "difficulty": "moyen",
+      "question": "Comment dit-on « Joyeux anniversaire ! » en anglais ?",
+      "illustration": "🎂",
+      "choices": [
+        "Merry Christmas!",
+        "Happy Birthday!",
+        "Good luck!",
+        "See you soon!"
+      ],
+      "answerIndex": 1,
+      "hint": "« Happy » = joyeux.",
+      "explanation": "« Happy Birthday! » signifie « Joyeux anniversaire ! »."
+    },
+    {
+      "id": "ce2-en-moy-10",
+      "type": "fill_blank",
+      "subject": "anglais",
+      "difficulty": "moyen",
+      "question": "Complète : « I ... chocolate! » (J'aime le chocolat !)",
+      "promptBefore": "I",
+      "promptAfter": "chocolate!",
+      "acceptedAnswers": [
+        "like",
+        "love"
+      ],
+      "caseSensitive": false,
+      "hint": "Quel verbe veut dire « aimer » en anglais ?",
+      "explanation": "« I like chocolate! » = « J'aime le chocolat ! »."
+    },
+    {
+      "id": "ce2-en-moy-11",
+      "type": "fill_blank",
+      "subject": "anglais",
+      "difficulty": "moyen",
+      "question": "Complète la phrase pour dire que tu as 8 ans en anglais.",
+      "promptBefore": "I ",
+      "promptAfter": " eight years old.",
+      "acceptedAnswers": [
+        "am",
+        "'m"
+      ],
+      "caseSensitive": false,
+      "hint": "En anglais, on utilise le verbe « être » (to be) pour donner son âge.",
+      "explanation": "Pour dire son âge, on dit « I am eight years old »."
+    },
+    {
+      "id": "ce2-en-moy-12",
+      "type": "matching",
+      "subject": "anglais",
+      "difficulty": "moyen",
+      "question": "Associe chaque jour de la semaine en anglais à sa traduction.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Monday",
+          "right": "lundi"
+        },
+        {
+          "id": "p2",
+          "left": "Wednesday",
+          "right": "mercredi"
+        },
+        {
+          "id": "p3",
+          "left": "Friday",
+          "right": "vendredi"
+        },
+        {
+          "id": "p4",
+          "left": "Sunday",
+          "right": "dimanche"
+        }
+      ],
+      "hint": "En anglais, les jours de la semaine prennent toujours une majuscule.",
+      "explanation": "Monday = lundi, Wednesday = mercredi, Friday = vendredi, Sunday = dimanche."
+    },
+    {
+      "id": "ce2-en-moy-13",
+      "type": "qcm",
+      "subject": "anglais",
+      "difficulty": "moyen",
+      "question": "Que signifie « Open your book » ?",
+      "illustration": "📖",
+      "choices": [
+        "Ferme ton livre",
+        "Ouvre ton livre",
+        "Lève la main",
+        "Assieds-toi"
+      ],
+      "answerIndex": 1,
+      "hint": "« Open » veut dire ouvrir et « book » veut dire livre.",
+      "explanation": "« Open your book » est une consigne de classe qui signifie « Ouvre ton livre »."
+    },
+    {
+      "id": "ce2-en-moy-14",
+      "type": "fill_blank",
+      "subject": "anglais",
+      "difficulty": "moyen",
+      "question": "Complète la météo : il fait soleil (« It is ... »).",
+      "promptBefore": "Today, it is ",
+      "promptAfter": ".",
+      "acceptedAnswers": [
+        "sunny"
+      ],
+      "caseSensitive": false,
+      "hint": "Ce mot est formé à partir de « sun » (soleil).",
+      "explanation": "« It is sunny » signifie « Il fait soleil »."
+    },
+    {
+      "id": "ce2-en-moy-15",
+      "type": "qcm",
+      "subject": "anglais",
+      "difficulty": "moyen",
+      "question": "Que signifie la consigne « Stand up » ?",
+      "illustration": "🧍",
+      "choices": [
+        "Assieds-toi",
+        "Lève-toi",
+        "Écoute",
+        "Écris"
+      ],
+      "answerIndex": 1,
+      "hint": "C'est le contraire de « Sit down ».",
+      "explanation": "« Stand up » signifie « Lève-toi »."
+    },
+    {
+      "id": "ce2-en-moy-16",
+      "type": "fill_blank",
+      "subject": "anglais",
+      "difficulty": "moyen",
+      "question": "Complète la phrase pour dire que tu aimes les chats.",
+      "promptBefore": "I ",
+      "promptAfter": " cats.",
+      "acceptedAnswers": [
+        "like",
+        "love"
+      ],
+      "caseSensitive": false,
+      "hint": "En anglais, « aimer » se dit « like » (ou « love »).",
+      "explanation": "« I like cats » signifie « J'aime les chats »."
+    },
+    {
+      "id": "ce2-en-moy-17",
+      "type": "matching",
+      "subject": "anglais",
+      "difficulty": "moyen",
+      "question": "Associe chaque objet de la trousse en anglais à sa traduction.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "pen",
+          "right": "stylo"
+        },
+        {
+          "id": "p2",
+          "left": "pencil",
+          "right": "crayon à papier"
+        },
+        {
+          "id": "p3",
+          "left": "rubber",
+          "right": "gomme"
+        },
+        {
+          "id": "p4",
+          "left": "ruler",
+          "right": "règle"
+        }
+      ],
+      "hint": "Ce sont les fournitures scolaires de base.",
+      "explanation": "Pen = stylo, pencil = crayon, rubber = gomme, ruler = règle."
+    },
+    {
+      "id": "ce2-en-moy-18",
+      "type": "qcm",
+      "subject": "anglais",
+      "difficulty": "moyen",
+      "question": "Quel mot désigne la couleur « noir » en anglais ?",
+      "illustration": "⬛",
+      "choices": [
+        "white",
+        "black",
+        "brown",
+        "pink"
+      ],
+      "answerIndex": 1,
+      "hint": "C'est le contraire de « white ».",
+      "explanation": "« Black » signifie « noir »."
+    },
+    {
+      "id": "ce2-en-dif-01",
+      "type": "qcm",
+      "subject": "anglais",
+      "difficulty": "difficile",
+      "question": "Que signifie la question « What's your favourite colour? » ?",
+      "illustration": "🎨",
+      "choices": [
+        "Quel âge as-tu ?",
+        "Quelle est ta couleur préférée ?",
+        "Où habites-tu ?",
+        "Comment t'appelles-tu ?"
+      ],
+      "answerIndex": 1,
+      "hint": "Repère les mots « favourite » et « colour ».",
+      "explanation": "« What's your favourite colour? » = « Quelle est ta couleur préférée ? »."
+    },
+    {
+      "id": "ce2-en-dif-02",
+      "type": "fill_blank",
+      "subject": "anglais",
+      "difficulty": "difficile",
+      "question": "Écris « 12 » en anglais :",
+      "promptBefore": "12 =",
+      "promptAfter": "",
+      "acceptedAnswers": [
+        "twelve"
+      ],
+      "caseSensitive": false,
+      "hint": "Il commence par tw-.",
+      "explanation": "12 se dit « twelve »."
+    },
+    {
+      "id": "ce2-en-dif-03",
+      "type": "matching",
+      "subject": "anglais",
+      "difficulty": "difficile",
+      "question": "Associe chaque action à sa traduction :",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Jump",
+          "right": "Sauter"
+        },
+        {
+          "id": "p2",
+          "left": "Run",
+          "right": "Courir"
+        },
+        {
+          "id": "p3",
+          "left": "Sleep",
+          "right": "Dormir"
+        },
+        {
+          "id": "p4",
+          "left": "Sing",
+          "right": "Chanter"
+        }
+      ],
+      "hint": "Pense aux jeux d'action : Jump, Run, Sleep, Sing.",
+      "explanation": "Jump (sauter), Run (courir), Sleep (dormir), Sing (chanter)."
+    },
+    {
+      "id": "ce2-en-dif-04",
+      "type": "qcm",
+      "subject": "anglais",
+      "difficulty": "difficile",
+      "question": "Quelle phrase est correcte pour dire « J'ai un chien » ?",
+      "illustration": "🐕",
+      "choices": [
+        "I am a dog.",
+        "I have got a dog.",
+        "I has a dog.",
+        "I is a dog."
+      ],
+      "answerIndex": 1,
+      "hint": "On utilise le verbe avoir (« have got »).",
+      "explanation": "« I have got a dog » (ou « I have a dog ») signifie « J'ai un chien »."
+    },
+    {
+      "id": "ce2-en-dif-05",
+      "type": "fill_blank",
+      "subject": "anglais",
+      "difficulty": "difficile",
+      "question": "Complète avec le contraire de « big » (grand) :",
+      "promptBefore": "An elephant is big, a mouse is",
+      "promptAfter": ".",
+      "acceptedAnswers": [
+        "small",
+        "little"
+      ],
+      "caseSensitive": false,
+      "hint": "Comment dit-on « petit » en anglais ?",
+      "explanation": "« Small » (ou « little ») signifie « petit »."
+    },
+    {
+      "id": "ce2-en-dif-06",
+      "type": "qcm",
+      "subject": "anglais",
+      "difficulty": "difficile",
+      "question": "Comment dit-on « Bonne nuit ! » avant d'aller dormir ?",
+      "illustration": "🌙",
+      "choices": [
+        "Good morning!",
+        "Good afternoon!",
+        "Good night!",
+        "Good bye!"
+      ],
+      "answerIndex": 2,
+      "hint": "« Night » signifie nuit.",
+      "explanation": "« Good night! » veut dire « Bonne nuit ! »."
+    },
+    {
+      "id": "ce2-en-dif-07",
+      "type": "fill_blank",
+      "subject": "anglais",
+      "difficulty": "difficile",
+      "question": "Écris le premier jour de la semaine en anglais (lundi) :",
+      "promptBefore": "Lundi =",
+      "promptAfter": "",
+      "acceptedAnswers": [
+        "Monday"
+      ],
+      "caseSensitive": false,
+      "hint": "Il commence par M, comme « Moon » (la Lune).",
+      "explanation": "Lundi se dit « Monday »."
+    },
+    {
+      "id": "ce2-en-dif-08",
+      "type": "matching",
+      "subject": "anglais",
+      "difficulty": "difficile",
+      "question": "Associe chaque objet de la trousse à son nom anglais :",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Pencil",
+          "right": "Crayon à papier"
+        },
+        {
+          "id": "p2",
+          "left": "Rubber",
+          "right": "Gomme"
+        },
+        {
+          "id": "p3",
+          "left": "Ruler",
+          "right": "Règle"
+        },
+        {
+          "id": "p4",
+          "left": "Scissors",
+          "right": "Ciseaux"
+        }
+      ],
+      "hint": "Ruler (règle), Scissors (ciseaux).",
+      "explanation": "Pencil (crayon), Rubber (gomme), Ruler (règle), Scissors (ciseaux)."
+    },
+    {
+      "id": "ce2-en-dif-09",
+      "type": "qcm",
+      "subject": "anglais",
+      "difficulty": "difficile",
+      "question": "Que veut dire « Look at the board! » ?",
+      "illustration": "🧑‍🏫",
+      "choices": [
+        "Écoute le professeur !",
+        "Regarde le tableau !",
+        "Ferme la porte !",
+        "Lève la main !"
+      ],
+      "answerIndex": 1,
+      "hint": "« Look » = regarde ; « board » = tableau.",
+      "explanation": "« Look at the board! » signifie « Regarde le tableau ! »."
+    },
+    {
+      "id": "ce2-en-dif-10",
+      "type": "fill_blank",
+      "subject": "anglais",
+      "difficulty": "difficile",
+      "question": "Complète la question : « ... old are you? »",
+      "promptBefore": "",
+      "promptAfter": "old are you?",
+      "acceptedAnswers": [
+        "How"
+      ],
+      "caseSensitive": false,
+      "hint": "Un mot de 3 lettres commençant par H.",
+      "explanation": "« How old are you? » = « Quel âge as-tu ? »."
+    },
+    {
+      "id": "ce2-en-dif-11",
+      "type": "matching",
+      "subject": "anglais",
+      "difficulty": "difficile",
+      "question": "Associe chaque question en anglais à sa réponse logique.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "What is your name?",
+          "right": "My name is Tom."
+        },
+        {
+          "id": "p2",
+          "left": "How are you?",
+          "right": "I am fine, thank you."
+        },
+        {
+          "id": "p3",
+          "left": "Where do you live?",
+          "right": "I live in Lyon."
+        },
+        {
+          "id": "p4",
+          "left": "Do you like apples?",
+          "right": "Yes, I do."
+        }
+      ],
+      "hint": "Repère les mots interrogatifs : What, How, Where et Do you.",
+      "explanation": "Ces quatre échanges sont les bases d'une conversation simple en anglais."
+    },
+    {
+      "id": "ce2-en-dif-12",
+      "type": "qcm",
+      "subject": "anglais",
+      "difficulty": "difficile",
+      "question": "Comment dit-on « J'ai un frère et une sœur » en anglais ?",
+      "illustration": "👨‍👩‍👧‍👦",
+      "choices": [
+        "I have got a brother and a sister.",
+        "I am a brother and a sister.",
+        "I like a brother and a sister.",
+        "I have got a mother and a father."
+      ],
+      "answerIndex": 0,
+      "hint": "« Brother » = frère, « sister » = sœur, et « I have got » = j'ai.",
+      "explanation": "On dit « I have got a brother and a sister »."
+    },
+    {
+      "id": "ce2-en-dif-13",
+      "type": "fill_blank",
+      "subject": "anglais",
+      "difficulty": "difficile",
+      "question": "Écris le nombre 12 en anglais.",
+      "promptBefore": "Ten, eleven, ",
+      "promptAfter": ".",
+      "acceptedAnswers": [
+        "twelve"
+      ],
+      "caseSensitive": false,
+      "hint": "Ce mot commence par « tw- » comme « two » et « twenty ».",
+      "explanation": "12 s'écrit « twelve » en anglais."
+    },
+    {
+      "id": "ce2-en-dif-14",
+      "type": "matching",
+      "subject": "anglais",
+      "difficulty": "difficile",
+      "question": "Associe chaque partie du corps en anglais à sa traduction.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "head",
+          "right": "tête"
+        },
+        {
+          "id": "p2",
+          "left": "shoulders",
+          "right": "épaules"
+        },
+        {
+          "id": "p3",
+          "left": "knees",
+          "right": "genoux"
+        },
+        {
+          "id": "p4",
+          "left": "toes",
+          "right": "orteils"
+        }
+      ],
+      "hint": "Pense à la célèbre chanson « Head, shoulders, knees and toes » !",
+      "explanation": "Head = tête, shoulders = épaules, knees = genoux, toes = orteils."
+    },
+    {
+      "id": "ce2-en-dif-15",
+      "type": "fill_blank",
+      "subject": "anglais",
+      "difficulty": "difficile",
+      "question": "Écris le mois de janvier en anglais.",
+      "promptBefore": "The first month of the year is ",
+      "promptAfter": ".",
+      "acceptedAnswers": [
+        "January"
+      ],
+      "caseSensitive": false,
+      "hint": "Il ressemble beaucoup au mot français et commence par une majuscule.",
+      "explanation": "Janvier se dit « January » en anglais."
+    },
+    {
+      "id": "ce2-en-dif-16",
+      "type": "matching",
+      "subject": "anglais",
+      "difficulty": "difficile",
+      "question": "Associe chaque membre de la famille en anglais à sa traduction.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "mother",
+          "right": "mère"
+        },
+        {
+          "id": "p2",
+          "left": "father",
+          "right": "père"
+        },
+        {
+          "id": "p3",
+          "left": "grandmother",
+          "right": "grand-mère"
+        },
+        {
+          "id": "p4",
+          "left": "uncle",
+          "right": "oncle"
+        }
+      ],
+      "hint": "Observe les mots qui ressemblent au français.",
+      "explanation": "Mother = mère, father = père, grandmother = grand-mère, uncle = oncle."
+    },
+    {
+      "id": "ce2-en-dif-17",
+      "type": "qcm",
+      "subject": "anglais",
+      "difficulty": "difficile",
+      "question": "Comment demande-t-on « Quel âge as-tu ? » en anglais ?",
+      "illustration": "🎂",
+      "choices": [
+        "What is your name?",
+        "How old are you?",
+        "Where are you from?",
+        "How many brothers?"
+      ],
+      "answerIndex": 1,
+      "hint": "« Old » évoque l'âge.",
+      "explanation": "« How old are you? » signifie « Quel âge as-tu ? »."
+    },
+    {
+      "id": "ce2-en-dif-18",
+      "type": "fill_blank",
+      "subject": "anglais",
+      "difficulty": "difficile",
+      "question": "Complète la météo : il pleut (« It is ... »).",
+      "promptBefore": "Take your umbrella, it is ",
+      "promptAfter": ".",
+      "acceptedAnswers": [
+        "raining",
+        "rainy"
+      ],
+      "caseSensitive": false,
+      "hint": "Ce mot est formé sur « rain » (pluie).",
+      "explanation": "« It is raining » ou « It is rainy » signifie qu'il pleut."
+    }
+  ]
+}
