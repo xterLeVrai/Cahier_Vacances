@@ -54,10 +54,14 @@ function getContext() {
 function playTone(ctx, { freq, start, duration, type = 'sine', volume = 0.1 }) {
   const osc = ctx.createOscillator();
   const gain = ctx.createGain();
+  const attackEnd = start + 0.01;
+  const releaseStart = start + Math.max(0.02, duration - 0.05);
   osc.type = type;
   osc.frequency.setValueAtTime(freq, start);
+  // Attaque rapide puis maintien du volume pour un son bien audible
   gain.gain.setValueAtTime(0.0001, start);
-  gain.gain.exponentialRampToValueAtTime(volume, start + 0.015);
+  gain.gain.exponentialRampToValueAtTime(volume, attackEnd);
+  gain.gain.setValueAtTime(volume, releaseStart);
   gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
   osc.connect(gain);
   gain.connect(ctx.destination);
@@ -71,9 +75,9 @@ export function playCorrectSound() {
   if (!ctx) return;
   const now = ctx.currentTime + 0.01;
   const notes = [
-    { freq: 523.25, offset: 0, duration: 0.2 },
-    { freq: 659.25, offset: 0.08, duration: 0.2 },
-    { freq: 783.99, offset: 0.16, duration: 0.28 }
+    { freq: 523.25, offset: 0, duration: 0.14 },
+    { freq: 659.25, offset: 0.14, duration: 0.14 },
+    { freq: 783.99, offset: 0.28, duration: 0.26 }
   ];
   for (const note of notes) {
     playTone(ctx, {
@@ -81,7 +85,7 @@ export function playCorrectSound() {
       start: now + note.offset,
       duration: note.duration,
       type: 'triangle',
-      volume: 0.42
+      volume: 0.9
     });
   }
 }
@@ -94,15 +98,15 @@ export function playWrongSound() {
   playTone(ctx, {
     freq: 329.63,
     start: now,
-    duration: 0.18,
-    type: 'sine',
-    volume: 0.38
+    duration: 0.16,
+    type: 'triangle',
+    volume: 0.85
   });
   playTone(ctx, {
     freq: 261.63,
-    start: now + 0.14,
-    duration: 0.26,
-    type: 'sine',
-    volume: 0.38
+    start: now + 0.17,
+    duration: 0.28,
+    type: 'triangle',
+    volume: 0.85
   });
 }
