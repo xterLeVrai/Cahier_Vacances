@@ -1,4 +1,5 @@
 import { loadSave, exportSaveAsJson, importSaveFromFile } from './storage/saveManager.js';
+import { getLevelInfo } from './engine/levelEngine.js';
 import { renderMascotSvg, getMascotForGrade } from './ui/mascotRenderer.js';
 import { renderHomeScreen } from './ui/screenHome.js';
 import { renderHubScreen } from './ui/screenHub.js';
@@ -7,6 +8,7 @@ import { renderGameScreen } from './ui/screenGame.js';
 import { renderSummaryScreen } from './ui/screenSummary.js';
 import { renderTrophiesScreen } from './ui/screenTrophies.js';
 import { openParentModal } from './ui/modalParent.js';
+import { escapeHtml } from './ui/notebookDecor.js';
 
 const headerEl = document.getElementById('app-header');
 const mainEl = document.getElementById('main-content');
@@ -30,21 +32,40 @@ function renderHeader() {
   const state = loadSave();
   const activeGrade = currentRoute.params?.grade || state.activeGrade || 'cm2';
   const species = getMascotForGrade(state, activeGrade);
+  const levelInfo = getLevelInfo(state.points || 0);
   headerEl.classList.remove('hidden');
   headerEl.innerHTML = `
-    <div style="display:flex; align-items:center; gap:10px; cursor:pointer;" id="header-brand">
-      ${renderMascotSvg(state.mascot.equipped, 42, species)}
-      <div>
-        <strong style="display:block; line-height:1.1;">Cap sur la Rentrée !</strong>
-        <small style="color:var(--text-secondary);">Explorateur : ${state.playerName}</small>
+    <div class="header-brand" id="header-brand" role="button" tabindex="0" title="Retour à l’accueil">
+      <span class="header-logo">${renderMascotSvg(state.mascot.equipped, 46, species)}</span>
+      <div class="header-brand-text">
+        <strong>Cap sur la Rentrée !</strong>
+        <small>${escapeHtml(state.playerName)} • ${activeGrade.toUpperCase()}</small>
       </div>
     </div>
-    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-      ${state.parentUnlockedAll ? '<span class="pill" style="background:#fdecec; color:#b91c1c;">Mode Test</span>' : ''}
-      <span class="pill pill-gold">⭐ ${state.stars} étoiles</span>
+    <div class="header-stats">
+      ${state.parentUnlockedAll ? '<span class="pill pill-test">🧪 Mode Test</span>' : ''}
+      <div class="header-level" title="Niveau ${levelInfo.level} — ${escapeHtml(levelInfo.title)}">
+        <span class="header-level-icon">${levelInfo.icon}</span>
+        <div class="header-level-body">
+          <div class="header-level-text">
+            <strong>Niv. ${levelInfo.level}</strong>
+            <small>${escapeHtml(levelInfo.title)}</small>
+          </div>
+          <div class="header-level-bar"><span style="width:${levelInfo.progressPct}%"></span></div>
+        </div>
+      </div>
+      <span class="pill pill-points">🪙 ${state.points || 0} pts</span>
+      <span class="pill pill-gold">⭐ ${state.stars || 0}</span>
     </div>
   `;
-  headerEl.querySelector('#header-brand').addEventListener('click', () => navigate('home'));
+  const openHome = () => navigate('home');
+  headerEl.querySelector('#header-brand').addEventListener('click', openHome);
+  headerEl.querySelector('#header-brand').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openHome();
+    }
+  });
 }
 
 export async function navigate(screen, params = {}) {
@@ -79,14 +100,15 @@ export async function navigate(screen, params = {}) {
     mainEl.innerHTML = `
       <div class="card">
         <h2>Oups, un petit souci technique !</h2>
-        <p style="color:var(--text-secondary); margin: 8px 0 16px;">${err.message}</p>
+        <p style="color:var(--text-secondary); margin: 8px 0 16px;">${escapeHtml(err.message)}</p>
         <button type="button" class="btn-primary" id="btn-recover">Retour à l’accueil</button>
       </div>
     `;
     mainEl.querySelector('#btn-recover').addEventListener('click', () => navigate('home'));
   }
 
-  mainEl.focus();
+  window.scrollTo(0, 0);
+  mainEl.focus({ preventScroll: true });
 }
 
 // Actions pied de page
@@ -120,5 +142,12 @@ if ('serviceWorker' in navigator) {
   });
 }
 
+window.addEventListener('app-toast', (e) => {
+  if (e.detail) showToast(e.detail);
+});
+
 // Démarrage
+if ('scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+}
 navigate('home');

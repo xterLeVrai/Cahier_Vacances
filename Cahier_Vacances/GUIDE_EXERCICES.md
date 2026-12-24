@@ -9,7 +9,7 @@ Les exercices sont stockés dans le tableau `"exercises": [ ... ]` des fichiers 
 * `data/cm1.json` (CM1 — 9-10 ans)
 * `data/cm2.json` (CM2 — 10-11 ans)
 
-Il suffit d'ajouter de nouveaux objets JSON dans `"exercises"` (en séparant chaque objet par une virgule `,`). Le jeu pioche automatiquement 5 exercices au hasard à chaque partie !
+Il suffit d'ajouter de nouveaux objets JSON dans `"exercises"` (en séparant chaque objet par une virgule `,`). Le jeu pioche automatiquement 5 exercices à chaque partie, sans jamais répéter deux fois le même contenu dans une série.
 
 ---
 
@@ -25,14 +25,17 @@ Il suffit d'ajouter de nouveaux objets JSON dans `"exercises"` (en séparant cha
   * `"moyen"`
   * `"difficile"`
 * **`type`** (format d'exercice) :
-  * `"qcm"`
-  * `"fill_blank"`
-  * `"matching"`
-* **`id`** : identifiant unique (ex. `"cm2-fr-fac-11"`). Ne jamais réutiliser deux fois le même `id`.
+  * `"qcm"` — QCM illustré
+  * `"fill_blank"` — texte à trous / réponse courte
+  * `"matching"` — association de paires
+  * `"problem"` — problème à étapes guidées (idéal en maths et sciences)
+  * `"ordering"` — remettre des éléments dans l'ordre
+  * `"sorting"` — trier / classer dans des catégories
+* **`id`** : identifiant unique (ex. `"cm2-fr-fac-11"` ou `"cm1-ma-fac-prob01"`). Ne jamais réutiliser deux fois le même `id`.
 
 ---
 
-## 3. Modèles JSON exacts (les 3 formats)
+## 3. Modèles JSON exacts (les 6 formats)
 
 ### Format 1 : `qcm` (QCM illustré)
 ```json
@@ -88,6 +91,90 @@ Il suffit d'ajouter de nouveaux objets JSON dans `"exercises"` (en séparant cha
 }
 ```
 
+### Format 4 : `problem` (Problème à étapes guidées)
+L'élève résout le problème étape par étape. Chaque étape est soit un choix (`"choice"`), soit une réponse à saisir (`"input"`). Une étape réussie affiche son `explanation` et débloque la suivante.
+```json
+{
+  "id": "cm1-ma-moy-prob01",
+  "subject": "maths",
+  "difficulty": "moyen",
+  "type": "problem",
+  "question": "La classe part au musée. Il y a 3 classes de 24 élèves et 4 accompagnateurs. Le car peut transporter 80 personnes. Combien de places restera-t-il ?",
+  "illustration": "🚌",
+  "steps": [
+    {
+      "type": "choice",
+      "prompt": "Étape 1 : Combien y a-t-il d'élèves en tout ?",
+      "choices": ["24 + 3 = 27", "24 × 3 = 72", "24 × 4 = 96"],
+      "answerIndex": 1,
+      "explanation": "3 × 24 = 72 élèves."
+    },
+    {
+      "type": "input",
+      "prompt": "Étape 2 : Combien de personnes au total ?",
+      "acceptedAnswers": ["76", "76 personnes"],
+      "unit": "personnes",
+      "explanation": "72 + 4 = 76 personnes."
+    },
+    {
+      "type": "input",
+      "prompt": "Étape 3 : Combien de places reste-t-il ?",
+      "acceptedAnswers": ["4", "4 places"],
+      "unit": "places",
+      "explanation": "80 − 76 = 4 places."
+    }
+  ],
+  "hint": "Commence par calculer le nombre d'élèves.",
+  "explanation": "24 × 3 = 72, puis 72 + 4 = 76, et 80 − 76 = 4 places."
+}
+```
+> *Notes : `steps` contient au moins 2 étapes. Pour une étape `input`, `acceptedAnswers` est obligatoire ; `unit` et `inputMode` (ex. `"numeric"`) sont optionnels. L'exercice est compté juste si toutes les étapes sont réussies du premier coup.*
+
+### Format 5 : `ordering` (Remettre dans l'ordre)
+`items` est écrit **dans le bon ordre** ; le jeu mélange automatiquement l'affichage. L'élève replace les étiquettes dans l'ordre.
+```json
+{
+  "id": "cm1-en-fac-ord01",
+  "subject": "anglais",
+  "difficulty": "facile",
+  "type": "ordering",
+  "question": "Remets les mots dans l'ordre pour former une phrase correcte :",
+  "illustration": "🍎",
+  "items": ["I", "like", "red", "apples"],
+  "instructions": "Touche les mots dans le bon ordre, puis valide.",
+  "hint": "Le sujet « I » se place en premier.",
+  "explanation": "La phrase correcte est : « I like red apples. »"
+}
+```
+> *Optionnel : `"acceptedOrders": [["...", "..."], ...]` si plusieurs ordres sont acceptés. `instructions` et `illustration` sont optionnels.*
+
+### Format 6 : `sorting` (Trier / classer)
+Chaque étiquette appartient à une catégorie définie dans `categories`.
+```json
+{
+  "id": "cm1-sh-moy-sort01",
+  "subject": "sciences_hg",
+  "difficulty": "moyen",
+  "type": "sorting",
+  "question": "Classe chaque élément selon son état de la matière :",
+  "illustration": "🧊",
+  "categories": [
+    { "id": "solide", "label": "Solide", "icon": "🧊" },
+    { "id": "liquide", "label": "Liquide", "icon": "💧" },
+    { "id": "gaz", "label": "Gaz", "icon": "💨" }
+  ],
+  "items": [
+    { "id": "m1", "label": "La glace", "category": "solide" },
+    { "id": "m2", "label": "L'eau du robinet", "category": "liquide" },
+    { "id": "m3", "label": "La vapeur d'eau", "category": "gaz" }
+  ],
+  "instructions": "Touche un élément, puis la bonne catégorie.",
+  "hint": "Un solide garde sa forme.",
+  "explanation": "La glace est solide, l'eau est liquide, la vapeur est un gaz."
+}
+```
+> *Notes : 2 ou 3 catégories recommandées, 4 à 8 étiquettes. Chaque `item.id` doit être unique dans l'exercice et `item.category` doit correspondre à un `category.id`.*
+
 ---
 
 ## 4. Prompt prêt à copier-coller (hors Antigravity)
@@ -96,9 +183,12 @@ Tu peux copier ce prompt tel quel pour demander de nouveaux exercices :
 
 > Génère **10 exercices** conformes au programme officiel français de **[CE2 / CM1 / CM2]** en **[Français / Mathématiques / Sciences & Histoire-Géo / Anglais]**, niveau **[facile / moyen / difficile]**.
 >
-> Retourne **uniquement un tableau JSON valide** contenant des objets respectant strictement l'un de ces 3 schémas :
-> - `type: "qcm"` avec `id`, `subject` (`"francais" | "maths" | "sciences_hg" | "anglais"`), `difficulty` (`"facile" | "moyen" | "difficile"`), `question`, `illustration` (1 emoji), `choices` (4 chaînes), `answerIndex` (0 à 3), `hint`, `explanation`.
+> Retourne **uniquement un tableau JSON valide** contenant des objets respectant strictement l'un de ces 6 schémas :
+> - `type: "qcm"` avec `id`, `subject`, `difficulty`, `question`, `illustration` (1 emoji), `choices` (4 chaînes), `answerIndex` (0 à 3), `hint`, `explanation`.
 > - `type: "fill_blank"` avec `id`, `subject`, `difficulty`, `question`, `promptBefore`, `promptAfter`, `acceptedAnswers` (tableau de chaînes acceptées), `caseSensitive: false`, `hint`, `explanation`.
-> - `type: "matching"` avec `id`, `subject`, `difficulty`, `question`, `pairs` (exactement 4 objets `{ "id": "p1".."p4", "left": "...", "right": "..." }`), `hint`, `explanation`.
+> - `type: "matching"` avec `id`, `subject`, `difficulty`, `question`, `pairs` (4 objets `{ "id": "p1".."p4", "left": "...", "right": "..." }`), `hint`, `explanation`.
+> - `type: "problem"` avec `id`, `subject`, `difficulty`, `question`, `illustration`, `steps` (2 à 4 étapes `{ "type": "choice" | "input", "prompt", "choices" + "answerIndex" OU "acceptedAnswers", "unit" optionnel, "explanation" }`), `hint`, `explanation`.
+> - `type: "ordering"` avec `id`, `subject`, `difficulty`, `question`, `illustration`, `items` (3 à 6 chaînes **déjà dans le bon ordre**), `instructions`, `hint`, `explanation`.
+> - `type: "sorting"` avec `id`, `subject`, `difficulty`, `question`, `illustration`, `categories` (2 ou 3 objets `{ "id", "label", "icon" }`), `items` (4 à 8 objets `{ "id", "label", "category" }`), `instructions`, `hint`, `explanation`.
 >
-> Alterne les 3 formats, donne des `id` uniques commençant par `[classe]-[matiere]-[niv]-ext-01`, et rédige un `hint` bienveillant et une `explanation` courte en français.
+> Alterne les formats, donne des `id` uniques commençant par `[classe]-[matiere]-[niv]-ext-01`, et rédige un `hint` bienveillant et une `explanation` courte en français.

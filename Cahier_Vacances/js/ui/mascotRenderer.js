@@ -1,7 +1,10 @@
 export const MASCOT_SPECIES = [
   { id: 'fox', name: 'Milo le Renard', icon: '🦊' },
   { id: 'owl', name: 'Plume la Chouette', icon: '🦉' },
-  { id: 'chameleon', name: 'Léo le Caméléon', icon: '🦎' }
+  { id: 'chameleon', name: 'Léo le Caméléon', icon: '🦎' },
+  { id: 'wolf', name: 'Neige le Loup Blanc', icon: '🐺' },
+  { id: 'rabbit', name: 'Noisette le Petit Lapin', icon: '🐰' },
+  { id: 'bear', name: 'Moka l’Ours', icon: '🐻' }
 ];
 
 export function getMascotForGrade(state, grade) {
@@ -15,7 +18,7 @@ export function getMascotInfo(speciesId) {
 }
 
 /**
- * Génère le SVG modulaire de la mascotte (Renard, Chouette ou Caméléon) avec ses accessoires équipés.
+ * Génère le SVG modulaire de la mascotte (Renard, Chouette, Caméléon, Loup blanc, Lapin ou Ours) avec ses accessoires équipés.
  */
 export function renderMascotSvg(equipped = {}, size = 140, species = 'fox') {
   const { hat = 'none', glasses = 'none', neck = 'none', bg = 'meadow' } = equipped;
@@ -40,6 +43,49 @@ export function renderMascotSvg(equipped = {}, size = 140, species = 'fox') {
       <circle cx="48" cy="60" r="1.5" fill="#fff"/>
       <circle cx="120" cy="22" r="2" fill="#fff"/>
       <circle cx="136" cy="120" r="16" fill="#6366f1" opacity="0.45"/>
+    `,
+    forest: `
+      <rect width="160" height="160" rx="28" fill="#dff5e4"/>
+      <circle cx="130" cy="26" r="12" fill="#ffe066"/>
+      <polygon points="22,128 42,62 62,128" fill="#2f9e6e"/>
+      <polygon points="10,140 30,92 50,140" fill="#3fb883"/>
+      <polygon points="108,132 130,68 152,132" fill="#25865d"/>
+      <polygon points="94,142 116,96 138,142" fill="#35a475"/>
+      <rect y="128" width="160" height="32" fill="#7ccf9c"/>
+    `,
+    mountain: `
+      <rect width="160" height="160" rx="28" fill="#dbeafe"/>
+      <circle cx="126" cy="28" r="13" fill="#fde68a"/>
+      <polygon points="-6,140 52,44 108,140" fill="#7c8fb3"/>
+      <polygon points="30,78 52,44 74,78 60,72 52,82 42,72" fill="#f8fafc"/>
+      <polygon points="70,140 120,58 168,140" fill="#64748b"/>
+      <polygon points="100,96 120,58 140,96 128,90 120,100 110,90" fill="#ffffff"/>
+      <rect y="128" width="160" height="32" fill="#c7d2e8"/>
+    `,
+    rainbow: `
+      <rect width="160" height="160" rx="28" fill="#e0f2fe"/>
+      <path d="M8 138 A72 72 0 0 1 152 138" fill="none" stroke="#ef4444" stroke-width="9"/>
+      <path d="M19 138 A61 61 0 0 1 141 138" fill="none" stroke="#f97316" stroke-width="8"/>
+      <path d="M29 138 A51 51 0 0 1 131 138" fill="none" stroke="#facc15" stroke-width="8"/>
+      <path d="M39 138 A41 41 0 0 1 121 138" fill="none" stroke="#4ade80" stroke-width="8"/>
+      <path d="M49 138 A31 31 0 0 1 111 138" fill="none" stroke="#60a5fa" stroke-width="8"/>
+      <ellipse cx="26" cy="134" rx="20" ry="11" fill="#fff"/>
+      <ellipse cx="134" cy="134" rx="20" ry="11" fill="#fff"/>
+      <rect y="140" width="160" height="20" fill="#bae6fd"/>
+    `,
+    party: `
+      <rect width="160" height="160" rx="28" fill="#ede9fe"/>
+      <path d="M0 16 L160 16" stroke="#c4b5fd" stroke-width="2"/>
+      <polygon points="18,16 30,40 42,16" fill="#f472b6"/>
+      <polygon points="58,16 70,40 82,16" fill="#fbbf24"/>
+      <polygon points="98,16 110,40 122,16" fill="#34d399"/>
+      <polygon points="130,16 142,40 154,16" fill="#60a5fa"/>
+      <circle cx="32" cy="72" r="4" fill="#f472b6"/>
+      <circle cx="128" cy="66" r="4" fill="#fbbf24"/>
+      <circle cx="136" cy="96" r="3" fill="#34d399"/>
+      <circle cx="24" cy="102" r="3" fill="#60a5fa"/>
+      <rect x="60" y="34" width="7" height="14" rx="2" fill="#f472b6" transform="rotate(24 63 41)"/>
+      <rect x="100" y="40" width="7" height="14" rx="2" fill="#fbbf24" transform="rotate(-18 103 47)"/>
     `
   }[bg] || '';
 
@@ -52,6 +98,21 @@ export function renderMascotSvg(equipped = {}, size = 140, species = 'fox') {
       <path d="M56 118 L80 140 L104 118" fill="none" stroke="#3b82f6" stroke-width="6" stroke-linecap="round"/>
       <circle cx="80" cy="142" r="10" fill="#f5b700" stroke="#b45309" stroke-width="2"/>
       <text x="80" y="146" text-anchor="middle" font-size="11" font-weight="bold" fill="#78350f">★</text>
+    `,
+    bowtie: `
+      <polygon points="80,126 58,114 58,138" fill="#ef4444"/>
+      <polygon points="80,126 102,114 102,138" fill="#ef4444"/>
+      <circle cx="80" cy="126" r="6" fill="#b91c1c"/>
+      <circle cx="80" cy="126" r="2.5" fill="#fca5a5"/>
+    `,
+    necklace: `
+      <path d="M56 116 Q80 140 104 116" fill="none" stroke="#fbbf24" stroke-width="2.5"/>
+      <circle cx="61" cy="121" r="3" fill="#fef3c7" stroke="#fbbf24" stroke-width="1"/>
+      <circle cx="69" cy="128" r="3" fill="#fef3c7" stroke="#fbbf24" stroke-width="1"/>
+      <circle cx="80" cy="132" r="3.5" fill="#fef3c7" stroke="#fbbf24" stroke-width="1"/>
+      <circle cx="91" cy="128" r="3" fill="#fef3c7" stroke="#fbbf24" stroke-width="1"/>
+      <circle cx="99" cy="121" r="3" fill="#fef3c7" stroke="#fbbf24" stroke-width="1"/>
+      <polygon points="80,136 74,145 80,153 86,145" fill="#f472b6" stroke="#be185d" stroke-width="1.5"/>
     `
   }[neck] || '';
 
@@ -65,6 +126,16 @@ export function renderMascotSvg(equipped = {}, size = 140, species = 'fox') {
       <circle cx="60" cy="74" r="12" fill="rgba(255,255,255,0.25)" stroke="#4f46e5" stroke-width="3"/>
       <circle cx="100" cy="74" r="12" fill="rgba(255,255,255,0.25)" stroke="#4f46e5" stroke-width="3"/>
       <line x1="72" y1="74" x2="88" y2="74" stroke="#4f46e5" stroke-width="3"/>
+    `,
+    glasses_star: `
+      <polygon points="60,64 63.5,71 71,72 65.5,77.5 67,85 60,81.5 53,85 54.5,77.5 49,72 56.5,71" fill="#fde047" stroke="#d97706" stroke-width="2.2"/>
+      <polygon points="100,64 103.5,71 111,72 105.5,77.5 107,85 100,81.5 93,85 94.5,77.5 89,72 96.5,71" fill="#fde047" stroke="#d97706" stroke-width="2.2"/>
+      <line x1="70" y1="74" x2="90" y2="74" stroke="#d97706" stroke-width="3"/>
+    `,
+    glasses_heart: `
+      <path d="M60 82 C48 74 49 63 57 63 C61 63 64 66 65 68 C66 66 69 63 73 63 C81 63 82 74 70 82 L65 86 Z" fill="#fda4af" stroke="#e11d48" stroke-width="2.4"/>
+      <path d="M100 82 C88 74 89 63 97 63 C101 63 104 66 105 68 C106 66 109 63 113 63 C121 63 122 74 110 82 L105 86 Z" fill="#fda4af" stroke="#e11d48" stroke-width="2.4"/>
+      <line x1="72" y1="72" x2="88" y2="72" stroke="#e11d48" stroke-width="3"/>
     `
   }[glasses] || '';
 
@@ -83,6 +154,32 @@ export function renderMascotSvg(equipped = {}, size = 140, species = 'fox') {
       <circle cx="80" cy="34" r="3.5" fill="#ef4444"/>
       <circle cx="63" cy="36" r="2.5" fill="#3b82f6"/>
       <circle cx="97" cy="36" r="2.5" fill="#22c55e"/>
+    `,
+    flower: `
+      <path d="M44 44 Q80 34 116 44" fill="none" stroke="#4ade80" stroke-width="2.5"/>
+      <circle cx="50" cy="43" r="5" fill="#fda4af"/>
+      <circle cx="50" cy="43" r="2" fill="#fde047"/>
+      <circle cx="67" cy="39" r="6" fill="#fef08a"/>
+      <circle cx="67" cy="39" r="2.3" fill="#f97316"/>
+      <circle cx="86" cy="39" r="6" fill="#c4b5fd"/>
+      <circle cx="86" cy="39" r="2.3" fill="#fde047"/>
+      <circle cx="105" cy="43" r="5" fill="#fda4af"/>
+      <circle cx="105" cy="43" r="2" fill="#fde047"/>
+    `,
+    wizard: `
+      <polygon points="80,6 48,80 112,80" fill="#7c3aed" stroke="#4c1d95" stroke-width="2.5"/>
+      <polygon points="55,80 80,72 105,80 102,90 58,90" fill="#5b21b6"/>
+      <path d="M56 76 L80 68 L104 76" fill="none" stroke="#fde047" stroke-width="3"/>
+      <polygon points="80,26 83,34 91,34 85,39 87,47 80,42 73,47 75,39 69,34 77,34" fill="#fde047"/>
+      <circle cx="64" cy="58" r="2.2" fill="#fef08a"/>
+      <circle cx="96" cy="54" r="2.2" fill="#fef08a"/>
+    `,
+    grad: `
+      <polygon points="80,20 36,40 80,58 124,40" fill="#1f2937"/>
+      <rect x="54" y="50" width="52" height="18" rx="4" fill="#374151"/>
+      <path d="M42 43 L42 62" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="42" cy="66" r="5" fill="#fbbf24"/>
+      <circle cx="80" cy="39" r="3" fill="#fbbf24"/>
     `
   }[hat] || '';
 
@@ -134,6 +231,62 @@ export function renderMascotSvg(equipped = {}, size = 140, species = 'fox') {
       <circle cx="60.5" cy="72.5" r="1.6" fill="#fff"/>
       <circle cx="102.5" cy="72.5" r="1.6" fill="#fff"/>
       <path d="M68 98 Q80 108 92 98" fill="none" stroke="#065f46" stroke-width="3" stroke-linecap="round"/>
+    `,
+    wolf: `
+      <path d="M112 146 Q142 132 136 102 Q128 114 116 120" fill="#cbd5e1"/>
+      <path d="M50 156 C50 108, 110 108, 110 156 Z" fill="#cbd5e1"/>
+      <ellipse cx="80" cy="142" rx="18" ry="16" fill="#f8fafc"/>
+      <polygon points="44,54 36,16 68,42" fill="#cbd5e1"/>
+      <polygon points="45,49 41,25 60,42" fill="#94a3b8"/>
+      <polygon points="116,54 124,16 92,42" fill="#cbd5e1"/>
+      <polygon points="115,49 119,25 100,42" fill="#94a3b8"/>
+      <ellipse cx="80" cy="78" rx="42" ry="36" fill="#dbe4ef"/>
+      <polygon points="40,80 29,92 45,94" fill="#dbe4ef"/>
+      <polygon points="120,80 131,92 115,94" fill="#dbe4ef"/>
+      <path d="M44 86 Q60 80 80 92 Q100 80 116 86 Q112 108 80 112 Q48 108 44 86 Z" fill="#f8fafc"/>
+      <ellipse cx="80" cy="96" rx="21" ry="14" fill="#ffffff"/>
+      <circle cx="61" cy="74" r="5" fill="#262338"/>
+      <circle cx="99" cy="74" r="5" fill="#262338"/>
+      <circle cx="62.5" cy="72.5" r="1.6" fill="#fff"/>
+      <circle cx="100.5" cy="72.5" r="1.6" fill="#fff"/>
+      <polygon points="74,88 86,88 80,95" fill="#262338"/>
+      <path d="M80 95 L80 100" fill="none" stroke="#262338" stroke-width="2" stroke-linecap="round"/>
+      <path d="M73 102 Q80 108 87 102" fill="none" stroke="#262338" stroke-width="2.5" stroke-linecap="round"/>
+    `,
+    rabbit: `
+      <path d="M52 156 C52 112, 108 112, 108 156 Z" fill="#ecd5b8"/>
+      <ellipse cx="80" cy="142" rx="17" ry="16" fill="#fff7ed"/>
+      <ellipse cx="59" cy="32" rx="11" ry="25" transform="rotate(-7 59 32)" fill="#ecd5b8"/>
+      <ellipse cx="59" cy="34" rx="5.5" ry="18" transform="rotate(-7 59 34)" fill="#f4a9bd"/>
+      <ellipse cx="101" cy="32" rx="11" ry="25" transform="rotate(7 101 32)" fill="#ecd5b8"/>
+      <ellipse cx="101" cy="34" rx="5.5" ry="18" transform="rotate(7 101 34)" fill="#f4a9bd"/>
+      <ellipse cx="80" cy="80" rx="39" ry="35" fill="#f3e2cd"/>
+      <ellipse cx="80" cy="95" rx="22" ry="15" fill="#fff7ed"/>
+      <circle cx="61" cy="74" r="5" fill="#262338"/>
+      <circle cx="99" cy="74" r="5" fill="#262338"/>
+      <circle cx="62.5" cy="72.5" r="1.6" fill="#fff"/>
+      <circle cx="100.5" cy="72.5" r="1.6" fill="#fff"/>
+      <ellipse cx="51" cy="88" rx="7" ry="5" fill="#f7b9c8" opacity="0.65"/>
+      <ellipse cx="109" cy="88" rx="7" ry="5" fill="#f7b9c8" opacity="0.65"/>
+      <polygon points="76,89 84,89 80,94" fill="#d66b86"/>
+      <path d="M80 94 L80 99 M80 99 Q75 104 71 100 M80 99 Q85 104 89 100" fill="none" stroke="#7a4a3a" stroke-width="2.2" stroke-linecap="round"/>
+      <rect x="77" y="101" width="6" height="7" rx="1.5" fill="#fff" stroke="#d9c3ad" stroke-width="1"/>
+    `,
+    bear: `
+      <path d="M48 156 C48 106, 112 106, 112 156 Z" fill="#a97142"/>
+      <ellipse cx="80" cy="142" rx="19" ry="17" fill="#e8c39a"/>
+      <circle cx="50" cy="44" r="15" fill="#a97142"/>
+      <circle cx="50" cy="44" r="8" fill="#d9a373"/>
+      <circle cx="110" cy="44" r="15" fill="#a97142"/>
+      <circle cx="110" cy="44" r="8" fill="#d9a373"/>
+      <ellipse cx="80" cy="80" rx="42" ry="37" fill="#b97d4b"/>
+      <ellipse cx="80" cy="96" rx="24" ry="17" fill="#f0d3ad"/>
+      <circle cx="61" cy="74" r="5" fill="#262338"/>
+      <circle cx="99" cy="74" r="5" fill="#262338"/>
+      <circle cx="62.5" cy="72.5" r="1.6" fill="#fff"/>
+      <circle cx="100.5" cy="72.5" r="1.6" fill="#fff"/>
+      <ellipse cx="80" cy="89" rx="8" ry="5.5" fill="#3b2314"/>
+      <path d="M80 94 L80 100 Q75 105 71 101 M80 100 Q85 105 89 101" fill="none" stroke="#4a2d1a" stroke-width="2.4" stroke-linecap="round"/>
     `
   }[species] || '';
 

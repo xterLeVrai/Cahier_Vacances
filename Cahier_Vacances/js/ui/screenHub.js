@@ -1,55 +1,91 @@
 import { loadSave } from '../storage/saveManager.js';
 import { loadGradeData, getSubjectExerciseCount } from '../engine/dataLoader.js';
 import { DIFFICULTIES, getLevelStats } from '../engine/quizEngine.js';
+import { getLevelInfo } from '../engine/levelEngine.js';
+import { BADGES } from '../engine/rewardsEngine.js';
+import { notebookThemeStyle, escapeHtml } from './notebookDecor.js';
+import { playNotebookOpening } from './notebookTransition.js';
 
 export async function renderHubScreen(container, params, navigate) {
   const state = loadSave();
   const grade = params.grade || state.activeGrade || 'cm2';
   const gradeData = await loadGradeData(grade);
+  const levelInfo = getLevelInfo(state.points || 0);
+  const activeStudent = state.students?.find((s) => s.id === state.activeStudentId);
 
   container.innerHTML = `
-    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
-      <div>
+    <section class="hub-hero">
+      <div class="hub-hero-main">
         <button type="button" class="btn-ghost" id="btn-back-home">← Changer de classe</button>
-        <h1>Classe de ${gradeData.label}</h1>
-        <p style="color: var(--text-secondary);">${gradeData.description}</p>
+        <span class="pill pill-gold">🎒 Cahier de ${escapeHtml(gradeData.label)}</span>
+        <h1 class="page-title">Classe de ${escapeHtml(gradeData.label)}</h1>
+        <p>${escapeHtml(gradeData.description)}</p>
       </div>
-      <button type="button" class="btn-teal" id="btn-open-trophies">
-        🏆 Mes trophées (${state.badges.length})
-      </button>
-    </div>
+      <div class="hub-hero-side">
+        <div class="hub-student-chip">
+          <span class="hub-student-avatar" style="--student-color:${escapeHtml(activeStudent?.color || '#ff8a3d')}">
+            ${escapeHtml(activeStudent?.avatar || '🦊')}
+          </span>
+          <div>
+            <strong>${escapeHtml(state.playerName)}</strong>
+            <small>${levelInfo.icon} Niv. ${levelInfo.level} • ${escapeHtml(levelInfo.title)}</small>
+          </div>
+        </div>
+        <button type="button" class="btn-teal" id="btn-open-trophies">
+          🏆 Mes trophées
+          <span class="pill pill-on-teal">${state.badges.length}/${BADGES.length}</span>
+        </button>
+      </div>
+    </section>
 
-    <div class="grid-2">
+    <div class="subject-grid">
       ${gradeData.subjects
         .map((subj) => {
           const exoCount = getSubjectExerciseCount(gradeData, subj.id);
           const available = exoCount > 0;
           let earnedStars = 0;
+          let maxScoreSum = 0;
           const maxStars = DIFFICULTIES.length * 3;
           DIFFICULTIES.forEach((d) => {
-            earnedStars += getLevelStats(state, grade, subj.id, d.id).bestStars || 0;
+            const stats = getLevelStats(state, grade, subj.id, d.id);
+            earnedStars += stats.bestStars || 0;
+            maxScoreSum += stats.bestScore || 0;
           });
           const pct = Math.round((earnedStars / maxStars) * 100);
+          const validated = DIFFICULTIES.filter(
+            (d) => getLevelStats(state, grade, subj.id, d.id).bestScore >= 70
+          ).length;
 
           return `
             <button
               type="button"
-              class="card ${available ? 'card-interactive' : 'card-locked'} subject-card"
+              class="card ${available ? 'card-interactive' : 'card-locked'} subject-card subject-book-card"
+              style="${notebookThemeStyle(subj.id)}"
               data-subject="${subj.id}"
               ${available ? '' : 'disabled'}
             >
-              <div style="display:flex; align-items:center; gap:14px;">
+              <span class="book-spine" aria-hidden="true"></span>
+              <div class="subject-book-top">
                 <div class="subject-icon">${subj.icon}</div>
-                <div style="flex:1;">
+                <div class="subject-book-titles">
                   <h3>${subj.name}</h3>
-                  <span style="font-size:0.88rem; color: var(--text-secondary);">
+                  <span class="subject-book-count">
                     ${available ? `${exoCount} exercices disponibles` : 'Contenu bientôt disponible'}
                   </span>
                 </div>
-                <span class="pill pill-gold">⭐ ${earnedStars}/${maxStars}</span>
               </div>
-              <div class="progress-track">
-                <div class="progress-fill" style="width:${pct}%"></div>
+              <div class="subject-book-progress">
+                <div class="subject-book-progress-head">
+                  <span>${available ? `${validated}/3 niveaux validés` : '—'}</span>
+                  <strong>⭐ ${earnedStars}/${maxStars}</strong>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width:${pct}%"></div>
+                </div>
+              </div>
+              <div class="subject-book-foot">
+                ${available ? '<span class="subject-open-hint">Ouvrir le cahier →</span>' : '<span class="pill">Bientôt</span>'}
+                <span class="subject-book-moy">${maxScoreSum ? `Moyenne ${Math.round(maxScoreSum / DIFFICULTIES.length)} %` : 'À découvrir'}</span>
               </div>
             </button>
           `;
@@ -63,9 +99,29 @@ export async function renderHubScreen(container, params, navigate) {
     navigate('trophies', { grade })
   );
 
+  let transitioning = false;
   container.querySelectorAll('[data-subject]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      navigate('levels', { grade, subjectId: btn.dataset.subject });
+      if (transitioning) return;
+      const subjectId = btn.dataset.subject;
+      const subject = gradeData.subjects.find((s) => s.id === subjectId);
+      if (!subject) return;
+      transitioning = true;
+      const currentState = loadSave();
+      playNotebookOpening(
+        {
+          subjectId,
+          subjectName: subject.name,
+          subjectIcon: subject.icon,
+          gradeLabel: gradeData.label,
+          playerName: currentState.playerName || 'Explorateur',
+          exerciseCount: getSubjectExerciseCount(gradeData, subjectId)
+        },
+        () => {
+          transitioning = false;
+          navigate('levels', { grade, subjectId });
+        }
+      );
     });
   });
 }

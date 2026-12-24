@@ -1,9 +1,15 @@
-import { loadGradeData, getExercisesFor, pickRandomSeries } from '../engine/dataLoader.js';
+import { loadGradeData, getExercisesFor, pickSeriesWithHistory } from '../engine/dataLoader.js';
 import { validateExerciseAnswer } from '../engine/validators.js';
-import { recordSeriesResult } from '../engine/quizEngine.js';
+import { DIFFICULTIES, recordSeriesResult } from '../engine/quizEngine.js';
 import { evaluateRewards } from '../engine/rewardsEngine.js';
-import { loadSave } from '../storage/saveManager.js';
+import { loadSave, saveState } from '../storage/saveManager.js';
 import { getMascotForGrade, getMascotInfo } from './mascotRenderer.js';
+import { notebookRings, notebookThemeStyle, escapeHtml } from './notebookDecor.js';
+import {
+  renderProblemExercise,
+  renderOrderingExercise,
+  renderSortingExercise
+} from './exerciseNewTypes.js';
 
 function shuffleArray(items) {
   const arr = [...items];
@@ -18,7 +24,33 @@ export async function renderGameScreen(container, params, navigate) {
   const { grade, subjectId, difficulty } = params;
   const gradeData = await loadGradeData(grade);
   const allExercises = getExercisesFor(gradeData, subjectId, difficulty);
-  const exercises = pickRandomSeries(allExercises, 5);
+  const state = loadSave();
+  if (!state.questionHistory || typeof state.questionHistory !== 'object') {
+    state.questionHistory = {};
+  }
+  const historyKey = `${grade}:${subjectId}:${difficulty}`;
+  const previousHistory = Array.isArray(state.questionHistory[historyKey])
+    ? state.questionHistory[historyKey]
+    : [];
+  const { series: exercises, history: nextHistory } = pickSeriesWithHistory(
+    allExercises,
+    5,
+    previousHistory
+  );
+  if (exercises.length) {
+    state.questionHistory[historyKey] = nextHistory;
+    saveState(state);
+  }
+  const subject = gradeData.subjects.find((s) => s.id === subjectId) || {
+    id: subjectId,
+    name: subjectId,
+    icon: '📚'
+  };
+  const difficultyInfo = DIFFICULTIES.find((d) => d.id === difficulty) || {
+    id: difficulty,
+    label: difficulty,
+    badge: '✨'
+  };
 
   if (!exercises.length) {
     container.innerHTML = `<div class="card"><p>Aucun exercice disponible pour ce niveau.</p></div>`;
@@ -27,44 +59,59 @@ export async function renderGameScreen(container, params, navigate) {
 
   let currentIndex = 0;
   let correctCount = 0;
+  let currentStreak = 0;
+  let bestStreak = 0;
   let answered = false;
 
   const renderCurrent = () => {
     answered = false;
     const exo = exercises[currentIndex];
-    const progressPct = Math.round(((currentIndex) / exercises.length) * 100);
+    const progressPct = Math.round((currentIndex / exercises.length) * 100);
     const mascotInfo = getMascotInfo(getMascotForGrade(loadSave(), grade));
     const mascotFirstName = mascotInfo.name.split(' ')[0];
 
     container.innerHTML = `
-      <div class="game-topbar">
-        <button type="button" class="btn-ghost btn-sm" id="btn-quit-game">✕ Quitter</button>
-        <div class="progress-track" style="flex:1;">
-          <div class="progress-fill" style="width:${progressPct}%"></div>
+      <div class="notebook-game" style="${notebookThemeStyle(subjectId)}">
+        <div class="game-topbar notebook-topbar">
+          <button type="button" class="btn-ghost btn-sm notebook-quit" id="btn-quit-game">← Quitter</button>
+          <div class="notebook-progress-wrap">
+            <span class="notebook-progress-label">Progression</span>
+            <div class="progress-track" style="flex:1;">
+              <div class="progress-fill" style="width:${progressPct}%"></div>
+            </div>
+          </div>
+          <span class="pill pill-gold">Question ${currentIndex + 1} / ${exercises.length}</span>
         </div>
-        <span class="pill">Question ${currentIndex + 1} / ${exercises.length}</span>
+
+        <section class="notebook-sheet game-stage">
+          ${notebookRings(9)}
+          <span class="notebook-tape" aria-hidden="true"></span>
+
+          <div class="notebook-sheet-head">
+            <span class="notebook-subject-tag">${escapeHtml(subject.icon)} ${escapeHtml(subject.name)}</span>
+            <span class="notebook-difficulty-tag">${escapeHtml(difficultyInfo.badge)} ${escapeHtml(difficultyInfo.label)}</span>
+          </div>
+
+          <div class="question-header">
+            <p class="question-text">${escapeHtml(exo.question)}</p>
+            ${exo.illustration ? `<div class="question-illustration" style="font-size:2.8rem;">${escapeHtml(exo.illustration)}</div>` : ''}
+          </div>
+
+          <div id="exercise-interactive-zone"></div>
+
+          <div class="notebook-actions-row">
+            <button type="button" class="btn-secondary btn-sm" id="btn-hint">💡 Indice de ${escapeHtml(mascotFirstName)}</button>
+            <div id="action-zone"></div>
+          </div>
+
+          <div id="hint-container" class="hint-box hidden">
+            <span style="font-size:1.5rem;">${escapeHtml(mascotInfo.icon)}</span>
+            <span>${escapeHtml(exo.hint)}</span>
+          </div>
+
+          <div id="feedback-container" class="hidden"></div>
+        </section>
       </div>
-
-      <section class="card game-stage">
-        <div class="question-header">
-          <p class="question-text">${exo.question}</p>
-          ${exo.illustration ? `<div class="question-illustration" style="font-size:2.8rem;">${exo.illustration}</div>` : ''}
-        </div>
-
-        <div id="exercise-interactive-zone"></div>
-
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-          <button type="button" class="btn-secondary btn-sm" id="btn-hint">💡 Indice de ${mascotFirstName}</button>
-          <div id="action-zone"></div>
-        </div>
-
-        <div id="hint-container" class="hint-box hidden">
-          <span style="font-size:1.5rem;">${mascotInfo.icon}</span>
-          <span>${exo.hint}</span>
-        </div>
-
-        <div id="feedback-container" class="hidden"></div>
-      </section>
     `;
 
     container.querySelector('#btn-quit-game').addEventListener('click', () => {
@@ -82,12 +129,18 @@ export async function renderGameScreen(container, params, navigate) {
     const showFeedback = (isCorrect) => {
       if (answered) return;
       answered = true;
-      if (isCorrect) correctCount++;
+      if (isCorrect) {
+        correctCount++;
+        currentStreak++;
+        bestStreak = Math.max(bestStreak, currentStreak);
+      } else {
+        currentStreak = 0;
+      }
 
       feedbackEl.className = `feedback-banner ${isCorrect ? 'ok' : 'ko'}`;
       feedbackEl.innerHTML = `
         <strong>${isCorrect ? '🎉 Bravo ! Bonne réponse !' : '💡 Pas tout à fait, voici l’astuce :'}</strong>
-        <span>${exo.explanation}</span>
+        <span>${escapeHtml(exo.explanation)}</span>
       `;
       feedbackEl.classList.remove('hidden');
 
@@ -100,8 +153,20 @@ export async function renderGameScreen(container, params, navigate) {
       actionZone.querySelector('#btn-next-question').addEventListener('click', () => {
         if (isLast) {
           const summary = recordSeriesResult(grade, subjectId, difficulty, correctCount, exercises.length);
-          const rewards = evaluateRewards(loadSave(), { ...summary, difficulty });
-          navigate('summary', { grade, subjectId, difficulty, summary, rewards });
+          const rewards = evaluateRewards(loadSave(), {
+            ...summary,
+            difficulty,
+            grade,
+            subjectId,
+            bestStreak
+          });
+          navigate('summary', {
+            grade,
+            subjectId,
+            difficulty,
+            summary: { ...summary, bestStreak },
+            rewards
+          });
         } else {
           currentIndex++;
           renderCurrent();
@@ -114,8 +179,12 @@ export async function renderGameScreen(container, params, navigate) {
         <div class="qcm-grid">
           ${exo.choices
             .map(
-              (choice, idx) =>
-                `<button type="button" class="choice-btn" data-choice="${idx}">${choice}</button>`
+              (choice, idx) => `
+                <button type="button" class="choice-btn" data-choice="${idx}">
+                  <span class="choice-letter">${'ABCD'[idx] || idx + 1}</span>
+                  <span class="choice-text">${escapeHtml(choice)}</span>
+                </button>
+              `
             )
             .join('')}
         </div>
@@ -137,9 +206,9 @@ export async function renderGameScreen(container, params, navigate) {
     } else if (exo.type === 'fill_blank') {
       interactiveZone.innerHTML = `
         <div class="fill-blank-box">
-          <span>${exo.promptBefore || ''}</span>
+          <span>${escapeHtml(exo.promptBefore || '')}</span>
           <input id="fill-answer-input" class="input-field fill-input" type="text" autocomplete="off" placeholder="Ta réponse..." />
-          <span>${exo.promptAfter || ''}</span>
+          <span>${escapeHtml(exo.promptAfter || '')}</span>
         </div>
       `;
       actionZone.innerHTML = `<button type="button" class="btn-primary" id="btn-validate-fill">Valider</button>`;
@@ -166,7 +235,7 @@ export async function renderGameScreen(container, params, navigate) {
       const renderMatching = () => {
         const pairOrder = exo.pairs.map((p) => p.id);
         interactiveZone.innerHTML = `
-          <p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:10px;">
+          <p class="matching-instructions">
             Touche un élément à gauche, puis son correspondant à droite pour les associer :
           </p>
           <div class="matching-grid">
@@ -176,7 +245,7 @@ export async function renderGameScreen(container, params, navigate) {
                   const isSel = selectedLeftId === p.id;
                   const paired = Boolean(userPairs[p.id]);
                   const cls = isSel ? 'is-selected' : paired ? `pair-${idx % 4}` : '';
-                  return `<button type="button" class="match-item ${cls}" data-left="${p.id}" ${answered ? 'disabled' : ''}>${p.left}</button>`;
+                  return `<button type="button" class="match-item ${cls}" data-left="${p.id}" ${answered ? 'disabled' : ''}>${escapeHtml(p.left)}</button>`;
                 })
                 .join('')}
             </div>
@@ -186,7 +255,7 @@ export async function renderGameScreen(container, params, navigate) {
                   const matchedLeftId = Object.keys(userPairs).find((l) => userPairs[l] === r.id);
                   const pairIdx = matchedLeftId ? pairOrder.indexOf(matchedLeftId) : -1;
                   const cls = pairIdx >= 0 ? `pair-${pairIdx % 4}` : '';
-                  return `<button type="button" class="match-item ${cls}" data-right="${r.id}" ${answered ? 'disabled' : ''}>${r.text}</button>`;
+                  return `<button type="button" class="match-item ${cls}" data-right="${r.id}" ${answered ? 'disabled' : ''}>${escapeHtml(r.text)}</button>`;
                 })
                 .join('')}
             </div>
@@ -234,6 +303,30 @@ export async function renderGameScreen(container, params, navigate) {
       };
 
       renderMatching();
+    } else if (exo.type === 'problem') {
+      renderProblemExercise({
+        exo,
+        interactiveZone,
+        actionZone,
+        showFeedback,
+        isAnswered: () => answered
+      });
+    } else if (exo.type === 'ordering') {
+      renderOrderingExercise({
+        exo,
+        interactiveZone,
+        actionZone,
+        showFeedback,
+        isAnswered: () => answered
+      });
+    } else if (exo.type === 'sorting') {
+      renderSortingExercise({
+        exo,
+        interactiveZone,
+        actionZone,
+        showFeedback,
+        isAnswered: () => answered
+      });
     }
   };
 

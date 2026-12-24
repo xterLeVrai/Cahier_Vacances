@@ -6,30 +6,186 @@ const DEFAULT_PROGRESS = () => ({
   cm2: {}
 });
 
-export function createDefaultSave() {
+const DEFAULT_STATS = () => ({
+  seriesCompleted: 0,
+  perfectRuns: 0,
+  correctAnswers: 0,
+  answeredQuestions: 0
+});
+
+const DEFAULT_MASCOT = () => ({
+  byGrade: {
+    ce2: 'owl',
+    cm1: 'chameleon',
+    cm2: 'fox'
+  },
+  equipped: {
+    hat: 'none',
+    glasses: 'none',
+    neck: 'none',
+    bg: 'meadow'
+  },
+  unlocked: ['none', 'meadow']
+});
+
+export const STUDENT_AVATARS = ['🦊', '🦉', '🐨', '🐼', '🐯', '🐸', '🦄', '🐙', '🦋', '🐝'];
+export const STUDENT_COLORS = ['#ff8a3d', '#20a497', '#3b82f6', '#8b5cf6', '#ec4899', '#22a06b', '#f59e0b', '#6366f1'];
+
+function generateStudentId() {
+  return `stu-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
+}
+
+function normalizeMascot(raw) {
+  const def = DEFAULT_MASCOT();
   return {
-    version: 1,
-    playerName: 'Juliette',
-    activeGrade: null,
+    byGrade: { ...def.byGrade, ...(raw?.byGrade || {}) },
+    equipped: { ...def.equipped, ...(raw?.equipped || {}) },
+    unlocked: Array.from(new Set([...def.unlocked, ...(raw?.unlocked || [])]))
+  };
+}
+
+function normalizeStudent(raw = {}, fallback = {}) {
+  const def = createStudentData();
+  return {
+    id: raw.id || fallback.id || generateStudentId(),
+    name: String(raw.name ?? raw.playerName ?? fallback.name ?? 'Explorateur').trim() || 'Explorateur',
+    avatar: raw.avatar || fallback.avatar || def.avatar,
+    color: raw.color || fallback.color || def.color,
+    grade: raw.grade || raw.activeGrade || fallback.grade || 'cm2',
+    points: Number(raw.points ?? fallback.points) || 0,
+    stars: Number(raw.stars ?? fallback.stars) || 0,
+    progress: { ...DEFAULT_PROGRESS(), ...(raw.progress || {}) },
+    questionHistory: { ...(raw.questionHistory || {}) },
+    badges: Array.isArray(raw.badges) ? [...raw.badges] : [],
+    mascot: normalizeMascot(raw.mascot),
+    stats: { ...DEFAULT_STATS(), ...(raw.stats || {}) }
+  };
+}
+
+function createStudentData(overrides = {}) {
+  const color = overrides.color || STUDENT_COLORS[0];
+  const avatar = overrides.avatar || STUDENT_AVATARS[0];
+  return {
+    id: overrides.id || generateStudentId(),
+    name: String(overrides.name || 'Explorateur').trim() || 'Explorateur',
+    avatar,
+    color,
+    grade: overrides.grade || 'cm2',
+    points: 0,
     stars: 0,
+    progress: DEFAULT_PROGRESS(),
+    questionHistory: {},
+    badges: [],
+    mascot: DEFAULT_MASCOT(),
+    stats: DEFAULT_STATS()
+  };
+}
+
+function applyStudentToTopLevel(state, student) {
+  state.activeStudentId = student.id;
+  state.playerName = student.name;
+  state.activeGrade = student.grade;
+  state.stars = student.stars;
+  state.points = student.points;
+  state.progress = student.progress;
+  state.questionHistory = student.questionHistory;
+  state.badges = student.badges;
+  state.mascot = student.mascot;
+  state.stats = { ...DEFAULT_STATS(), ...(student.stats || {}) };
+}
+
+function syncActiveStudent(state) {
+  if (!Array.isArray(state.students) || !state.activeStudentId) return;
+  const idx = state.students.findIndex((s) => s.id === state.activeStudentId);
+  if (idx < 0) return;
+  const student = state.students[idx];
+  student.name = state.playerName || student.name;
+  student.grade = state.activeGrade || student.grade;
+  student.stars = Number(state.stars) || 0;
+  student.points = Number(state.points) || 0;
+  student.progress = state.progress;
+  student.questionHistory = state.questionHistory;
+  student.badges = state.badges;
+  student.mascot = state.mascot;
+  student.stats = { ...DEFAULT_STATS(), ...(state.stats || {}) };
+  state.students[idx] = student;
+}
+
+export function getActiveStudent(state = loadSave()) {
+  if (!Array.isArray(state.students)) return null;
+  return state.students.find((s) => s.id === state.activeStudentId) || state.students[0] || null;
+}
+
+export function createDefaultSave() {
+  const first = normalizeStudent({
+    id: 'stu-default',
+    name: 'Juliette',
+    avatar: '🦊',
+    color: '#ff8a3d',
+    grade: 'cm2'
+  });
+  const state = {
+    version: 2,
+    students: [first],
+    activeStudentId: first.id,
+    playerName: first.name,
+    activeGrade: first.grade,
+    stars: 0,
+    points: 0,
     parentUnlockedAll: false,
     progress: DEFAULT_PROGRESS(),
+    questionHistory: {},
     badges: [],
-    mascot: {
-      byGrade: {
-        ce2: 'owl',
-        cm1: 'chameleon',
-        cm2: 'fox'
-      },
-      equipped: {
-        hat: 'none',
-        glasses: 'none',
-        neck: 'none',
-        bg: 'meadow'
-      },
-      unlocked: ['none', 'meadow']
-    }
+    stats: DEFAULT_STATS(),
+    mascot: normalizeMascot()
   };
+  applyStudentToTopLevel(state, first);
+  return state;
+}
+
+function normalizeSave(parsed) {
+  const def = createDefaultSave();
+  if (!parsed || typeof parsed !== 'object') return def;
+
+  const parentUnlockedAll = Boolean(parsed.parentUnlockedAll);
+  let students;
+  if (Array.isArray(parsed.students) && parsed.students.length) {
+    students = parsed.students.map((s) => normalizeStudent(s));
+  } else {
+    // Migration des anciennes sauvegardes mono-élève
+    const legacy = normalizeStudent({
+      id: 'stu-default',
+      name: parsed.playerName || 'Juliette',
+      avatar: parsed.mascot?.equipped?.hat === 'crown' ? '👑' : '🦊',
+      grade: parsed.activeGrade || 'cm2',
+      points: Number(parsed.points) || 0,
+      stars: Number(parsed.stars) || 0,
+      progress: parsed.progress || {},
+      questionHistory: parsed.questionHistory || {},
+      badges: parsed.badges || [],
+      mascot: parsed.mascot,
+      stats: parsed.stats
+    });
+    students = [legacy];
+  }
+
+  let active = students.find((s) => s.id === parsed.activeStudentId);
+  if (!active) {
+    active = students[0];
+  }
+
+  const state = {
+    ...def,
+    ...parsed,
+    version: 2,
+    students,
+    activeStudentId: active.id,
+    parentUnlockedAll,
+    stats: { ...DEFAULT_STATS(), ...(parsed.stats || {}) }
+  };
+  applyStudentToTopLevel(state, active);
+  state.parentUnlockedAll = parentUnlockedAll;
+  return state;
 }
 
 let memoryState = null;
@@ -42,18 +198,7 @@ export function loadSave() {
       memoryState = createDefaultSave();
       return memoryState;
     }
-    const parsed = JSON.parse(raw);
-    const def = createDefaultSave();
-    memoryState = {
-      ...def,
-      ...parsed,
-      progress: { ...def.progress, ...(parsed.progress || {}) },
-      mascot: {
-        byGrade: { ...def.mascot.byGrade, ...(parsed.mascot?.byGrade || {}) },
-        equipped: { ...def.mascot.equipped, ...(parsed.mascot?.equipped || {}) },
-        unlocked: Array.from(new Set([...def.mascot.unlocked, ...(parsed.mascot?.unlocked || [])]))
-      }
-    };
+    memoryState = normalizeSave(JSON.parse(raw));
     return memoryState;
   } catch {
     memoryState = createDefaultSave();
@@ -62,6 +207,13 @@ export function loadSave() {
 }
 
 export function saveState(nextState = memoryState) {
+  if (nextState) {
+    if (!Array.isArray(nextState.students) || !nextState.students.length) {
+      nextState = normalizeSave(nextState);
+    }
+    if (!nextState.stats) nextState.stats = DEFAULT_STATS();
+    syncActiveStudent(nextState);
+  }
   memoryState = nextState;
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(memoryState));
@@ -73,6 +225,7 @@ export function saveState(nextState = memoryState) {
 
 export function exportSaveAsJson() {
   const state = loadSave();
+  saveState(state);
   const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
@@ -88,21 +241,85 @@ export function exportSaveAsJson() {
 export async function importSaveFromFile(file) {
   const text = await file.text();
   const parsed = JSON.parse(text);
-  if (!parsed || typeof parsed !== 'object' || !parsed.progress) {
+  if (!parsed || typeof parsed !== 'object' || (!parsed.progress && !Array.isArray(parsed.students))) {
     throw new Error('Fichier de sauvegarde invalide.');
   }
-  const def = createDefaultSave();
-  const merged = {
-    ...def,
-    ...parsed,
-    progress: { ...def.progress, ...parsed.progress },
-    mascot: {
-      equipped: { ...def.mascot.equipped, ...(parsed.mascot?.equipped || {}) },
-      unlocked: Array.from(new Set([...def.mascot.unlocked, ...(parsed.mascot?.unlocked || [])]))
-    }
-  };
-  return saveState(merged);
+  return saveState(normalizeSave(parsed));
 }
+
+/* ---------- Gestion des élèves ---------- */
+
+export function createStudent({ name, grade = 'cm2', avatar, color }) {
+  const state = loadSave();
+  syncActiveStudent(state);
+  const student = createStudentData({
+    name: String(name || '').trim() || 'Nouvel élève',
+    grade,
+    avatar: avatar || STUDENT_AVATARS[state.students.length % STUDENT_AVATARS.length],
+    color: color || STUDENT_COLORS[state.students.length % STUDENT_COLORS.length]
+  });
+  state.students.push(student);
+  applyStudentToTopLevel(state, student);
+  saveState(state);
+  return student;
+}
+
+export function switchStudent(studentId) {
+  const state = loadSave();
+  syncActiveStudent(state);
+  const target = state.students.find((s) => s.id === studentId);
+  if (!target) return null;
+  applyStudentToTopLevel(state, target);
+  saveState(state);
+  return target;
+}
+
+export function updateStudent(studentId, patch = {}) {
+  const state = loadSave();
+  syncActiveStudent(state);
+  const idx = state.students.findIndex((s) => s.id === studentId);
+  if (idx < 0) return null;
+  const student = state.students[idx];
+  if (patch.name !== undefined) {
+    const clean = String(patch.name).trim().slice(0, 24);
+    if (clean) student.name = clean;
+  }
+  if (patch.grade !== undefined) student.grade = patch.grade;
+  if (patch.avatar !== undefined) student.avatar = patch.avatar;
+  if (patch.color !== undefined) student.color = patch.color;
+  state.students[idx] = student;
+  if (state.activeStudentId === studentId) {
+    applyStudentToTopLevel(state, student);
+  }
+  saveState(state);
+  return student;
+}
+
+export function deleteStudent(studentId) {
+  const state = loadSave();
+  syncActiveStudent(state);
+  if (state.students.length <= 1) return false;
+  const idx = state.students.findIndex((s) => s.id === studentId);
+  if (idx < 0) return false;
+  const wasActive = state.activeStudentId === studentId;
+  state.students.splice(idx, 1);
+  if (wasActive) {
+    applyStudentToTopLevel(state, state.students[0]);
+  }
+  saveState(state);
+  return true;
+}
+
+export function setActiveGrade(grade) {
+  const state = loadSave();
+  state.activeGrade = grade;
+  const active = getActiveStudent(state);
+  if (active) active.grade = grade;
+  saveState(state);
+  return state;
+}
+
+/* ---------- Actions parents ---------- */
 
 export function resetGradeProgress(grade) {
   const state = loadSave();

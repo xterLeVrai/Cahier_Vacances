@@ -1,9 +1,10 @@
 import { loadSave, saveState } from '../storage/saveManager.js';
+import { computePointsBreakdown, getLevelInfo } from './levelEngine.js';
 
 export const DIFFICULTIES = [
-  { id: 'facile', label: 'Facile', badge: '🌱', desc: 'Pour bien démarrer en douceur' },
-  { id: 'moyen', label: 'Moyen', badge: '🚀', desc: 'Pour consolider tes connaissances' },
-  { id: 'difficile', label: 'Difficile', badge: '🏆', desc: 'Le défi des champions !' }
+  { id: 'facile', label: 'Facile', badge: '🌱', desc: 'Pour bien démarrer en douceur', color: '#22a06b' },
+  { id: 'moyen', label: 'Moyen', badge: '🚀', desc: 'Pour consolider tes connaissances', color: '#3b82f6' },
+  { id: 'difficile', label: 'Difficile', badge: '🏆', desc: 'Le défi des champions !', color: '#ff8a3d' }
 ];
 
 export const UNLOCK_THRESHOLD = 70;
@@ -40,22 +41,32 @@ export function computeStarsFromScore(percentage) {
 }
 
 /**
- * Enregistre le résultat d'une série et retourne le bilan détaillé.
+ * Enregistre le résultat d'une série et retourne le bilan détaillé
+ * (étoiles, points, niveau, déblocage du niveau suivant).
  */
 export function recordSeriesResult(grade, subjectId, difficultyId, correctCount, totalCount) {
   const state = loadSave();
   const percentage = totalCount > 0 ? Math.round((correctCount / totalCount) * 100) : 0;
   const earnedStars = computeStarsFromScore(percentage);
+  const pointsBreakdown = computePointsBreakdown({ correctCount, totalCount, difficulty: difficultyId });
+
+  const prevLevel = getLevelInfo(state.points || 0);
+  const beforeMedium = isDifficultyUnlocked(state, grade, subjectId, 'moyen');
+  const beforeHard = isDifficultyUnlocked(state, grade, subjectId, 'difficile');
 
   if (!state.progress[grade]) state.progress[grade] = {};
   if (!state.progress[grade][subjectId]) state.progress[grade][subjectId] = {};
 
   const prev = getLevelStats(state, grade, subjectId, difficultyId);
-  const wasMediumUnlocked = isDifficultyUnlocked(state, grade, subjectId, 'moyen');
-  const wasHardUnlocked = isDifficultyUnlocked(state, grade, subjectId, 'difficile');
-
   const starDelta = Math.max(0, earnedStars - prev.bestStars);
   state.stars = (state.stars || 0) + starDelta;
+  state.points = (state.points || 0) + pointsBreakdown.total;
+
+  if (!state.stats) state.stats = {};
+  state.stats.seriesCompleted = (state.stats.seriesCompleted || 0) + 1;
+  state.stats.perfectRuns = (state.stats.perfectRuns || 0) + (percentage === 100 ? 1 : 0);
+  state.stats.correctAnswers = (state.stats.correctAnswers || 0) + correctCount;
+  state.stats.answeredQuestions = (state.stats.answeredQuestions || 0) + totalCount;
 
   state.progress[grade][subjectId][difficultyId] = {
     bestScore: Math.max(prev.bestScore, percentage),
@@ -65,10 +76,13 @@ export function recordSeriesResult(grade, subjectId, difficultyId, correctCount,
 
   saveState(state);
 
+  const newLevel = getLevelInfo(state.points);
+  const levelUp = newLevel.level > prevLevel.level;
+
   let unlockedNext = null;
-  if (difficultyId === 'facile' && !wasMediumUnlocked && isDifficultyUnlocked(state, grade, subjectId, 'moyen')) {
+  if (difficultyId === 'facile' && !beforeMedium && isDifficultyUnlocked(state, grade, subjectId, 'moyen')) {
     unlockedNext = 'Moyen';
-  } else if (difficultyId === 'moyen' && !wasHardUnlocked && isDifficultyUnlocked(state, grade, subjectId, 'difficile')) {
+  } else if (difficultyId === 'moyen' && !beforeHard && isDifficultyUnlocked(state, grade, subjectId, 'difficile')) {
     unlockedNext = 'Difficile';
   }
 
@@ -78,6 +92,11 @@ export function recordSeriesResult(grade, subjectId, difficultyId, correctCount,
     percentage,
     earnedStars,
     starDelta,
-    unlockedNext
+    unlockedNext,
+    pointsEarned: pointsBreakdown.total,
+    pointsBreakdown,
+    previousLevel: prevLevel,
+    levelInfo: newLevel,
+    levelUp
   };
 }

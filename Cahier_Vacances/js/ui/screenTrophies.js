@@ -1,17 +1,19 @@
 import { loadSave, saveState } from '../storage/saveManager.js';
-import { BADGES, MASCOT_ITEMS, isItemUnlocked } from '../engine/rewardsEngine.js';
+import { BADGES, MASCOT_ITEMS, isItemUnlocked, getUnlockLabel } from '../engine/rewardsEngine.js';
+import { getLevelInfo } from '../engine/levelEngine.js';
 import {
   renderMascotSvg,
   MASCOT_SPECIES,
   getMascotForGrade,
   getMascotInfo
 } from './mascotRenderer.js';
+import { escapeHtml } from './notebookDecor.js';
 
 const SLOTS = [
-  { id: 'hat', label: 'Chapeaux' },
-  { id: 'glasses', label: 'Lunettes' },
-  { id: 'neck', label: 'Accessoires' },
-  { id: 'bg', label: 'Décors' }
+  { id: 'hat', label: 'Chapeaux', icon: '🎩' },
+  { id: 'glasses', label: 'Lunettes', icon: '👓' },
+  { id: 'neck', label: 'Accessoires', icon: '🧣' },
+  { id: 'bg', label: 'Décors', icon: '🌿' }
 ];
 
 export function renderTrophiesScreen(container, params, navigate, refreshHeader) {
@@ -21,93 +23,146 @@ export function renderTrophiesScreen(container, params, navigate, refreshHeader)
     const state = loadSave();
     const species = getMascotForGrade(state, grade);
     const info = getMascotInfo(species);
+    const levelInfo = getLevelInfo(state.points || 0);
+    const stats = state.stats || {};
+    const unlockedItemsCount = MASCOT_ITEMS.filter((item) => isItemUnlocked(state, item)).length;
 
     container.innerHTML = `
-      <div>
-        <button type="button" class="btn-ghost" id="btn-back-hub">← Retour aux matières</button>
-        <h1>🏆 Mes trophées & Vestiaire (${grade.toUpperCase()})</h1>
-      </div>
+      <div class="trophies-page">
+        <div class="trophies-topbar">
+          <button type="button" class="btn-ghost" id="btn-back-hub">← Retour aux matières</button>
+          <div class="trophies-title">
+            <span class="pill pill-gold">🏆 ${escapeHtml(state.playerName)} • ${grade.toUpperCase()}</span>
+            <h1>Mes trophées & Vestiaire</h1>
+          </div>
+        </div>
 
-      <div class="trophies-layout">
-        <section class="card mascot-stage">
-          ${renderMascotSvg(state.mascot.equipped, 180, species)}
-          <h3>${info.name}</h3>
-          <span class="pill pill-gold">⭐ ${state.stars} étoiles cumulées</span>
-          <p style="font-size:0.9rem; color:var(--text-secondary);">
-            Gagne des étoiles dans les matières pour débloquer de nouveaux styles !
-          </p>
-        </section>
-
-        <div style="display:flex; flex-direction:column; gap:18px;">
-          <section class="card">
-            <h2 style="margin-bottom:10px;">Mascotte pour le ${grade.toUpperCase()}</h2>
-            <div class="accessory-grid">
-              ${MASCOT_SPECIES.map((m) => `
-                <button
-                  type="button"
-                  class="accessory-btn ${species === m.id ? 'active' : ''}"
-                  data-species="${m.id}"
-                >
-                  ${m.icon} ${m.name}
-                </button>
-              `).join('')}
+        <div class="trophies-layout">
+          <section class="card mascot-stage trophies-stage">
+            <div class="trophies-stage-glow" aria-hidden="true"></div>
+            <div class="trophies-mascot-wrap">
+              ${renderMascotSvg(state.mascot.equipped, 190, species)}
             </div>
+            <h3>${escapeHtml(info.name)}</h3>
+            <div class="trophies-level-badge" style="--level-color:${levelInfo.color}">
+              <span>${levelInfo.icon}</span>
+              <div>
+                <small>Niveau ${levelInfo.level}</small>
+                <strong>${escapeHtml(levelInfo.title)}</strong>
+              </div>
+            </div>
+            <div class="trophies-progress">
+              <div class="progress-track">
+                <div class="progress-fill" style="width:${levelInfo.progressPct}%; background:linear-gradient(90deg, ${levelInfo.color}, #ff8a3d)"></div>
+              </div>
+              <small>
+                ${
+                  levelInfo.nextLevel
+                    ? `${levelInfo.pointsToNext} pts pour le niveau ${levelInfo.nextLevel}`
+                    : 'Niveau maximum atteint !'
+                }
+              </small>
+            </div>
+            <div class="trophies-pills">
+              <span class="pill pill-points">🪙 ${state.points || 0} points</span>
+              <span class="pill pill-gold">⭐ ${state.stars || 0} étoile${(state.stars || 0) !== 1 ? 's' : ''}</span>
+            </div>
+            <div class="trophies-stats">
+              <div><strong>${stats.seriesCompleted || 0}</strong><small>séries terminées</small></div>
+              <div><strong>${stats.perfectRuns || 0}</strong><small>sans faute</small></div>
+              <div><strong>${stats.correctAnswers || 0}</strong><small>bonnes réponses</small></div>
+            </div>
+            <p class="trophies-stage-note">
+              Termine des séries pour gagner des points, monter de niveau et débloquer des accessoires !
+            </p>
           </section>
 
-          <section class="card">
-            <h2 style="margin-bottom:12px;">Personnaliser ${info.name.split(' ')[0]}</h2>
-            <div style="display:flex; flex-direction:column; gap:14px;">
-              ${SLOTS.map((slot) => {
-                const items = MASCOT_ITEMS.filter((i) => i.slot === slot.id);
-                return `
-                  <div>
-                    <strong style="display:block; margin-bottom:6px;">${slot.label}</strong>
-                    <div class="accessory-grid">
-                      ${
-                        slot.id !== 'hat' && slot.id !== 'bg'
-                          ? `<button type="button" class="accessory-btn ${state.mascot.equipped[slot.id] === 'none' ? 'active' : ''}" data-slot="${slot.id}" data-item="none">Aucun</button>`
-                          : ''
-                      }
-                      ${items
-                        .map((item) => {
-                          const unlocked = isItemUnlocked(state, item);
-                          const active = state.mascot.equipped[slot.id] === item.id;
-                          return `
-                            <button
-                              type="button"
-                              class="accessory-btn ${active ? 'active' : ''}"
-                              data-slot="${slot.id}"
-                              data-item="${item.id}"
-                              ${unlocked ? '' : 'disabled'}
-                              title="${unlocked ? item.name : `Débloqué à ${item.reqStars} étoiles`}"
-                            >
-                              ${item.icon} ${item.name} ${unlocked ? '' : `(🔒 ${item.reqStars}⭐)`}
-                            </button>
-                          `;
-                        })
-                        .join('')}
+          <div class="trophies-column">
+            <section class="card trophies-card">
+              <div class="trophies-card-head">
+                <h2>🐾 Mascotte du ${grade.toUpperCase()}</h2>
+                <span class="pill">${MASCOT_SPECIES.length} compagnons</span>
+              </div>
+              <div class="accessory-grid">
+                ${MASCOT_SPECIES.map(
+                  (m) => `
+                    <button
+                      type="button"
+                      class="accessory-btn species-btn ${species === m.id ? 'active' : ''}"
+                      data-species="${m.id}"
+                    >
+                      <span class="species-btn-icon">${m.icon}</span>
+                      <span>${escapeHtml(m.name)}</span>
+                    </button>
+                  `
+                ).join('')}
+              </div>
+            </section>
+
+            <section class="card trophies-card">
+              <div class="trophies-card-head">
+                <h2>✨ Personnaliser ${escapeHtml(info.name.split(' ')[0])}</h2>
+                <span class="pill pill-teal">${unlockedItemsCount} / ${MASCOT_ITEMS.length} débloqués</span>
+              </div>
+              <div class="customization-list">
+                ${SLOTS.map((slot) => {
+                  const items = MASCOT_ITEMS.filter((i) => i.slot === slot.id);
+                  return `
+                    <div class="customization-row">
+                      <strong class="customization-label">${slot.icon} ${slot.label}</strong>
+                      <div class="accessory-grid">
+                        ${
+                          slot.id !== 'hat' && slot.id !== 'bg'
+                            ? `<button type="button" class="accessory-btn ${state.mascot.equipped[slot.id] === 'none' ? 'active' : ''}" data-slot="${slot.id}" data-item="none">Aucun</button>`
+                            : ''
+                        }
+                        ${items
+                          .map((item) => {
+                            const unlocked = isItemUnlocked(state, item);
+                            const active = state.mascot.equipped[slot.id] === item.id;
+                            return `
+                              <button
+                                type="button"
+                                class="accessory-btn item-btn ${active ? 'active' : ''} ${unlocked ? '' : 'is-locked'}"
+                                data-slot="${slot.id}"
+                                data-item="${item.id}"
+                                ${unlocked ? '' : 'disabled'}
+                                title="${unlocked ? escapeHtml(item.name) : `Débloqué : ${escapeHtml(getUnlockLabel(item))}`}"
+                              >
+                                <span>${item.icon}</span>
+                                <span>${escapeHtml(item.name)}</span>
+                                ${unlocked ? '' : `<small>🔒 ${escapeHtml(getUnlockLabel(item))}</small>`}
+                              </button>
+                            `;
+                          })
+                          .join('')}
+                      </div>
                     </div>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          </section>
+                  `;
+                }).join('')}
+              </div>
+            </section>
 
-          <section class="card">
-            <h2 style="margin-bottom:12px;">Mes badges (${state.badges.length} / ${BADGES.length})</h2>
-            <div class="badges-grid">
-              ${BADGES.map((badge) => {
-                const owned = state.badges.includes(badge.id);
-                return `
-                  <div class="badge-card ${owned ? '' : 'locked'}">
-                    <span style="font-size:2rem;">${badge.icon}</span>
-                    <strong>${badge.name}</strong>
-                    <small style="color:var(--text-secondary);">${badge.desc}</small>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          </section>
+            <section class="card trophies-card">
+              <div class="trophies-card-head">
+                <h2>🎖 Mes badges</h2>
+                <span class="pill pill-gold">${state.badges.length} / ${BADGES.length}</span>
+              </div>
+              <div class="badges-grid">
+                ${BADGES.map((badge) => {
+                  const owned = state.badges.includes(badge.id);
+                  return `
+                    <div class="badge-card ${owned ? 'is-owned' : 'locked'}">
+                      <span class="badge-icon">${badge.icon}</span>
+                      <strong>${escapeHtml(badge.name)}</strong>
+                      <small>${escapeHtml(badge.desc)}</small>
+                      ${owned ? '<span class="badge-owned-tag">✓ Obtenu</span>' : ''}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </section>
+          </div>
         </div>
       </div>
     `;
@@ -122,7 +177,7 @@ export function renderTrophiesScreen(container, params, navigate, refreshHeader)
         if (!current.mascot.byGrade) current.mascot.byGrade = {};
         current.mascot.byGrade[grade] = btn.dataset.species;
         saveState(current);
-        refreshHeader();
+        refreshHeader?.();
         render();
       });
     });
@@ -132,7 +187,7 @@ export function renderTrophiesScreen(container, params, navigate, refreshHeader)
         const current = loadSave();
         current.mascot.equipped[btn.dataset.slot] = btn.dataset.item;
         saveState(current);
-        refreshHeader();
+        refreshHeader?.();
         render();
       });
     });

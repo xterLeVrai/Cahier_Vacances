@@ -10,6 +10,28 @@ function normalizeText(value, caseSensitive = false) {
   return str;
 }
 
+function normalizeList(list, caseSensitive = false) {
+  return (list || []).map((item) => normalizeText(item, caseSensitive)).join('|');
+}
+
+function normalizeExpectedAnswers(step) {
+  const answers = step.acceptedAnswers || step.answers || [];
+  return Array.isArray(answers) ? answers : [answers];
+}
+
+export function validateProblemStep(step, value) {
+  if (!step) return false;
+  if (step.type === 'choice') {
+    return Number(value) === Number(step.answerIndex);
+  }
+  // Par défaut : réponse saisie libre
+  const normalizedUser = normalizeText(value, step.caseSensitive);
+  if (!normalizedUser) return false;
+  return normalizeExpectedAnswers(step).some(
+    (ans) => normalizeText(ans, step.caseSensitive) === normalizedUser
+  );
+}
+
 export function validateExerciseAnswer(exercise, userAnswer) {
   switch (exercise.type) {
     case 'qcm': {
@@ -29,6 +51,36 @@ export function validateExerciseAnswer(exercise, userAnswer) {
       const pairs = exercise.pairs || [];
       if (Object.keys(userAnswer).length !== pairs.length) return false;
       return pairs.every((pair) => userAnswer[pair.id] === pair.id);
+    }
+
+    case 'problem': {
+      const steps = exercise.steps || [];
+      if (!Array.isArray(userAnswer) || userAnswer.length !== steps.length) return false;
+      return steps.every((step, index) => validateProblemStep(step, userAnswer[index]));
+    }
+
+    case 'ordering': {
+      const items = exercise.items || [];
+      if (!Array.isArray(userAnswer) || userAnswer.length !== items.length) return false;
+      const userAsText = userAnswer.map((entry) => {
+        if (typeof entry === 'number' && Number.isInteger(entry)) {
+          return items[entry] ?? '';
+        }
+        return entry;
+      });
+      const acceptedOrders = Array.isArray(exercise.acceptedOrders) && exercise.acceptedOrders.length
+        ? exercise.acceptedOrders
+        : [items];
+      return acceptedOrders.some(
+        (order) => normalizeList(order, exercise.caseSensitive) === normalizeList(userAsText, exercise.caseSensitive)
+      );
+    }
+
+    case 'sorting': {
+      if (!userAnswer || typeof userAnswer !== 'object') return false;
+      const items = exercise.items || [];
+      if (Object.keys(userAnswer).length !== items.length) return false;
+      return items.every((item) => userAnswer[item.id] === item.category);
     }
 
     default:

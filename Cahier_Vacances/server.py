@@ -18,8 +18,16 @@ class NoCacheHandler(http.server.SimpleHTTPRequestHandler):
 def open_browser():
     print(f"Ouverture du navigateur sur {URL} ...")
     try:
-        opened = webbrowser.open(URL, new=2)
-        if not opened:
+        if webbrowser.open(URL, new=2):
+            return
+    except Exception as exc:
+        print(f"Ouverture automatique impossible ({exc}).")
+    try:
+        if sys.platform.startswith("linux"):
+            subprocess.Popen(["xdg-open", URL])
+        elif sys.platform == "darwin":
+            subprocess.Popen(["open", URL])
+        else:
             subprocess.Popen(["explorer", URL])
     except Exception as exc:
         print(f"Ouverture automatique impossible ({exc}).")
@@ -33,7 +41,8 @@ def main():
     except OSError:
         print(f"Le jeu tourne deja sur {URL}")
         open_browser()
-        input("Appuyez sur Entree pour fermer cette fenetre...")
+        if sys.stdin.isatty():
+            input("Appuyez sur Entree pour fermer cette fenetre...")
         return
 
     print("==================================================")

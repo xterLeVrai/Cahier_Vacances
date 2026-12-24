@@ -6,6 +6,8 @@ import {
   getLevelStats,
   isDifficultyUnlocked
 } from '../engine/quizEngine.js';
+import { getLevelBonusLabel } from '../engine/levelEngine.js';
+import { notebookRings, notebookThemeStyle, escapeHtml } from './notebookDecor.js';
 
 export async function renderLevelsScreen(container, params, navigate) {
   const { grade, subjectId } = params;
@@ -14,55 +16,81 @@ export async function renderLevelsScreen(container, params, navigate) {
   const subject = gradeData.subjects.find((s) => s.id === subjectId);
 
   container.innerHTML = `
-    <div>
-      <button type="button" class="btn-ghost" id="btn-back-hub">← Retour aux matières (${gradeData.label})</button>
-      <h1>${subject.icon} ${subject.name}</h1>
-      <p style="color: var(--text-secondary);">
-        Obtiens au moins <strong>${UNLOCK_THRESHOLD} %</strong> de bonnes réponses pour débloquer le niveau suivant.
-      </p>
-    </div>
+    <div class="notebook-levels" style="${notebookThemeStyle(subjectId)}">
+      <div class="notebook-levels-nav">
+        <button type="button" class="btn-ghost" id="btn-back-hub">← Retour aux matières (${escapeHtml(gradeData.label)})</button>
+        <span class="pill">${escapeHtml(subject.icon)} ${escapeHtml(subject.name)}</span>
+      </div>
 
-    <div style="display:flex; flex-direction:column; gap:14px;">
-      ${DIFFICULTIES.map((diff, index) => {
-        const unlocked = isDifficultyUnlocked(state, grade, subjectId, diff.id);
-        const stats = getLevelStats(state, grade, subjectId, diff.id);
-        const exos = getExercisesFor(gradeData, subjectId, diff.id);
-        const prevLabel = index > 0 ? DIFFICULTIES[index - 1].label : '';
+      <section class="notebook-levels-cover">
+        ${notebookRings(9)}
+        <span class="notebook-tape" aria-hidden="true"></span>
+        <div class="notebook-levels-head">
+          <div class="subject-icon">${escapeHtml(subject.icon)}</div>
+          <div>
+            <small>Cahier de vacances • ${escapeHtml(gradeData.label)}</small>
+            <h1>${escapeHtml(subject.name)}</h1>
+            <p>
+              Obtiens au moins <strong>${UNLOCK_THRESHOLD} %</strong> de bonnes réponses pour débloquer le niveau suivant
+              et gagner des points pour monter de niveau.
+            </p>
+          </div>
+        </div>
+        <div class="notebook-levels-foot">
+          <span>Choisis ton niveau : 🌱 Facile • 🚀 Moyen • 🏆 Difficile</span>
+          <span>🪙 ${state.points || 0} points</span>
+        </div>
+      </section>
 
-        return `
-          <div class="card ${unlocked ? '' : 'card-locked'} level-row">
-            <div style="display:flex; align-items:center; gap:14px;">
-              <div class="subject-icon">${unlocked ? diff.badge : '🔒'}</div>
-              <div>
-                <h3>${diff.label}</h3>
-                <p style="color:var(--text-secondary); font-size:0.92rem;">
-                  ${
-                    unlocked
-                      ? `${diff.desc} • Série de ${Math.min(5, exos.length)} questions (${exos.length} disponibles)`
-                      : `Réussis le niveau ${prevLabel} avec ${UNLOCK_THRESHOLD} % pour débloquer`
-                  }
-                </p>
+      <div class="notebook-level-list">
+        ${DIFFICULTIES.map((diff, index) => {
+          const unlocked = isDifficultyUnlocked(state, grade, subjectId, diff.id);
+          const stats = getLevelStats(state, grade, subjectId, diff.id);
+          const exos = getExercisesFor(gradeData, subjectId, diff.id);
+          const prevLabel = index > 0 ? DIFFICULTIES[index - 1].label : '';
+
+          return `
+            <div class="card ${unlocked ? '' : 'card-locked'} level-row notebook-level-card" data-difficulty-theme="${diff.id}">
+              <div class="level-card-main">
+                <div class="subject-icon">${unlocked ? diff.badge : '🔒'}</div>
+                <div>
+                  <h3>${diff.label}</h3>
+                  <p class="level-desc">
+                    ${
+                      unlocked
+                        ? `${diff.desc} • Série de ${Math.min(5, exos.length)} questions (${exos.length} disponibles)`
+                        : `Réussis le niveau ${prevLabel} avec ${UNLOCK_THRESHOLD} % pour débloquer`
+                    }
+                  </p>
+                  <div class="level-chips">
+                    <span class="pill pill-points-soft">🪙 ${getLevelBonusLabel(diff.id)}</span>
+                    <span class="pill">📝 ${Math.min(5, exos.length)} questions</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="level-card-side">
+                ${
+                  stats.attempts > 0
+                    ? `<div class="level-best">
+                         <span class="pill pill-gold">Meilleur : ${stats.bestScore}%</span>
+                         <span class="level-stars">${'⭐'.repeat(stats.bestStars) || '☆'}</span>
+                       </div>`
+                    : '<span class="pill">Pas encore joué</span>'
+                }
+                <button
+                  type="button"
+                  class="${unlocked ? 'btn-primary' : 'btn-secondary'}"
+                  data-difficulty="${diff.id}"
+                  ${unlocked && exos.length > 0 ? '' : 'disabled'}
+                >
+                  ${unlocked ? 'Jouer →' : '🔒 Verrouillé'}
+                </button>
               </div>
             </div>
-
-            <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
-              ${
-                stats.attempts > 0
-                  ? `<span class="pill pill-gold">Meilleur : ${stats.bestScore}% (${'⭐'.repeat(stats.bestStars) || '0'})</span>`
-                  : ''
-              }
-              <button
-                type="button"
-                class="${unlocked ? 'btn-primary' : 'btn-secondary'}"
-                data-difficulty="${diff.id}"
-                ${unlocked && exos.length > 0 ? '' : 'disabled'}
-              >
-                ${unlocked ? 'Jouer' : 'Verrouillé'}
-              </button>
-            </div>
-          </div>
-        `;
-      }).join('')}
+          `;
+        }).join('')}
+      </div>
     </div>
   `;
 

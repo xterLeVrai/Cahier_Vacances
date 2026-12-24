@@ -1,20 +1,23 @@
 :root {
-  /* Palette estivale & chaleureuse */
-  --bg-page: #fffaf2;
+  /* Palette chaleureuse « cahier de vacances » */
+  --bg-page: #fff8ee;
   --bg-surface: #ffffff;
-  --bg-muted: #f5efe4;
+  --bg-cream: #fffdf8;
+  --bg-muted: #f7f0e4;
   --bg-accent-soft: #fff0e2;
 
-  --text-primary: #262338;
-  --text-secondary: #5c5773;
-  --text-muted: #8a849e;
+  --ink: #23213a;
+  --text-primary: #23213a;
+  --text-secondary: #5d5878;
+  --text-muted: #8e88a3;
 
   --brand-orange: #ff8a3d;
-  --brand-orange-dark: #e66f22;
-  --brand-teal: #20a497;
-  --brand-teal-dark: #168277;
+  --brand-orange-dark: #df6a1c;
+  --brand-teal: #1fa99b;
+  --brand-teal-dark: #148073;
   --brand-blue: #3b82f6;
   --brand-purple: #8b5cf6;
+  --brand-pink: #ec4899;
   --brand-gold: #f5b700;
 
   --success: #22a06b;
@@ -24,10 +27,11 @@
   --danger: #d94848;
   --danger-bg: #fdecec;
 
-  --border-subtle: #e7dfd1;
-  --shadow-sm: 0 2px 8px rgba(38, 35, 56, 0.06);
-  --shadow-md: 0 8px 24px rgba(38, 35, 56, 0.09);
-  --shadow-lg: 0 14px 36px rgba(38, 35, 56, 0.13);
+  --border-subtle: #ebe1d1;
+  --border-strong: #dccbb2;
+  --shadow-sm: 0 2px 0 rgba(35, 33, 58, 0.04), 0 6px 16px rgba(35, 33, 58, 0.06);
+  --shadow-md: 0 3px 0 rgba(35, 33, 58, 0.05), 0 12px 28px rgba(35, 33, 58, 0.1);
+  --shadow-lg: 0 4px 0 rgba(35, 33, 58, 0.06), 0 22px 46px rgba(35, 33, 58, 0.16);
 
   --radius-sm: 10px;
   --radius-md: 16px;
@@ -35,6 +39,7 @@
   --radius-pill: 999px;
 
   --font-sans: 'Nunito', 'Quicksand', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-display: 'Fredoka', 'Nunito', 'Quicksand', 'Segoe UI', system-ui, sans-serif;
   --transition-fast: 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
   --transition-med: 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }

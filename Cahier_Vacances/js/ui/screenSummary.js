@@ -1,11 +1,22 @@
 import { loadSave } from '../storage/saveManager.js';
 import { renderMascotSvg, getMascotForGrade } from './mascotRenderer.js';
 import { UNLOCK_THRESHOLD } from '../engine/quizEngine.js';
+import { getLevelInfo } from '../engine/levelEngine.js';
+import { notebookRings, notebookThemeStyle, escapeHtml } from './notebookDecor.js';
+
+const CONFETTI_COLORS = ['#ff8a3d', '#20a497', '#3b82f6', '#8b5cf6', '#f5b700', '#ec4899', '#22a06b'];
 
 export function renderSummaryScreen(container, params, navigate) {
   const { grade, subjectId, difficulty, summary, rewards } = params;
   const state = loadSave();
   const species = getMascotForGrade(state, grade);
+  const levelInfo = summary.levelInfo || getLevelInfo(state.points || 0);
+  const bestStreak = summary.bestStreak || 0;
+  const breakdown = summary.pointsBreakdown || {
+    correctPoints: summary.pointsEarned || 0,
+    passBonus: 0,
+    perfectBonus: 0
+  };
 
   const success = summary.percentage >= UNLOCK_THRESHOLD;
   const title =
@@ -15,47 +26,125 @@ export function renderSummaryScreen(container, params, navigate) {
         ? 'Bravo, objectif réussi !'
         : 'Bien essayé ! Continue comme ça !';
 
+  const confetti = success
+    ? `<div class="confetti-layer" aria-hidden="true">${Array.from({ length: 26 }, (_, i) => {
+        const color = CONFETTI_COLORS[i % CONFETTI_COLORS.length];
+        return `<span class="confetti-piece" style="--x:${(i * 37) % 100}%; --delay:${(i % 7) * 0.14}s; --rot:${(i * 53) % 360}deg; --color:${color}; --drift:${(i % 2 ? 1 : -1) * (12 + (i % 5) * 9)}px;"></span>`;
+      }).join('')}</div>`
+    : '';
+
   container.innerHTML = `
-    <section class="card" style="text-align:center; display:flex; flex-direction:column; align-items:center; gap:16px;">
-      ${renderMascotSvg(state.mascot.equipped, 130, species)}
-      <h1>${title}</h1>
-      <div style="font-size:2.4rem;">
-        ${'⭐'.repeat(summary.earnedStars)}${'☆'.repeat(3 - summary.earnedStars)}
-      </div>
-      <p style="font-size:1.2rem; font-weight:700;">
-        Score : ${summary.correctCount} / ${summary.totalCount} (${summary.percentage} %)
-      </p>
+    <div class="notebook-game" style="${notebookThemeStyle(subjectId)}">
+      <section class="notebook-sheet summary-sheet">
+        ${notebookRings(9)}
+        <span class="notebook-tape" aria-hidden="true"></span>
+        ${confetti}
 
-      ${
-        summary.unlockedNext
-          ? `<div class="pill pill-teal" style="font-size:1rem; padding:8px 16px;">
-              🔓 Niveau ${summary.unlockedNext} débloqué !
-             </div>`
-          : !success
-            ? `<p style="color:var(--text-secondary);">Atteins ${UNLOCK_THRESHOLD} % pour débloquer le niveau suivant.</p>`
-            : ''
-      }
+        <div class="summary-mascot ${success ? 'is-celebrating' : ''}">
+          ${renderMascotSvg(state.mascot.equipped, 140, species)}
+        </div>
+        <span class="pill ${success ? 'pill-teal' : ''}">${success ? '🎯 Objectif atteint' : '💪 Continue tes efforts'}</span>
+        <h1>${title}</h1>
 
-      ${
-        rewards.newBadges.length || rewards.newItems.length
-          ? `
-            <div style="background:var(--bg-accent-soft); border:2px solid #ffd8b8; border-radius:var(--radius-md); padding:14px 20px; width:100%; max-width:520px;">
-              <strong>🎁 Nouvelles récompenses débloquées !</strong>
-              <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:8px;">
-                ${rewards.newBadges.map((b) => `<span class="pill pill-gold">${b.icon} Badge : ${b.name}</span>`).join('')}
-                ${rewards.newItems.map((i) => `<span class="pill pill-teal">${i.icon} ${i.name}</span>`).join('')}
-              </div>
+        <div class="summary-stars" aria-label="${summary.earnedStars} étoiles sur 3">
+          ${[0, 1, 2]
+            .map(
+              (i) => `
+                <span class="summary-star ${i < summary.earnedStars ? 'is-earned' : 'is-empty'}" style="--star-delay:${i * 0.16}s">
+                  ${i < summary.earnedStars ? '⭐' : '☆'}
+                </span>
+              `
+            )
+            .join('')}
+        </div>
+
+        <p class="summary-score-line">
+          Score : <strong>${summary.correctCount} / ${summary.totalCount}</strong> (${summary.percentage} %)
+        </p>
+
+        <div class="summary-grid">
+          <div class="summary-stat-box summary-stat-points">
+            <span>Points gagnés</span>
+            <strong>+${summary.pointsEarned || 0} 🪙</strong>
+            <small>
+              ${breakdown.correctPoints} pts de réponses
+              ${breakdown.passBonus ? ` • +${breakdown.passBonus} objectif` : ''}
+              ${breakdown.perfectBonus ? ` • +${breakdown.perfectBonus} sans-faute` : ''}
+            </small>
+          </div>
+          <div class="summary-stat-box">
+            <span>Meilleure série</span>
+            <strong>🔥 ${bestStreak}</strong>
+            <small>bonne${bestStreak > 1 ? 's' : ''} réponse${bestStreak > 1 ? 's' : ''} d’affilée</small>
+          </div>
+          <div class="summary-stat-box">
+            <span>Progression</span>
+            <strong>${summary.unlockedNext ? `🔓 ${summary.unlockedNext}` : success ? '✅ Objectif OK' : `🎯 ${UNLOCK_THRESHOLD} % requis`}</strong>
+            <small>${summary.earnedStars} étoile${summary.earnedStars !== 1 ? 's' : ''} sur cette série</small>
+          </div>
+        </div>
+
+        <div class="summary-level-card">
+          <div class="summary-level-head">
+            <span class="summary-level-icon">${levelInfo.icon}</span>
+            <div>
+              <small>Niveau ${levelInfo.level}</small>
+              <strong>${escapeHtml(levelInfo.title)}</strong>
             </div>
-          `
-          : ''
-      }
+            <span class="pill pill-points">🪙 ${state.points || 0} pts</span>
+          </div>
+          <div class="progress-track progress-track-lg">
+            <div class="progress-fill" style="width:${levelInfo.progressPct}%; background:linear-gradient(90deg, ${levelInfo.color}, #ff8a3d)"></div>
+          </div>
+          <small class="summary-level-note">
+            ${
+              levelInfo.nextLevel
+                ? `Encore ${levelInfo.pointsToNext} points pour atteindre le niveau ${levelInfo.nextLevel} : ${escapeHtml(levelInfo.nextTitle)}`
+                : 'Tu as atteint le niveau maximum : légende du cahier ! 👑'
+            }
+          </small>
+          ${
+            summary.levelUp
+              ? `<div class="summary-levelup">
+                   🎉 Niveau supérieur débloqué : <strong>Niveau ${levelInfo.level} — ${escapeHtml(levelInfo.title)}</strong> !
+                 </div>`
+              : ''
+          }
+        </div>
 
-      <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:8px;">
-        <button type="button" class="btn-secondary" id="btn-replay">↻ Rejouer</button>
-        <button type="button" class="btn-primary" id="btn-levels">Choisir un niveau</button>
-        <button type="button" class="btn-teal" id="btn-trophies">🏆 Voir mes trophées</button>
-      </div>
-    </section>
+        ${
+          summary.unlockedNext
+            ? `<div class="pill pill-teal summary-unlock-pill">🔓 Niveau ${summary.unlockedNext} débloqué !</div>`
+            : !success
+              ? `<p class="summary-hint">Atteins ${UNLOCK_THRESHOLD} % pour débloquer le niveau suivant.</p>`
+              : ''
+        }
+
+        ${
+          rewards?.newBadges?.length || rewards?.newItems?.length
+            ? `
+              <div class="summary-rewards">
+                <strong>🎁 Nouvelles récompenses débloquées !</strong>
+                <div class="summary-rewards-list">
+                  ${(rewards.newBadges || [])
+                    .map((b) => `<span class="pill pill-gold">${b.icon} Badge : ${escapeHtml(b.name)}</span>`)
+                    .join('')}
+                  ${(rewards.newItems || [])
+                    .map((i) => `<span class="pill pill-teal">${i.icon} ${escapeHtml(i.name)}</span>`)
+                    .join('')}
+                </div>
+              </div>
+            `
+            : ''
+        }
+
+        <div class="summary-actions">
+          <button type="button" class="btn-secondary" id="btn-replay">↻ Rejouer</button>
+          <button type="button" class="btn-primary" id="btn-levels">Choisir un niveau</button>
+          <button type="button" class="btn-teal" id="btn-trophies">🏆 Voir mes trophées</button>
+        </div>
+      </section>
+    </div>
   `;
 
   container.querySelector('#btn-replay').addEventListener('click', () =>
