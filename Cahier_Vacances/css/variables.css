@@ -4,7 +4,14 @@
   --page-glow-1: rgba(255, 138, 61, 0.16);
   --page-glow-2: rgba(31, 169, 155, 0.14);
   --page-glow-3: rgba(245, 183, 0, 0.12);
-  --page-grid: rgba(59, 130, 246, 0.045);
+  /* Papier Séyès : carreaux de 8 mm, 4 interlignes de 2 mm, marge à gauche */
+  --seyes-step: 8mm;
+  --seyes-subline: 2mm;
+  --seyes-ink: #5f82d6;
+  --seyes-fine: color-mix(in srgb, var(--seyes-ink) 26%, transparent);
+  --seyes-strong: color-mix(in srgb, var(--seyes-ink) 52%, transparent);
+  --seyes-margin: 22mm;
+  --seyes-margin-ink: rgba(224, 82, 112, 0.72);
   --bg-surface: #ffffff;
   --bg-cream: #fffdf8;
   --bg-muted: #f7f0e4;
@@ -56,7 +63,6 @@ html[data-theme='corail'] {
   --page-glow-1: rgba(255, 99, 99, 0.17);
   --page-glow-2: rgba(255, 138, 61, 0.16);
   --page-glow-3: rgba(236, 72, 153, 0.1);
-  --page-grid: rgba(239, 68, 68, 0.05);
 }
 
 html[data-theme='soleil'] {
@@ -64,7 +70,6 @@ html[data-theme='soleil'] {
   --page-glow-1: rgba(245, 183, 0, 0.22);
   --page-glow-2: rgba(255, 138, 61, 0.15);
   --page-glow-3: rgba(250, 204, 21, 0.15);
-  --page-grid: rgba(217, 119, 6, 0.05);
 }
 
 html[data-theme='menthe'] {
@@ -72,7 +77,6 @@ html[data-theme='menthe'] {
   --page-glow-1: rgba(34, 160, 107, 0.17);
   --page-glow-2: rgba(31, 169, 155, 0.14);
   --page-glow-3: rgba(132, 204, 22, 0.11);
-  --page-grid: rgba(22, 163, 74, 0.05);
 }
 
 html[data-theme='ocean'] {
@@ -80,7 +84,6 @@ html[data-theme='ocean'] {
   --page-glow-1: rgba(6, 182, 212, 0.17);
   --page-glow-2: rgba(31, 169, 155, 0.18);
   --page-glow-3: rgba(59, 130, 246, 0.1);
-  --page-grid: rgba(8, 145, 178, 0.05);
 }
 
 html[data-theme='ciel'] {
@@ -88,7 +91,6 @@ html[data-theme='ciel'] {
   --page-glow-1: rgba(59, 130, 246, 0.17);
   --page-glow-2: rgba(99, 102, 241, 0.12);
   --page-glow-3: rgba(125, 211, 252, 0.15);
-  --page-grid: rgba(59, 130, 246, 0.05);
 }
 
 html[data-theme='lavande'] {
@@ -96,7 +98,6 @@ html[data-theme='lavande'] {
   --page-glow-1: rgba(139, 92, 246, 0.18);
   --page-glow-2: rgba(236, 72, 153, 0.1);
   --page-glow-3: rgba(129, 140, 248, 0.15);
-  --page-grid: rgba(124, 58, 237, 0.05);
 }
 
 html[data-theme='rose'] {
@@ -104,5 +105,4 @@ html[data-theme='rose'] {
   --page-glow-1: rgba(236, 72, 153, 0.16);
   --page-glow-2: rgba(251, 113, 133, 0.13);
   --page-glow-3: rgba(244, 114, 182, 0.11);
-  --page-grid: rgba(219, 39, 119, 0.045);
 }

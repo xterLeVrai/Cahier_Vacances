@@ -11,13 +11,42 @@ body {
   min-height: 100%;
   font-family: var(--font-sans);
   background-color: var(--bg-page);
+  /* Papier Séyès : marge rose à gauche, interlignes de 2 mm,
+     grands carreaux de 8 mm et halos colorés du thème. */
   background-image:
+    linear-gradient(
+      to right,
+      transparent calc(var(--seyes-margin) - 1px),
+      var(--seyes-margin-ink) calc(var(--seyes-margin) - 1px),
+      var(--seyes-margin-ink) calc(var(--seyes-margin) + 1px),
+      transparent calc(var(--seyes-margin) + 1px)
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(var(--seyes-subline) - 1px),
+      var(--seyes-fine) calc(var(--seyes-subline) - 1px),
+      var(--seyes-fine) var(--seyes-subline)
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(var(--seyes-step) - 1px),
+      var(--seyes-strong) calc(var(--seyes-step) - 1px),
+      var(--seyes-strong) var(--seyes-step)
+    ),
+    repeating-linear-gradient(
+      to right,
+      transparent 0,
+      transparent calc(var(--seyes-step) - 1px),
+      var(--seyes-strong) calc(var(--seyes-step) - 1px),
+      var(--seyes-strong) var(--seyes-step)
+    ),
     radial-gradient(circle at 10% 8%, var(--page-glow-1) 0%, transparent 32%),
     radial-gradient(circle at 90% 82%, var(--page-glow-2) 0%, transparent 36%),
-    radial-gradient(circle at 80% 12%, var(--page-glow-3) 0%, transparent 26%),
-    linear-gradient(var(--page-grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--page-grid) 1px, transparent 1px);
-  background-size: auto, auto, auto, 32px 32px, 32px 32px;
+    radial-gradient(circle at 80% 12%, var(--page-glow-3) 0%, transparent 26%);
+  background-repeat: no-repeat, repeat, repeat, repeat, no-repeat, no-repeat, no-repeat;
+  background-size: 100% 100%, auto, auto, auto, auto, auto, auto;
   background-attachment: fixed;
   color: var(--text-primary);
   line-height: 1.55;

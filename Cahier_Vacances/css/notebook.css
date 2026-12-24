@@ -119,13 +119,28 @@ body.nb-transitioning {
   flex-direction: column;
   gap: 16px;
   padding: 24px 20px 22px 20px;
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent 27px,
-    rgba(59, 130, 246, 0.12) 27px,
-    rgba(59, 130, 246, 0.12) 28px
-  );
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(var(--seyes-subline) - 1px),
+      var(--seyes-fine) calc(var(--seyes-subline) - 1px),
+      var(--seyes-fine) var(--seyes-subline)
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(var(--seyes-step) - 1px),
+      var(--seyes-strong) calc(var(--seyes-step) - 1px),
+      var(--seyes-strong) var(--seyes-step)
+    ),
+    repeating-linear-gradient(
+      to right,
+      transparent 0,
+      transparent calc(var(--seyes-step) - 1px),
+      var(--seyes-strong) calc(var(--seyes-step) - 1px),
+      var(--seyes-strong) var(--seyes-step)
+    );
 }
 
 .nb-page::before {
@@ -135,7 +150,7 @@ body.nb-transitioning {
   bottom: 12px;
   left: 6px;
   width: 2px;
-  background: rgba(255, 120, 120, 0.35);
+  background: var(--seyes-margin-ink);
 }
 
 .nb-page-head {
@@ -761,13 +776,28 @@ body.nb-transitioning {
   border: 2px solid #eadfcd;
   border-radius: 20px;
   background-color: #fffdf8;
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent 31px,
-    rgba(59, 130, 246, 0.12) 31px,
-    rgba(59, 130, 246, 0.12) 32px
-  );
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(var(--seyes-subline) - 1px),
+      var(--seyes-fine) calc(var(--seyes-subline) - 1px),
+      var(--seyes-fine) var(--seyes-subline)
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(var(--seyes-step) - 1px),
+      var(--seyes-strong) calc(var(--seyes-step) - 1px),
+      var(--seyes-strong) var(--seyes-step)
+    ),
+    repeating-linear-gradient(
+      to right,
+      transparent 0,
+      transparent calc(var(--seyes-step) - 1px),
+      var(--seyes-strong) calc(var(--seyes-step) - 1px),
+      var(--seyes-strong) var(--seyes-step)
+    );
   box-shadow: 0 8px 0 #efe4d1, 0 16px 30px rgba(38, 35, 56, 0.1);
   animation: notebookPageIn 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
@@ -780,7 +810,7 @@ body.nb-transitioning {
   left: 40px;
   width: 2px;
   border-radius: 2px;
-  background: rgba(255, 120, 120, 0.35);
+  background: var(--seyes-margin-ink);
 }
 
 .notebook-sheet > *:not(.cahier-rings):not(.notebook-tape) {
