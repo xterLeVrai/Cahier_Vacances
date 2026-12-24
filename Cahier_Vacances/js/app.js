@@ -8,6 +8,7 @@ import { renderGameScreen } from './ui/screenGame.js';
 import { renderSummaryScreen } from './ui/screenSummary.js';
 import { renderTrophiesScreen } from './ui/screenTrophies.js';
 import { openParentModal } from './ui/modalParent.js';
+import { initTheme, openThemeModal } from './ui/themeManager.js';
 import { escapeHtml } from './ui/notebookDecor.js';
 
 const headerEl = document.getElementById('app-header');
@@ -131,6 +132,10 @@ document.getElementById('input-import-save').addEventListener('change', async (e
   }
 });
 
+document.getElementById('btn-theme').addEventListener('click', () => {
+  openThemeModal(showToast);
+});
+
 document.getElementById('btn-parent-mode').addEventListener('click', () => {
   openParentModal(() => navigate(currentRoute.screen, currentRoute.params), showToast);
 });
@@ -147,6 +152,7 @@ window.addEventListener('app-toast', (e) => {
 });
 
 // Démarrage
+initTheme();
 if ('scrollRestoration' in history) {
   history.scrollRestoration = 'manual';
 }

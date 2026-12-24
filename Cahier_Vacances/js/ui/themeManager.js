@@ -1,0 +1,130 @@
+/**
+ * Thèmes de fond du cahier : 8 ambiances colorées.
+ * Le choix est enregistré sur l'appareil (localStorage) et s'applique à tout le cahier.
+ */
+
+const STORAGE_KEY = 'cap_rentree_theme';
+
+export const THEMES = [
+  { id: 'miel', name: 'Miel', desc: 'La douceur du cahier', bg: '#fff8ee', accent: '#ff8a3d' },
+  { id: 'corail', name: 'Corail', desc: 'Chaleureux et joyeux', bg: '#fff0eb', accent: '#ff6b6b' },
+  { id: 'soleil', name: 'Soleil', desc: 'Éclatant comme l’été', bg: '#fffae0', accent: '#f5b700' },
+  { id: 'menthe', name: 'Menthe', desc: 'Frais et reposant', bg: '#ecfaf1', accent: '#22a06b' },
+  { id: 'ocean', name: 'Océan', desc: 'Brise marine', bg: '#e6f8f8', accent: '#06b6d4' },
+  { id: 'ciel', name: 'Ciel', desc: 'Lumineux et léger', bg: '#edf5ff', accent: '#3b82f6' },
+  { id: 'lavande', name: 'Lavande', desc: 'Doux rêve violet', bg: '#f4f0ff', accent: '#8b5cf6' },
+  { id: 'rose', name: 'Rose', desc: 'Tendre et gourmand', bg: '#fff0f6', accent: '#ec4899' }
+];
+
+const DEFAULT_THEME = 'miel';
+
+export function getThemeId() {
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored && THEMES.some((t) => t.id === stored)) return stored;
+  } catch {
+    // localStorage indisponible : on garde le thème par défaut
+  }
+  return DEFAULT_THEME;
+}
+
+export function getThemeInfo(id = getThemeId()) {
+  return THEMES.find((t) => t.id === id) || THEMES[0];
+}
+
+export function applyTheme(id, { persist = true } = {}) {
+  const theme = THEMES.find((t) => t.id === id) || THEMES[0];
+  document.documentElement.dataset.theme = theme.id;
+  if (persist) {
+    try {
+      localStorage.setItem(STORAGE_KEY, theme.id);
+    } catch {
+      // Stockage indisponible : le thème reste actif pour la session
+    }
+  }
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', theme.accent);
+  return theme;
+}
+
+export function initTheme() {
+  return applyTheme(getThemeId(), { persist: false });
+}
+
+function closeModal(modalRoot, onKeyDown) {
+  modalRoot.classList.add('hidden');
+  modalRoot.innerHTML = '';
+  modalRoot.removeEventListener('keydown', onKeyDown);
+}
+
+export function openThemeModal(showToast) {
+  const modalRoot = document.getElementById('modal-root');
+
+  const onKeyDown = (e) => {
+    if (e.key === 'Escape') closeModal(modalRoot, onKeyDown);
+  };
+
+  const render = () => {
+    const activeId = getThemeId();
+    modalRoot.innerHTML = `
+      <div class="modal-card theme-modal" role="document">
+        <div class="student-modal-head">
+          <div>
+            <small>Ambiance du cahier</small>
+            <h3>🎨 Choisis ton fond</h3>
+          </div>
+          <button type="button" class="btn-ghost btn-sm" id="theme-close" aria-label="Fermer">✕</button>
+        </div>
+        <div class="theme-grid" role="radiogroup" aria-label="Couleurs de fond">
+          ${THEMES.map(
+            (t) => `
+              <button
+                type="button"
+                class="theme-option${t.id === activeId ? ' is-active' : ''}"
+                data-theme-id="${t.id}"
+                role="radio"
+                aria-checked="${t.id === activeId}"
+                style="--swatch-bg:${t.bg}; --swatch-accent:${t.accent};"
+              >
+                <span class="theme-swatch" aria-hidden="true"></span>
+                <span class="theme-name">${t.name}</span>
+                <span class="theme-desc">${t.desc}</span>
+                <span class="theme-check" aria-hidden="true">✓</span>
+              </button>`
+          ).join('')}
+        </div>
+        <p class="theme-hint">Le thème s’applique à tout le cahier et reste enregistré sur cet appareil.</p>
+        <div class="student-modal-foot">
+          <span class="theme-current">Thème actuel : <strong id="theme-current-name">${getThemeInfo(activeId).name}</strong></span>
+          <div class="student-modal-actions">
+            <button type="button" class="btn-primary btn-sm" id="theme-done">C’est parti !</button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    modalRoot.querySelector('#theme-close').addEventListener('click', () =>
+      closeModal(modalRoot, onKeyDown)
+    );
+    modalRoot.querySelector('#theme-done').addEventListener('click', () =>
+      closeModal(modalRoot, onKeyDown)
+    );
+
+    modalRoot.querySelectorAll('[data-theme-id]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const theme = applyTheme(btn.dataset.themeId);
+        modalRoot.querySelectorAll('[data-theme-id]').forEach((other) => {
+          const isActive = other.dataset.themeId === theme.id;
+          other.classList.toggle('is-active', isActive);
+          other.setAttribute('aria-checked', String(isActive));
+        });
+        modalRoot.querySelector('#theme-current-name').textContent = theme.name;
+        if (showToast) showToast(`Thème « ${theme.name} » appliqué !`);
+      });
+    });
+  };
+
+  modalRoot.classList.remove('hidden');
+  modalRoot.addEventListener('keydown', onKeyDown);
+  render();
+}

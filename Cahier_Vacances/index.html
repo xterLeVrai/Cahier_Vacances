@@ -6,7 +6,6 @@
   <meta name="theme-color" content="#ff8a3d" />
   <meta name="description" content="Cap sur la Rentrée ! — Cahier de vacances interactif (CE2, CM1, CM2) avec Milo le Renard." />
   <title>Cap sur la Rentrée ! — Cahier de vacances</title>
-  <meta name="theme-color" content="#ff8a3d" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -17,6 +16,14 @@
   <link rel="stylesheet" href="./css/components.css" />
   <link rel="stylesheet" href="./css/game.css" />
   <link rel="stylesheet" href="./css/notebook.css" />
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem('cap_rentree_theme');
+        if (theme) document.documentElement.dataset.theme = theme;
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -24,6 +31,9 @@
     <main id="main-content" class="main-content" tabindex="-1"></main>
     <footer id="app-footer" class="app-footer">
       <div class="footer-actions">
+        <button id="btn-theme" class="btn-ghost btn-sm" type="button" title="Changer la couleur du fond">
+          🎨 Thème
+        </button>
         <button id="btn-export-save" class="btn-ghost btn-sm" type="button" title="Exporter la progression">
           Exporter sauvegarde
         </button>

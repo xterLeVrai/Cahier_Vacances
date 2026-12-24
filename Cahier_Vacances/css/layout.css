@@ -12,16 +12,17 @@ body {
   font-family: var(--font-sans);
   background-color: var(--bg-page);
   background-image:
-    radial-gradient(circle at 10% 8%, rgba(255, 138, 61, 0.16) 0%, transparent 32%),
-    radial-gradient(circle at 90% 82%, rgba(31, 169, 155, 0.14) 0%, transparent 36%),
-    radial-gradient(circle at 80% 12%, rgba(245, 183, 0, 0.12) 0%, transparent 26%),
-    linear-gradient(rgba(59, 130, 246, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(59, 130, 246, 0.045) 1px, transparent 1px);
+    radial-gradient(circle at 10% 8%, var(--page-glow-1) 0%, transparent 32%),
+    radial-gradient(circle at 90% 82%, var(--page-glow-2) 0%, transparent 36%),
+    radial-gradient(circle at 80% 12%, var(--page-glow-3) 0%, transparent 26%),
+    linear-gradient(var(--page-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--page-grid) 1px, transparent 1px);
   background-size: auto, auto, auto, 32px 32px, 32px 32px;
   background-attachment: fixed;
   color: var(--text-primary);
   line-height: 1.55;
   -webkit-tap-highlight-color: transparent;
+  transition: background-color 320ms ease;
 }
 
 .app-shell {
