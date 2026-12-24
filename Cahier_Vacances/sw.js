@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cap-rentree-v8';
+const CACHE_NAME = 'cap-rentree-v9';
 
 const ASSETS_TO_CACHE = [
   './',
@@ -32,7 +32,8 @@ const ASSETS_TO_CACHE = [
   './js/ui/notebookTransition.js',
   './js/ui/exerciseNewTypes.js',
   './js/ui/studentModal.js',
-  './js/ui/themeManager.js'
+  './js/ui/themeManager.js',
+  './js/ui/soundManager.js'
 ];
 
 self.addEventListener('install', (event) => {

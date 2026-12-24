@@ -1,5 +1,6 @@
 import { validateExerciseAnswer, validateProblemStep } from '../engine/validators.js';
 import { escapeHtml } from './notebookDecor.js';
+import { playCorrectSound, playWrongSound } from './soundManager.js';
 
 function shuffleIndices(length) {
   const arr = Array.from({ length }, (_, i) => i);
@@ -75,6 +76,7 @@ export function renderProblemExercise({ exo, interactiveZone, actionZone, showFe
 
     const finishStep = () => {
       stepSolved = true;
+      playCorrectSound();
       stepFeedback.className = 'problem-step-feedback is-ok';
       stepFeedback.innerHTML = `
         <strong>✅ Bien joué !</strong>
@@ -101,6 +103,7 @@ export function renderProblemExercise({ exo, interactiveZone, actionZone, showFe
 
     const showStepError = () => {
       allCorrect = false;
+      playWrongSound();
       stepFeedback.className = 'problem-step-feedback is-ko';
       stepFeedback.innerHTML = `
         <strong>🤔 Pas encore…</strong>

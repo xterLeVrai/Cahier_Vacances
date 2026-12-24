@@ -9,6 +9,7 @@ import { renderSummaryScreen } from './ui/screenSummary.js';
 import { renderTrophiesScreen } from './ui/screenTrophies.js';
 import { openParentModal } from './ui/modalParent.js';
 import { initTheme, openThemeModal } from './ui/themeManager.js';
+import { isSoundEnabled, setSoundEnabled, playCorrectSound } from './ui/soundManager.js';
 import { escapeHtml } from './ui/notebookDecor.js';
 
 const headerEl = document.getElementById('app-header');
@@ -135,6 +136,21 @@ document.getElementById('input-import-save').addEventListener('change', async (e
 document.getElementById('btn-theme').addEventListener('click', () => {
   openThemeModal(showToast);
 });
+
+const soundButton = document.getElementById('btn-sound');
+function refreshSoundButton() {
+  const enabled = isSoundEnabled();
+  soundButton.textContent = enabled ? '🔊 Sons' : '🔇 Sons';
+  soundButton.title = enabled ? 'Couper les sons' : 'Activer les sons';
+  soundButton.setAttribute('aria-pressed', String(enabled));
+}
+soundButton.addEventListener('click', () => {
+  const enabled = setSoundEnabled(!isSoundEnabled());
+  refreshSoundButton();
+  if (enabled) playCorrectSound();
+  showToast(enabled ? 'Sons activés !' : 'Sons coupés.');
+});
+refreshSoundButton();
 
 document.getElementById('btn-parent-mode').addEventListener('click', () => {
   openParentModal(() => navigate(currentRoute.screen, currentRoute.params), showToast);

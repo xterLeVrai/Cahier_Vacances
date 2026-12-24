@@ -10,6 +10,7 @@ import {
   renderOrderingExercise,
   renderSortingExercise
 } from './exerciseNewTypes.js';
+import { playCorrectSound, playWrongSound } from './soundManager.js';
 
 function shuffleArray(items) {
   const arr = [...items];
@@ -133,8 +134,10 @@ export async function renderGameScreen(container, params, navigate) {
         correctCount++;
         currentStreak++;
         bestStreak = Math.max(bestStreak, currentStreak);
+        playCorrectSound();
       } else {
         currentStreak = 0;
+        playWrongSound();
       }
 
       feedbackEl.className = `feedback-banner ${isCorrect ? 'ok' : 'ko'}`;
