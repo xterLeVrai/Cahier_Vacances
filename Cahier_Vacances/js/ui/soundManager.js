@@ -81,7 +81,7 @@ export function playCorrectSound() {
       start: now + note.offset,
       duration: note.duration,
       type: 'triangle',
-      volume: 0.11
+      volume: 0.42
     });
   }
 }
@@ -96,13 +96,13 @@ export function playWrongSound() {
     start: now,
     duration: 0.18,
     type: 'sine',
-    volume: 0.09
+    volume: 0.38
   });
   playTone(ctx, {
     freq: 261.63,
     start: now + 0.14,
     duration: 0.26,
     type: 'sine',
-    volume: 0.09
+    volume: 0.38
   });
 }
