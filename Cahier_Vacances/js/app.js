@@ -1,4 +1,6 @@
 import { loadSave, exportSaveAsJson, importSaveFromFile } from './storage/saveManager.js';
+import { initDriveBackup } from './storage/driveBackup.js';
+import { openBackupModal } from './ui/modalBackup.js';
 import { getLevelInfo } from './engine/levelEngine.js';
 import { renderMascotSvg, getMascotForGrade } from './ui/mascotRenderer.js';
 import { renderHomeScreen } from './ui/screenHome.js';
@@ -142,6 +144,11 @@ document.getElementById('input-import-save').addEventListener('change', async (e
   } finally {
     e.target.value = '';
   }
+});
+
+initDriveBackup();
+document.getElementById('btn-drive-backup').addEventListener('click', () => {
+  openBackupModal(() => navigate(currentRoute.screen, currentRoute.params), showToast);
 });
 
 document.getElementById('btn-theme').addEventListener('click', () => {

@@ -261,6 +261,7 @@ export function saveState(nextState = memoryState) {
   } catch (err) {
     console.warn('Impossible de sauvegarder dans localStorage :', err);
   }
+  window.dispatchEvent(new CustomEvent('cap:saved'));
   return memoryState;
 }
 

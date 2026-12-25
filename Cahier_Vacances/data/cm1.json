@@ -13139,7 +13139,7 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel sens a la circulation sanguine dans une artère ?",
+      "question": "Vers où les artères transportent-elles le sang ?",
       "promptBefore": "Les artères transportent le sang du cœur vers les ",
       "promptAfter": ".",
       "acceptedAnswers": [
@@ -13835,7 +13835,7 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "difficile",
-      "question": "Comment appelle-t-on le premier homme qui a développé l'agriculture et l'élevage au Néolithique ?",
+      "question": "Au Néolithique, les humains qui cultivent et élèvent des animaux deviennent…",
       "promptBefore": "Au Néolithique, les humains ne sont plus nomades : ils deviennent ",
       "promptAfter": ".",
       "acceptedAnswers": [

@@ -891,11 +891,11 @@
         "un éléphant",
         "un garçon",
         "une girafe",
-        "un cittroën"
+        "un sitron"
       ],
       "answerIndex": 3,
-      "hint": "Un mot a deux « t » et un tréma là où il n'en faut pas !",
-      "explanation": "On écrit « citron » (et non cittroën)."
+      "hint": "Le son [s] peut s'écrire de plusieurs façons.",
+      "explanation": "On écrit « citron », avec un « c »."
     },
     {
       "id": "ce2-fr-dif-10",
@@ -3015,7 +3015,7 @@
       "type": "qcm",
       "subject": "sciences_hg",
       "difficulty": "difficile",
-      "question": "Quel organe relie deux os pour permettre au corps de bouger (ex. le genou, le coude) ?",
+      "question": "Qu'est-ce qui relie deux os pour permettre au corps de bouger (ex. le genou, le coude) ?",
       "illustration": "🦴",
       "choices": [
         "Un muscle",
@@ -4024,7 +4024,7 @@
         "Good morning!",
         "Good afternoon!",
         "Good night!",
-        "Good bye!"
+        "Goodbye!"
       ],
       "answerIndex": 2,
       "hint": "« Night » signifie nuit.",
@@ -10616,7 +10616,7 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "difficile",
-      "question": "Quel métal précieux ou courant est utilisé dans les fils électriques ?",
+      "question": "Quel métal est utilisé dans les fils électriques ?",
       "promptBefore": "Les fils électriques sont généralement en ",
       "promptAfter": ".",
       "acceptedAnswers": [

@@ -3,6 +3,8 @@ import { generateGames } from './generators.js';
 import { NEW_SUBJECTS } from './newSubjects.js';
 import { generateQuestions } from './dynamicQuestions.js';
 import { bankExercises } from './bank/index.js';
+import { dataExercises } from './bank/donnees.js';
+import { applyProgramme } from './programme.js';
 
 const gradeCache = new Map();
 
@@ -31,7 +33,8 @@ export async function loadGradeData(grade) {
       data.exercises.push(...generateQuestions(grade, subject.id, difficulty, 40));
     }
   }
-  data.exercises.push(...bankExercises(grade));
+  data.exercises.push(...bankExercises(grade), ...dataExercises(grade));
+  data.exercises = applyProgramme(data.exercises, grade);
   gradeCache.set(grade, data);
   return data;
 }

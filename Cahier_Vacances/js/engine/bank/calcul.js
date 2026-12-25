@@ -24,7 +24,7 @@ function maths(L, n, int) {
       ? [`Quel nombre est égal à ${t} dizaines et ${u % 10} unités ?`, t * 10 + (u % 10), `${t} × 10 + ${u % 10} = ${t * 10 + (u % 10)}.`]
       : [`Quel est le périmètre d’un rectangle de ${a % 90 + 5} cm sur ${u} cm (réponse en cm) ?`, 2 * (a % 90 + 5 + u), `2 × (${a % 90 + 5} + ${u}) = ${2 * (a % 90 + 5 + u)}.`]),
     () => (g === 2 && d > 0
-      ? [`Un article coûte ${u * 20} €. Il est soldé à ${d === 1 ? 10 : 25} % de remise. Quel est le nouveau prix en euros ?`, u * 20 * (d === 1 ? 0.9 : 0.75), `La remise est de ${u * 20 * (d === 1 ? 0.1 : 0.25)} €.`]
+      ? [`Un sachet contient ${u * 4} bonbons. ${who} en mange ${d === 1 ? 'un quart' : 'les trois quarts'}. Combien en reste-t-il ?`, d === 1 ? u * 3 : u, `Un quart de ${u * 4}, c’est ${u}.`]
       : [`${who} paie un jouet de ${u + t} € avec un billet de ${Math.ceil((u + t + 1) / 10) * 10} €. Combien d’euros lui rend-on ?`, Math.ceil((u + t + 1) / 10) * 10 - (u + t), `On calcule la différence : ${Math.ceil((u + t + 1) / 10) * 10} − ${u + t}.`]),
     () => (g === 0
       ? [`Quel est le double de ${a} ?`, a * 2, `${a} + ${a} = ${a * 2}.`]
@@ -78,7 +78,7 @@ function logique(L, n, int) {
       const from = int(0, 3);
       const turns = int(1, 3 + Math.floor(L / 2));
       const to = (from + turns) % 4;
-      return [`Un robot regarde vers ${['le nord', 'l’est', 'le sud', 'l’ouest'][from]}. Il fait ${turns} quart(s) de tour à droite. Vers où regarde-t-il ?`, dirs[to], 'À droite : nord, est, sud, ouest.', dirs.filter((c) => c !== dirs[to])];
+      return [`Un robot regarde vers ${['le nord', 'l’est', 'le sud', 'l’ouest'][from]}. Il fait ${turns} quart${turns > 1 ? 's' : ''} de tour à droite. Vers où regarde-t-il ?`, dirs[to], 'À droite : nord, est, sud, ouest.', dirs.filter((c) => c !== dirs[to])];
     }
   ];
   return kinds[n % kinds.length]();

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cap-rentree-v24';
+const CACHE_NAME = 'cap-rentree-v25';
 
 const ASSETS_TO_CACHE = [
   './',
@@ -13,6 +13,14 @@ const ASSETS_TO_CACHE = [
   ...['fredoka-500', 'fredoka-600', 'fredoka-700', 'nunito-500', 'nunito-600', 'nunito-700', 'nunito-800', 'opendyslexic-400', 'opendyslexic-700'].map((f) => `./assets/fonts/${f}.woff2`),
   './manifest.json',
   './assets/icons/favicon.svg',
+  './assets/icons/icon-192.png',
+  './assets/icons/icon-512.png',
+  './assets/icons/apple-touch-icon.png',
+  './js/storage/driveBackup.js',
+  './js/ui/modalBackup.js',
+  './js/engine/programme.js',
+  './js/engine/bank/donnees.js',
+  './js/ui/modes.js',
   './css/variables.css',
   './css/layout.css',
   './css/components.css',

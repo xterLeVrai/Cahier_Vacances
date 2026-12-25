@@ -99,7 +99,7 @@ Complète : « Je me demande … il habite. »|où|ou|août|houx
 Complète : « Il … lave les mains. »|se|ce|ceux|c’
 Que signifie le préfixe « re » dans « refaire » ?|de nouveau|avant|contre|sans
 Que signifie le préfixe « pré » dans « prévoir » ?|à l’avance|après|trop|sous
-Quel mot est au sens figuré ? « Il a un cœur de pierre. »|pierre|il|un|de
+Dans quelle phrase « pierre » est-il au sens figuré ?|Il a un cœur de pierre.|Il lance une pierre.|Le mur est en pierre.|J’ai ramassé une pierre ronde.
 Que veut dire « tomber dans les pommes » ?|s’évanouir|faire la cueillette|trébucher sur un fruit|être très gourmand
 Accorde : « Les filles sont … »|parties|partis|partie|parti
 Accorde : « des yeux … »|marron|marrons|marronnes|marronne
@@ -116,7 +116,7 @@ Complète : « Il a … de chance. »|peu|peux|peut|peuh
 Complète : « Tu … venir ? »|peux|peu|peut|peue
 Complète : « … chaussures sont à Zoé. » (celles qu’on montre)|Ces|C’est|S’est|Sait
 Quel est l’attribut du sujet dans « La mer semble calme. » ?|calme|la mer|semble|mer
-Quel mot est un homonyme de « ver » ?|vert|vers de terre seulement|verger|verrou
+Quel mot est un homonyme de « ver » ?|vert|vin|verger|verrou
 Quel est le radical de « chanteur » ?|chant|teur|eur|cha
 Accorde : « La porte que j’ai … »|fermée|fermé|fermer|fermés
 Dans « Nous les appelons », que remplace « les » ?|un complément direct|le sujet|un verbe|un adverbe
@@ -181,10 +181,10 @@ Quel connecteur exprime la conséquence ?|c’est pourquoi|bien que|parce que|m�
 Complète : « … il pleuve, je sors. »|Bien qu’|Parce qu’|Puisqu’|Dès qu’
 Accorde : « Les enfants, fatigué…, dorment. »|fatigués|fatigué|fatiguées|fatiguer
 Complète : « trois heures et … »|demie|demi|demies|demis
-Accorde : « des chemises bleu clair » est-il correct ?|oui, « bleu clair » reste invariable|non, il faut « bleues claires »|non, il faut « bleue claire »|non, il faut « bleus clairs »
+Quel groupe est bien accordé ?|des robes vertes|des robes verts|des robes verte|des robe vertes
 Que signifie « omnivore » ?|qui mange de tout|qui ne mange que des plantes|qui voit tout|qui mange la nuit
 Que signifie « éphémère » ?|qui dure peu|qui dure toujours|qui est très lourd|qui brille
-Quel est l’antonyme de « prolixe » ?|concis|bavard|abondant|long
+Quel est le contraire de « bavard » ?|silencieux|causant|joyeux|bruyant
 Quel niveau de langue : « Je vous saurais gré de m’aider. » ?|soutenu|familier|courant|enfantin
 Quel est le gérondif de « chanter » ?|en chantant|chanté|chantant seul|à chanter
 Quel mot est bien écrit ?|occurrence|occurence|ocurrence|occurrance

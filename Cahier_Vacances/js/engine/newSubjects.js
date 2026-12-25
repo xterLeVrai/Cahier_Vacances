@@ -82,7 +82,7 @@ const LOGIC = [
   (L) => {
     const names = sample(['Léa', 'Tom', 'Inès', 'Hugo', 'Zoé', 'Adam', 'Lina', 'Noé'], L < 2 ? 3 : 4);
     const [adj, most, least] = pick([['grand(e)', 'la plus grande taille', 'la plus petite taille'], ['rapide', 'gagne la course', 'arrive en dernier'], ['âgé(e)', 'est la personne la plus âgée', 'est la personne la plus jeune']]);
-    const clues = shuffle(names.slice(1).map((n, i) => `${names[i]} est plus ${adj} que ${n}.`));
+    const clues = shuffle(names.slice(1).map((n, i) => `${names[i]} est plus ${adj.replace('(e)', ['Léa', 'Inès', 'Zoé', 'Lina'].includes(names[i]) ? 'e' : '')} que ${n}.`));
     const last = Math.random() < 0.5;
     const q = adj === 'grand(e)' ? `Qui a ${last ? least : most} ?` : `Qui ${last ? least : most} ?`;
     return qcm(`${clues.join(' ')} ${q}`, last ? names.at(-1) : names[0], names, `Dans l’ordre : ${names.join(' > ')}.`, 'Range les prénoms sur un brouillon.', '🕵️', { key: names.join() + last });
@@ -192,7 +192,7 @@ const ARTS = [
     const [work, who] = pick(WORKS.slice(0, [4, 6, 8, 10, 10][L]));
     return Math.random() < 0.5
       ? qcm(`Qui a créé « ${work} » ?`, who, WORKS.map((w) => w[1]), `« ${work} » est une œuvre de ${who}.`, 'Pense aux artistes que tu connais.', '🖼️', { key: work })
-      : qcm(`Laquelle de ces œuvres est de ${who} ?`, work, WORKS.filter((w) => w[1] !== who).map((w) => w[0]), `${who} a créé « ${work} ».`, 'Élimine les œuvres que tu attribues à un autre.', '🖌️', { key: who });
+      : qcm(`Laquelle de ces œuvres est ${/^[AEIOUÉÈH]/.test(who) ? 'd’' : 'de '}${who} ?`, work, WORKS.filter((w) => w[1] !== who).map((w) => w[0]), `${who} a créé « ${work} ».`, 'Élimine les œuvres que tu attribues à un autre.', '🖌️', { key: who });
   },
   (L) => matching('Associe chaque œuvre à son artiste.', sample(WORKS.slice(0, [4, 6, 8, 10, 10][L]), L < 2 ? 3 : 4), 'Observe les noms : tu les retrouveras au musée.', '🖼️'),
   () => sorting('Couleurs chaudes ou couleurs froides ?', [['Chaudes', '🔥', 'rouge orange jaune vermillon doré'], ['Froides', '❄️', 'bleu vert violet turquoise indigo']], 3, 'Les couleurs chaudes évoquent le feu et le soleil, les froides l’eau et la glace.', '🌡️'),
@@ -217,7 +217,7 @@ const HEALTH = [
     'Combien de fois par jour faut-il se brosser les dents au minimum ?;2 fois;Matin et soir, pendant 2 minutes.;1 fois par semaine;1 fois;jamais le soir|Quelle boisson est indispensable ?;l’eau;L’eau est la seule boisson indispensable.;le soda;le sirop;le jus de fruits|Que faut-il mettre pour faire du vélo ?;un casque;Il protège la tête.;des tongs;des écouteurs;une écharpe longue',
     'Combien de portions de fruits et légumes conseille-t-on par jour ?;au moins 5;Au moins 5 par jour.;1;2;aucune|Au soleil, que faut-il faire ?;mettre casquette et crème, chercher l’ombre;Et boire régulièrement.;rester en plein soleil à midi;enlever son tee-shirt;ne pas boire|Tu te brûles légèrement. Quel est le premier geste ?;faire couler de l’eau tempérée dessus;Au moins 10 minutes, puis prévenir un adulte.;mettre du beurre;percer la cloque;mettre de la glace directement',
     'De combien d’heures de sommeil un enfant de ton âge a-t-il besoin ?;environ 9 à 11 heures;Le sommeil aide à grandir et à mémoriser.;4 heures;6 heures;15 heures|Combien de temps faut-il bouger chaque jour à ton âge ?;au moins 1 heure;Marche, jeux, vélo, sport.;5 minutes;10 minutes;6 heures|Tu saignes du nez. Que fais-tu ?;je m’assois, tête penchée en avant, et je pince le nez;Et je préviens un adulte.;je penche la tête en arrière;je cours;je m’allonge sur le dos',
-    'Quel nutriment aide à construire les muscles ?;les protéines;Œufs, viande, poisson, légumineuses.;le sel;le sucre;l’eau gazeuse|Quel numéro appeler pour une urgence médicale ?;15;15 : SAMU ; 112 : urgences en Europe.;10;3615;12|Avant de dormir, que vaut-il mieux faire ?;lire un livre au calme;Les écrans retardent l’endormissement.;jouer à la console;regarder des vidéos;boire un soda',
+    'Quel nutriment aide à construire les muscles ?;les protéines;Œufs, viande, poisson, légumineuses.;le sel;le sucre;l’eau gazeuse|Quel numéro appeler pour une urgence médicale ?;15;Le 15 est le SAMU, et le 112, numéro d’urgence européen, fonctionne aussi.;17;3615;10|Avant de dormir, que vaut-il mieux faire ?;lire un livre au calme;Les écrans retardent l’endormissement.;jouer à la console;regarder des vidéos;boire un soda',
     'Que fait le cœur pendant un effort ?;il bat plus vite;Il envoie plus de sang aux muscles.;il s’arrête;il bat plus lentement;il ne change pas|Qu’est-ce qui protège contre certaines maladies graves avant qu’on les attrape ?;la vaccination;Le vaccin prépare les défenses du corps.;les bonbons;les antibiotiques;le manque de sommeil'
   ], '🩺')
 ];

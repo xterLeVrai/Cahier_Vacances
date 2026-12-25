@@ -52,7 +52,7 @@ Combien de pattes a la coccinelle ?|6|4|8|10
 Quel animal mue en changeant de peau ?|le serpent|le chat|le cheval|le poisson rouge
 Comment s’appelle la maison du lapin sauvage ?|le terrier|le nid|la ruche|la bauge
 Comment s’appelle la maison de l’oiseau pour ses petits ?|le nid|le terrier|la tanière|la soue
-Qu’est-ce qu’une mangeoire d’hiver aide ?|les oiseaux|les poissons|les taupes|les abeilles endormies
+Qui une mangeoire aide-t-elle en hiver ?|les oiseaux|les poissons|les taupes|les abeilles endormies
 Que faut-il éviter de donner aux oiseaux ?|du pain salé ou du lait|des graines de tournesol|de l’eau propre|des boules de graisse adaptées
 Quel champignon rouge à points blancs est toxique ?|l’amanite tue-mouches|le champignon de Paris|la girolle|la morille cuite
 Que forment beaucoup d’arbres ensemble ?|une forêt|une prairie|un étang|une haie de fleurs
@@ -61,7 +61,7 @@ Quelle construction vitrée protège les plantes du froid ?|une serre|une grange
 Quel animal aide à manger les pucerons en plus de la coccinelle ?|la larve de syrphe|la vache|le hibou|la carpe
 Quel fruit à noyau est la spécialité de Lorraine ?|la mirabelle|la banane|l’ananas|la datte
 Quel fruit des bois bleu-noir pousse dans les Vosges ?|la myrtille|la mangue|la figue|l’abricot
-Comment s’appelle le foin ?|de l’herbe séchée|des feuilles de chou|de la paille de riz verte|du bois coupé
+Qu’est-ce que le foin ?|de l’herbe séchée|des feuilles de chou|de la paille de riz verte|du bois coupé
 De quoi est faite la paille ?|de tiges de céréales séchées|d’herbe fraîche|de racines|d’écorce`,
 // CM1 facile
 `Qu’est-ce que la sève ?|le liquide qui circule dans la plante|une graine|une fleur fanée|un insecte
@@ -100,7 +100,7 @@ Quel arbre donne les châtaignes ?|le châtaignier|le marronnier d’Inde|le hê
 Les marrons du marronnier d’Inde sont-ils comestibles ?|non|oui, crus|oui, grillés|oui, en confiture
 Quel arbre a une écorce blanche ?|le bouleau|le chêne|le sapin|le noyer
 Quel conifère perd ses aiguilles en hiver ?|le mélèze|le sapin|l’épicéa|le pin sylvestre
-Comment distinguer le sapin : ses cônes sont souvent…|dressés sur les branches|pendants|absents toujours|ronds comme des billes rouges
+Chez le sapin, comment sont les cônes ?|dressés sur les branches|pendants|toujours absents|ronds comme des billes rouges
 Qu’est-ce que le compost mûr apporte au sol ?|de la matière organique et des nutriments|du sel|du plastique|des cailloux
 Que ne met-on pas dans un compost de jardin ?|le verre|les épluchures|les feuilles mortes|le marc de café
 Qu’est-ce que la rotation des cultures ?|changer de place les légumes d’une année à l’autre|faire tourner les pots|arroser en rond|planter en spirale uniquement
@@ -150,7 +150,7 @@ Qu’est-ce qu’une espèce protégée ?|une espèce que la loi interdit de dé
 // CM2 moyen
 `Qu’est-ce que la biodiversité d’un jardin ?|la variété des êtres vivants qui s’y trouvent|sa surface|le nombre d’outils|la couleur de la clôture
 Quel danger les espèces invasives posent-elles ?|elles concurrencent les espèces locales|elles arrosent le sol|elles créent des montagnes|aucun
-Quel frelon venu d’Asie menace les abeilles ?|le frelon asiatique|le bourdon terrestre|la guêpe maçonne|la mouche domestique
+Quel insecte venu d’Asie attaque les abeilles ?|le frelon|le bourdon|la coccinelle|la libellule
 Pourquoi éviter les pesticides au jardin ?|ils nuisent aussi aux êtres vivants utiles|ils font trop pousser les arbres|ils rendent l’eau plus pure|ils attirent les hérissons
 Que veut dire cultiver « en bio » ?|sans la plupart des produits chimiques de synthèse|sans eau|sans graines|sous la mer
 Qu’est-ce que la permaculture cherche à faire ?|s’inspirer des écosystèmes pour cultiver durablement|bétonner le jardin|utiliser beaucoup d’engrais chimiques|cultiver une seule plante partout

@@ -70,14 +70,14 @@ const SORTS = {
   maths: [
     ['Pair ou impair ?|Pair=12;48;70|Impair=15;33;91', 'Plus grand ou plus petit que 50 ?|Plus petit=27;49;5|Plus grand=51;78;96'],
     ['Quelle unité ?|Longueur=mètre;kilomètre;centimètre|Masse=gramme;kilogramme;tonne|Contenance=litre;centilitre;décilitre', 'Quel solide ou quelle figure ?|Figure plane=carré;cercle;triangle|Solide=cube;boule;pyramide'],
-    ['Quel angle ?|Aigu=30°;45°;80°|Droit=90°;un coin de feuille|Obtus=100°;135°;170°', 'Multiple de 2 ou de 5 ?|De 2 seulement=14;26;38|De 5 seulement=15;35;45|Des deux=20;30;50'],
+    ['Quel angle ?|Aigu=plus fermé qu’un angle droit;la moitié d’un angle droit;une pointe d’un triangle à trois côtés égaux|Droit=un coin de feuille;un coin de carré;les aiguilles à 3 h|Obtus=plus ouvert qu’un angle droit;les aiguilles à 4 h;les aiguilles à 5 h', 'Multiple de 2 ou de 5 ?|De 2 seulement=14;26;38|De 5 seulement=15;35;45|Des deux=20;30;50'],
     ['Compare à 1.|Moins que 1=2/3;0,9;1/4|Égal à 1=5/5;1,00|Plus que 1=7/4;1,2;9/8', 'Proportionnel ou non ?|Proportionnel=Prix de baguettes identiques;Périmètre d’un carré selon son côté|Non proportionnel=Ta taille selon ton âge;La météo selon le jour'],
-    ['Quel est le résultat ?|25 %=1/4 de 100;0,25;5 sur 20|50 %=La moitié;0,5;8 sur 16|75 %=3/4;0,75;15 sur 20', 'Premier ou non ?|Nombre premier=7;13;29|Non premier=9;21;39']
+    ['Quelle fraction ?|Un quart=2/8;0,25;25/100|La moitié=4/8;0,5;50/100|Trois quarts=6/8;0,75;75/100', 'Multiple de 3 ou de 4 ?|De 3 seulement=9;15;21|De 4 seulement=8;16;20|Des deux=12;24;36']
   ],
   francais: [
     ['Nom ou verbe ?|Nom=maison;chien;école|Verbe=courir;chanter;dormir', 'Masculin ou féminin ?|Masculin=soleil;livre;arbre|Féminin=lune;table;fleur'],
-    ['Passé, présent ou futur ?|Passé=Hier je jouais;J’ai mangé|Présent=Je lis;Nous chantons|Futur=Demain je partirai;Tu viendras', 'Synonyme de quoi ?|Content=joyeux;ravi;heureux|Triste=malheureux;chagriné;morose'],
-    ['Quelle classe de mot ?|Adjectif=rapide;énorme;timide|Adverbe=vite;souvent;doucement|Pronom=elle;nous;lui', 'Quel groupe ?|1er groupe=aimer;jouer;marcher|2e groupe=finir;grandir;choisir|3e groupe=prendre;venir;voir'],
+    ['Passé, présent ou futur ?|Passé=Hier je jouais;J’ai mangé|Présent=Je lis;Nous chantons|Futur=Demain je partirai;Tu viendras', 'Synonyme de « content » ou de « triste » ?|Content=joyeux;ravi;heureux|Triste=malheureux;chagriné;morose'],
+    ['Range chaque mot selon sa classe.|Adjectif=rapide;énorme;timide|Adverbe=vite;souvent;doucement|Pronom=elle;nous;lui', 'Quel groupe ?|1er groupe=aimer;jouer;marcher|2e groupe=finir;grandir;choisir|3e groupe=prendre;venir;voir'],
     ['Quel temps ?|Imparfait=nous chantions;tu finissais|Futur=je prendrai;ils viendront|Passé composé=j’ai vu;elle est partie', 'Préfixe : que veut-il dire ?|Contraire=impossible;défaire;malheureux|Encore une fois=relire;refaire;revenir'],
     ['Quelle figure de style ?|Comparaison=fort comme un lion;blanc comme neige|Métaphore=cet homme est un roc;une pluie d’or|Personnification=le vent gémit;la forêt murmure', 'Quelle fonction ont les mots en majuscules ?|Sujet=LE CHAT dort;TU chantes|COD=Je mange UNE POMME;Il lit CE ROMAN|Complément de temps=Il part CE SOIR;DEPUIS LUNDI il pleut']
   ],
@@ -110,7 +110,7 @@ const ORDERS = {
     ['Du plus petit au plus grand|199;209;290;902', 'Du plus court au plus long|1 seconde;1 minute;1 heure;1 jour'],
     ['Du plus petit au plus grand|3 045;3 405;3 450;4 035', 'Du plus léger au plus lourd|500 g;1 kg;1 500 g;1 t'],
     ['Du plus petit au plus grand|1/8;1/4;1/2;3/4', 'Du plus court au plus long|8 mm;3 cm;2 dm;1 m'],
-    ['Du plus petit au plus grand|2,09;2,1;2,19;2,9', 'Les étapes d’un calcul : 3 + 4 × (6 − 4)|Je calcule 6 − 4;Je multiplie 4 × 2;J’ajoute 3;J’obtiens 11'],
+    ['Du plus petit au plus grand|2,09;2,1;2,19;2,9', 'Les étapes du calcul 4 × (6 − 4)|Je calcule d’abord 6 − 4;Je trouve 2;Je calcule 4 × 2;J’obtiens 8'],
     ['Du plus petit au plus grand|0,305;0,35;2/5;0,45', 'Du plus petit au plus grand volume|250 mL;0,5 L;75 cL;1 dm³']
   ],
   francais: [
@@ -118,7 +118,7 @@ const ORDERS = {
     ['Remets la phrase dans l’ordre|Demain,;nous;irons;à la piscine.', 'Range dans l’ordre alphabétique|maison;manger;marin;matin'],
     ['Du moins fort au plus fort|tiède;chaud;brûlant', 'Les étapes d’un récit|Situation initiale;Élément déclencheur;Péripéties;Dénouement;Situation finale'],
     ['Range dans l’ordre alphabétique|plage;plaine;plante;plateau', 'Du moins fort au plus fort|inquiet;effrayé;terrifié'],
-    ['Range dans l’ordre alphabétique|orage;orange;orchestre;ordre', 'Du niveau familier au soutenu|bagnole;voiture;automobile']
+    ['Range dans l’ordre alphabétique|orage;orange;orchestre;ordre', 'Du niveau familier au soutenu|bosser;travailler;œuvrer']
   ],
   sciences_hg: [
     ['La vie d’une plante|La graine germe;La tige pousse;La fleur s’ouvre;Le fruit se forme', 'La vie d’un papillon|Œuf;Chenille;Chrysalide;Papillon'],

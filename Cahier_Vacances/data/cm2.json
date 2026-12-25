@@ -347,22 +347,22 @@
       "subject": "francais",
       "difficulty": "moyen",
       "type": "matching",
-      "question": "Associe chaque mot de la même famille au mot « terre » ou « mer » :",
+      "question": "Associe chaque mot des familles de « terre » et de « mer » à son sens :",
       "pairs": [
         {
           "id": "p1",
           "left": "atterrir",
-          "right": "famille de terre"
+          "right": "se poser au sol"
         },
         {
           "id": "p2",
           "left": "terrestre",
-          "right": "radical terr-"
+          "right": "qui vit sur la terre ferme"
         },
         {
           "id": "p3",
           "left": "marin",
-          "right": "famille de mer"
+          "right": "qui navigue"
         },
         {
           "id": "p4",
@@ -1413,7 +1413,7 @@
         {
           "id": "p2",
           "left": "Vaccin contre la rage",
-          "right": "Louis Pasteur"
+          "right": "Protéger d'une maladie"
         },
         {
           "id": "p3",
@@ -5061,7 +5061,7 @@
         },
         {
           "id": "p3",
-          "left": "automobile",
+          "left": "véhicule",
           "right": "soutenu"
         },
         {
@@ -7387,7 +7387,7 @@
         },
         {
           "id": "p2",
-          "left": "1 h 60 min",
+          "left": "2 h",
           "right": "120 min"
         },
         {
@@ -7639,7 +7639,7 @@
         },
         {
           "id": "p2",
-          "left": "2 h 60 min",
+          "left": "3 h",
           "right": "180 min"
         },
         {
@@ -7891,7 +7891,7 @@
         },
         {
           "id": "p2",
-          "left": "3 h 60 min",
+          "left": "4 h",
           "right": "240 min"
         },
         {
@@ -19494,7 +19494,7 @@
       "illustration": "🛒",
       "choices": [
         "6 €",
-        "8 €_1",
+        "9 €",
         "8 €",
         "10 €"
       ],

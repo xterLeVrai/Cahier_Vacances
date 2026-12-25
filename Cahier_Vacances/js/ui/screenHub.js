@@ -1,3 +1,4 @@
+import { MODES } from './modes.js';
 import { loadSave } from '../storage/saveManager.js';
 import { loadGradeData, getSubjectExerciseCount } from '../engine/dataLoader.js';
 import { DIFFICULTIES, getLevelStats } from '../engine/quizEngine.js';
@@ -49,6 +50,15 @@ export async function renderHubScreen(container, params, navigate) {
           </button>
         </div>
       </div>
+    </section>
+
+    <section class="mode-row" aria-label="Modes de jeu">
+      ${MODES.map((m) => `
+        <button type="button" class="card card-interactive mode-card" data-mode="${m.id}">
+          <span class="mode-icon" aria-hidden="true">${m.icon}</span>
+          <strong>${m.name}</strong>
+          <small>${m.desc}</small>
+        </button>`).join('')}
     </section>
 
     <div class="subject-grid">
@@ -115,6 +125,10 @@ export async function renderHubScreen(container, params, navigate) {
   container.querySelector('#btn-open-quests').addEventListener('click', () =>
     navigate('quests', { grade, from: 'hub' })
   );
+
+  container.querySelectorAll('[data-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => navigate('game', { grade, mode: btn.dataset.mode }));
+  });
 
   let transitioning = false;
   container.querySelectorAll('[data-subject]').forEach((btn) => {

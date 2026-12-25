@@ -21,6 +21,8 @@ import { NEW_GAMES, NEW_GAME_LABELS } from './newGames.js';
 import { playNotes, stopNotes } from './music.js';
 import { say, learnEnglish, makeSpeakable, listenList, bindListenList } from './english.js';
 import { generateQuestions } from '../engine/dynamicQuestions.js';
+import { applyProgramme } from '../engine/programme.js';
+import { MODES, buildMode } from './modes.js';
 
 function shuffleArray(items) {
   const arr = [...items];
@@ -32,7 +34,10 @@ function shuffleArray(items) {
 }
 
 export async function renderGameScreen(container, params, navigate) {
-  const { grade, subjectId, difficulty } = params;
+  const { grade, mode } = params;
+  // En mode de jeu, la matière change à chaque question
+  let { subjectId, difficulty = 'moyen' } = params;
+  const modeInfo = MODES.find((m) => m.id === mode);
   const gradeData = await loadGradeData(grade);
   const allExercises = getExercisesFor(gradeData, subjectId, difficulty);
   const state = loadSave();
@@ -40,24 +45,24 @@ export async function renderGameScreen(container, params, navigate) {
     state.questionHistory = {};
   }
   const historyKey = `${grade}:${subjectId}:${difficulty}`;
+  const fresh = () => applyProgramme(generateQuestions(grade, subjectId, difficulty), grade);
   const previousHistory = Array.isArray(state.questionHistory[historyKey])
     ? state.questionHistory[historyKey]
     : [];
-  const { series: exercises, history: nextHistory } = pickSeriesWithHistory(
-    [...allExercises, ...generateQuestions(grade, subjectId, difficulty)],
-    5,
-    previousHistory,
-    generateGames(grade, subjectId, difficulty)
-  );
-  if (exercises.length) {
+  const { series: exercises, history: nextHistory } = modeInfo
+    ? { series: buildMode(mode, gradeData, grade), history: [] }
+    : pickSeriesWithHistory(
+      [...allExercises, ...fresh()],
+      5,
+      previousHistory,
+      applyProgramme(generateGames(grade, subjectId, difficulty), grade)
+    );
+  if (!modeInfo && exercises.length) {
     state.questionHistory[historyKey] = nextHistory;
     saveState(state);
   }
-  const subject = gradeData.subjects.find((s) => s.id === subjectId) || {
-    id: subjectId,
-    name: subjectId,
-    icon: '📚'
-  };
+  const subjectOf = (id) => gradeData.subjects.find((s) => s.id === id) || { id, name: id, icon: '📚' };
+  let subject = subjectOf(subjectId);
   const difficultyInfo = DIFFICULTIES.find((d) => d.id === difficulty) || {
     id: difficulty,
     label: difficulty,
@@ -66,13 +71,14 @@ export async function renderGameScreen(container, params, navigate) {
 
   // En anglais, chaque série contient au moins un exercice d'écoute
   if (subjectId === 'anglais' && exercises.length && !exercises.some((e) => e.audio)) {
-    const listening = shuffleArray(generateQuestions(grade, subjectId, difficulty).filter((e) => e.audio));
+    const listening = shuffleArray(fresh().filter((e) => e.audio));
     if (listening.length) exercises[Math.floor(Math.random() * exercises.length)] = listening[0];
   }
   learnEnglish([...allExercises, ...exercises]);
 
   if (!exercises.length) {
-    container.innerHTML = `<div class="card"><p>Aucun exercice disponible pour ce niveau.</p></div>`;
+    container.innerHTML = `<div class="card"><p>${mode === 'revoir' ? 'Aucune erreur à revoir pour le moment. Fais d’abord quelques exercices, puis reviens ici.' : 'Aucun exercice disponible pour ce niveau.'}</p><button type="button" class="btn-primary" id="btn-empty-back">Retour</button></div>`;
+    container.querySelector('#btn-empty-back').addEventListener('click', () => navigate('hub', { grade }));
     return;
   }
 
@@ -83,11 +89,54 @@ export async function renderGameScreen(container, params, navigate) {
   let answered = false;
   const results = [];
   const mistakes = [];
+  const startedAt = Date.now();
+
+  // Fin d'un mode de jeu : pas d'étoiles de niveau, un bilan simple et le record personnel
+  const finishMode = () => {
+    const save = loadSave();
+    const total = exercises.length;
+    const gained = correctCount * 2;
+    save.points = (save.points || 0) + gained;
+    let record = '';
+    if (mode === 'sprint') {
+      const seconds = Math.round((Date.now() - startedAt) / 1000);
+      const best = { ...(save.stats.sprintBest || {}) };
+      const previous = best[grade];
+      const better = correctCount > 0 && (!previous || correctCount > previous.score || (correctCount === previous.score && seconds < previous.seconds));
+      if (better) best[grade] = { score: correctCount, seconds };
+      save.stats.sprintBest = best;
+      record = better
+        ? `<p><strong>Nouveau record : ${correctCount}/${total} en ${seconds} secondes.</strong></p>`
+        : previous ? `<p>Cette fois : ${seconds} secondes. Ton record : ${previous.score}/${total} en ${previous.seconds} secondes.</p>` : '';
+    }
+    saveState(save);
+    stopNotes();
+    container.innerHTML = `
+      <div class="card" style="max-width:640px; margin:0 auto; text-align:center;">
+        <h2 tabindex="-1">${modeInfo.icon} ${escapeHtml(modeInfo.name)}</h2>
+        <p style="font-size:1.6rem;"><strong>${correctCount} / ${total}</strong> bonnes réponses</p>
+        ${record}
+        <p>+ ${gained} points</p>
+        ${mistakes.length ? `<div style="text-align:left;"><h3>À retenir</h3><ul>${mistakes.map((m) => `<li>${escapeHtml(m.explanation)}</li>`).join('')}</ul></div>` : '<p>Aucune erreur, bravo.</p>'}
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+          <button type="button" class="btn-primary" id="btn-mode-again">Rejouer</button>
+          <button type="button" class="btn-secondary" id="btn-mode-back">Retour aux matières</button>
+        </div>
+      </div>`;
+    container.querySelector('#btn-mode-again').addEventListener('click', () => navigate('game', { grade, mode }));
+    container.querySelector('#btn-mode-back').addEventListener('click', () => navigate('hub', { grade }));
+    container.querySelector('h2').focus();
+  };
 
   const renderCurrent = () => {
     answered = false;
     stopNotes();
     const exo = exercises[currentIndex];
+    if (modeInfo) {
+      subjectId = exo.subject;
+      subject = subjectOf(subjectId);
+      difficulty = exo.difficulty || 'moyen';
+    }
     const mascotInfo = getMascotInfo(getMascotForGrade(loadSave(), grade));
     const mascotFirstName = mascotInfo.name.split(' ')[0];
 
@@ -105,7 +154,7 @@ export async function renderGameScreen(container, params, navigate) {
 
           <div class="notebook-sheet-head">
             <span class="notebook-subject-tag">${escapeHtml(subject.icon)} ${escapeHtml(subject.name)}</span>
-            <span class="notebook-difficulty-tag">${escapeHtml(difficultyInfo.badge)} ${escapeHtml(difficultyInfo.label)}</span>
+            <span class="notebook-difficulty-tag">${modeInfo ? `${modeInfo.icon} ${escapeHtml(modeInfo.name)}` : `${escapeHtml(difficultyInfo.badge)} ${escapeHtml(difficultyInfo.label)}`}</span>
           </div>
           ${GAME_LABELS[exo.type] || NEW_GAME_LABELS[exo.type] ? `<span class="game-tag">${GAME_LABELS[exo.type] || NEW_GAME_LABELS[exo.type]}</span>` : ''}
           <div class="question-header">
@@ -133,7 +182,8 @@ export async function renderGameScreen(container, params, navigate) {
     `;
 
     container.querySelector('#btn-quit-game').addEventListener('click', () => {
-      navigate('levels', { grade, subjectId });
+      if (modeInfo) navigate('hub', { grade });
+      else navigate('levels', { grade, subjectId });
     });
 
     container.querySelector('#btn-speak')?.addEventListener('click', () => speakExercise(exo, container.querySelector('#exercise-interactive-zone')));
@@ -192,7 +242,9 @@ export async function renderGameScreen(container, params, navigate) {
       `;
       if (usesKeyboard()) actionZone.querySelector('#btn-next-question').focus();
       actionZone.querySelector('#btn-next-question').addEventListener('click', () => {
-        if (isLast) {
+        if (isLast && modeInfo) {
+          finishMode();
+        } else if (isLast) {
           const summary = recordSeriesResult(grade, subjectId, difficulty, correctCount, exercises.length);
           const questUpdate = recordDailyQuestProgress(summary);
           const rewards = evaluateRewards(loadSave(), {

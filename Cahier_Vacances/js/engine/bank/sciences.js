@@ -40,7 +40,7 @@ Combien de continents compte-t-on le plus souvent en France ?|6|3|4|10
 Quelle est la forme de la Terre ?|presque une boule|un disque plat|un cube|une pyramide
 Que fait la Terre en 24 heures ?|un tour sur elle-même|un tour du Soleil|un tour de la Lune|rien du tout
 Comment appelle-t-on l’endroit où un animal vit ?|son milieu|son menu|sa saison|son squelette
-Quel est le stade entre l’œuf et le papillon qui rampe ?|la chenille|le têtard|le poussin|le faon
+En sortant de l’œuf, à quoi ressemble le futur papillon ?|une chenille|un têtard|un poussin|un faon
 Quelle énergie utilise une éolienne ?|le vent|le charbon|le pétrole|le gaz`,
 // CE2 difficile
 `À quelle température l’eau pure bout-elle au niveau de la mer ?|100 °C|0 °C|50 °C|200 °C
@@ -99,7 +99,7 @@ Que fait la vapeur d’eau en se refroidissant ?|elle se condense|elle fond|elle
 Dans le cycle de l’eau, d’où viennent surtout les nuages ?|de l’évaporation des océans|de la fumée des villes|de la poussière|du sable chaud
 Quels vaisseaux ramènent le sang vers le cœur ?|les veines|les artères|les nerfs|les bronches
 Où les nutriments passent-ils dans le sang ?|dans l’intestin grêle|dans la bouche|dans l’œsophage|dans les poumons
-Qu’est-ce qu’une chaîne alimentaire commence par ?|un végétal|un carnivore|un champignon|un rapace
+Par quoi commence une chaîne alimentaire ?|un végétal|un carnivore|un champignon|un rapace
 Comment appelle-t-on un animal mangé par un autre ?|une proie|un prédateur|un producteur|un parasite
 Quel mouvement de la Terre explique le jour et la nuit ?|sa rotation|sa révolution|les marées|les phases de la Lune
 En combien de temps la Terre tourne-t-elle autour du Soleil ?|environ un an|un jour|un mois|dix ans
@@ -124,7 +124,7 @@ Qu’est-ce qui relie un muscle à un os ?|un tendon|un nerf|une veine|un cartil
 Que forme un mélange d’eau et de sel bien dissous ?|une solution|un solide|un gaz|une roche
 Comment récupérer le sel de l’eau salée ?|en faisant évaporer l’eau|en filtrant avec du papier|avec un aimant|en la congelant à peine
 Quelle partie de la fleur devient le fruit ?|l’ovaire du pistil|le pétale|l’étamine|la feuille
-Quel est le rôle des racines, avec la fixation ?|absorber l’eau et les sels minéraux|fabriquer le pollen|attirer les abeilles|produire des graines
+En plus de fixer la plante, que font les racines ?|absorber l’eau et les sels minéraux|fabriquer le pollen|attirer les abeilles|produire des graines
 Quelle énergie vient de la chaleur du sous-sol ?|la géothermie|l’hydraulique|l’éolien|le solaire`,
 // CM2 facile
 `Quel événement commence en 1789 ?|la Révolution française|la Première Guerre mondiale|la Renaissance|les croisades
@@ -144,7 +144,7 @@ Quelle planète est surnommée la planète rouge ?|Mars|Jupiter|Neptune|Vénus
 Comment appelle-t-on l’énergie produite par les barrages ?|hydroélectrique|éolienne|nucléaire|géothermique
 Quel déchet se composte ?|des épluchures|une pile|une bouteille en verre|un sac en plastique
 Quel organe filtre le sang et fabrique l’urine ?|les reins|les poumons|l’estomac|le cerveau
-Quel est le nom du début de la puberté chez les enfants ?|une période de changements du corps|une maladie|une blessure|une saison
+Qu’est-ce que la puberté ?|une période de changements du corps|une maladie|une blessure|une saison
 Quel pays d’Europe a la forme d’une botte ?|l’Italie|la Grèce|l’Espagne|la Norvège
 Sur quel continent est le Brésil ?|l’Amérique du Sud|l’Afrique|l’Asie|l’Europe`,
 // CM2 moyen
