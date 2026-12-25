@@ -6,7 +6,7 @@ import { getSpendablePoints } from '../engine/shopEngine.js';
 import { notebookRings, notebookThemeStyle, escapeHtml } from './notebookDecor.js';
 import { sfx } from './soundManager.js';
 import { gardenNews } from '../engine/garden.js';
-import { confetti as launchConfetti } from './fx.js';
+import { playSessionFinale } from './sessionFinale.js';
 
 const CONFETTI_COLORS = ['#ff8a3d', '#20a497', '#3b82f6', '#8b5cf6', '#f5b700', '#ec4899', '#22a06b'];
 
@@ -189,11 +189,18 @@ export function renderSummaryScreen(container, params, navigate) {
     </div>
   `;
 
-  if (success) {
-    sfx('fanfare');
-    launchConfetti(summary.percentage === 100 ? 220 : 130);
+  // Une seule fois par séance, même si le bilan est réaffiché
+  if (!params.celebrated) {
+    params.celebrated = true;
+    const played = playSessionFinale({
+      summary,
+      success,
+      mascot: { equipped: state.mascot.equipped, species },
+      playerName: state.playerName,
+      rewardCount: (rewards?.newBadges?.length || 0) + (rewards?.newItems?.length || 0)
+    });
+    if (!played && success) sfx('fanfare');
   }
-  for (let i = 0; i < summary.earnedStars; i++) setTimeout(() => sfx('star', i), 700 + i * 280);
 
   container.querySelector('#btn-summary-garden').addEventListener('click', () => navigate('garden', { grade }));
   container.querySelector('#btn-replay').addEventListener('click', () =>

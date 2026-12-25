@@ -1,0 +1,93 @@
+/* Animation de fin de séance */
+.fin-overlay { position: fixed; inset: 0; z-index: 1000; display: flex; overflow: auto; padding: 14px; background: radial-gradient(circle at 50% 40%, #6d5bd0, #26215a 75%); opacity: 0; transition: opacity 300ms ease; }
+.fin-overlay.is-success { background: radial-gradient(circle at 50% 40%, #2bb3a3, #0f4f5c 75%); }
+.fin-overlay.is-retry { background: radial-gradient(circle at 50% 40%, #7cc4f5, #2f6fa8 75%); }
+.fin-overlay.is-on { opacity: 1; }
+.fin-overlay.is-leaving { opacity: 0; pointer-events: none; }
+.fin-rays { position: fixed; left: 50%; top: 45%; width: 200vmax; height: 200vmax; margin: -100vmax 0 0 -100vmax; background: repeating-conic-gradient(rgba(255, 255, 255, 0.1) 0 9deg, transparent 9deg 24deg); animation: finSpin 36s linear infinite; pointer-events: none; }
+
+.fin-card { position: relative; width: min(430px, 100%); margin: auto; padding: 18px 18px 16px; border-radius: 28px; background: #fffdf8; text-align: center; box-shadow: 0 24px 60px rgba(20, 14, 50, 0.45); transform: scale(0.4); opacity: 0; transition: transform 550ms cubic-bezier(0.2, 0.9, 0.3, 1.4), opacity 300ms ease; }
+.is-on .fin-card { transform: none; opacity: 1; }
+.fin-card h2 { margin: 0; font-size: clamp(1.6rem, 7vw, 2.1rem); line-height: 1.15; color: #4c3aa8; }
+.is-success h2 { color: #0f766e; }
+.is-retry h2 { color: #1d5f99; }
+.fin-cheer { margin: 4px 0 0; font-weight: 700; color: var(--text-secondary); }
+
+.fin-stage { display: flex; align-items: flex-end; justify-content: center; gap: 22px; height: 150px; margin: 6px 0; }
+.fin-mascot { width: 130px; height: 130px; }
+.fin-mascot svg { width: 100%; height: 100%; }
+.is-open .fin-mascot svg { animation: finJump 800ms ease-in-out infinite; }
+.is-retry.is-open .fin-mascot svg { animation-duration: 1500ms; }
+
+/* Trophée */
+.fin-trophy { font-size: 6rem; line-height: 1.1; transform: translateY(80px) scale(0); transition: transform 800ms cubic-bezier(0.2, 0.9, 0.3, 1.6); filter: drop-shadow(0 0 16px #ffd54a); }
+.is-open .fin-trophy { transform: none; animation: finWiggle 1400ms ease-in-out 900ms infinite; }
+
+/* Coffre au trésor */
+.fin-chest { position: relative; width: 120px; height: 120px; }
+.fin-chest-body, .fin-chest-lid { position: absolute; left: 0; width: 120px; border: 4px solid #7a4a16; background: repeating-linear-gradient(90deg, #b9731f 0 22px, #a76318 22px 24px); }
+.fin-chest-body { bottom: 6px; height: 56px; border-radius: 6px 6px 16px 16px; z-index: 2; }
+.fin-chest-body i { position: absolute; left: 46px; top: -4px; width: 20px; height: 26px; border-radius: 5px; background: #ffd54a; border: 3px solid #a9800f; }
+.fin-chest-lid { bottom: 58px; height: 36px; border-radius: 60px 60px 4px 4px; z-index: 1; transform-origin: left bottom; transition: transform 600ms cubic-bezier(0.3, 1.6, 0.5, 1); }
+.is-on .fin-chest { animation: finShake 160ms linear 450ms 3; }
+.is-open .fin-chest-lid { transform: rotate(-38deg); }
+.fin-loot { position: absolute; left: 44px; bottom: 34px; font-size: 1.9rem; opacity: 0; z-index: 1; }
+.is-open .fin-loot { animation: finLoot 1100ms ease-out forwards; }
+.fin-loot:nth-child(1) { --x: -52px; --y: -52px; }
+.fin-loot:nth-child(2) { --x: -22px; --y: -68px; animation-delay: 120ms !important; }
+.fin-loot:nth-child(3) { --x: 8px; --y: -58px; animation-delay: 240ms !important; }
+.fin-loot:nth-child(4) { --x: 38px; --y: -66px; animation-delay: 360ms !important; }
+.fin-loot:nth-child(5) { --x: 58px; --y: -40px; animation-delay: 480ms !important; }
+
+/* La graine qui pousse */
+.fin-grow { position: relative; width: 110px; height: 130px; }
+.fin-grow i { position: absolute; left: 6px; right: 6px; bottom: 6px; height: 28px; border-radius: 50% 50% 12px 12px; background: #8a5a2b; }
+.fin-plant { position: absolute; left: 0; right: 0; bottom: 24px; z-index: 1; transform-origin: center bottom; transition: transform 700ms cubic-bezier(0.2, 0.9, 0.3, 1.6), opacity 300ms; }
+.fin-seed { font-size: 2.6rem; }
+.fin-flower { font-size: 4.4rem; opacity: 0; transform: scale(0); }
+.is-open .fin-seed { opacity: 0; transform: scale(1.8); transition-delay: 900ms; }
+.is-open .fin-flower { opacity: 1; transform: none; transition-delay: 1100ms; }
+.fin-water { position: absolute; top: 0; left: 24px; opacity: 0; font-size: 1.2rem; }
+.fin-water:nth-child(2) { left: 48px; }
+.fin-water:nth-child(3) { left: 72px; }
+.is-open .fin-water { animation: finDrop 600ms ease-in 2; }
+.is-open .fin-water:nth-child(2) { animation-delay: 150ms; }
+.is-open .fin-water:nth-child(3) { animation-delay: 300ms; }
+
+.fin-stars { display: flex; justify-content: center; gap: 14px; font-size: 3.2rem; line-height: 1.1; }
+.fin-stars span { color: #e4ddd0; transition: transform 420ms cubic-bezier(0.2, 0.9, 0.3, 1.8), color 200ms; }
+.fin-stars span.show.won { color: #ffc61a; transform: scale(1.3) rotate(72deg); text-shadow: 0 3px 0 #d99a00; }
+
+.fin-counters { display: flex; gap: 10px; margin-top: 10px; }
+.fin-counters div { flex: 1; padding: 8px; border-radius: 16px; background: #f3f0ff; }
+.fin-counters strong { display: block; font-size: 1.9rem; line-height: 1.1; color: #4c3aa8; }
+.fin-counters small { font-weight: 800; color: var(--text-secondary); }
+
+.fin-extras { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; min-height: 8px; margin: 10px 0; }
+.fin-extras span { padding: 5px 12px; border-radius: 999px; background: #fff3c4; font-size: 0.85rem; font-weight: 800; color: #7a5200; opacity: 0; transform: translateY(10px); transition: opacity 300ms, transform 300ms; }
+.is-done .fin-extras span { opacity: 1; transform: none; }
+.fin-next { width: 100%; }
+.is-done .fin-next { animation: finPulse 1100ms ease-in-out infinite; }
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .fin-card { width: min(640px, 100%); display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px; padding: 12px 16px; }
+  .fin-card h2, .fin-cheer, .fin-next { grid-column: 1 / -1; }
+  .fin-counters { margin-top: 0; align-self: center; }
+  .fin-stars { align-self: center; }
+  .fin-extras { grid-column: 1 / -1; margin: 4px 0; }
+  .fin-stage { grid-row: span 2; }
+}
+
+@media (max-height: 640px) {
+  .fin-stage { zoom: 0.8; }
+  .fin-stars { font-size: 2.4rem; }
+  .fin-extras { margin: 6px 0; }
+}
+
+@keyframes finSpin { to { transform: rotate(360deg); } }
+@keyframes finJump { 40% { transform: translateY(-16px) rotate(-5deg); } 70% { transform: translateY(0) rotate(3deg); } }
+@keyframes finWiggle { 25% { transform: rotate(-8deg) scale(1.06); } 75% { transform: rotate(8deg) scale(1.06); } }
+@keyframes finShake { 25% { transform: translateX(-5px) rotate(-3deg); } 75% { transform: translateX(5px) rotate(3deg); } }
+@keyframes finLoot { 0% { opacity: 0; transform: translate(0, 0) scale(0.3); } 30% { opacity: 1; } 100% { opacity: 1; transform: translate(var(--x), var(--y)) scale(1); } }
+@keyframes finDrop { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(80px); } }
+@keyframes finPulse { 50% { transform: scale(1.04); } }
