@@ -6,7 +6,7 @@ import { burst, floatText } from './fx.js';
 const GROUND = {
   miel: '🌻🌷🍄🐌🌼', corail: '🌷🪀🌺🐿️', soleil: '🦀🐚🏖️⭐', menthe: '🍄🐸🌿🐌', ocean: '🪸🐚🦀⭐',
   ciel: '🎪🌳🏡🐑', lavande: '🔮🍄🌷🐇', rose: '🍩🍭🎂🍓', espace: '👽🛰️🌑🤖', jungle: '🐸🌴🐍🍌',
-  banquise: '🐧🦭⛄🧊', dinos: '🥚🌴🦴🦎', nuit: '🦔🏕️🍄🐺', sakura: '🌷⛩️🐇🍡'
+  banquise: '🐧🦭⛄🧊', dinos: '🥚🌴🦴🦎', nuit: '🦔🏕️🍄🐺', sakura: '🌷⛩️🐇🍡', ferme: '🐔🚜🌽🐑🥕', pirates: '🏝️💰🦀⚓🐚', aurore: '🦌⛺🌲🦊❄️'
 };
 const SOUNDS = ['Pouf !', 'Coucou !', 'Hop !', 'Youhou !', 'Plop !'];
 let tappable = false;
@@ -44,6 +44,9 @@ const WORLDS = {
   banquise: { sky: ['#7db8e8', '#eef9ff'], hills: ['#ffffff', '#cfeaff'], mood: 'mer', items: [['❄️', 'fall', 40, 16], ['🐧', 'cross', 3, 34], ['⛄', 'twinkle', 2, 44]] },
   dinos: { sky: ['#ff8c5a', '#ffe39a'], hills: ['#a8693d', '#6d4227'], mood: 'foret', sun: '#fff2b0', items: [['🦕', 'cross', 2, 66], ['🦖', 'cross', 1, 58], ['🦅', 'cross', 3, 28], ['🌋', 'twinkle', 1, 80], ['🍂', 'fall', 8, 22]] },
   nuit: { sky: ['#101638', '#3a3f7a'], hills: ['#27305e', '#171d42'], mood: 'nuit', stars: 110, moon: true, items: [['✨', 'twinkle', 8, 18], ['🦉', 'cross', 1, 34], ['🌠', 'fall', 2, 28]] },
+  ferme: { sky: ['#8fd0ff', '#fff3cf'], hills: ['#c9d96a', '#8fb342'], mood: 'soleil', sun: '#ffd34d', items: [['☁️', 'cross', 4, 60], ['🐓', 'twinkle', 2, 40], ['🦋', 'cross', 4, 24], ['🐝', 'cross', 3, 20], ['🌾', 'fall', 6, 20]] },
+  pirates: { sky: ['#2bb3c9', '#d8f6f5'], hills: ['#f2d68a', '#d6ab55'], mood: 'mer', sun: '#ffe066', sea: '#1596b0', items: [['☁️', 'cross', 3, 60], ['⛵', 'cross', 3, 46], ['🦜', 'cross', 2, 32], ['🪙', 'twinkle', 8, 20]] },
+  aurore: { sky: ['#06202e', '#1f7a6a'], hills: ['#e6f4ff', '#a9cde6'], mood: 'nuit', stars: 90, moon: true, items: [['✨', 'twinkle', 14, 18], ['❄️', 'fall', 18, 14], ['🦉', 'cross', 1, 32]] },
   sakura: { sky: ['#ffc8dd', '#fff4f8'], hills: ['#f7a8c4', '#d97aa3'], mood: 'foret', items: [['🌸', 'fall', 28, 22], ['🐦', 'cross', 2, 22], ['🏮', 'twinkle', 3, 32]] }
 };
 

@@ -131,3 +131,17 @@ html[data-theme='espace'] { --bg-page: #1b1f45; --seyes-ink: #93b4f5; --page-glo
 html[data-theme='jungle'] { --bg-page: #e8f8e4; --page-glow-1: rgba(47, 158, 68, 0.2); }
 html[data-theme='banquise'] { --bg-page: #eaf7ff; --page-glow-1: rgba(14, 165, 233, 0.18); }
 html[data-theme='dinos'] { --bg-page: #fdf1dc; --page-glow-1: rgba(217, 115, 13, 0.18); }
+html[data-theme='aurore'] {
+  --bg-page: #0f2a3f;
+  --page-glow-1: rgba(52, 211, 153, 0.25);
+  --page-glow-2: rgba(56, 189, 248, 0.18);
+  --page-glow-3: rgba(167, 139, 250, 0.16);
+  --seyes-ink: #7dd3c0;
+  --seyes-margin-ink: rgba(52, 211, 153, 0.55);
+  --text-primary: #2c2a4a;
+  --text-secondary: #5d5878;
+  --text-muted: #8e88a3;
+}
+
+html[data-theme='ferme'] { --bg-page: #fdf6e3; --page-glow-1: rgba(194, 100, 26, 0.18); }
+html[data-theme='pirates'] { --bg-page: #e8f6fb; --page-glow-1: rgba(15, 118, 110, 0.18); }

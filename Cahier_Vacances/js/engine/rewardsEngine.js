@@ -1,3 +1,4 @@
+import { WARDROBE, SPECIES, itemKey } from './catalog.js';
 import { saveState } from '../storage/saveManager.js';
 import { getLevelInfo } from './levelEngine.js';
 
@@ -29,49 +30,32 @@ export const BADGES = [
   { id: 'points_1000', name: 'Coffre-fort', icon: '👑', desc: 'Cumuler 1 000 points.' },
   { id: 'level_5', name: 'Niveau 5 atteint', icon: '🧭', desc: 'Atteindre le niveau 5.' },
   { id: 'level_8', name: 'Niveau 8 atteint', icon: '🚀', desc: 'Atteindre le niveau 8.' },
-  { id: 'level_10', name: 'Légende du cahier', icon: '🏆', desc: 'Atteindre le niveau 10.' }
+  { id: 'level_10', name: 'Légende du cahier', icon: '🏵️', desc: 'Atteindre le niveau 10.' },
+  { id: 'level_15', name: 'Niveau 15 atteint', icon: '🛸', desc: 'Atteindre le niveau 15.' },
+  { id: 'level_20', name: 'Sommet du cahier', icon: '🗻', desc: 'Atteindre le niveau 20.' },
+  { id: 'series_30', name: 'Infatigable', icon: '🚴', desc: 'Terminer 30 séries d’exercices.' },
+  { id: 'series_60', name: 'Grand marathon', icon: '🏃', desc: 'Terminer 60 séries d’exercices.' },
+  { id: 'perfect_10', name: 'Pluie de diamants', icon: '💠', desc: 'Réussir 10 séries sans aucune faute.' },
+  { id: 'correct_100', name: 'Cent bonnes réponses', icon: '💯', desc: 'Donner 100 bonnes réponses.' },
+  { id: 'correct_500', name: 'Tête bien pleine', icon: '🧠', desc: 'Donner 500 bonnes réponses.' },
+  { id: 'stars_20', name: 'Ciel étoilé', icon: '🌠', desc: 'Cumuler au moins 20 étoiles.' },
+  { id: 'stars_50', name: 'Voie lactée', icon: '🌌', desc: 'Cumuler au moins 50 étoiles.' },
+  { id: 'points_2500', name: 'Malle au trésor', icon: '🧰', desc: 'Cumuler 2 500 points.' },
+  { id: 'points_5000', name: 'Trésor royal', icon: '🏰', desc: 'Cumuler 5 000 points.' },
+  { id: 'shop_1', name: 'Premier achat', icon: '🛍️', desc: 'Acheter un article à la boutique.' },
+  { id: 'shop_5', name: 'Collectionneur', icon: '🧺', desc: 'Acheter 5 articles.' },
+  { id: 'shop_15', name: 'Grand collectionneur', icon: '🗃️', desc: 'Acheter 15 articles.' },
+  { id: 'shop_30', name: 'Musée personnel', icon: '🏛️', desc: 'Acheter 30 articles.' },
+  { id: 'friends_3', name: 'Bande de copains', icon: '🐾', desc: 'Acheter 3 nouveaux compagnons.' }
 ];
 
-export const MASCOT_ITEMS = [
-  // Chapeaux
-  { id: 'none', slot: 'hat', name: 'Aucun chapeau', icon: '🦊', reqStars: 0 },
-  { id: 'cap', slot: 'hat', name: 'Casquette d’été', icon: '🧢', reqStars: 2 },
-  { id: 'explorer', slot: 'hat', name: 'Chapeau d’explorateur', icon: '🤠', reqStars: 5 },
-  { id: 'flower', slot: 'hat', name: 'Couronne de fleurs', icon: '🌸', reqLevel: 4 },
-  { id: 'crown', slot: 'hat', name: 'Couronne des champions', icon: '👑', reqStars: 10 },
-  { id: 'wizard', slot: 'hat', name: 'Chapeau de magicien', icon: '🧙', reqLevel: 6 },
-  { id: 'grad', slot: 'hat', name: 'Chapeau de diplômé', icon: '🎓', reqLevel: 8 },
-  { id: 'party_hat', slot: 'hat', name: 'Chapeau de fête', icon: '🎉', shopOnly: true, price: 140 },
-  { id: 'artist_beret', slot: 'hat', name: 'Béret d’artiste', icon: '🎨', shopOnly: true, price: 160 },
-  // Lunettes
-  { id: 'glasses_sun', slot: 'glasses', name: 'Lunettes de soleil', icon: '🕶️', reqStars: 3 },
-  { id: 'glasses_smart', slot: 'glasses', name: 'Lunettes de savant', icon: '👓', reqStars: 6 },
-  { id: 'glasses_star', slot: 'glasses', name: 'Lunettes étoilées', icon: '⭐', reqLevel: 5 },
-  { id: 'glasses_heart', slot: 'glasses', name: 'Lunettes cœur', icon: '💖', reqLevel: 7 },
-  { id: 'glasses_rainbow', slot: 'glasses', name: 'Lunettes arc-en-ciel', icon: '🌈', shopOnly: true, price: 150 },
-  // Accessoires cou
-  { id: 'scarf', slot: 'neck', name: 'Foulard d’aventurier', icon: '🧣', reqStars: 4 },
-  { id: 'medal', slot: 'neck', name: 'Médaille d’or', icon: '🏅', reqStars: 8 },
-  { id: 'bowtie', slot: 'neck', name: 'Nœud papillon', icon: '🎀', reqLevel: 3 },
-  { id: 'necklace', slot: 'neck', name: 'Collier de perles', icon: '📿', reqPoints: 900 },
-  { id: 'scarf_stars', slot: 'neck', name: 'Écharpe étoilée', icon: '✨', shopOnly: true, price: 130 },
-  // Décors
-  { id: 'meadow', slot: 'bg', name: 'Prairie ensoleillée', icon: '🌿', reqStars: 0 },
-  { id: 'beach', slot: 'bg', name: 'Plage des vacances', icon: '🏖️', reqStars: 4 },
-  { id: 'space', slot: 'bg', name: 'Nuit étoilée', icon: '🌌', reqStars: 9 },
-  { id: 'forest', slot: 'bg', name: 'Forêt enchantée', icon: '🌲', reqLevel: 5 },
-  { id: 'mountain', slot: 'bg', name: 'Sommet enneigé', icon: '🏔️', reqLevel: 7 },
-  { id: 'rainbow', slot: 'bg', name: 'Arc-en-ciel', icon: '🌈', reqPoints: 600 },
-  { id: 'party', slot: 'bg', name: 'Fête confettis', icon: '🎉', reqLevel: 10 },
-  { id: 'castle', slot: 'bg', name: 'Château magique', icon: '🏰', shopOnly: true, price: 220 },
-  { id: 'underwater', slot: 'bg', name: 'Fonds marins', icon: '🐠', shopOnly: true, price: 200 },
-  { id: 'candy', slot: 'bg', name: 'Pays des bonbons', icon: '🍭', shopOnly: true, price: 190 }
-];
+export const MASCOT_ITEMS = [...WARDROBE, ...SPECIES];
 
 export function isItemUnlocked(state, item) {
   if (state.parentUnlockedAll) return true;
-  if (state.purchases?.includes(item.id)) return true;
-  if (state.mascot?.unlocked?.includes(item.id)) return true;
+  const key = itemKey(item);
+  if (state.purchases?.includes(key)) return true;
+  if (state.mascot?.unlocked?.includes(key)) return true;
   if (item.shopOnly) return false;
   const stars = state.stars || 0;
   const points = state.points || 0;
@@ -134,6 +118,17 @@ export function evaluateRewards(state, lastRun) {
   if (level >= 5) grantBadge('level_5');
   if (level >= 8) grantBadge('level_8');
   if (level >= 10) grantBadge('level_10');
+  const bought = state.purchases || [];
+  [
+    ['level', level, [15, 20]],
+    ['series', stats.seriesCompleted, [30, 60]],
+    ['perfect', stats.perfectRuns, [10]],
+    ['correct', stats.correctAnswers || 0, [100, 500]],
+    ['stars', state.stars || 0, [20, 50]],
+    ['points', points, [2500, 5000]],
+    ['shop', bought.length, [1, 5, 15, 30]],
+    ['friends', bought.filter((id) => id.startsWith('pet_')).length, [3]]
+  ].forEach(([prefix, value, steps]) => steps.forEach((n) => { if (value >= n) grantBadge(`${prefix}_${n}`); }));
 
   const passedSubjects = new Set();
   for (const gradeProgress of Object.values(progress)) {
@@ -151,9 +146,10 @@ export function evaluateRewards(state, lastRun) {
 
   if (!state.parentUnlockedAll) {
     for (const item of MASCOT_ITEMS) {
-      if (isItemUnlocked(state, item) && !state.mascot.unlocked.includes(item.id)) {
-        state.mascot.unlocked.push(item.id);
-        newItems.push(item);
+      const key = itemKey(item);
+      if (isItemUnlocked(state, item) && !state.mascot.unlocked.includes(key)) {
+        state.mascot.unlocked.push(key);
+        if (item.reqStars !== 0) newItems.push(item);
       }
     }
   }

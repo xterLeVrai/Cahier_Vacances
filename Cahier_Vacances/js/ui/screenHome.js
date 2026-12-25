@@ -1,3 +1,4 @@
+import { isItemUnlocked } from '../engine/rewardsEngine.js';
 import { loadSave, saveState, switchStudent } from '../storage/saveManager.js';
 import { getLevelInfo } from '../engine/levelEngine.js';
 import { getDailyQuestsSummary } from '../engine/questEngine.js';
@@ -229,7 +230,7 @@ export function renderHomeScreen(container, navigate) {
                 <div class="grade-mascot-picker" data-mascot-picker>
                   <small>Mascotte : <strong>${info.icon} ${info.name}</strong></small>
                   <div class="mascot-picker-row">
-                    ${MASCOT_SPECIES.map(
+                    ${MASCOT_SPECIES.filter((m) => isItemUnlocked(state, m)).map(
                       (m) => `
                         <button
                           type="button"

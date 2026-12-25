@@ -1,3 +1,4 @@
+import { PAID_THEMES } from '../engine/catalog.js';
 import { loadSave } from '../storage/saveManager.js';
 import { setWorld } from './worlds.js';
 
@@ -22,26 +23,7 @@ export const THEMES = [
   { id: 'jungle', name: 'Jungle', desc: 'Lianes et perroquets', bg: '#e8f8e4', accent: '#2f9e44', icon: '🦜' },
   { id: 'banquise', name: 'Banquise', desc: 'Pingouins et flocons', bg: '#eaf7ff', accent: '#0ea5e9', icon: '🐧' },
   { id: 'dinos', name: 'Dinosaures', desc: 'Volcans et fougères', bg: '#fdf1dc', accent: '#d9730d', icon: '🦕' },
-  {
-    id: 'nuit',
-    name: 'Nuit étoilée',
-    desc: 'Ciel nocturne et étoiles dorées',
-    bg: '#232a4d',
-    accent: '#fbbf24',
-    special: true,
-    price: 280,
-    icon: '🌙'
-  },
-  {
-    id: 'sakura',
-    name: 'Cerisier rose',
-    desc: 'Pétales et douceur printanière',
-    bg: '#fff1f5',
-    accent: '#f472b6',
-    special: true,
-    price: 260,
-    icon: '🌸'
-  }
+  ...PAID_THEMES.map((t) => ({ ...t, special: true }))
 ];
 
 const DEFAULT_THEME = 'miel';
@@ -49,7 +31,7 @@ const DEFAULT_THEME = 'miel';
 export function isThemeUnlocked(themeId, state = loadSave()) {
   const theme = THEMES.find((t) => t.id === themeId);
   if (!theme) return false;
-  if (!theme.special) return true;
+  if (!theme.special || state?.parentUnlockedAll) return true;
   return Boolean(state?.purchases?.includes(`theme_${theme.id}`));
 }
 

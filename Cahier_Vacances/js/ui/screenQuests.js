@@ -1,4 +1,5 @@
-import { loadSave } from '../storage/saveManager.js';
+import { loadSave, saveState } from '../storage/saveManager.js';
+import { applyTheme } from './themeManager.js';
 import { getLevelInfo } from '../engine/levelEngine.js';
 import { evaluateRewards } from '../engine/rewardsEngine.js';
 import {
@@ -29,6 +30,8 @@ export function renderQuestsScreen(container, params = {}, navigate, refreshHead
   const state0 = loadSave();
   const grade = params.grade || state0.activeGrade || 'cm2';
 
+  let shelf = 'species';
+
   const render = () => {
     const state = loadSave();
     const quests = getDailyQuests(state);
@@ -46,7 +49,34 @@ export function renderQuestsScreen(container, params = {}, navigate, refreshHead
     }).format(new Date());
 
     const mascotPreview = (item) =>
-      renderMascotSvg({ ...state.mascot.equipped, [item.slot]: item.id }, 84, species);
+      item.slot === 'species'
+        ? renderMascotSvg(state.mascot.equipped, 84, item.itemId)
+        : renderMascotSvg({ ...state.mascot.equipped, [item.slot]: item.itemId }, 84, species);
+    const isWorn = (item) =>
+      item.slot === 'species' ? species === item.itemId : state.mascot.equipped[item.slot] === item.itemId;
+    const shelfItems = SHOP_ITEMS.filter((item) => item.category === shelf);
+
+    const card = (item) => {
+      const owned = isShopItemOwned(state, item.id);
+      const missing = Math.max(0, item.price - balance);
+      const preview = item.category === 'theme'
+        ? `<div class="shop-theme-swatch" style="--swatch-bg:${item.bg}; --swatch-accent:${item.accent};"><span>${item.icon}</span></div>`
+        : `<div class="shop-mascot-preview">${mascotPreview(item)}</div>`;
+      let foot;
+      if (!owned) {
+        foot = `<button type="button" class="btn-primary btn-sm shop-buy-btn" data-buy="${item.id}" ${missing ? 'disabled' : ''}>${missing ? `${item.price} 🪙 • il manque ${missing}` : `Acheter • ${item.price} 🪙`}</button>`;
+      } else if (item.category === 'theme') {
+        foot = `<button type="button" class="btn-secondary btn-sm shop-buy-btn" data-wear-theme="${item.themeId}">Utiliser ce thème</button>`;
+      } else {
+        foot = `<button type="button" class="btn-secondary btn-sm shop-buy-btn" data-wear="${item.id}" ${isWorn(item) ? 'disabled' : ''}>${isWorn(item) ? '✓ Porté' : item.slot === 'species' ? 'Choisir' : 'Mettre'}</button>`;
+      }
+      return `
+        <article class="shop-item-card ${owned ? 'is-owned' : ''}" data-shop-item="${item.id}">
+          <div class="shop-item-preview">${preview}<span class="shop-item-name-emoji" aria-hidden="true">${item.icon}</span></div>
+          <div class="shop-item-body"><strong>${escapeHtml(item.name)}</strong><small>${escapeHtml(item.desc)}</small></div>
+          <div class="shop-item-foot">${foot}</div>
+        </article>`;
+    };
 
     container.innerHTML = `
       <div class="quests-page">
@@ -156,58 +186,14 @@ export function renderQuestsScreen(container, params = {}, navigate, refreshHead
             <span class="pill pill-points">🪙 ${balance} point${balance !== 1 ? 's' : ''} disponible${balance !== 1 ? 's' : ''}</span>
           </div>
 
-          ${SHOP_CATEGORIES.map((category) => {
-            const items = SHOP_ITEMS.filter((item) => item.category === category.id);
-            return `
-              <div class="shop-category">
-                <h3 class="shop-category-title">${category.icon} ${escapeHtml(category.label)}</h3>
-                <div class="shop-grid">
-                  ${items
-                    .map((item) => {
-                      const owned = isShopItemOwned(state, item.id);
-                      const canAfford = balance >= item.price;
-                      const missing = Math.max(0, item.price - balance);
-                      const preview =
-                        item.category === 'theme'
-                          ? `<div class="shop-theme-swatch" style="--swatch-bg:${item.bg}; --swatch-accent:${item.accent};"><span>${item.icon}</span></div>`
-                          : `<div class="shop-mascot-preview">${mascotPreview(item)}</div>`;
-                      return `
-                        <article class="shop-item-card ${owned ? 'is-owned' : ''}" data-shop-item="${item.id}">
-                          <div class="shop-item-preview">
-                            ${preview}
-                            <span class="shop-item-name-emoji" aria-hidden="true">${item.icon}</span>
-                          </div>
-                          <div class="shop-item-body">
-                            <strong>${escapeHtml(item.name)}</strong>
-                            <small>${escapeHtml(item.desc)}</small>
-                          </div>
-                          <div class="shop-item-foot">
-                            ${
-                              owned
-                                ? `<button type="button" class="btn-secondary btn-sm shop-buy-btn" disabled>✓ Débloqué</button>
-                                   <small class="shop-item-note">${
-                                     item.category === 'theme'
-                                       ? 'Choisis-le dans 🎨 Thème'
-                                       : 'Équipe-le dans 🏆 Vestiaire'
-                                   }</small>`
-                                : `<button
-                                     type="button"
-                                     class="btn-primary btn-sm shop-buy-btn"
-                                     data-buy="${item.id}"
-                                     ${canAfford ? '' : 'disabled'}
-                                   >
-                                     ${canAfford ? `Acheter • ${item.price} 🪙` : `Il manque ${missing} 🪙`}
-                                   </button>`
-                            }
-                          </div>
-                        </article>
-                      `;
-                    })
-                    .join('')}
-                </div>
-              </div>
-            `;
-          }).join('')}
+          <div class="shop-shelves">
+            ${SHOP_CATEGORIES.map((category) => {
+              const all = SHOP_ITEMS.filter((item) => item.category === category.id);
+              const owned = all.filter((item) => isShopItemOwned(state, item.id)).length;
+              return `<button type="button" class="shop-shelf ${category.id === shelf ? 'is-active' : ''}" data-shelf="${category.id}" aria-pressed="${category.id === shelf}">${category.icon} ${escapeHtml(category.label)} <small>${owned}/${all.length}</small></button>`;
+            }).join('')}
+          </div>
+          <div class="shop-grid">${shelfItems.map(card).join('')}</div>
         </section>
 
         <p class="quests-footnote">
@@ -247,8 +233,42 @@ export function renderQuestsScreen(container, params = {}, navigate, refreshHead
       });
     });
 
+    const keepScroll = () => {
+      const y = window.scrollY;
+      render();
+      window.scrollTo(0, y);
+    };
+    container.querySelectorAll('[data-shelf]').forEach((btn) => btn.addEventListener('click', () => {
+      shelf = btn.dataset.shelf;
+      keepScroll();
+    }));
+    container.querySelectorAll('[data-wear]').forEach((btn) => btn.addEventListener('click', () => {
+      const item = SHOP_ITEMS.find((i) => i.id === btn.dataset.wear);
+      const current = loadSave();
+      if (item.slot === 'species') current.mascot.byGrade = { ...current.mascot.byGrade, [grade]: item.itemId };
+      else current.mascot.equipped[item.slot] = item.itemId;
+      saveState(current);
+      refreshHeader?.();
+      notify(`${item.icon} ${item.name} : c’est fait.`);
+      keepScroll();
+    }));
+    container.querySelectorAll('[data-wear-theme]').forEach((btn) => btn.addEventListener('click', () => {
+      notify(`🎨 Thème « ${applyTheme(btn.dataset.wearTheme).name} » appliqué.`);
+    }));
+
     container.querySelectorAll('[data-buy]').forEach((btn) => {
       btn.addEventListener('click', () => {
+        // Deux clics pour acheter : évite de dépenser par erreur
+        if (!btn.classList.contains('is-confirm')) {
+          btn.classList.add('is-confirm');
+          btn.textContent = 'Clique encore pour confirmer';
+          setTimeout(() => {
+            if (!btn.isConnected) return;
+            btn.classList.remove('is-confirm');
+            btn.textContent = `Acheter • ${SHOP_ITEMS.find((i) => i.id === btn.dataset.buy).price} 🪙`;
+          }, 4000);
+          return;
+        }
         const result = purchaseShopItem(btn.dataset.buy);
         if (!result.ok) {
           notify(result.error || 'Achat impossible.');
@@ -257,14 +277,9 @@ export function renderQuestsScreen(container, params = {}, navigate, refreshHead
         evaluateRewards(loadSave(), null);
         playCorrectSound();
         refreshHeader?.();
-        if (result.item.category === 'theme') {
-          notify(`🎨 Thème « ${result.item.name} » débloqué ! Choisis-le dans 🎨 Thème.`);
-        } else if (result.item.category === 'decor') {
-          notify(`🌿 Décor « ${result.item.name} » débloqué ! Équipe-le dans le vestiaire.`);
-        } else {
-          notify(`🎁 « ${result.item.name} » débloqué ! Équipe-le dans le vestiaire.`);
-        }
-        render();
+        const where = result.item.category === 'theme' ? 'Clique sur « Utiliser ce thème ».' : 'Tu peux le mettre tout de suite.';
+        notify(`🎁 « ${result.item.name} » est à toi. ${where}`);
+        keepScroll();
       });
     });
   };

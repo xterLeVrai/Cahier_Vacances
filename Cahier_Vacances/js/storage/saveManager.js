@@ -50,7 +50,7 @@ function normalizeDailyQuests(raw) {
   };
 }
 
-export const STUDENT_AVATARS = ['🦊', '🦉', '🐨', '🐼', '🐯', '🐸', '🦄', '🐙', '🦋', '🐝'];
+export const STUDENT_AVATARS = ['🦊', '🦉', '🐨', '🐼', '🐯', '🐸', '🦄', '🐙', '🦋', '🐝', '🐱', '🐶', '🐰', '🐻', '🦁', '🐧', '🐔', '🦔', '🐲', '🦖', '🐢', '🐬', '🦒', '🐘', '🦜', '🚀', '⚽', '🎸', '🌻', '🤖'];
 export const STUDENT_COLORS = ['#ff8a3d', '#20a497', '#3b82f6', '#8b5cf6', '#ec4899', '#22a06b', '#f59e0b', '#6366f1'];
 
 function generateStudentId() {

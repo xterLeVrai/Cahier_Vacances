@@ -40,8 +40,23 @@ export const DAILY_QUESTS = [
     metric: 'points',
     target: 80,
     reward: 20
-  }
+  },
+  { id: 'daily_series_1', icon: '✏️', title: 'Premier effort', desc: 'Termine 1 série aujourd’hui.', metric: 'series', target: 1, reward: 15 },
+  { id: 'daily_series_3', icon: '🚴', title: 'Tour complet', desc: 'Termine 3 séries aujourd’hui.', metric: 'series', target: 3, reward: 50 },
+  { id: 'daily_perfect_2', icon: '💎', title: 'Double sans-faute', desc: 'Réussis 2 séries sans aucune faute.', metric: 'perfect', target: 2, reward: 70 },
+  { id: 'daily_correct_6', icon: '👍', title: 'Six bonnes réponses', desc: 'Donne 6 bonnes réponses aujourd’hui.', metric: 'correct', target: 6, reward: 15 },
+  { id: 'daily_correct_25', icon: '🧠', title: 'Vingt-cinq bonnes réponses', desc: 'Donne 25 bonnes réponses aujourd’hui.', metric: 'correct', target: 25, reward: 45 },
+  { id: 'daily_points_200', icon: '💰', title: 'Grande chasse', desc: 'Gagne 200 points dans tes séries du jour.', metric: 'points', target: 200, reward: 40 }
 ];
+
+/** Quatre missions par jour, une de chaque sorte, qui changent d’un jour à l’autre. */
+export function questsOfDay(key = getTodayKey()) {
+  const day = Math.floor(Date.parse(key) / 86400000);
+  return ['series', 'perfect', 'correct', 'points'].map((metric, i) => {
+    const options = DAILY_QUESTS.filter((q) => q.metric === metric);
+    return options[(day + i) % options.length];
+  });
+}
 
 export function getTodayKey(date = new Date()) {
   const year = date.getFullYear();
@@ -70,7 +85,7 @@ export function ensureDailyQuests(state) {
 
 export function getDailyQuests(state = loadSave()) {
   const daily = ensureDailyQuests(state);
-  return DAILY_QUESTS.map((quest) => {
+  return questsOfDay(daily.date).map((quest) => {
     const current = Math.max(0, Number(daily.progress[quest.metric]) || 0);
     const capped = Math.min(quest.target, current);
     const completed = current >= quest.target;
@@ -126,7 +141,7 @@ export function recordDailyQuestProgress(run) {
 export function claimDailyQuestReward(questId) {
   const state = loadSave();
   const daily = ensureDailyQuests(state);
-  const quest = DAILY_QUESTS.find((q) => q.id === questId);
+  const quest = questsOfDay(daily.date).find((q) => q.id === questId);
   if (!quest) return { ok: false, error: 'Mission inconnue.' };
   if (daily.claimed.includes(quest.id)) {
     return { ok: false, error: 'Récompense déjà récupérée.' };

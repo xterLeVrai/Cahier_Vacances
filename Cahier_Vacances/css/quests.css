@@ -470,3 +470,9 @@
     grid-template-columns: 1fr;
   }
 }
+
+.shop-shelves { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.shop-shelf { border: 2px solid #ecdfcd; background: #fff; color: #2c2a4a; border-radius: 999px; padding: 8px 14px; font: inherit; font-weight: 800; cursor: pointer; }
+.shop-shelf.is-active { background: #2c2a4a; border-color: #2c2a4a; color: #fff; }
+.shop-shelf small { font-weight: 700; opacity: 0.75; }
+.shop-buy-btn.is-confirm { background: #15803d; border-color: #15803d; color: #fff; }

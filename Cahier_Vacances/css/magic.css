@@ -37,7 +37,7 @@ html body { background: transparent; }
 .home-hero, .home-tips { padding: 18px; }
 .section-heading, .trophies-topbar, .quests-topbar { padding: 12px 18px; }
 .app-footer { background: rgba(255, 255, 255, 0.92); }
-html[data-theme='nuit'] .app-header, html[data-theme='espace'] .app-header { background: #fff; }
+html[data-theme='aurore'] .app-header, html[data-theme='nuit'] .app-header, html[data-theme='espace'] .app-header { background: #fff; }
 
 /* ---------- Effets ---------- */
 .fx-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9999; }

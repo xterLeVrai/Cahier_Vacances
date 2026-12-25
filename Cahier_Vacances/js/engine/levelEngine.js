@@ -13,7 +13,17 @@ export const LEVELS = [
   { level: 7, minPoints: 1400, title: 'Étoile montante', icon: '🌟', color: '#f97316' },
   { level: 8, minPoints: 1900, title: 'Grand explorateur', icon: '🚀', color: '#6366f1' },
   { level: 9, minPoints: 2500, title: 'Héros de la rentrée', icon: '🏆', color: '#eab308' },
-  { level: 10, minPoints: 3200, title: 'Légende du cahier', icon: '👑', color: '#d97706' }
+  { level: 10, minPoints: 3200, title: 'Légende du cahier', icon: '👑', color: '#d97706' },
+  { level: 11, minPoints: 4000, title: 'Gardien du savoir', icon: '🦉', color: '#0d9488' },
+  { level: 12, minPoints: 4900, title: 'Chevalier des cahiers', icon: '🛡️', color: '#2563eb' },
+  { level: 13, minPoints: 5900, title: 'Capitaine des défis', icon: '⛵', color: '#0891b2' },
+  { level: 14, minPoints: 7000, title: 'Magicien des nombres', icon: '🪄', color: '#7c3aed' },
+  { level: 15, minPoints: 8200, title: 'Explorateur des étoiles', icon: '🛸', color: '#4f46e5' },
+  { level: 16, minPoints: 9500, title: 'Grand sage', icon: '📜', color: '#b45309' },
+  { level: 17, minPoints: 11000, title: 'Dompteur de dragons', icon: '🐲', color: '#16a34a' },
+  { level: 18, minPoints: 12600, title: 'Prince des énigmes', icon: '💎', color: '#0284c7' },
+  { level: 19, minPoints: 14300, title: 'Maître des mondes', icon: '🌍', color: '#be185d' },
+  { level: 20, minPoints: 16200, title: 'Génie de la rentrée', icon: '🌟', color: '#ca8a04' }
 ];
 
 export function getLevelInfo(points = 0) {

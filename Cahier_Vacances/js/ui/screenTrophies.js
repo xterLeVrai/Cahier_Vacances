@@ -13,7 +13,7 @@ import { escapeHtml } from './notebookDecor.js';
 const SLOTS = [
   { id: 'hat', label: 'Chapeaux', icon: '🎩' },
   { id: 'glasses', label: 'Lunettes', icon: '👓' },
-  { id: 'neck', label: 'Accessoires', icon: '🧣' },
+  { id: 'neck', label: 'Au cou et au dos', icon: '🧣' },
   { id: 'bg', label: 'Décors', icon: '🌿' }
 ];
 
@@ -26,7 +26,7 @@ export function renderTrophiesScreen(container, params, navigate, refreshHeader)
     const info = getMascotInfo(species);
     const levelInfo = getLevelInfo(state.points || 0);
     const stats = state.stats || {};
-    const unlockedItemsCount = MASCOT_ITEMS.filter((item) => isItemUnlocked(state, item)).length;
+    const unlockedItemsCount = MASCOT_ITEMS.filter((item) => item.slot !== 'species' && isItemUnlocked(state, item)).length;
 
     container.innerHTML = `
       <div class="trophies-page">
@@ -86,25 +86,28 @@ export function renderTrophiesScreen(container, params, navigate, refreshHeader)
                 <span class="pill">${MASCOT_SPECIES.length} compagnons</span>
               </div>
               <div class="accessory-grid">
-                ${MASCOT_SPECIES.map(
-                  (m) => `
+                ${MASCOT_SPECIES.map((m) => {
+                  const unlocked = isItemUnlocked(state, m);
+                  return `
                     <button
                       type="button"
-                      class="accessory-btn species-btn ${species === m.id ? 'active' : ''}"
+                      class="accessory-btn species-btn ${species === m.id ? 'active' : ''} ${unlocked ? '' : 'is-locked'}"
                       data-species="${m.id}"
+                      ${unlocked ? '' : 'disabled'}
                     >
                       <span class="species-btn-icon">${m.icon}</span>
                       <span>${escapeHtml(m.name)}</span>
+                      ${unlocked ? '' : `<small>🔒 ${escapeHtml(getUnlockLabel(m))}</small>`}
                     </button>
-                  `
-                ).join('')}
+                  `;
+                }).join('')}
               </div>
             </section>
 
             <section class="card trophies-card">
               <div class="trophies-card-head">
                 <h2>✨ Personnaliser ${escapeHtml(info.name.split(' ')[0])}</h2>
-                <span class="pill pill-teal">${unlockedItemsCount} / ${MASCOT_ITEMS.length} débloqués</span>
+                <span class="pill pill-teal">${unlockedItemsCount} / ${MASCOT_ITEMS.filter((item) => item.slot !== 'species').length} débloqués</span>
               </div>
               <div class="customization-list">
                 ${SLOTS.map((slot) => {
@@ -114,7 +117,7 @@ export function renderTrophiesScreen(container, params, navigate, refreshHeader)
                       <strong class="customization-label">${slot.icon} ${slot.label}</strong>
                       <div class="accessory-grid">
                         ${
-                          slot.id !== 'hat' && slot.id !== 'bg'
+                          slot.id === 'glasses' || slot.id === 'neck'
                             ? `<button type="button" class="accessory-btn ${state.mascot.equipped[slot.id] === 'none' ? 'active' : ''}" data-slot="${slot.id}" data-item="none">Aucun</button>`
                             : ''
                         }

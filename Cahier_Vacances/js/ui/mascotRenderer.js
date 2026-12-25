@@ -1,11 +1,7 @@
-export const MASCOT_SPECIES = [
-  { id: 'fox', name: 'Milo le Renard', icon: '🦊' },
-  { id: 'owl', name: 'Plume la Chouette', icon: '🦉' },
-  { id: 'chameleon', name: 'Léo le Caméléon', icon: '🦎' },
-  { id: 'wolf', name: 'Neige le Loup Blanc', icon: '🐺' },
-  { id: 'rabbit', name: 'Noisette le Petit Lapin', icon: '🐰' },
-  { id: 'bear', name: 'Moka l’Ours', icon: '🐻' }
-];
+import { SPECIES } from '../engine/catalog.js';
+import { SPECIES_ART, HAT_ART, GLASSES_ART, NECK_ART, BACK_ART, BG_ART } from './mascotArt.js';
+
+export const MASCOT_SPECIES = SPECIES;
 
 export function getMascotForGrade(state, grade) {
   const defaults = { ce2: 'owl', cm1: 'chameleon', cm2: 'fox' };
@@ -135,7 +131,7 @@ export function renderMascotSvg(equipped = {}, size = 140, species = 'fox') {
       <circle cx="20" cy="48" r="3" fill="#fff"/>
       <circle cx="140" cy="42" r="4" fill="#fff"/>
     `
-  }[bg] || '';
+  }[bg] || BG_ART[bg] || '';
 
   const neckLayer = {
     scarf: `
@@ -169,7 +165,7 @@ export function renderMascotSvg(equipped = {}, size = 140, species = 'fox') {
       <path d="M91 126 L94 131 L99 131 L95 135 L97 141 L91 137 L85 141 L87 135 L83 131 L88 131 Z" fill="#fde047"/>
       <path d="M99 147 L102 151 L107 151 L103 154 L104 159 L99 156 L94 159 L95 154 L91 151 L96 151 Z" fill="#fde047"/>
     `
-  }[neck] || '';
+  }[neck] || NECK_ART[neck] || '';
 
   const glassesLayer = {
     glasses_sun: `
@@ -201,7 +197,7 @@ export function renderMascotSvg(equipped = {}, size = 140, species = 'fox') {
       <circle cx="100" cy="74" r="5" fill="none" stroke="#ec4899" stroke-width="3"/>
       <path d="M73 74 Q80 66 87 74" fill="none" stroke="#f97316" stroke-width="3.5" stroke-linecap="round"/>
     `
-  }[glasses] || '';
+  }[glasses] || GLASSES_ART[glasses] || '';
 
   const hatLayer = {
     cap: `
@@ -258,7 +254,7 @@ export function renderMascotSvg(equipped = {}, size = 140, species = 'fox') {
       <path d="M80 22 Q84 14 90 18" fill="none" stroke="#b91c1c" stroke-width="4" stroke-linecap="round"/>
       <circle cx="80" cy="24" r="3.5" fill="#991b1b"/>
     `
-  }[hat] || '';
+  }[hat] || HAT_ART[hat] || '';
 
   const bodyLayers = {
     fox: `
@@ -365,11 +361,12 @@ export function renderMascotSvg(equipped = {}, size = 140, species = 'fox') {
       <ellipse cx="80" cy="89" rx="8" ry="5.5" fill="#3b2314"/>
       <path d="M80 94 L80 100 Q75 105 71 101 M80 100 Q85 105 89 101" fill="none" stroke="#4a2d1a" stroke-width="2.4" stroke-linecap="round"/>
     `
-  }[species] || '';
+  }[species] || SPECIES_ART[species] || '';
 
   return `
-    <svg width="${size}" height="${size}" viewBox="0 0 160 160" role="img" aria-label="${info.name}">
+    <svg width="${size}" height="${size}" viewBox="0 0 160 160" style="border-radius:17%" role="img" aria-label="${info.name}">
       ${bgLayer}
+      ${BACK_ART[neck] || ''}
       ${bodyLayers}
       ${neckLayer}
       ${glassesLayer}
