@@ -13,7 +13,8 @@ import {
 } from './exerciseNewTypes.js';
 import { playCorrectSound, playWrongSound, sfx } from './soundManager.js';
 import { MINI_GAMES, GAME_LABELS, enableDragAndDrop } from './miniGames.js';
-import { celebrate, shake } from './fx.js';
+import { celebrate, shake, fireworks } from './fx.js';
+import { renderTrack, moveHero, reactionHtml } from './companion.js';
 import { generateQuestions } from '../engine/dynamicQuestions.js';
 
 function shuffleArray(items) {
@@ -73,7 +74,6 @@ export async function renderGameScreen(container, params, navigate) {
   const renderCurrent = () => {
     answered = false;
     const exo = exercises[currentIndex];
-    const progressPct = Math.round((currentIndex / exercises.length) * 100);
     const mascotInfo = getMascotInfo(getMascotForGrade(loadSave(), grade));
     const mascotFirstName = mascotInfo.name.split(' ')[0];
 
@@ -81,13 +81,8 @@ export async function renderGameScreen(container, params, navigate) {
       <div class="notebook-game" style="${notebookThemeStyle(subjectId)}">
         <div class="game-topbar notebook-topbar">
           <button type="button" class="btn-ghost btn-sm notebook-quit" id="btn-quit-game">← Quitter</button>
-          <div class="notebook-progress-wrap">
-            <span class="notebook-progress-label">Progression</span>
-            <div class="progress-track" style="flex:1;">
-              <div class="progress-fill" style="width:${progressPct}%"></div>
-            </div>
-          </div>
-          <span class="pill pill-gold">Question ${currentIndex + 1} / ${exercises.length}</span>
+          ${renderTrack(grade, exercises.length, results)}
+          <span class="pill pill-gold">${currentIndex + 1} / ${exercises.length}</span>
         </div>
 
         <section class="notebook-sheet game-stage">
@@ -98,8 +93,6 @@ export async function renderGameScreen(container, params, navigate) {
             <span class="notebook-subject-tag">${escapeHtml(subject.icon)} ${escapeHtml(subject.name)}</span>
             <span class="notebook-difficulty-tag">${escapeHtml(difficultyInfo.badge)} ${escapeHtml(difficultyInfo.label)}</span>
           </div>
-
-          <div class="game-dots" aria-hidden="true">${exercises.map((_, i) => `<i class="${i < results.length ? (results[i] ? 'ok' : 'ko') : i === currentIndex ? 'now' : ''}"></i>`).join('')}</div>
           ${GAME_LABELS[exo.type] ? `<span class="game-tag">${GAME_LABELS[exo.type]}</span>` : ''}
           <div class="question-header">
             <p class="question-text">${escapeHtml(exo.question)}</p>
@@ -139,13 +132,14 @@ export async function renderGameScreen(container, params, navigate) {
       if (answered) return;
       answered = true;
       results.push(isCorrect);
-      container.querySelector('.game-dots i.now')?.setAttribute('class', isCorrect ? 'ok' : 'ko');
+      moveHero(container, exercises.length, results);
       if (isCorrect) {
         correctCount++;
         currentStreak++;
         bestStreak = Math.max(bestStreak, currentStreak);
         playCorrectSound(currentStreak);
         celebrate(interactiveZone, currentStreak);
+        if (currentStreak >= 3) fireworks(currentStreak);
       } else {
         currentStreak = 0;
         playWrongSound();
@@ -154,6 +148,7 @@ export async function renderGameScreen(container, params, navigate) {
 
       feedbackEl.className = `feedback-banner ${isCorrect ? 'ok' : 'ko'}`;
       feedbackEl.innerHTML = `
+        ${reactionHtml(grade, isCorrect, currentStreak)}
         <strong>${isCorrect ? '🎉 Bravo ! Bonne réponse !' : '💡 Pas tout à fait, voici l’astuce :'}</strong>
         <span>${escapeHtml(exo.explanation)}</span>
       `;

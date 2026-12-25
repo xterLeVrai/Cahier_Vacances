@@ -1,5 +1,33 @@
 /** Décors animés derrière le cahier : un « monde » par thème. */
-import { setMusicMood } from './soundManager.js';
+import { setMusicMood, sfx } from './soundManager.js';
+import { burst, floatText } from './fx.js';
+
+// Petit monde au sol, propre à chaque thème ; tout peut se toucher
+const GROUND = {
+  miel: '🌻🌷🍄🐌🌼', corail: '🌷🪀🌺🐿️', soleil: '🦀🐚🏖️⭐', menthe: '🍄🐸🌿🐌', ocean: '🪸🐚🦀⭐',
+  ciel: '🎪🌳🏡🐑', lavande: '🔮🍄🌷🐇', rose: '🍩🍭🎂🍓', espace: '👽🛰️🌑🤖', jungle: '🐸🌴🐍🍌',
+  banquise: '🐧🦭⛄🧊', dinos: '🥚🌴🦴🦎', nuit: '🦔🏕️🍄🐺', sakura: '🌷⛩️🐇🍡'
+};
+const SOUNDS = ['Pouf !', 'Coucou !', 'Hop !', 'Youhou !', 'Plop !'];
+let tappable = false;
+
+// Le décor reste derrière la page : on repère l'élément touché par sa position
+function initTaps() {
+  if (tappable) return;
+  tappable = true;
+  addEventListener('pointerdown', (e) => {
+    if (e.target.closest?.('button, a, input, label, .card, section, header, footer, .game-topbar, .modal-backdrop, .home-hero, .hub-hero, .section-heading')) return;
+    const hit = [...document.querySelectorAll('#world .w-item, #world .w-ground')].find((el) => {
+      const r = el.getBoundingClientRect();
+      return e.clientX >= r.left - 8 && e.clientX <= r.right + 8 && e.clientY >= r.top - 8 && e.clientY <= r.bottom + 8;
+    });
+    if (!hit) return;
+    hit.firstElementChild?.animate([{ scale: 1, rotate: '0deg' }, { scale: 2.1, rotate: '200deg' }, { scale: 1, rotate: '360deg' }], { duration: 800, easing: 'ease-out' });
+    burst(e.clientX, e.clientY, { count: 20, power: 7 });
+    floatText(e.clientX, e.clientY - 30, SOUNDS[Math.floor(Math.random() * SOUNDS.length)]);
+    sfx('click');
+  });
+}
 
 // kind : fall (tombe), rise (monte), cross (traverse), twinkle (scintille)
 const WORLDS = {
@@ -45,8 +73,13 @@ export function setWorld(themeId) {
       html += `<span class="w-item w-${kind}" style="${pos};font-size:${size * (0.75 + r() * 0.5)}px;animation-duration:${dur}s;animation-delay:${-r() * dur}s"><b class="${flip}">${emoji}</b></span>`;
     }
   }
+  initTaps();
+  const decor = [...new Intl.Segmenter().segment(GROUND[themeId] || GROUND.miel)].map((s) => s.segment);
   if (w.sea) html += `<div class="w-wave w-sea" style="--c:${w.sea}"></div>`;
   html += `<svg class="w-hills" viewBox="0 0 1200 220" preserveAspectRatio="none"><path fill="${w.hills[0]}" d="M0 120 Q150 30 330 110 T700 100 T1000 90 T1200 80 V220 H0Z"/><path fill="${w.hills[1]}" d="M0 175 Q200 110 420 170 T820 160 T1200 150 V220 H0Z"/></svg>`;
+  for (let i = 0; i < 9; i++) {
+    html += `<span class="w-ground" style="left:${3 + i * 11 + r() * 5}%;bottom:${1 + r() * 7}vh;font-size:${30 + r() * 20}px;animation-delay:${-r() * 3}s"><b>${decor[i % decor.length]}</b></span>`;
+  }
   root.innerHTML = html;
   setMusicMood(w.mood);
 }

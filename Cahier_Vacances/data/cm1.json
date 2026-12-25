@@ -1,7 +1,7 @@
 {
   "grade": "cm1",
   "label": "CM1",
-  "description": "Approfondissement : fractions, conjugaison, histoire de France.",
+  "description": "Approfondissement : fractions, conjugaison, histoire de France et éducation civique.",
   "subjects": [
     {
       "id": "francais",

@@ -1,0 +1,42 @@
+/* ===== Écran de jeu compact, chemin d'aventure et décors à toucher ===== */
+body:has(.notebook-game) .app-header { display: none; }
+.notebook-game .game-topbar { padding: 6px 10px; margin-bottom: 12px; gap: 8px; }
+.notebook-game .notebook-sheet { padding: 22px 18px 16px 46px; background-image: repeating-linear-gradient(to bottom, transparent 0 31px, rgba(110, 150, 220, 0.13) 31px 32px); }
+.notebook-game .notebook-sheet::before { left: 30px; opacity: 0.6; }
+.notebook-game .notebook-sheet-head { margin-bottom: 8px; }
+.notebook-game .game-tag { margin-bottom: 4px; }
+.notebook-game .question-header { flex-wrap: nowrap; align-items: center; margin-bottom: 10px; }
+.notebook-game .question-illustration { width: 64px; height: 64px; min-width: 64px; font-size: 2.1rem !important; }
+
+.quest-track { flex: 1; min-width: 180px; padding: 22px 30px 8px; }
+.quest-road { position: relative; height: 10px; border-radius: 9px; background: #eadfcd; }
+.quest-fill { height: 100%; border-radius: 9px; background: linear-gradient(90deg, #ffb52e, var(--subject-color)); transition: width 800ms ease; }
+.quest-road i { position: absolute; top: 50%; translate: -50% -50%; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font: normal 700 0.8rem var(--font-display); background: #fff; border: 2px solid #d8cdb8; color: #6b6480; }
+.quest-road i.ok { border-color: var(--success); background: var(--success-bg); animation: stopPop 600ms; }
+.quest-road i.ko { border-color: #e0a94a; background: #fff3d8; }
+@keyframes stopPop { 50% { scale: 1.6; rotate: 20deg; } }
+.quest-hero { position: absolute; bottom: -12px; translate: -50% 0; z-index: 2; width: 54px; height: 54px; transition: left 800ms cubic-bezier(0.45, 0, 0.3, 1); filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.25)); }
+.quest-hero svg { width: 100%; height: 100%; }
+.quest-hero.is-happy { animation: heroJump 500ms ease 2; }
+.quest-hero.is-sorry { animation: heroSorry 700ms ease; }
+@keyframes heroJump { 40% { transform: translateY(-20px) rotate(-10deg) scale(1.15); } 70% { transform: translateY(0) scale(1.1, 0.88); } }
+@keyframes heroSorry { 25% { transform: rotate(-16deg); } 60% { transform: rotate(12deg) translateY(3px); } }
+
+.buddy { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.buddy svg { width: 76px; height: 76px; transform-origin: 50% 100%; }
+.buddy em { font: 700 1.2rem var(--font-display); font-style: normal; }
+.buddy.is-happy svg { animation: heroJump 700ms ease 3; }
+.buddy.is-sorry svg { animation: heroSorry 900ms ease; }
+
+.w-ground { position: absolute; bottom: 0; line-height: 1; transform-origin: 50% 100%; animation: wSway 3s ease-in-out infinite alternate; filter: drop-shadow(0 3px 4px rgba(20, 20, 60, 0.25)); }
+.w-ground b { display: inline-block; font-weight: 400; }
+@keyframes wSway { from { rotate: -6deg; } to { rotate: 6deg; } }
+
+@media (max-width: 600px) {
+  .quest-track { flex-basis: 100%; }
+  .notebook-game .notebook-sheet { padding: 20px 12px 14px 30px; }
+  .notebook-game .notebook-sheet::before { left: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .w-ground, .quest-hero, .buddy svg, .quest-road i { animation: none !important; transition: none; }
+}

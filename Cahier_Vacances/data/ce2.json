@@ -1,7 +1,7 @@
 {
   "grade": "ce2",
   "label": "CE2",
-  "description": "Consolidation des bases : lecture, grammaire, calcul, questionner le monde et anglais.",
+  "description": "Consolidation des bases : lecture, grammaire, calcul, questionner le monde, anglais et éducation civique.",
   "subjects": [
     {
       "id": "francais",

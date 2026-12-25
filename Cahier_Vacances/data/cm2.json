@@ -1,7 +1,7 @@
 {
   "grade": "cm2",
   "label": "CM2",
-  "description": "Cap sur le collège : maîtrise de la langue, mathématiques, sciences, histoire-géo et anglais.",
+  "description": "Cap sur le collège : maîtrise de la langue, mathématiques, sciences, histoire-géo, anglais et éducation civique.",
   "subjects": [
     {
       "id": "francais",

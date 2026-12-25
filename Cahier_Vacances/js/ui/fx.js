@@ -118,6 +118,16 @@ export function celebrate(el, combo = 1) {
   if (combo >= 3) confetti(60 + combo * 15);
 }
 
+export function fireworks(level = 3) {
+  if (reduce()) return;
+  for (let i = 0; i < Math.min(8, level + 2); i++) {
+    setTimeout(() => {
+      burst(rnd(innerWidth * 0.12, innerWidth * 0.88), rnd(innerHeight * 0.1, innerHeight * 0.45), { count: 46, power: 9, size: 8, shape: i % 2 ? 'dot' : 'star', colors: [COLORS[i % COLORS.length], '#fff2b0'] });
+      sfx('click');
+    }, i * 230);
+  }
+}
+
 /** Étincelles et petits sons sur tous les boutons et cartes. */
 export function initFx() {
   ensureCanvas();
