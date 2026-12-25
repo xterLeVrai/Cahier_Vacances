@@ -32,6 +32,7 @@ export function renderProblemExercise({ exo, interactiveZone, actionZone, showFe
     const step = steps[stepIndex];
     const isLast = stepIndex === steps.length - 1;
     stepSolved = false;
+    let misses = 0;
     const unit = step.unit ? `<span class="problem-unit">${escapeHtml(step.unit)}</span>` : '';
 
     interactiveZone.innerHTML = `
@@ -110,6 +111,15 @@ export function renderProblemExercise({ exo, interactiveZone, actionZone, showFe
         <span>Observe bien l’énoncé et réessaie.</span>
       `;
       stepFeedback.classList.remove('hidden');
+      misses++;
+      if (misses < 2) return;
+      stepFeedback.insertAdjacentHTML('beforeend', '<button type="button" class="btn-secondary btn-sm" data-reveal>👀 Voir la réponse</button>');
+      stepFeedback.querySelector('[data-reveal]').addEventListener('click', () => {
+        const answer = step.type === 'choice' ? step.choices[step.answerIndex] : step.acceptedAnswers[0];
+        interactiveZone.querySelectorAll('[data-step-choice], #problem-step-input').forEach((el) => (el.disabled = true));
+        finishStep();
+        stepFeedback.querySelector('strong').textContent = `La réponse était : ${answer}`;
+      });
     };
 
     if (step.type === 'choice') {

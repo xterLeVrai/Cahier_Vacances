@@ -59,7 +59,7 @@ export async function renderLevelsScreen(container, params, navigate) {
                   <p class="level-desc">
                     ${
                       unlocked
-                        ? `${diff.desc} • Série de ${Math.min(5, exos.length)} questions (${exos.length} disponibles)`
+                        ? `${diff.desc} • Série de ${Math.min(5, exos.length)} questions (${exos.length} disponibles, plus des questions tirées au hasard)`
                         : `Réussis le niveau ${prevLabel} avec ${UNLOCK_THRESHOLD} % pour débloquer`
                     }
                   </p>

@@ -5,26 +5,30 @@ import {
   resetAllProgress
 } from '../storage/saveManager.js';
 
+// Code choisi par le parent, gardé à part pour survivre aux remises à zéro
+const CODE_KEY = 'cap_rentree_parent_code';
+const LOCK_KEY = 'cap_rentree_parent_lock';
+const digest = (s) => {
+  let h = 5381;
+  for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
+  return h.toString(36);
+};
+let misses = 0;
+
 export function openParentModal(onStateChanged, showToast) {
   const modalRoot = document.getElementById('modal-root');
-  const a = Math.floor(Math.random() * 4) + 6; // 6..9
-  const b = Math.floor(Math.random() * 6) + 4; // 4..9
-  const expected = a * b;
+  const field = (id, label) => `<input id="${id}" class="input-field" type="password" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="${label}" aria-label="${label}" />`;
 
-  const renderChallenge = () => {
+  const renderChallenge = (creating = !localStorage.getItem(CODE_KEY)) => {
     modalRoot.innerHTML = `
       <div class="modal-card">
         <h3>🔒 Mode Parent</h3>
         <p style="color:var(--text-secondary);">
-          Pour vérifier que tu es un adulte, résous cette petite multiplication :
+          ${creating ? 'Parents, choisissez votre code secret (4 à 8 chiffres). Ne le montrez pas aux enfants.' : 'Saisissez votre code secret.'}
         </p>
-        <div style="font-size:1.5rem; font-weight:800; text-align:center; padding:10px; background:var(--bg-muted); border-radius:var(--radius-md);">
-          ${a} × ${b} = ?
-        </div>
-        <input id="parent-answer" class="input-field" type="number" inputmode="numeric" placeholder="Réponse..." />
-        <p id="parent-error" style="color:var(--danger); font-size:0.9rem; display:none;">
-          Oups, ce n’est pas le bon résultat. Réessaie !
-        </p>
+        ${field('parent-code', 'Code secret')}
+        ${creating ? field('parent-confirm', 'Répétez le code') : ''}
+        <p id="parent-error" role="alert" style="color:var(--danger); font-size:0.9rem; display:none;"></p>
         <div style="display:flex; justify-content:flex-end; gap:10px;">
           <button type="button" class="btn-secondary" id="parent-close">Annuler</button>
           <button type="button" class="btn-primary" id="parent-verify">Valider</button>
@@ -32,21 +36,42 @@ export function openParentModal(onStateChanged, showToast) {
       </div>
     `;
 
-    const input = modalRoot.querySelector('#parent-answer');
+    const input = modalRoot.querySelector('#parent-code');
+    const confirmInput = modalRoot.querySelector('#parent-confirm');
     const err = modalRoot.querySelector('#parent-error');
+    const fail = (message) => {
+      err.textContent = message;
+      err.style.display = 'block';
+    };
     const verify = () => {
-      if (Number(input.value) === expected) {
-        renderControls();
-      } else {
-        err.style.display = 'block';
+      const code = input.value.trim();
+      if (creating) {
+        if (!/^\d{4,8}$/.test(code)) return fail('Le code doit contenir de 4 à 8 chiffres.');
+        if (code !== confirmInput.value.trim()) return fail('Les deux codes sont différents.');
+        localStorage.setItem(CODE_KEY, digest(code));
+        showToast('Code parent enregistré.');
+        return renderControls();
       }
+      const wait = Math.ceil((Number(localStorage.getItem(LOCK_KEY) || 0) - Date.now()) / 1000);
+      if (wait > 0) return fail(`Trop d’essais. Patientez ${wait} secondes.`);
+      if (digest(code) === localStorage.getItem(CODE_KEY)) {
+        misses = 0;
+        return renderControls();
+      }
+      input.value = '';
+      if (++misses >= 3) {
+        misses = 0;
+        localStorage.setItem(LOCK_KEY, String(Date.now() + 60000));
+        return fail('Trois erreurs : patientez 60 secondes.');
+      }
+      return fail('Code incorrect.');
     };
 
     modalRoot.querySelector('#parent-close').addEventListener('click', close);
     modalRoot.querySelector('#parent-verify').addEventListener('click', verify);
-    input.addEventListener('keydown', (e) => {
+    modalRoot.querySelectorAll('input').forEach((el) => el.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') verify();
-    });
+    }));
     input.focus();
   };
 
@@ -73,7 +98,8 @@ export function openParentModal(onStateChanged, showToast) {
           Tout réinitialiser (progression + trophées)
         </button>
 
-        <div style="display:flex; justify-content:flex-end;">
+        <div style="display:flex; justify-content:space-between; gap:10px;">
+          <button type="button" class="btn-ghost" id="parent-change">Changer le code</button>
           <button type="button" class="btn-primary" id="parent-done">Fermer</button>
         </div>
       </div>
@@ -105,6 +131,7 @@ export function openParentModal(onStateChanged, showToast) {
       }
     });
 
+    modalRoot.querySelector('#parent-change').addEventListener('click', () => renderChallenge(true));
     modalRoot.querySelector('#parent-done').addEventListener('click', close);
   };
 

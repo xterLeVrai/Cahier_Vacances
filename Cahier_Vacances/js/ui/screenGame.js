@@ -15,6 +15,7 @@ import { playCorrectSound, playWrongSound, sfx } from './soundManager.js';
 import { MINI_GAMES, GAME_LABELS, enableDragAndDrop } from './miniGames.js';
 import { celebrate, shake, fireworks } from './fx.js';
 import { renderTrack, moveHero, reactionHtml } from './companion.js';
+import { canSpeak, speakExercise } from './speech.js';
 import { generateQuestions } from '../engine/dynamicQuestions.js';
 
 function shuffleArray(items) {
@@ -70,6 +71,7 @@ export async function renderGameScreen(container, params, navigate) {
   let bestStreak = 0;
   let answered = false;
   const results = [];
+  const mistakes = [];
 
   const renderCurrent = () => {
     answered = false;
@@ -96,6 +98,7 @@ export async function renderGameScreen(container, params, navigate) {
           ${GAME_LABELS[exo.type] ? `<span class="game-tag">${GAME_LABELS[exo.type]}</span>` : ''}
           <div class="question-header">
             <p class="question-text">${escapeHtml(exo.question)}</p>
+            ${canSpeak() ? '<button type="button" class="speak-btn" id="btn-speak" title="Écouter la consigne" aria-label="Écouter la consigne">🔈</button>' : ''}
             ${exo.illustration ? `<div class="question-illustration" style="font-size:2.8rem;">${escapeHtml(exo.illustration)}</div>` : ''}
           </div>
 
@@ -120,6 +123,8 @@ export async function renderGameScreen(container, params, navigate) {
       navigate('levels', { grade, subjectId });
     });
 
+    container.querySelector('#btn-speak')?.addEventListener('click', () => speakExercise(exo));
+
     container.querySelector('#btn-hint').addEventListener('click', () => {
       container.querySelector('#hint-container').classList.remove('hidden');
     });
@@ -132,6 +137,7 @@ export async function renderGameScreen(container, params, navigate) {
       if (answered) return;
       answered = true;
       results.push(isCorrect);
+      if (!isCorrect) mistakes.push({ question: exo.question, explanation: exo.explanation });
       moveHero(container, exercises.length, results);
       if (isCorrect) {
         correctCount++;
@@ -176,6 +182,7 @@ export async function renderGameScreen(container, params, navigate) {
             subjectId,
             difficulty,
             summary: { ...summary, bestStreak },
+            mistakes,
             rewards,
             questUpdate
           });

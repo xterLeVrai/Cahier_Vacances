@@ -2,6 +2,8 @@
  * Questions tirées au hasard à chaque série (QCM et réponses à écrire).
  * Le niveau L va de 0 (CE2 facile) à 4 (CM2 difficile).
  */
+import { MORE_MATHS, MORE_FRENCH, MORE_ENGLISH, MORE_SCIENCES, MORE_CIVICS } from './corpus.js';
+
 const int = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const pick = (arr) => arr[int(0, arr.length - 1)];
 const shuffle = (arr) => {
@@ -220,16 +222,30 @@ const CIVICS = [
   }
 ];
 
-const BANK = { maths: MATHS, francais: FRENCH, anglais: ENGLISH, sciences_hg: SCIENCES, emc: CIVICS };
+const BANK = {
+  maths: [...MATHS, ...MORE_MATHS],
+  francais: [...FRENCH, ...MORE_FRENCH],
+  anglais: [...ENGLISH, ...MORE_ENGLISH],
+  sciences_hg: [...SCIENCES, ...MORE_SCIENCES],
+  emc: [...CIVICS, ...MORE_CIVICS]
+};
 
-export function generateQuestions(grade, subject, difficulty, count = 40) {
+// Identifiant court : l'historique de l'élève reste léger dans le navigateur
+const hash = (s) => {
+  let h = 5381;
+  for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
+  return h.toString(36);
+};
+
+export function generateQuestions(grade, subject, difficulty, count = 60) {
   const L = ['ce2', 'cm1', 'cm2'].indexOf(grade) + ['facile', 'moyen', 'difficile'].indexOf(difficulty);
   const makers = BANK[subject] || [];
   const out = new Map();
   for (let i = 0; i < count * 4 && out.size < count && makers.length; i++) {
     const exo = makers[i % makers.length](L);
-    const content = `${exo.type}|${exo.question}|${exo.acceptedAnswers?.[0] ?? exo.choices[exo.answerIndex]}`;
-    const id = `dyn-${grade}-${subject}-${difficulty}-${content}`;
+    // Même contenu dans un ordre différent = même question
+    const content = JSON.stringify([exo.type, exo.question, exo.acceptedAnswers?.[0], exo.choices?.[exo.answerIndex], exo.pairs?.map((p) => p.left).sort(), exo.type === 'ordering' ? exo.items : exo.items?.map((i) => i.label).sort()]);
+    const id = `dyn-${grade}-${subject}-${difficulty}-${hash(content)}`;
     out.set(id, { ...exo, id, subject, difficulty });
   }
   return [...out.values()];

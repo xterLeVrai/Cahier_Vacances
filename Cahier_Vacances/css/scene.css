@@ -40,3 +40,9 @@ body:has(.notebook-game) .app-header { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .w-ground, .quest-hero, .buddy svg, .quest-road i { animation: none !important; transition: none; }
 }
+.speak-btn { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--subject-color); background: #fff; font-size: 1.3rem; cursor: pointer; }
+.speak-btn:hover { transform: scale(1.12); }
+.summary-mistakes { text-align: left; margin: 12px 0; padding: 10px 14px; border-radius: 14px; background: #fff7e6; border: 2px solid #f0d49a; }
+.summary-mistakes summary { cursor: pointer; font-weight: 800; }
+.summary-mistakes li { margin: 8px 0 0 18px; }
+.summary-mistakes li span { display: block; color: var(--text-secondary); }

@@ -10,7 +10,7 @@ import { confetti as launchConfetti } from './fx.js';
 const CONFETTI_COLORS = ['#ff8a3d', '#20a497', '#3b82f6', '#8b5cf6', '#f5b700', '#ec4899', '#22a06b'];
 
 export function renderSummaryScreen(container, params, navigate) {
-  const { grade, subjectId, difficulty, summary, rewards, questUpdate } = params;
+  const { grade, subjectId, difficulty, summary, rewards, questUpdate, mistakes = [] } = params;
   const state = loadSave();
   const species = getMascotForGrade(state, grade);
   const levelInfo = summary.levelInfo || getLevelInfo(state.points || 0);
@@ -153,6 +153,15 @@ export function renderSummaryScreen(container, params, navigate) {
                 </div>
               </div>
             `
+            : ''
+        }
+
+        ${
+          mistakes.length
+            ? `<details class="summary-mistakes">
+                 <summary>🔍 Revoir mes erreurs (${mistakes.length})</summary>
+                 <ul>${mistakes.map((m) => `<li><strong>${escapeHtml(m.question)}</strong><span>${escapeHtml(m.explanation || '')}</span></li>`).join('')}</ul>
+               </details>`
             : ''
         }
 
