@@ -25,6 +25,7 @@ export const SUBJECT_THEMES = {
     soft: '#fff0e2',
     tape: '#a5d8ff'
   },
+  histoire_geo: { accent: '#b7791f', accentDark: '#8a5a12', soft: '#fdf2dc', tape: '#bde0fe' },
   logique: { accent: '#6366f1', accentDark: '#4338ca', soft: '#eceeff', tape: '#c7f9cc' },
   musique: { accent: '#c026d3', accentDark: '#a21caf', soft: '#fbe8fd', tape: '#ffd6a5' },
   arts: { accent: '#f43f5e', accentDark: '#be123c', soft: '#ffe9ed', tape: '#bde0fe' },

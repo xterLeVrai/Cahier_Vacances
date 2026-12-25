@@ -1925,3 +1925,11 @@
   color: var(--text-primary);
 }
 .mode-icon { font-size: 1.8rem; }
+
+.lessons { margin-bottom: 18px; }
+.lessons h2 { margin: 0 0 4px; }
+.lessons-note { color: var(--text-secondary); margin: 0 0 10px; }
+.lesson { border-top: 1px dashed var(--subject-color); padding: 10px 0; }
+.lesson summary { cursor: pointer; font-weight: 800; min-height: 32px; }
+.lesson ul { margin: 8px 0; padding-left: 20px; line-height: 1.6; }
+.lesson-example { background: var(--subject-soft); color: #23304a; border-radius: 10px; padding: 8px 12px; margin: 0 0 8px; }

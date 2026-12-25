@@ -1,3 +1,4 @@
+import { lessonsFor } from '../engine/lessons.js';
 import { loadSave } from '../storage/saveManager.js';
 import { loadGradeData, getExercisesFor } from '../engine/dataLoader.js';
 import {
@@ -10,6 +11,33 @@ import { getLevelBonusLabel } from '../engine/levelEngine.js';
 import { getSpendablePoints } from '../engine/shopEngine.js';
 import { notebookRings, notebookThemeStyle, escapeHtml } from './notebookDecor.js';
 import { openImagier } from './english.js';
+
+function lessonsHtml(grade, subjectId) {
+  const lessons = lessonsFor(grade, subjectId);
+  if (!lessons.length) return '';
+  return `<section class="card lessons" aria-labelledby="lessons-title">
+    <h2 id="lessons-title">📖 Les leçons</h2>
+    <p class="lessons-note">Lis la leçon, puis entraîne-toi.</p>
+    ${lessons.map((l) => `<details class="lesson">
+      <summary>${escapeHtml(l.title)}</summary>
+      <ul>${l.points.map((p) => `<li>${escapeHtml(p)}</li>`).join('')}</ul>
+      <p class="lesson-example"><strong>Exemple :</strong> ${escapeHtml(l.example)}</p>
+      ${subjectId !== 'anglais' && window.speechSynthesis ? '<button type="button" class="btn-ghost btn-sm lesson-read">🔊 Écouter</button>' : ''}
+    </details>`).join('')}
+  </section>`;
+}
+
+function bindLessons(container) {
+  container.querySelectorAll('.lesson-read').forEach((btn) => btn.addEventListener('click', () => {
+    const lesson = btn.closest('.lesson');
+    const text = [...lesson.querySelectorAll('summary, li, p')].map((el) => el.textContent).join('. ');
+    window.speechSynthesis.cancel();
+    const speech = new SpeechSynthesisUtterance(text);
+    speech.lang = 'fr-FR';
+    speech.rate = 0.95;
+    window.speechSynthesis.speak(speech);
+  }));
+}
 
 export async function renderLevelsScreen(container, params, navigate) {
   const { grade, subjectId } = params;
@@ -45,6 +73,8 @@ export async function renderLevelsScreen(container, params, navigate) {
       </section>
 
       ${subjectId === 'anglais' ? '<button type="button" class="btn-teal imagier-open" id="btn-imagier">🔊 Imagier parlant : écoute les mots en anglais</button>' : ''}
+
+      ${lessonsHtml(grade, subjectId)}
 
       <div class="notebook-level-list">
         ${DIFFICULTIES.map((diff, index) => {
@@ -98,6 +128,7 @@ export async function renderLevelsScreen(container, params, navigate) {
     </div>
   `;
 
+  bindLessons(container);
   container.querySelector('#btn-back-hub').addEventListener('click', () =>
     navigate('hub', { grade })
   );

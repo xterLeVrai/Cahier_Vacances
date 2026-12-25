@@ -5,6 +5,7 @@ import { generateQuestions } from './dynamicQuestions.js';
 import { bankExercises } from './bank/index.js';
 import { dataExercises } from './bank/donnees.js';
 import { applyProgramme } from './programme.js';
+import { splitHistoryGeo, HG_SUBJECT } from './histoireGeo.js';
 
 const gradeCache = new Map();
 
@@ -34,7 +35,10 @@ export async function loadGradeData(grade) {
     }
   }
   data.exercises.push(...bankExercises(grade), ...dataExercises(grade));
-  data.exercises = applyProgramme(data.exercises, grade);
+  data.exercises = splitHistoryGeo(applyProgramme(data.exercises, grade));
+  const sciences = data.subjects.findIndex((s) => s.id === 'sciences_hg');
+  data.subjects[sciences] = { ...data.subjects[sciences], name: 'Sciences', icon: '🔬' };
+  data.subjects.splice(sciences, 0, HG_SUBJECT);
   gradeCache.set(grade, data);
   return data;
 }

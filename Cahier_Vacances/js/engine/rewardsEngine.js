@@ -16,7 +16,8 @@ export const BADGES = [
   { id: 'hard_perfect', name: 'Cible parfaite', icon: '🎯', desc: 'Réussir 100 % sur une série Difficile.' },
   { id: 'maths_explorer', name: 'As du calcul', icon: '📐', desc: 'Réussir une série de Maths à 70 % ou plus.' },
   { id: 'french_explorer', name: 'Plume habile', icon: '📖', desc: 'Réussir une série de Français à 70 % ou plus.' },
-  { id: 'science_explorer', name: 'Esprit curieux', icon: '🌍', desc: 'Réussir une série de Sciences & Histoire-Géo à 70 % ou plus.' },
+  { id: 'science_explorer', name: 'Esprit curieux', icon: '🌍', desc: 'Réussir une série de Sciences à 70 % ou plus.' },
+  { id: 'history_explorer', name: 'Grand voyageur', icon: '🗺️', desc: 'Réussir une série d’Histoire-Géographie à 70 % ou plus.' },
   { id: 'english_explorer', name: 'Hello champion !', icon: '🇬🇧', desc: 'Réussir une série d’Anglais à 70 % ou plus.' },
   { id: 'civic_explorer', name: 'Citoyen en herbe', icon: '🤝', desc: 'Réussir une série en Éducation civique.' },
   { id: 'logic_explorer', name: 'Petit codeur', icon: '🤖', desc: 'Réussir une série de Logique et codage à 70 % ou plus.' },
@@ -24,7 +25,7 @@ export const BADGES = [
   { id: 'arts_explorer', name: 'Petit artiste', icon: '🎨', desc: 'Réussir une série d’Arts à 70 % ou plus.' },
   { id: 'health_explorer', name: 'En pleine forme', icon: '🍎', desc: 'Réussir une série de Santé et sport à 70 % ou plus.' },
   { id: 'nature_explorer', name: 'Main verte', icon: '🌱', desc: 'Réussir une série de Nature et jardin à 70 % ou plus.' },
-  { id: 'all_subjects', name: 'Arc-en-ciel', icon: '🌈', desc: 'Réussir au moins une série dans chacune des dix matières.' },
+  { id: 'all_subjects', name: 'Arc-en-ciel', icon: '🌈', desc: 'Réussir au moins une série dans chacune des onze matières.' },
   { id: 'points_250', name: 'Bourse d’étoiles', icon: '🪙', desc: 'Cumuler 250 points.' },
   { id: 'points_500', name: 'Trésor brillant', icon: '💰', desc: 'Cumuler 500 points.' },
   { id: 'points_1000', name: 'Coffre-fort', icon: '👑', desc: 'Cumuler 1 000 points.' },
@@ -138,7 +139,7 @@ export function evaluateRewards(state, lastRun) {
       }
     }
   }
-  const explorers = { logique: 'logic_explorer', musique: 'music_explorer', arts: 'arts_explorer', sante: 'health_explorer', nature: 'nature_explorer' };
+  const explorers = { logique: 'logic_explorer', musique: 'music_explorer', arts: 'arts_explorer', sante: 'health_explorer', nature: 'nature_explorer', histoire_geo: 'history_explorer' };
   Object.entries(explorers).forEach(([subject, badge]) => { if (passedSubjects.has(subject)) grantBadge(badge); });
   if (['francais', 'maths', 'sciences_hg', 'anglais', 'emc', ...Object.keys(explorers)].every((s) => passedSubjects.has(s))) {
     grantBadge('all_subjects');

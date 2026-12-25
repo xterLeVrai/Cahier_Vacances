@@ -144,9 +144,16 @@ const GROUPS = {
   sciences_hg: [
     ['Attrape les mammifères.', 'baleine chauve-souris dauphin vache lion hérisson orque', 'requin grenouille aigle serpent abeille pingouin truite'],
     ['Attrape les planètes.', 'Mars Vénus Jupiter Saturne Neptune Mercure Uranus', 'Soleil Lune Sirius Pluton comète astéroïde'],
-    ['Attrape les fleuves français.', 'Loire Seine Garonne Rhône Rhin', 'Alpes Vosges Jura Pyrénées Corse Manche'],
+    ['Attrape les états ou les changements de l’eau.', 'glace vapeur liquide fusion évaporation', 'bois sable fer pierre verre'],
     ['Attrape les sources d’énergie renouvelables.', 'vent soleil eau biomasse géothermie marées', 'pétrole charbon gaz-naturel uranium'],
-    ['Attrape les chaînes de montagnes.', 'Alpes Pyrénées Jura Vosges Himalaya Andes', 'Seine Sahara Atlantique Beauce Amazone Méditerranée']
+    ['Attrape les êtres vivants.', 'chêne champignon fourmi rosier truite', 'caillou nuage vélo sable verre']
+  ],
+  histoire_geo: [
+    ['Attrape les continents.', 'Europe Afrique Asie Océanie Antarctique', 'France Paris Atlantique Sahara Alpes'],
+    ['Attrape les océans.', 'Atlantique Pacifique Indien Arctique', 'Méditerranée Manche Seine Europe Sahara'],
+    ['Attrape les fleuves français.', 'Loire Seine Garonne Rhône Rhin', 'Alpes Vosges Jura Pyrénées Corse Manche'],
+    ['Attrape les chaînes de montagnes.', 'Alpes Pyrénées Jura Vosges Himalaya Andes', 'Seine Sahara Atlantique Beauce Amazone Méditerranée'],
+    ['Attrape les personnages de l’Histoire.', 'Clovis Charlemagne Louis-XIV Napoléon Jeanne-d’Arc', 'Astérix Cendrillon Pinocchio Tintin Obélix']
   ],
   anglais: [
     ['Catch the colours ! (les couleurs)', 'red blue green yellow pink orange purple', 'dog bread chair seven happy rain'],
@@ -184,11 +191,18 @@ const WORDS = {
     'CONJUGAISON:Les formes d’un verbe|RYTHME:Il donne le tempo|ARCHIPEL:Un groupe d’îles|SCULPTEUR:Il taille la pierre'
   ],
   sciences_hg: [
-    'LUNE:Elle tourne autour de la Terre|FLEUVE:Il se jette dans la mer|GRAINE:Elle donne une plante|CHÂTEAU:Le seigneur y vit',
-    'VOLCAN:Il crache de la lave|SQUELETTE:L’ensemble des os|CAPITALE:Paris pour la France|ROMAIN:Il a conquis la Gaule',
-    'PLANÈTE:La Terre en est une|VAPEUR:L’eau sous forme de gaz|FOSSILE:Trace très ancienne dans la roche|EUROPE:Notre continent',
-    'POUMON:Il sert à respirer|MONARCHIE:Gouvernement d’un roi|DIGESTION:Elle transforme les aliments|ÉQUATEUR:Ligne qui partage la Terre',
-    'INDUSTRIE:Elle fabrique en usine|RÉVOLUTION:1789 en France|PHOTOSYNTHÈSE:Les plantes fabriquent leur matière grâce à la lumière|MÉTROPOLE:Très grande ville'
+    'LUNE:Elle tourne autour de la Terre|GRAINE:Elle donne une plante|SOLEIL:Notre étoile|EAU:Elle gèle à 0 degré',
+    'VOLCAN:Il crache de la lave|SQUELETTE:L’ensemble des os|RACINE:Elle puise l’eau dans le sol|GLACE:L’eau sous forme solide',
+    'PLANÈTE:La Terre en est une|VAPEUR:L’eau sous forme de gaz|FOSSILE:Trace très ancienne dans la roche|MUSCLE:Il permet de bouger',
+    'POUMON:Il sert à respirer|DIGESTION:Elle transforme les aliments|AIMANT:Il attire le fer|INSECTE:La fourmi en est un',
+    'PHOTOSYNTHÈSE:Les plantes fabriquent leur matière grâce à la lumière|ÉNERGIE:Le vent peut en fournir|ÉCLIPSE:Le Soleil ou la Lune est caché|CIRCUIT:Le courant y circule'
+  ],
+  histoire_geo: [
+    'ROI:Il dirige un royaume|CARTE:Elle représente un lieu|VILLE:Paris en est une|CHÂTEAU:Le seigneur y vit',
+    'FLEUVE:Il se jette dans la mer|ROMAIN:Il a conquis la Gaule|CAPITALE:Paris pour la France|MONTAGNE:Très haut relief',
+    'EUROPE:Notre continent|FRISE:On y place les dates|LITTORAL:Le bord de mer|EMPEREUR:Napoléon le fut',
+    'MONARCHIE:Gouvernement d’un roi|ÉQUATEUR:Ligne qui partage la Terre|CAMPAGNE:On y voit des champs|CHEVALIER:Il combat à cheval',
+    'RÉVOLUTION:1789 en France|MÉTROPOLE:Très grande ville|RENAISSANCE:Époque de François Ier|INDUSTRIE:Elle fabrique en usine'
   ],
   anglais: [
     'DOG:un chien|SUN:le soleil|CAT:un chat|RED:rouge|BOOK:un livre',
@@ -267,6 +281,7 @@ const MAKERS = {
   maths: [clock, money, pizza, numberline, mirror, robot, calcBubbles],
   francais: [wordBubbles, letters],
   sciences_hg: [wordBubbles, letters],
+  histoire_geo: [wordBubbles, letters],
   anglais: [wordBubbles, letters],
   emc: [wordBubbles, letters]
 };

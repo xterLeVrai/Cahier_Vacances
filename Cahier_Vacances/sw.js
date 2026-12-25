@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cap-rentree-v25';
+const CACHE_NAME = 'cap-rentree-v26';
 
 const ASSETS_TO_CACHE = [
   './',
@@ -21,6 +21,8 @@ const ASSETS_TO_CACHE = [
   './js/engine/programme.js',
   './js/engine/bank/donnees.js',
   './js/ui/modes.js',
+  './js/engine/lessons.js',
+  './js/engine/histoireGeo.js',
   './css/variables.css',
   './css/layout.css',
   './css/components.css',
