@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cap-rentree-v21';
+const CACHE_NAME = 'cap-rentree-v22';
 
 const ASSETS_TO_CACHE = [
   './',
@@ -11,6 +11,7 @@ const ASSETS_TO_CACHE = [
   './css/quests.css',
   './css/game.css',
   './css/notebook.css',
+  './css/opening.css',
   './css/magic.css',
   './css/scene.css',
   './data/ce2.json',

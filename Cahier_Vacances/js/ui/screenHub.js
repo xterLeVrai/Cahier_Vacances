@@ -6,6 +6,7 @@ import { BADGES } from '../engine/rewardsEngine.js';
 import { getDailyQuestsSummary } from '../engine/questEngine.js';
 import { getSpendablePoints } from '../engine/shopEngine.js';
 import { notebookThemeStyle, escapeHtml } from './notebookDecor.js';
+import { getMascotForGrade } from './mascotRenderer.js';
 import { playNotebookOpening } from './notebookTransition.js';
 
 export async function renderHubScreen(container, params, navigate) {
@@ -131,7 +132,8 @@ export async function renderHubScreen(container, params, navigate) {
           subjectIcon: subject.icon,
           gradeLabel: gradeData.label,
           playerName: currentState.playerName || 'Explorateur',
-          exerciseCount: getSubjectExerciseCount(gradeData, subjectId)
+          exerciseCount: getSubjectExerciseCount(gradeData, subjectId),
+          mascot: { equipped: currentState.mascot.equipped, species: getMascotForGrade(currentState, grade) }
         },
         () => {
           transitioning = false;

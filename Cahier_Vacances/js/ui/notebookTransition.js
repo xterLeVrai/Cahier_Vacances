@@ -1,4 +1,9 @@
 import { getSubjectTheme, escapeHtml } from './notebookDecor.js';
+import { renderMascotSvg } from './mascotRenderer.js';
+import { sfx } from './soundManager.js';
+
+// Durée totale de l'ouverture (le bouton permet toujours de passer)
+const OPENING_MS = 6500;
 
 /**
  * Joue l'animation d'ouverture du cahier de vacances puis appelle onComplete.
@@ -11,7 +16,8 @@ export function playNotebookOpening(options = {}, onComplete) {
     subjectIcon = '📚',
     gradeLabel = 'CM1',
     playerName = 'Explorateur',
-    exerciseCount = 100
+    exerciseCount = 100,
+    mascot = null
   } = options;
 
   const reduceMotion =
@@ -33,26 +39,28 @@ export function playNotebookOpening(options = {}, onComplete) {
   const safeGrade = escapeHtml(gradeLabel);
   const safeIcon = escapeHtml(subjectIcon);
 
-  const rings = Array.from({ length: 9 }, () => '<span class="nb-ring"></span>').join('');
+  const rings = Array.from({ length: 11 }, () => '<span class="nb-ring"></span>').join('');
+  const mascotSvg = mascot ? renderMascotSvg(mascot.equipped, 112, mascot.species) : '';
+  const burst = Array.from({ length: 18 }, (_, i) =>
+    `<i style="--a:${i * 20}deg;--d:${120 + (i % 3) * 55}px">${['⭐', '✨', safeIcon][i % 3]}</i>`).join('');
 
   const overlay = document.createElement('div');
   overlay.className = 'nb-transition-overlay';
-  overlay.setAttribute('aria-hidden', 'true');
   overlay.style.setProperty('--nb-accent', theme.accent);
   overlay.style.setProperty('--nb-accent-dark', theme.accentDark);
   overlay.style.setProperty('--nb-soft', theme.soft);
   overlay.style.setProperty('--nb-tape', theme.tape);
+  overlay.style.setProperty('--nb-duration', `${OPENING_MS}ms`);
 
   overlay.innerHTML = `
-    <div class="nb-scene">
-      <span class="nb-sparkle nb-sparkle-1">✨</span>
-      <span class="nb-sparkle nb-sparkle-2">✏️</span>
-      <span class="nb-sparkle nb-sparkle-3">⭐</span>
-      <span class="nb-sparkle nb-sparkle-4">📚</span>
-
+    <div class="nb-rays" aria-hidden="true"></div>
+    <div class="nb-floaters" aria-hidden="true">
+      <span>✏️</span><span>${safeIcon}</span><span>📏</span><span>⭐</span><span>🖍️</span><span>${safeIcon}</span><span>✨</span><span>📎</span>
+    </div>
+    <div class="nb-scene" aria-hidden="true">
       <div class="nb-book">
         <div class="nb-inside">
-          <div class="nb-rings" aria-hidden="true">${rings}</div>
+          <div class="nb-rings">${rings}</div>
           <div class="nb-page">
             <div class="nb-page-head">
               <span class="nb-sticker">${safeIcon}</span>
@@ -60,49 +68,51 @@ export function playNotebookOpening(options = {}, onComplete) {
                 <small>Cahier de vacances • ${safeGrade}</small>
                 <h2>${safeSubject}</h2>
               </div>
-              <span class="nb-count">${Number(exerciseCount) || 0} exercices</span>
             </div>
-
             <div class="nb-fields">
-              <p><span>Prénom :</span><strong>${safePlayer}</strong></p>
-              <p><span>Classe :</span><strong>${safeGrade}</strong></p>
-              <p><span>Matière :</span><strong>${safeSubject}</strong></p>
+              <p><span>Prénom :</span><strong class="nb-write">${safePlayer}</strong></p>
+              <p><span>Classe :</span><strong class="nb-write">${safeGrade}</strong></p>
+              <p><span>Exercices :</span><strong class="nb-write">${Number(exerciseCount) || 0}</strong></p>
             </div>
-
-            <div class="nb-program">
-              <p class="nb-program-title">Au programme</p>
-              <div class="nb-program-chips">
-                <span>🌱 Facile</span>
-                <span>🚀 Moyen</span>
-                <span>🏆 Difficile</span>
-              </div>
+            <div class="nb-stamps">
+              <span>🌱<small>Facile</small></span>
+              <span>🚀<small>Moyen</small></span>
+              <span>🏆<small>Difficile</small></span>
             </div>
-
-            <span class="nb-page-doodle" aria-hidden="true">✏️</span>
+            <div class="nb-buddy">
+              <div class="nb-mascot">${mascotSvg}</div>
+              <p class="nb-bubble">Prêt, ${safePlayer} ? C’est parti !</p>
+            </div>
           </div>
         </div>
 
+        <div class="nb-leaf nb-leaf-1"></div>
+        <div class="nb-leaf nb-leaf-2"></div>
+        <div class="nb-leaf nb-leaf-3"></div>
+
         <div class="nb-cover">
           <div class="nb-cover-face nb-cover-front">
-            <span class="nb-cover-tape" aria-hidden="true"></span>
+            <span class="nb-corner nb-corner-top"></span>
+            <span class="nb-corner nb-corner-bottom"></span>
+            <span class="nb-cover-tape"></span>
             <div class="nb-cover-top">Cahier de vacances</div>
             <div class="nb-cover-label">
               <span class="nb-cover-icon">${safeIcon}</span>
               <h1>${safeSubject}</h1>
               <p>Classe de ${safeGrade}</p>
+              <p class="nb-cover-name">${safePlayer}</p>
             </div>
-            <div class="nb-cover-foot">
-              <span class="nb-cover-name">${safePlayer}</span>
-              <span class="nb-cover-stars">⭐ ✨ ⭐</span>
-            </div>
+            <div class="nb-cover-mascot">${mascotSvg}</div>
+            <span class="nb-elastic"></span>
           </div>
           <div class="nb-cover-face nb-cover-back">
             <span class="nb-cover-back-note">Cap sur la Rentrée !</span>
           </div>
         </div>
       </div>
+      <div class="nb-burst">${burst}</div>
     </div>
-    <p class="nb-caption">Ouverture du cahier…</p>
+    <div class="nb-progress" aria-hidden="true"><span></span></div>
     <button type="button" class="nb-skip">Passer ›</button>
   `;
 
@@ -143,8 +153,20 @@ export function playNotebookOpening(options = {}, onComplete) {
   });
   window.addEventListener('keydown', onKeyDown);
 
-  timers.push(setTimeout(() => overlay.classList.add('is-visible'), 20));
-  timers.push(setTimeout(() => overlay.classList.add('is-opening'), 520));
-  timers.push(setTimeout(() => overlay.classList.add('is-revealing'), 1260));
-  timers.push(setTimeout(finish, 2250));
+  const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+  const step = (cls, sound, arg) => () => {
+    if (cls) overlay.classList.add(cls);
+    if (sound) sfx(sound, arg);
+  };
+  at(20, step('is-visible', 'whoosh'));
+  at(1300, step('is-unstrapped', 'pop'));
+  at(2000, step('is-opening', 'whoosh'));
+  at(2700, step('is-flipping', 'flip'));
+  at(2950, step(null, 'flip'));
+  at(3200, step(null, 'flip'));
+  at(3600, step('is-revealing', 'star', 0));
+  at(3850, step(null, 'star', 2));
+  at(4100, step(null, 'star', 4));
+  at(4700, () => { overlay.querySelector('.nb-skip').textContent = 'Commencer ›'; });
+  at(OPENING_MS, finish);
 }
