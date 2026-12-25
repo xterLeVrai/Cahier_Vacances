@@ -18,7 +18,7 @@ export const BADGES = [
   { id: 'science_explorer', name: 'Esprit curieux', icon: '🌍', desc: 'Réussir une série de Sciences & Histoire-Géo à 70 % ou plus.' },
   { id: 'english_explorer', name: 'Hello champion !', icon: '🇬🇧', desc: 'Réussir une série d’Anglais à 70 % ou plus.' },
   { id: 'civic_explorer', name: 'Citoyen en herbe', icon: '🤝', desc: 'Réussir une série en Éducation civique.' },
-  { id: 'all_subjects', name: 'Arc-en-ciel', icon: '🌈', desc: 'Réussir au moins une série dans les 5 matières.' },
+  { id: 'all_subjects', name: 'Arc-en-ciel', icon: '🌈', desc: 'Réussir au moins une série en français, maths, sciences et histoire-géo, anglais et éducation civique.' },
   { id: 'points_250', name: 'Bourse d’étoiles', icon: '🪙', desc: 'Cumuler 250 points.' },
   { id: 'points_500', name: 'Trésor brillant', icon: '💰', desc: 'Cumuler 500 points.' },
   { id: 'points_1000', name: 'Coffre-fort', icon: '👑', desc: 'Cumuler 1 000 points.' },

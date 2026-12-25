@@ -1,5 +1,7 @@
 import { buildBonusExercises, CIVIC_SUBJECT } from './bonusBank.js';
 import { generateGames } from './generators.js';
+import { NEW_SUBJECTS } from './newSubjects.js';
+import { generateQuestions } from './dynamicQuestions.js';
 
 const gradeCache = new Map();
 
@@ -22,6 +24,12 @@ export async function loadGradeData(grade) {
   const data = await response.json();
   if (!data.subjects.some((s) => s.id === CIVIC_SUBJECT.id)) data.subjects.push(CIVIC_SUBJECT);
   data.exercises.push(...buildBonusExercises(grade));
+  for (const subject of NEW_SUBJECTS) {
+    data.subjects.push(subject);
+    for (const difficulty of ['facile', 'moyen', 'difficile']) {
+      data.exercises.push(...generateQuestions(grade, subject.id, difficulty, 40));
+    }
+  }
   gradeCache.set(grade, data);
   return data;
 }
@@ -92,8 +100,9 @@ function getStem(exo) {
 /** Présente certains QCM et associations courts sous forme de jeux. */
 function varyFormat(exo) {
   if (exo.type === 'qcm') {
+    // Les questions d'écoute gardent leur forme (bouton Écouter)
     const good = exo.choices[exo.answerIndex];
-    if (exo.choices.every((c) => String(c).length <= 18) && Math.random() < 0.5) {
+    if (!exo.audio && exo.choices.every((c) => String(c).length <= 18) && Math.random() < 0.5) {
       const skins = ['bubble', 'balloon', 'fish'];
       return {
         ...exo,

@@ -25,6 +25,11 @@ export const SUBJECT_THEMES = {
     soft: '#fff0e2',
     tape: '#a5d8ff'
   },
+  logique: { accent: '#6366f1', accentDark: '#4338ca', soft: '#eceeff', tape: '#c7f9cc' },
+  musique: { accent: '#c026d3', accentDark: '#a21caf', soft: '#fbe8fd', tape: '#ffd6a5' },
+  arts: { accent: '#f43f5e', accentDark: '#be123c', soft: '#ffe9ed', tape: '#bde0fe' },
+  sante: { accent: '#ef6c35', accentDark: '#c2410c', soft: '#fff0e8', tape: '#d9ed92' },
+  nature: { accent: '#4d8b31', accentDark: '#356422', soft: '#ecf6e6', tape: '#ffe08a' },
   emc: {
     accent: '#e11d74',
     accentDark: '#b8145c',

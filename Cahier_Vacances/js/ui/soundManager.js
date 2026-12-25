@@ -200,6 +200,17 @@ export function startMusic() {
   loop();
 }
 
+let duckTimer = null;
+/** Baisse la musique d'ambiance pendant une écoute. */
+export function duckMusic(seconds) {
+  if (!ctx || !musicBus || !timer) return;
+  musicBus.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.05);
+  clearTimeout(duckTimer);
+  duckTimer = setTimeout(() => {
+    if (timer) musicBus.gain.setTargetAtTime(0.16, ctx.currentTime, 0.6);
+  }, seconds * 1000);
+}
+
 export function stopMusic() {
   clearTimeout(timer);
   timer = null;

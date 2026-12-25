@@ -9,6 +9,7 @@ import {
 import { getLevelBonusLabel } from '../engine/levelEngine.js';
 import { getSpendablePoints } from '../engine/shopEngine.js';
 import { notebookRings, notebookThemeStyle, escapeHtml } from './notebookDecor.js';
+import { openImagier } from './english.js';
 
 export async function renderLevelsScreen(container, params, navigate) {
   const { grade, subjectId } = params;
@@ -42,6 +43,8 @@ export async function renderLevelsScreen(container, params, navigate) {
           <span>🪙 ${getSpendablePoints(state)} points disponibles</span>
         </div>
       </section>
+
+      ${subjectId === 'anglais' ? '<button type="button" class="btn-teal imagier-open" id="btn-imagier">🔊 Imagier parlant : écoute les mots en anglais</button>' : ''}
 
       <div class="notebook-level-list">
         ${DIFFICULTIES.map((diff, index) => {
@@ -98,6 +101,8 @@ export async function renderLevelsScreen(container, params, navigate) {
   container.querySelector('#btn-back-hub').addEventListener('click', () =>
     navigate('hub', { grade })
   );
+
+  container.querySelector('#btn-imagier')?.addEventListener('click', openImagier);
 
   container.querySelectorAll('[data-difficulty]').forEach((btn) => {
     btn.addEventListener('click', () => {

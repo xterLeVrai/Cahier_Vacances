@@ -16,6 +16,9 @@ import { MINI_GAMES, GAME_LABELS, enableDragAndDrop } from './miniGames.js';
 import { celebrate, shake, fireworks } from './fx.js';
 import { renderTrack, moveHero, reactionHtml } from './companion.js';
 import { canSpeak, speakExercise } from './speech.js';
+import { NEW_GAMES, NEW_GAME_LABELS } from './newGames.js';
+import { playNotes, stopNotes } from './music.js';
+import { say, learnEnglish, makeSpeakable, listenList, bindListenList } from './english.js';
 import { generateQuestions } from '../engine/dynamicQuestions.js';
 
 function shuffleArray(items) {
@@ -60,6 +63,13 @@ export async function renderGameScreen(container, params, navigate) {
     badge: '✨'
   };
 
+  // En anglais, chaque série contient au moins un exercice d'écoute
+  if (subjectId === 'anglais' && exercises.length && !exercises.some((e) => e.audio)) {
+    const listening = shuffleArray(generateQuestions(grade, subjectId, difficulty).filter((e) => e.audio));
+    if (listening.length) exercises[Math.floor(Math.random() * exercises.length)] = listening[0];
+  }
+  learnEnglish([...allExercises, ...exercises]);
+
   if (!exercises.length) {
     container.innerHTML = `<div class="card"><p>Aucun exercice disponible pour ce niveau.</p></div>`;
     return;
@@ -75,6 +85,7 @@ export async function renderGameScreen(container, params, navigate) {
 
   const renderCurrent = () => {
     answered = false;
+    stopNotes();
     const exo = exercises[currentIndex];
     const mascotInfo = getMascotInfo(getMascotForGrade(loadSave(), grade));
     const mascotFirstName = mascotInfo.name.split(' ')[0];
@@ -95,13 +106,14 @@ export async function renderGameScreen(container, params, navigate) {
             <span class="notebook-subject-tag">${escapeHtml(subject.icon)} ${escapeHtml(subject.name)}</span>
             <span class="notebook-difficulty-tag">${escapeHtml(difficultyInfo.badge)} ${escapeHtml(difficultyInfo.label)}</span>
           </div>
-          ${GAME_LABELS[exo.type] ? `<span class="game-tag">${GAME_LABELS[exo.type]}</span>` : ''}
+          ${GAME_LABELS[exo.type] || NEW_GAME_LABELS[exo.type] ? `<span class="game-tag">${GAME_LABELS[exo.type] || NEW_GAME_LABELS[exo.type]}</span>` : ''}
           <div class="question-header">
             <p class="question-text">${escapeHtml(exo.question)}</p>
             ${canSpeak() ? '<button type="button" class="speak-btn" id="btn-speak" title="Écouter la consigne" aria-label="Écouter la consigne">🔈</button>' : ''}
             ${exo.illustration ? `<div class="question-illustration" style="font-size:2.8rem;">${escapeHtml(exo.illustration)}</div>` : ''}
           </div>
 
+          ${exo.audio ? '<button type="button" class="listen-btn" id="btn-listen">🔊 Écouter</button>' : ''}
           <div id="exercise-interactive-zone"></div>
 
           <div class="notebook-actions-row">
@@ -133,6 +145,13 @@ export async function renderGameScreen(container, params, navigate) {
     const actionZone = container.querySelector('#action-zone');
     const feedbackEl = container.querySelector('#feedback-container');
 
+    const listen = () => (exo.audio.speech ? say(exo.audio.speech) : playNotes(exo.audio.notes, exo.audio.instrument));
+    if (exo.audio) {
+      const listenBtn = container.querySelector('#btn-listen');
+      listenBtn.addEventListener('click', listen);
+      setTimeout(() => { if (listenBtn.isConnected && !answered) listen(); }, 450);
+    }
+
     const showFeedback = (isCorrect) => {
       if (answered) return;
       answered = true;
@@ -157,7 +176,9 @@ export async function renderGameScreen(container, params, navigate) {
         ${reactionHtml(grade, isCorrect, currentStreak)}
         <strong>${isCorrect ? '🎉 Bravo ! Bonne réponse !' : '💡 Pas tout à fait, voici l’astuce :'}</strong>
         <span>${escapeHtml(exo.explanation)}</span>
+        ${subjectId === 'anglais' ? listenList(exo) : ''}
       `;
+      bindListenList(feedbackEl);
       feedbackEl.classList.remove('hidden');
 
       const isLast = currentIndex === exercises.length - 1;
@@ -331,8 +352,11 @@ export async function renderGameScreen(container, params, navigate) {
       renderSortingExercise({ exo, interactiveZone, actionZone, showFeedback, isAnswered: () => answered });
     } else if (MINI_GAMES[exo.type]) {
       MINI_GAMES[exo.type]({ exo, zone: interactiveZone, actionZone, showFeedback, isAnswered: () => answered });
+    } else if (NEW_GAMES[exo.type]) {
+      NEW_GAMES[exo.type]({ exo, zone: interactiveZone, actionZone, showFeedback, isAnswered: () => answered });
     }
     enableDragAndDrop(interactiveZone);
+    if (subjectId === 'anglais') makeSpeakable(interactiveZone);
   };
   renderCurrent();
 }

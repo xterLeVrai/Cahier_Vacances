@@ -200,7 +200,7 @@ export function renderHomeScreen(container, navigate) {
         <div class="section-heading">
           <div>
             <h2>📚 Choisis ta classe et ta mascotte</h2>
-            <p>Clique sur une classe pour ouvrir les cahiers des 5 matières.</p>
+            <p>Clique sur une classe pour ouvrir les cahiers des 10 matières.</p>
           </div>
         </div>
         <div class="grid-cards grade-grid">
@@ -247,7 +247,7 @@ export function renderHomeScreen(container, navigate) {
                 </div>
 
                 <div class="grade-card-foot">
-                  ${g.ready ? '<span class="pill pill-teal">Complet • 5 matières</span>' : '<span class="pill">Bientôt</span>'}
+                  ${g.ready ? '<span class="pill pill-teal">Complet • 10 matières</span>' : '<span class="pill">Bientôt</span>'}
                   <span class="grade-open">Ouvrir →</span>
                 </div>
               </div>
@@ -258,7 +258,7 @@ export function renderHomeScreen(container, navigate) {
 
       <section class="home-tips">
         <div class="home-tip"><span>1</span><strong>Choisis ta classe</strong><small>CE2, CM1 ou CM2</small></div>
-        <div class="home-tip"><span>2</span><strong>Ouvre un cahier</strong><small>5 matières à explorer</small></div>
+        <div class="home-tip"><span>2</span><strong>Ouvre un cahier</strong><small>10 matières à explorer</small></div>
         <div class="home-tip"><span>3</span><strong>Gagne des points</strong><small>Monte de niveau et débloque des trésors</small></div>
       </section>
     `;

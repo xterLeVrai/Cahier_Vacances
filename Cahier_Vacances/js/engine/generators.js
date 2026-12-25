@@ -1,3 +1,4 @@
+import { programGame, lightsGame, pianoGame, mixGame, pixelGame } from './newSubjects.js';
 /**
  * Fabrique des exercices de jeu à la volée. Le niveau L va de 0 (CE2 facile)
  * à 4 (CM2 difficile).
@@ -212,7 +213,57 @@ function letters(L, subject) {
   return { type: 'letters', word, key: word, illustration: '🕵️', question, hint: `Le mot commence par la lettre ${word[0]} et compte ${word.length} lettres.`, explanation: `Le mot était ${word}.` };
 }
 
+Object.assign(GROUPS, {
+  logique: [
+    ['Attrape les nombres pairs.', '2 8 14 20 36 48', '3 7 11 25 39 41'],
+    ['Attrape les multiples de 3.', '6 9 12 21 27 33', '10 14 16 22 25 29'],
+    ['Attrape les multiples de 4.', '8 12 20 28 36 44', '10 18 22 30 34 42'],
+    ['Attrape les appareils qui obéissent à un programme.', 'ordinateur robot calculatrice tablette console', 'marteau ballon fourchette chaise crayon'],
+    ['Attrape les nombres premiers.', '2 3 5 7 11 13 17 19', '9 15 21 25 27 33']
+  ],
+  musique: [
+    ['Attrape les notes de musique.', 'do ré mi fa sol la si', 'to pa lu ka bo'],
+    ['Attrape les instruments à cordes.', 'violon guitare harpe contrebasse', 'flûte trompette tambour clarinette'],
+    ['Attrape les instruments à vent.', 'flûte trompette clarinette saxophone', 'violon harpe tambour piano'],
+    ['Attrape les percussions.', 'tambour cymbales xylophone maracas', 'violon flûte harpe trompette'],
+    ['Attrape les compositeurs.', 'Mozart Beethoven Vivaldi Bach Debussy', 'Monet Picasso Rodin Pasteur']
+  ],
+  arts: [
+    ['Attrape les couleurs chaudes.', 'rouge orange jaune doré', 'bleu vert violet turquoise'],
+    ['Attrape les outils du peintre.', 'pinceau palette chevalet toile', 'marteau râteau fourchette boussole'],
+    ['Attrape les couleurs primaires.', 'rouge jaune bleu', 'vert orange violet rose gris marron'],
+    ['Attrape les peintres.', 'Monet Picasso Vermeer Delacroix', 'Mozart Vivaldi Pasteur Newton'],
+    ['Attrape les genres de tableaux.', 'portrait paysage nature-morte autoportrait', 'sonate opéra roman poème']
+  ],
+  sante: [
+    ['Attrape les fruits.', 'pomme poire fraise cerise kiwi prune', 'carotte pain poireau yaourt riz'],
+    ['Attrape les légumes.', 'carotte poireau courgette épinard navet', 'pomme pain fromage riz banane'],
+    ['Attrape les sports qui se jouent avec un ballon.', 'football basket handball volley rugby', 'natation judo escrime ski équitation'],
+    ['Attrape les bons réflexes d’hygiène.', 'se-laver-les-mains se-doucher aérer se-brosser-les-dents', 'partager-sa-brosse tousser-sur-les-autres garder-ses-chaussettes-sales'],
+    ['Attrape les organes.', 'cœur poumon foie estomac cerveau rein', 'fémur biceps tibia ongle']
+  ],
+  nature: [
+    ['Attrape les animaux de la ferme.', 'poule vache cochon mouton chèvre canard', 'lion requin girafe pingouin zèbre'],
+    ['Attrape les arbres.', 'chêne sapin hêtre bouleau tilleul', 'tulipe ortie mousse fraisier trèfle'],
+    ['Attrape les insectes.', 'abeille fourmi coccinelle papillon mouche', 'araignée escargot ver-de-terre limace'],
+    ['Attrape les oiseaux.', 'mésange merle chouette pie cigogne', 'chauve-souris abeille papillon écureuil'],
+    ['Attrape les outils du jardinier.', 'râteau bêche arrosoir sécateur brouette', 'stéthoscope pinceau louche compas']
+  ]
+});
+Object.assign(WORDS, Object.fromEntries(Object.entries({
+  logique: ['ROBOT:Une machine qu’on programme', 'CODE:Des instructions ou un secret', 'BOUCLE:Elle répète des instructions', 'CLAVIER:On y tape les lettres', 'ALGORITHME:Une suite d’instructions pour résoudre un problème'],
+  musique: ['NOTE:Do en est une', 'PIANO:Il a des touches noires et blanches', 'VIOLON:On frotte ses cordes avec un archet', 'CHORALE:Un groupe qui chante', 'ORCHESTRE:Beaucoup de musiciens ensemble'],
+  arts: ['BLEU:La couleur du ciel', 'PINCEAU:Il sert à peindre', 'PALETTE:On y mélange les couleurs', 'SCULPTURE:Une œuvre en volume', 'AQUARELLE:Peinture à l’eau transparente'],
+  sante: ['SPORT:Il fait bouger', 'DENTS:On les brosse', 'SOMMEIL:La nuit il répare le corps', 'MUSCLE:Il permet de bouger', 'VITAMINE:Les fruits en apportent'],
+  nature: ['POULE:Elle pond des œufs', 'GRAINE:On la sème', 'ARROSOIR:Il donne à boire aux plantes', 'COMPOST:Les épluchures le deviennent', 'BIODIVERSITE:La variété du vivant']
+}).map(([k, list]) => [k, list])));
+
 const MAKERS = {
+  logique: [programGame, lightsGame, programGame, wordBubbles, letters],
+  musique: [pianoGame, wordBubbles, letters],
+  arts: [mixGame, pixelGame, wordBubbles, letters],
+  sante: [wordBubbles, letters],
+  nature: [wordBubbles, letters],
   maths: [clock, money, pizza, numberline, mirror, robot, calcBubbles],
   francais: [wordBubbles, letters],
   sciences_hg: [wordBubbles, letters],
@@ -226,7 +277,7 @@ export function generateGames(grade, subject, difficulty) {
   const out = [];
   const seen = new Set();
   const each = subject === 'maths' ? 3 : 5;
-  for (const make of makers) {
+  for (const make of new Set(makers)) {
     for (let i = 0; i < each; i++) {
       const exo = make(L, subject);
       if (!exo) continue;
