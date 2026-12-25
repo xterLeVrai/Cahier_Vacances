@@ -197,7 +197,7 @@ Le script contrôle :
 
 Tu peux copier ce prompt tel quel pour demander de nouveaux exercices :
 
-> Génère **10 exercices** conformes au programme officiel français de **[CE2 / CM1 / CM2]** en **[Français / Mathématiques / Sciences & Histoire-Géo / Anglais]**, niveau **[facile / moyen / difficile]**.
+> Génère **10 exercices** basés sur les programmes scolaires français de **[CE2 / CM1 / CM2]** en **[Français / Mathématiques / Sciences & Histoire-Géo / Anglais]**, niveau **[facile / moyen / difficile]**.
 >
 > Retourne **uniquement un tableau JSON valide** contenant des objets respectant strictement l'un de ces 6 schémas :
 > - `type: "qcm"` avec `id`, `subject`, `difficulty`, `question`, `illustration` (1 emoji), `choices` (4 chaînes), `answerIndex` (0 à 3), `hint`, `explanation`.

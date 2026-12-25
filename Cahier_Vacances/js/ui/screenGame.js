@@ -1,4 +1,4 @@
-import { loadGradeData, getExercisesFor, pickSeriesWithHistory } from '../engine/dataLoader.js';
+import { loadGradeData, getExercisesFor, pickSeriesWithHistory, generateGames } from '../engine/dataLoader.js';
 import { validateExerciseAnswer } from '../engine/validators.js';
 import { DIFFICULTIES, recordSeriesResult } from '../engine/quizEngine.js';
 import { evaluateRewards } from '../engine/rewardsEngine.js';
@@ -11,7 +11,9 @@ import {
   renderOrderingExercise,
   renderSortingExercise
 } from './exerciseNewTypes.js';
-import { playCorrectSound, playWrongSound } from './soundManager.js';
+import { playCorrectSound, playWrongSound, sfx } from './soundManager.js';
+import { MINI_GAMES, GAME_LABELS, enableDragAndDrop } from './miniGames.js';
+import { celebrate, shake } from './fx.js';
 
 function shuffleArray(items) {
   const arr = [...items];
@@ -37,7 +39,8 @@ export async function renderGameScreen(container, params, navigate) {
   const { series: exercises, history: nextHistory } = pickSeriesWithHistory(
     allExercises,
     5,
-    previousHistory
+    previousHistory,
+    generateGames(grade, subjectId, difficulty)
   );
   if (exercises.length) {
     state.questionHistory[historyKey] = nextHistory;
@@ -64,6 +67,7 @@ export async function renderGameScreen(container, params, navigate) {
   let currentStreak = 0;
   let bestStreak = 0;
   let answered = false;
+  const results = [];
 
   const renderCurrent = () => {
     answered = false;
@@ -94,6 +98,8 @@ export async function renderGameScreen(container, params, navigate) {
             <span class="notebook-difficulty-tag">${escapeHtml(difficultyInfo.badge)} ${escapeHtml(difficultyInfo.label)}</span>
           </div>
 
+          <div class="game-dots" aria-hidden="true">${exercises.map((_, i) => `<i class="${i < results.length ? (results[i] ? 'ok' : 'ko') : i === currentIndex ? 'now' : ''}"></i>`).join('')}</div>
+          ${GAME_LABELS[exo.type] ? `<span class="game-tag">${GAME_LABELS[exo.type]}</span>` : ''}
           <div class="question-header">
             <p class="question-text">${escapeHtml(exo.question)}</p>
             ${exo.illustration ? `<div class="question-illustration" style="font-size:2.8rem;">${escapeHtml(exo.illustration)}</div>` : ''}
@@ -131,14 +137,18 @@ export async function renderGameScreen(container, params, navigate) {
     const showFeedback = (isCorrect) => {
       if (answered) return;
       answered = true;
+      results.push(isCorrect);
+      container.querySelector('.game-dots i.now')?.setAttribute('class', isCorrect ? 'ok' : 'ko');
       if (isCorrect) {
         correctCount++;
         currentStreak++;
         bestStreak = Math.max(bestStreak, currentStreak);
-        playCorrectSound();
+        playCorrectSound(currentStreak);
+        celebrate(interactiveZone, currentStreak);
       } else {
         currentStreak = 0;
         playWrongSound();
+        shake(container.querySelector('.game-stage'));
       }
 
       feedbackEl.className = `feedback-banner ${isCorrect ? 'ok' : 'ko'}`;
@@ -174,6 +184,7 @@ export async function renderGameScreen(container, params, navigate) {
             questUpdate
           });
         } else {
+          sfx('flip');
           currentIndex++;
           renderCurrent();
         }
@@ -310,31 +321,15 @@ export async function renderGameScreen(container, params, navigate) {
 
       renderMatching();
     } else if (exo.type === 'problem') {
-      renderProblemExercise({
-        exo,
-        interactiveZone,
-        actionZone,
-        showFeedback,
-        isAnswered: () => answered
-      });
+      renderProblemExercise({ exo, interactiveZone, actionZone, showFeedback, isAnswered: () => answered });
     } else if (exo.type === 'ordering') {
-      renderOrderingExercise({
-        exo,
-        interactiveZone,
-        actionZone,
-        showFeedback,
-        isAnswered: () => answered
-      });
+      renderOrderingExercise({ exo, interactiveZone, actionZone, showFeedback, isAnswered: () => answered });
     } else if (exo.type === 'sorting') {
-      renderSortingExercise({
-        exo,
-        interactiveZone,
-        actionZone,
-        showFeedback,
-        isAnswered: () => answered
-      });
+      renderSortingExercise({ exo, interactiveZone, actionZone, showFeedback, isAnswered: () => answered });
+    } else if (MINI_GAMES[exo.type]) {
+      MINI_GAMES[exo.type]({ exo, zone: interactiveZone, actionZone, showFeedback, isAnswered: () => answered });
     }
+    enableDragAndDrop(interactiveZone);
   };
-
   renderCurrent();
 }

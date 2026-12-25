@@ -1,3 +1,6 @@
+import { buildBonusExercises, CIVIC_SUBJECT } from './bonusBank.js';
+import { generateGames } from './generators.js';
+
 const gradeCache = new Map();
 
 export const GRADES = ['ce2', 'cm1', 'cm2'];
@@ -17,6 +20,8 @@ export async function loadGradeData(grade) {
     throw new Error(`Impossible de charger le fichier ${grade}.json (${response.status})`);
   }
   const data = await response.json();
+  if (!data.subjects.some((s) => s.id === CIVIC_SUBJECT.id)) data.subjects.push(CIVIC_SUBJECT);
+  data.exercises.push(...buildBonusExercises(grade));
   gradeCache.set(grade, data);
   return data;
 }
@@ -43,6 +48,7 @@ function shuffleArray(exercises) {
 /** Construit une signature de contenu pour ne jamais poser deux fois la même question. */
 export function getExerciseContentKey(exo) {
   const type = exo?.type || '';
+  if (exo?.key !== undefined) return `${type}|${exo.question || ''}|${exo.key}`;
   if (type === 'fill_blank') {
     return `${type}|${exo.question || ''}|${exo.promptBefore || ''}|${exo.promptAfter || ''}|${(exo.acceptedAnswers || []).join('||')}`;
   }
@@ -75,13 +81,47 @@ export function getExerciseContentKey(exo) {
   return `${type}|${exo.question || ''}`;
 }
 
+/** Tournure d'une question, sans les nombres ni les mots cités : « 3 + 4 » et « 8 + 2 » se ressemblent. */
+function getStem(exo) {
+  return String(exo.question || '')
+    .toLowerCase()
+    .replace(/«[^»]*»|"[^"]*"/g, '#')
+    .replace(/\d+([ .,]\d+)*/g, '#');
+}
+
+/** Présente certains QCM et associations courts sous forme de jeux. */
+function varyFormat(exo) {
+  if (exo.type === 'qcm') {
+    const good = exo.choices[exo.answerIndex];
+    if (exo.choices.every((c) => String(c).length <= 18) && Math.random() < 0.5) {
+      const skins = ['bubble', 'balloon', 'fish'];
+      return {
+        ...exo,
+        type: 'bubbles',
+        skin: skins[Math.floor(Math.random() * skins.length)],
+        items: exo.choices.map((c, i) => ({ t: String(c), ok: i === exo.answerIndex }))
+      };
+    }
+    const choices = shuffleArray(exo.choices);
+    return { ...exo, choices, answerIndex: choices.indexOf(good) };
+  }
+  if (
+    exo.type === 'matching' &&
+    exo.pairs.every((p) => String(p.left).length <= 18 && String(p.right).length <= 18) &&
+    Math.random() < 0.5
+  ) {
+    return { ...exo, type: 'memory' };
+  }
+  return exo;
+}
+
 /**
- * Tire une série sans doublon de contenu et privilégie les questions jamais vues,
- * puis celles vues il y a le plus longtemps.
+ * Compose une série variée : deux jeux générés et trois exercices de la banque,
+ * sans deux tournures identiques, en privilégiant ce qui n'a pas été vu récemment.
  */
-export function pickSeriesWithHistory(exercises, count = 5, seenIds = []) {
+export function pickSeriesWithHistory(exercises, count = 5, seenIds = [], games = []) {
   const uniqueByContent = new Map();
-  for (const exo of exercises) {
+  for (const exo of [...exercises, ...games]) {
     if (!exo?.id) continue;
     const key = getExerciseContentKey(exo);
     if (!uniqueByContent.has(key)) uniqueByContent.set(key, exo);
@@ -95,24 +135,64 @@ export function pickSeriesWithHistory(exercises, count = 5, seenIds = []) {
 
   const lastSeenIndex = new Map();
   history.forEach((id, idx) => lastSeenIndex.set(id, idx));
+  const byId = new Map(unique.map((exo) => [exo.id, exo]));
+  const recentStems = new Set(
+    history.slice(-20).map((id) => byId.get(id)).filter(Boolean).map(getStem)
+  );
+  const recentTypes = history.slice(-5).map((id) => byId.get(id)?.type);
 
-  const unseen = shuffleArray(unique.filter((exo) => !lastSeenIndex.has(exo.id)));
-  const seen = unique
-    .filter((exo) => lastSeenIndex.has(exo.id))
-    .map((exo) => ({ exo, idx: lastSeenIndex.get(exo.id) }))
-    .sort((a, b) => a.idx - b.idx)
-    .map((entry) => entry.exo);
+  const series = [];
+  const takenStems = new Set();
+  const typeCount = new Map();
 
-  const ordered = [...unseen, ...seen];
-  const series = ordered.slice(0, Math.min(count, ordered.length));
+  // Plus la note est basse, meilleure est la candidature
+  const score = (exo) => {
+    const seenAt = lastSeenIndex.get(exo.id);
+    return (
+      (seenAt === undefined ? 0 : 100 + seenAt) +
+      (typeCount.get(exo.type) || 0) * 1000 +
+      (recentStems.has(getStem(exo)) ? 40 : 0) +
+      (recentTypes.includes(exo.type) ? 0.5 : 0) +
+      Math.random()
+    );
+  };
+
+  const take = (pool) => {
+    let candidates = pool.filter((e) => !series.includes(e) && !takenStems.has(getStem(e)));
+    if (!candidates.length) candidates = pool.filter((e) => !series.includes(e));
+    if (!candidates.length) return false;
+    // Tirage d'abord par type, pour que les QCM, très nombreux, ne dominent pas
+    const best = new Map();
+    for (const e of candidates) {
+      const s = score(e);
+      if (!best.has(e.type) || s < best.get(e.type).s) best.set(e.type, { e, s });
+    }
+    const ranked = [...best.values()]
+      .map(({ e, s }) => ({ e, s: Math.floor(s / 100) + Math.random() + (recentTypes.includes(e.type) ? 0.3 : 0) }))
+      .sort((a, b) => a.s - b.s);
+    const chosen = ranked[0].e;
+    series.push(chosen);
+    takenStems.add(getStem(chosen));
+    typeCount.set(chosen.type, (typeCount.get(chosen.type) || 0) + 1);
+    return true;
+  };
+
+  const gameIds = new Set(games.map((g) => g.id));
+  const gamePool = unique.filter((e) => gameIds.has(e.id));
+  const bankPool = unique.filter((e) => !gameIds.has(e.id));
+  for (let i = 0; i < 2 && series.length < count; i++) take(gamePool);
+  while (series.length < count && take(bankPool));
+  while (series.length < count && take(gamePool));
+
   const selectedIds = new Set(series.map((exo) => exo.id));
   const nextHistory = history.filter((id) => !selectedIds.has(id));
   for (const exo of series) nextHistory.push(exo.id);
 
   const limit = Math.max(300, unique.length * 2);
-  return { series, history: nextHistory.slice(-limit) };
+  return { series: shuffleArray(series).map(varyFormat), history: nextHistory.slice(-limit) };
 }
 
+export { generateGames };
 export function getSubjectExerciseCount(gradeData, subjectId) {
   return (gradeData.exercises || []).filter((ex) => ex.subject === subjectId).length;
 }

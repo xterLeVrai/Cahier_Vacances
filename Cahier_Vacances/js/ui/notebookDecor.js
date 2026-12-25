@@ -24,6 +24,12 @@ export const SUBJECT_THEMES = {
     accentDark: '#e66f22',
     soft: '#fff0e2',
     tape: '#a5d8ff'
+  },
+  emc: {
+    accent: '#e11d74',
+    accentDark: '#b8145c',
+    soft: '#ffe8f2',
+    tape: '#b9fbc0'
   }
 };
 

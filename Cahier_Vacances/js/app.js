@@ -11,7 +11,8 @@ import { renderQuestsScreen } from './ui/screenQuests.js';
 import { getSpendablePoints } from './engine/shopEngine.js';
 import { openParentModal } from './ui/modalParent.js';
 import { initTheme, openThemeModal } from './ui/themeManager.js';
-import { isSoundEnabled, setSoundEnabled, playCorrectSound } from './ui/soundManager.js';
+import { isSoundEnabled, setSoundEnabled, playCorrectSound, isMusicEnabled, setMusicEnabled, initAudioUnlock } from './ui/soundManager.js';
+import { initFx } from './ui/fx.js';
 import { escapeHtml } from './ui/notebookDecor.js';
 
 const headerEl = document.getElementById('app-header');
@@ -157,6 +158,20 @@ soundButton.addEventListener('click', () => {
 });
 refreshSoundButton();
 
+const musicButton = document.getElementById('btn-music');
+function refreshMusicButton() {
+  const enabled = isMusicEnabled();
+  musicButton.textContent = enabled ? '🎵 Musique' : '🔕 Musique';
+  musicButton.title = enabled ? 'Couper la musique' : 'Activer la musique';
+  musicButton.setAttribute('aria-pressed', String(enabled));
+}
+musicButton.addEventListener('click', () => {
+  setMusicEnabled(!isMusicEnabled());
+  refreshMusicButton();
+  showToast(isMusicEnabled() ? 'Musique activée !' : 'Musique coupée.');
+});
+refreshMusicButton();
+
 document.getElementById('btn-parent-mode').addEventListener('click', () => {
   openParentModal(() => navigate(currentRoute.screen, currentRoute.params), showToast);
 });
@@ -173,6 +188,8 @@ window.addEventListener('app-toast', (e) => {
 });
 
 // Démarrage
+initFx();
+initAudioUnlock();
 initTheme();
 if ('scrollRestoration' in history) {
   history.scrollRestoration = 'manual';

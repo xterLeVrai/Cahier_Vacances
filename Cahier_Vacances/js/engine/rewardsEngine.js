@@ -17,7 +17,8 @@ export const BADGES = [
   { id: 'french_explorer', name: 'Plume habile', icon: '📖', desc: 'Réussir une série de Français à 70 % ou plus.' },
   { id: 'science_explorer', name: 'Esprit curieux', icon: '🌍', desc: 'Réussir une série de Sciences & Histoire-Géo à 70 % ou plus.' },
   { id: 'english_explorer', name: 'Hello champion !', icon: '🇬🇧', desc: 'Réussir une série d’Anglais à 70 % ou plus.' },
-  { id: 'all_subjects', name: 'Arc-en-ciel', icon: '🌈', desc: 'Réussir au moins une série dans les 4 matières.' },
+  { id: 'civic_explorer', name: 'Citoyen en herbe', icon: '🤝', desc: 'Réussir une série en Éducation civique.' },
+  { id: 'all_subjects', name: 'Arc-en-ciel', icon: '🌈', desc: 'Réussir au moins une série dans les 5 matières.' },
   { id: 'points_250', name: 'Bourse d’étoiles', icon: '🪙', desc: 'Cumuler 250 points.' },
   { id: 'points_500', name: 'Trésor brillant', icon: '💰', desc: 'Cumuler 500 points.' },
   { id: 'points_1000', name: 'Coffre-fort', icon: '👑', desc: 'Cumuler 1 000 points.' },
@@ -114,6 +115,7 @@ export function evaluateRewards(state, lastRun) {
       if (lastRun.subjectId === 'francais') grantBadge('french_explorer');
       if (lastRun.subjectId === 'sciences_hg') grantBadge('science_explorer');
       if (lastRun.subjectId === 'anglais') grantBadge('english_explorer');
+      if (lastRun.subjectId === 'emc') grantBadge('civic_explorer');
     }
   }
 
@@ -136,7 +138,7 @@ export function evaluateRewards(state, lastRun) {
       }
     }
   }
-  if (['francais', 'maths', 'sciences_hg', 'anglais'].every((s) => passedSubjects.has(s))) {
+  if (['francais', 'maths', 'sciences_hg', 'anglais', 'emc'].every((s) => passedSubjects.has(s))) {
     grantBadge('all_subjects');
   }
 

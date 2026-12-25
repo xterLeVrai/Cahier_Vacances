@@ -4,6 +4,8 @@ import { UNLOCK_THRESHOLD } from '../engine/quizEngine.js';
 import { getLevelInfo } from '../engine/levelEngine.js';
 import { getSpendablePoints } from '../engine/shopEngine.js';
 import { notebookRings, notebookThemeStyle, escapeHtml } from './notebookDecor.js';
+import { sfx } from './soundManager.js';
+import { confetti as launchConfetti } from './fx.js';
 
 const CONFETTI_COLORS = ['#ff8a3d', '#20a497', '#3b82f6', '#8b5cf6', '#f5b700', '#ec4899', '#22a06b'];
 
@@ -163,6 +165,12 @@ export function renderSummaryScreen(container, params, navigate) {
       </section>
     </div>
   `;
+
+  if (success) {
+    sfx('fanfare');
+    launchConfetti(summary.percentage === 100 ? 220 : 130);
+  }
+  for (let i = 0; i < summary.earnedStars; i++) setTimeout(() => sfx('star', i), 700 + i * 280);
 
   container.querySelector('#btn-replay').addEventListener('click', () =>
     navigate('game', { grade, subjectId, difficulty })

@@ -1,4 +1,5 @@
 import { loadSave } from '../storage/saveManager.js';
+import { setWorld } from './worlds.js';
 
 /**
  * Thèmes de fond du cahier : 8 ambiances colorées + 2 thèmes spéciaux
@@ -17,6 +18,10 @@ export const THEMES = [
   { id: 'ciel', name: 'Ciel', desc: 'Lumineux et léger', bg: '#edf5ff', accent: '#3b82f6' },
   { id: 'lavande', name: 'Lavande', desc: 'Doux rêve violet', bg: '#f4f0ff', accent: '#8b5cf6' },
   { id: 'rose', name: 'Rose', desc: 'Tendre et gourmand', bg: '#fff0f6', accent: '#ec4899' },
+  { id: 'espace', name: 'Espace', desc: 'Planètes et fusées', bg: '#1b1f45', accent: '#7c6cff', icon: '🚀' },
+  { id: 'jungle', name: 'Jungle', desc: 'Lianes et perroquets', bg: '#e8f8e4', accent: '#2f9e44', icon: '🦜' },
+  { id: 'banquise', name: 'Banquise', desc: 'Pingouins et flocons', bg: '#eaf7ff', accent: '#0ea5e9', icon: '🐧' },
+  { id: 'dinos', name: 'Dinosaures', desc: 'Volcans et fougères', bg: '#fdf1dc', accent: '#d9730d', icon: '🦕' },
   {
     id: 'nuit',
     name: 'Nuit étoilée',
@@ -65,6 +70,7 @@ export function getThemeInfo(id = getThemeId()) {
 export function applyTheme(id, { persist = true } = {}) {
   const theme = THEMES.find((t) => t.id === id) || THEMES[0];
   document.documentElement.dataset.theme = theme.id;
+  setWorld(theme.id);
   if (persist) {
     try {
       localStorage.setItem(STORAGE_KEY, theme.id);

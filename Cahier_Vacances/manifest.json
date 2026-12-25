@@ -1,7 +1,7 @@
 {
   "name": "Cap sur la Rentrée !",
   "short_name": "Cap Rentrée",
-  "description": "Cahier de vacances interactif pour réviser le programme officiel du CE2 au CM2 avec Milo le Renard.",
+  "description": "Cahier de vacances interactif pour réviser du CE2 au CM2 avec Milo le Renard, basé sur les programmes scolaires français.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#fffaf2",
