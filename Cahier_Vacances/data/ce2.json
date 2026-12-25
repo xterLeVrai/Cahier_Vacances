@@ -30139,6 +30139,806 @@
       ],
       "hint": "Associe d'abord les mots que tu connais le mieux.",
       "explanation": "Révision du vocabulaire et des structures d'anglais."
+    },
+    {
+      "id": "ce2-ma-fac-prob01",
+      "type": "problem",
+      "subject": "maths",
+      "difficulty": "facile",
+      "question": "Léa achète 3 paquets de 8 billes. Elle en donne 5 à Tom. Combien de billes lui reste-t-il ?",
+      "illustration": "🔵",
+      "steps": [
+        {
+          "type": "choice",
+          "prompt": "Étape 1 : Combien y a-t-il de billes dans 3 paquets de 8 ?",
+          "choices": [
+            "3 + 8 = 11 billes",
+            "3 × 8 = 24 billes",
+            "8 − 3 = 5 billes"
+          ],
+          "answerIndex": 1,
+          "explanation": "3 paquets de 8 billes, c’est 3 × 8 = 24 billes."
+        },
+        {
+          "type": "input",
+          "prompt": "Étape 2 : Combien de billes reste-t-il à Léa après avoir donné 5 billes ?",
+          "acceptedAnswers": [
+            "19",
+            "19 billes"
+          ],
+          "unit": "billes",
+          "inputMode": "numeric",
+          "explanation": "24 − 5 = 19 billes."
+        }
+      ],
+      "hint": "Commence par calculer le nombre total de billes achetées.",
+      "explanation": "3 × 8 = 24, puis 24 − 5 = 19 billes."
+    },
+    {
+      "id": "ce2-ma-moy-prob02",
+      "type": "problem",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "question": "Un jardinier plante 4 rangées de 7 tulipes rouges et 3 rangées de 6 tulipes jaunes. Combien de tulipes a-t-il plantées en tout ?",
+      "illustration": "🌷",
+      "steps": [
+        {
+          "type": "choice",
+          "prompt": "Étape 1 : Combien y a-t-il de tulipes rouges ?",
+          "choices": [
+            "4 + 7 = 11",
+            "4 × 7 = 28",
+            "7 × 7 = 49"
+          ],
+          "answerIndex": 1,
+          "explanation": "4 rangées de 7 tulipes : 4 × 7 = 28 tulipes rouges."
+        },
+        {
+          "type": "input",
+          "prompt": "Étape 2 : Combien y a-t-il de tulipes jaunes ?",
+          "acceptedAnswers": [
+            "18",
+            "18 tulipes"
+          ],
+          "unit": "tulipes",
+          "inputMode": "numeric",
+          "explanation": "3 rangées de 6 tulipes : 3 × 6 = 18 tulipes jaunes."
+        },
+        {
+          "type": "input",
+          "prompt": "Étape 3 : Combien de tulipes a-t-il plantées en tout ?",
+          "acceptedAnswers": [
+            "46",
+            "46 tulipes"
+          ],
+          "unit": "tulipes",
+          "inputMode": "numeric",
+          "explanation": "28 + 18 = 46 tulipes."
+        }
+      ],
+      "hint": "Calcule séparément les tulipes rouges et les tulipes jaunes.",
+      "explanation": "4 × 7 = 28, 3 × 6 = 18, et 28 + 18 = 46 tulipes."
+    },
+    {
+      "id": "ce2-ma-dif-prob03",
+      "type": "problem",
+      "subject": "maths",
+      "difficulty": "difficile",
+      "question": "Pour la kermesse, l’école commande 6 boîtes de 12 gâteaux. Elle en vend 45. Combien de gâteaux restent, et combien de boîtes de 12 peut-on encore remplir avec ces gâteaux restants ?",
+      "illustration": "🍪",
+      "steps": [
+        {
+          "type": "choice",
+          "prompt": "Étape 1 : Combien de gâteaux y a-t-il dans les 6 boîtes ?",
+          "choices": [
+            "6 + 12 = 18",
+            "6 × 12 = 72",
+            "12 × 12 = 144"
+          ],
+          "answerIndex": 1,
+          "explanation": "6 boîtes de 12 gâteaux : 6 × 12 = 72 gâteaux."
+        },
+        {
+          "type": "input",
+          "prompt": "Étape 2 : Combien de gâteaux restent après la vente de 45 gâteaux ?",
+          "acceptedAnswers": [
+            "27",
+            "27 gâteaux"
+          ],
+          "unit": "gâteaux",
+          "inputMode": "numeric",
+          "explanation": "72 − 45 = 27 gâteaux."
+        },
+        {
+          "type": "input",
+          "prompt": "Étape 3 : Combien de boîtes de 12 peut-on remplir avec 27 gâteaux ?",
+          "acceptedAnswers": [
+            "2",
+            "2 boîtes"
+          ],
+          "unit": "boîtes",
+          "inputMode": "numeric",
+          "explanation": "2 × 12 = 24 gâteaux ; il reste 3 gâteaux, donc on peut remplir 2 boîtes complètes."
+        }
+      ],
+      "hint": "Cherche d’abord combien de gâteaux ont été commandés en tout.",
+      "explanation": "6 × 12 = 72, 72 − 45 = 27, et 27 contient 2 fois 12 (24) avec 3 gâteaux restants."
+    },
+    {
+      "id": "ce2-ma-moy-ord01",
+      "type": "ordering",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "question": "Range ces nombres du plus petit au plus grand :",
+      "illustration": "🔢",
+      "items": [
+        "128",
+        "182",
+        "218",
+        "281",
+        "812"
+      ],
+      "instructions": "Touche les nombres dans l’ordre croissant, puis valide.",
+      "hint": "Compare d’abord les centaines, puis les dizaines.",
+      "explanation": "Du plus petit au plus grand : 128 < 182 < 218 < 281 < 812."
+    },
+    {
+      "id": "ce2-ma-fac-sort01",
+      "type": "sorting",
+      "subject": "maths",
+      "difficulty": "facile",
+      "question": "Classe chaque nombre selon qu’il est pair ou impair :",
+      "illustration": "🔢",
+      "categories": [
+        {
+          "id": "pair",
+          "label": "Pair",
+          "icon": "🟦"
+        },
+        {
+          "id": "impair",
+          "label": "Impair",
+          "icon": "🟧"
+        }
+      ],
+      "items": [
+        {
+          "id": "n1",
+          "label": "14",
+          "category": "pair"
+        },
+        {
+          "id": "n2",
+          "label": "27",
+          "category": "impair"
+        },
+        {
+          "id": "n3",
+          "label": "36",
+          "category": "pair"
+        },
+        {
+          "id": "n4",
+          "label": "45",
+          "category": "impair"
+        },
+        {
+          "id": "n5",
+          "label": "52",
+          "category": "pair"
+        },
+        {
+          "id": "n6",
+          "label": "61",
+          "category": "impair"
+        }
+      ],
+      "instructions": "Touche un nombre, puis la bonne catégorie.",
+      "hint": "Un nombre pair se termine par 0, 2, 4, 6 ou 8.",
+      "explanation": "14, 36 et 52 sont pairs ; 27, 45 et 61 sont impairs."
+    },
+    {
+      "id": "ce2-fr-fac-ord01",
+      "type": "ordering",
+      "subject": "francais",
+      "difficulty": "facile",
+      "question": "Remets les mots dans l’ordre pour former une phrase correcte :",
+      "illustration": "📖",
+      "items": [
+        "Mon",
+        "frère",
+        "joue",
+        "au",
+        "ballon"
+      ],
+      "instructions": "Touche les mots dans le bon ordre, puis valide.",
+      "hint": "La phrase commence par le sujet « Mon frère ».",
+      "explanation": "La phrase correcte est : « Mon frère joue au ballon. »"
+    },
+    {
+      "id": "ce2-fr-moy-ord02",
+      "type": "ordering",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "question": "Remets ces phrases dans l’ordre de l’histoire :",
+      "illustration": "🏫",
+      "items": [
+        "Ce matin, Léo part à l’école.",
+        "Il rencontre son ami Tom sur le chemin.",
+        "En classe, ils lisent une belle histoire.",
+        "Le soir, Léo raconte sa journée à sa maman."
+      ],
+      "instructions": "Touche les phrases dans l’ordre chronologique, puis valide.",
+      "hint": "La journée commence le matin et se termine le soir.",
+      "explanation": "L’histoire suit la journée de Léo : le départ, la rencontre, la classe, puis le retour."
+    },
+    {
+      "id": "ce2-fr-moy-sort01",
+      "type": "sorting",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "question": "Classe chaque mot selon sa nature grammaticale :",
+      "illustration": "🧩",
+      "categories": [
+        {
+          "id": "nom",
+          "label": "Noms",
+          "icon": "📦"
+        },
+        {
+          "id": "verbe",
+          "label": "Verbes",
+          "icon": "🏃"
+        },
+        {
+          "id": "adjectif",
+          "label": "Adjectifs",
+          "icon": "🎨"
+        }
+      ],
+      "items": [
+        {
+          "id": "m1",
+          "label": "maison",
+          "category": "nom"
+        },
+        {
+          "id": "m2",
+          "label": "courir",
+          "category": "verbe"
+        },
+        {
+          "id": "m3",
+          "label": "rouge",
+          "category": "adjectif"
+        },
+        {
+          "id": "m4",
+          "label": "jardin",
+          "category": "nom"
+        },
+        {
+          "id": "m5",
+          "label": "manger",
+          "category": "verbe"
+        },
+        {
+          "id": "m6",
+          "label": "petit",
+          "category": "adjectif"
+        },
+        {
+          "id": "m7",
+          "label": "école",
+          "category": "nom"
+        },
+        {
+          "id": "m8",
+          "label": "chanter",
+          "category": "verbe"
+        }
+      ],
+      "instructions": "Touche un mot, puis la bonne catégorie.",
+      "hint": "Un verbe exprime une action ; un adjectif décrit un nom.",
+      "explanation": "Maison, jardin et école sont des noms ; courir, manger et chanter sont des verbes ; rouge et petit sont des adjectifs."
+    },
+    {
+      "id": "ce2-fr-dif-sort02",
+      "type": "sorting",
+      "subject": "francais",
+      "difficulty": "difficile",
+      "question": "Classe chaque verbe conjugué dans le bon temps :",
+      "illustration": "⏳",
+      "categories": [
+        {
+          "id": "present",
+          "label": "Présent",
+          "icon": "⏱️"
+        },
+        {
+          "id": "futur",
+          "label": "Futur",
+          "icon": "🚀"
+        },
+        {
+          "id": "passe_compose",
+          "label": "Passé composé",
+          "icon": "📜"
+        }
+      ],
+      "items": [
+        {
+          "id": "v1",
+          "label": "je mange",
+          "category": "present"
+        },
+        {
+          "id": "v2",
+          "label": "tu mangeras",
+          "category": "futur"
+        },
+        {
+          "id": "v3",
+          "label": "nous avons chanté",
+          "category": "passe_compose"
+        },
+        {
+          "id": "v4",
+          "label": "elle finit",
+          "category": "present"
+        },
+        {
+          "id": "v5",
+          "label": "vous partirez",
+          "category": "futur"
+        },
+        {
+          "id": "v6",
+          "label": "ils sont arrivés",
+          "category": "passe_compose"
+        },
+        {
+          "id": "v7",
+          "label": "nous jouons",
+          "category": "present"
+        },
+        {
+          "id": "v8",
+          "label": "je choisirai",
+          "category": "futur"
+        }
+      ],
+      "instructions": "Touche un verbe, puis le temps qui lui correspond.",
+      "hint": "Le futur se termine souvent par -rai, -ras, -ra ; le passé composé utilise avoir ou être.",
+      "explanation": "« je mange », « elle finit », « nous jouons » sont au présent ; « tu mangeras », « vous partirez », « je choisirai » sont au futur ; les autres sont au passé composé."
+    },
+    {
+      "id": "ce2-fr-moy-prob01",
+      "type": "problem",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "question": "Pour écrire une phrase au futur avec le verbe « chanter », suis ces étapes.",
+      "illustration": "✍️",
+      "steps": [
+        {
+          "type": "choice",
+          "prompt": "Étape 1 : Quel est l’infinitif du verbe ?",
+          "choices": [
+            "chantait",
+            "chanter",
+            "chanté"
+          ],
+          "answerIndex": 1,
+          "explanation": "L’infinitif du verbe est « chanter »."
+        },
+        {
+          "type": "choice",
+          "prompt": "Étape 2 : Quelle terminaison prend le verbe avec « je » au futur ?",
+          "choices": [
+            "-e",
+            "-ras",
+            "-ai"
+          ],
+          "answerIndex": 2,
+          "explanation": "Au futur, avec « je », on écrit « -ai » : je chanterai."
+        },
+        {
+          "type": "input",
+          "prompt": "Étape 3 : Écris le verbe « chanter » conjugué avec « je » au futur.",
+          "acceptedAnswers": [
+            "je chanterai",
+            "chanterai"
+          ],
+          "inputMode": "text",
+          "explanation": "On garde l’infinitif « chanter » et on ajoute « -ai » : je chanterai."
+        }
+      ],
+      "hint": "Au futur, le verbe garde souvent son infinitif et reçoit une terminaison.",
+      "explanation": "L’infinitif est « chanter » ; avec « je » au futur, on écrit « je chanterai »."
+    },
+    {
+      "id": "ce2-sh-fac-ord01",
+      "type": "ordering",
+      "subject": "sciences_hg",
+      "difficulty": "facile",
+      "question": "Remets les étapes de la croissance d’une plante dans l’ordre :",
+      "illustration": "🌱",
+      "items": [
+        "La graine est plantée dans la terre.",
+        "Une petite racine pousse.",
+        "Une tige et des feuilles apparaissent.",
+        "La plante fait une fleur.",
+        "La fleur donne de nouvelles graines."
+      ],
+      "instructions": "Touche les étapes dans l’ordre, puis valide.",
+      "hint": "La plante commence par une graine et grandit petit à petit.",
+      "explanation": "La graine germe, la racine puis la tige poussent, la plante fleurit et produit de nouvelles graines."
+    },
+    {
+      "id": "ce2-sh-moy-ord02",
+      "type": "ordering",
+      "subject": "sciences_hg",
+      "difficulty": "moyen",
+      "question": "Remets les étapes du cycle de l’eau dans l’ordre :",
+      "illustration": "💧",
+      "items": [
+        "Le soleil chauffe l’eau de la mer et la transforme en vapeur.",
+        "La vapeur monte et forme des nuages.",
+        "L’eau retombe sous forme de pluie ou de neige.",
+        "L’eau s’écoule dans les rivières et retourne à la mer."
+      ],
+      "instructions": "Touche les étapes dans l’ordre du cycle de l’eau, puis valide.",
+      "hint": "L’eau s’évapore, forme les nuages, tombe puis retourne à la mer.",
+      "explanation": "Évaporation, formation des nuages, précipitations puis ruissellement : c’est le cycle de l’eau."
+    },
+    {
+      "id": "ce2-sh-fac-sort01",
+      "type": "sorting",
+      "subject": "sciences_hg",
+      "difficulty": "facile",
+      "question": "Classe chaque élément selon qu’il est vivant ou non vivant :",
+      "illustration": "🌍",
+      "categories": [
+        {
+          "id": "vivant",
+          "label": "Vivant",
+          "icon": "🌱"
+        },
+        {
+          "id": "non_vivant",
+          "label": "Non vivant",
+          "icon": "🪨"
+        }
+      ],
+      "items": [
+        {
+          "id": "e1",
+          "label": "Un arbre",
+          "category": "vivant"
+        },
+        {
+          "id": "e2",
+          "label": "Une pierre",
+          "category": "non_vivant"
+        },
+        {
+          "id": "e3",
+          "label": "Un oiseau",
+          "category": "vivant"
+        },
+        {
+          "id": "e4",
+          "label": "L’eau",
+          "category": "non_vivant"
+        },
+        {
+          "id": "e5",
+          "label": "Un champignon",
+          "category": "vivant"
+        },
+        {
+          "id": "e6",
+          "label": "Le sable",
+          "category": "non_vivant"
+        }
+      ],
+      "instructions": "Touche un élément, puis la bonne catégorie.",
+      "hint": "Les êtres vivants naissent, grandissent, se nourrissent et se reproduisent.",
+      "explanation": "L’arbre, l’oiseau et le champignon sont vivants ; la pierre, l’eau et le sable ne sont pas vivants."
+    },
+    {
+      "id": "ce2-sh-moy-sort02",
+      "type": "sorting",
+      "subject": "sciences_hg",
+      "difficulty": "moyen",
+      "question": "Classe chaque aliment selon son origine :",
+      "illustration": "🍽️",
+      "categories": [
+        {
+          "id": "animal",
+          "label": "Origine animale",
+          "icon": "🐄"
+        },
+        {
+          "id": "vegetal",
+          "label": "Origine végétale",
+          "icon": "🌽"
+        }
+      ],
+      "items": [
+        {
+          "id": "a1",
+          "label": "Le lait",
+          "category": "animal"
+        },
+        {
+          "id": "a2",
+          "label": "La pomme",
+          "category": "vegetal"
+        },
+        {
+          "id": "a3",
+          "label": "Le fromage",
+          "category": "animal"
+        },
+        {
+          "id": "a4",
+          "label": "La carotte",
+          "category": "vegetal"
+        },
+        {
+          "id": "a5",
+          "label": "L’œuf",
+          "category": "animal"
+        },
+        {
+          "id": "a6",
+          "label": "Le pain",
+          "category": "vegetal"
+        }
+      ],
+      "instructions": "Touche un aliment, puis son origine.",
+      "hint": "Le lait vient de la vache ; la pomme pousse sur un pommier.",
+      "explanation": "Le lait, le fromage et l’œuf viennent des animaux ; la pomme, la carotte et le pain (céréales) viennent des végétaux."
+    },
+    {
+      "id": "ce2-sh-moy-prob01",
+      "type": "problem",
+      "subject": "sciences_hg",
+      "difficulty": "moyen",
+      "question": "Un jardinier veut entourer son potager rectangulaire de 8 m de long et 5 m de large avec une clôture. Il prévoit une porte de 1 m de large. Suis les étapes pour trouver la longueur de clôture nécessaire.",
+      "illustration": "🥕",
+      "steps": [
+        {
+          "type": "choice",
+          "prompt": "Étape 1 : Comment calcule-t-on le tour complet du rectangle ?",
+          "choices": [
+            "8 + 5 = 13 m",
+            "(8 + 5) × 2 = 26 m",
+            "8 × 5 = 40 m"
+          ],
+          "answerIndex": 1,
+          "explanation": "Le périmètre d’un rectangle est (longueur + largeur) × 2."
+        },
+        {
+          "type": "input",
+          "prompt": "Étape 2 : Quel est le périmètre du potager ?",
+          "acceptedAnswers": [
+            "26",
+            "26 m",
+            "26 mètres"
+          ],
+          "unit": "m",
+          "inputMode": "numeric",
+          "explanation": "(8 + 5) × 2 = 26 m."
+        },
+        {
+          "type": "input",
+          "prompt": "Étape 3 : Sans compter la porte de 1 m, quelle longueur de clôture faut-il ?",
+          "acceptedAnswers": [
+            "25",
+            "25 m",
+            "25 mètres"
+          ],
+          "unit": "m",
+          "inputMode": "numeric",
+          "explanation": "26 − 1 = 25 m de clôture."
+        }
+      ],
+      "hint": "Pour un rectangle, additionne la longueur et la largeur, puis multiplie par 2.",
+      "explanation": "Le périmètre est (8 + 5) × 2 = 26 m ; on enlève la porte de 1 m, il faut donc 25 m de clôture."
+    },
+    {
+      "id": "ce2-en-fac-ord01",
+      "type": "ordering",
+      "subject": "anglais",
+      "difficulty": "facile",
+      "question": "Remets les mots dans l’ordre pour former une phrase anglaise correcte :",
+      "illustration": "⚽",
+      "items": [
+        "I",
+        "have",
+        "a",
+        "red",
+        "ball"
+      ],
+      "instructions": "Touche les mots dans le bon ordre, puis valide.",
+      "hint": "La phrase commence par le sujet « I ».",
+      "explanation": "La phrase correcte est : « I have a red ball. »"
+    },
+    {
+      "id": "ce2-en-moy-ord02",
+      "type": "ordering",
+      "subject": "anglais",
+      "difficulty": "moyen",
+      "question": "Remets les mots dans l’ordre pour former une phrase anglaise correcte :",
+      "illustration": "🐱",
+      "items": [
+        "The",
+        "cat",
+        "is",
+        "under",
+        "the",
+        "table"
+      ],
+      "instructions": "Touche les mots dans le bon ordre, puis valide.",
+      "hint": "Le sujet « The cat » se place en premier, suivi du verbe « is ».",
+      "explanation": "La phrase correcte est : « The cat is under the table. »"
+    },
+    {
+      "id": "ce2-en-fac-sort01",
+      "type": "sorting",
+      "subject": "anglais",
+      "difficulty": "facile",
+      "question": "Classe chaque mot anglais dans la bonne catégorie :",
+      "illustration": "🇬🇧",
+      "categories": [
+        {
+          "id": "animals",
+          "label": "Animals",
+          "icon": "🐾"
+        },
+        {
+          "id": "colors",
+          "label": "Colors",
+          "icon": "🎨"
+        }
+      ],
+      "items": [
+        {
+          "id": "w1",
+          "label": "dog",
+          "category": "animals"
+        },
+        {
+          "id": "w2",
+          "label": "red",
+          "category": "colors"
+        },
+        {
+          "id": "w3",
+          "label": "cat",
+          "category": "animals"
+        },
+        {
+          "id": "w4",
+          "label": "blue",
+          "category": "colors"
+        },
+        {
+          "id": "w5",
+          "label": "rabbit",
+          "category": "animals"
+        },
+        {
+          "id": "w6",
+          "label": "green",
+          "category": "colors"
+        }
+      ],
+      "instructions": "Touche un mot, puis la bonne catégorie.",
+      "hint": "Dog, cat et rabbit sont des animaux ; red, blue et green sont des couleurs.",
+      "explanation": "Dog, cat et rabbit sont des animaux (animals) ; red, blue et green sont des couleurs (colors)."
+    },
+    {
+      "id": "ce2-en-moy-sort02",
+      "type": "sorting",
+      "subject": "anglais",
+      "difficulty": "moyen",
+      "question": "Classe chaque mot anglais dans la bonne catégorie :",
+      "illustration": "🎒",
+      "categories": [
+        {
+          "id": "fruits",
+          "label": "Fruits",
+          "icon": "🍎"
+        },
+        {
+          "id": "school",
+          "label": "School objects",
+          "icon": "✏️"
+        }
+      ],
+      "items": [
+        {
+          "id": "w1",
+          "label": "apple",
+          "category": "fruits"
+        },
+        {
+          "id": "w2",
+          "label": "pencil",
+          "category": "school"
+        },
+        {
+          "id": "w3",
+          "label": "banana",
+          "category": "fruits"
+        },
+        {
+          "id": "w4",
+          "label": "book",
+          "category": "school"
+        },
+        {
+          "id": "w5",
+          "label": "orange",
+          "category": "fruits"
+        },
+        {
+          "id": "w6",
+          "label": "ruler",
+          "category": "school"
+        }
+      ],
+      "instructions": "Touche un mot, puis la bonne catégorie.",
+      "hint": "Apple, banana et orange se mangent ; pencil, book et ruler sont dans le cartable.",
+      "explanation": "Apple, banana et orange sont des fruits ; pencil, book et ruler sont des objets d’école (school objects)."
+    },
+    {
+      "id": "ce2-en-fac-prob01",
+      "type": "problem",
+      "subject": "anglais",
+      "difficulty": "facile",
+      "question": "Tu prépares ton sac d’école en anglais. Suis les étapes pour dire ce que tu emportes.",
+      "illustration": "🎒",
+      "steps": [
+        {
+          "type": "choice",
+          "prompt": "Étape 1 : Comment dit-on « un livre » en anglais ?",
+          "choices": [
+            "a ruler",
+            "a book",
+            "a cat"
+          ],
+          "answerIndex": 1,
+          "explanation": "« a book » signifie « un livre »."
+        },
+        {
+          "type": "choice",
+          "prompt": "Étape 2 : Comment dit-on « un crayon » en anglais ?",
+          "choices": [
+            "a pencil",
+            "a desk",
+            "a dog"
+          ],
+          "answerIndex": 0,
+          "explanation": "« a pencil » signifie « un crayon »."
+        },
+        {
+          "type": "input",
+          "prompt": "Étape 3 : Écris en anglais le mot qui signifie « trousse » (indice : pencil ...).",
+          "acceptedAnswers": [
+            "pencil case",
+            "pencilcase",
+            "a pencil case"
+          ],
+          "inputMode": "text",
+          "explanation": "« pencil case » signifie « trousse »."
+        }
+      ],
+      "hint": "Pense aux objets que tu mets dans ton cartable.",
+      "explanation": "Book = livre, pencil = crayon et pencil case = trousse."
     }
   ]
 }

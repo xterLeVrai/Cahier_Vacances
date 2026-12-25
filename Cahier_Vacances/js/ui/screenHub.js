@@ -3,6 +3,8 @@ import { loadGradeData, getSubjectExerciseCount } from '../engine/dataLoader.js'
 import { DIFFICULTIES, getLevelStats } from '../engine/quizEngine.js';
 import { getLevelInfo } from '../engine/levelEngine.js';
 import { BADGES } from '../engine/rewardsEngine.js';
+import { getDailyQuestsSummary } from '../engine/questEngine.js';
+import { getSpendablePoints } from '../engine/shopEngine.js';
 import { notebookThemeStyle, escapeHtml } from './notebookDecor.js';
 import { playNotebookOpening } from './notebookTransition.js';
 
@@ -12,6 +14,8 @@ export async function renderHubScreen(container, params, navigate) {
   const gradeData = await loadGradeData(grade);
   const levelInfo = getLevelInfo(state.points || 0);
   const activeStudent = state.students?.find((s) => s.id === state.activeStudentId);
+  const questSummary = getDailyQuestsSummary(state);
+  const spendablePoints = getSpendablePoints(state);
 
   container.innerHTML = `
     <section class="hub-hero">
@@ -31,10 +35,17 @@ export async function renderHubScreen(container, params, navigate) {
             <small>${levelInfo.icon} Niv. ${levelInfo.level} • ${escapeHtml(levelInfo.title)}</small>
           </div>
         </div>
-        <button type="button" class="btn-teal" id="btn-open-trophies">
-          🏆 Mes trophées
-          <span class="pill pill-on-teal">${state.badges.length}/${BADGES.length}</span>
-        </button>
+        <span class="pill pill-points">🪙 ${spendablePoints} pts disponibles</span>
+        <div class="hub-hero-actions">
+          <button type="button" class="btn-secondary btn-sm" id="btn-open-quests">
+            🎯 Quêtes & Boutique
+            ${questSummary.claimableCount ? `<span class="pill pill-gold">${questSummary.claimableCount} 🎁</span>` : `<span class="pill">${questSummary.completedCount}/${questSummary.totalCount}</span>`}
+          </button>
+          <button type="button" class="btn-teal btn-sm" id="btn-open-trophies">
+            🏆 Mes trophées
+            <span class="pill pill-on-teal">${state.badges.length}/${BADGES.length}</span>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -97,6 +108,9 @@ export async function renderHubScreen(container, params, navigate) {
   container.querySelector('#btn-back-home').addEventListener('click', () => navigate('home'));
   container.querySelector('#btn-open-trophies').addEventListener('click', () =>
     navigate('trophies', { grade })
+  );
+  container.querySelector('#btn-open-quests').addEventListener('click', () =>
+    navigate('quests', { grade, from: 'hub' })
   );
 
   let transitioning = false;

@@ -28,6 +28,28 @@ const DEFAULT_MASCOT = () => ({
   unlocked: ['none', 'meadow']
 });
 
+export function createDefaultDailyQuests() {
+  return {
+    date: '',
+    progress: {
+      series: 0,
+      perfect: 0,
+      correct: 0,
+      points: 0
+    },
+    claimed: []
+  };
+}
+
+function normalizeDailyQuests(raw) {
+  const def = createDefaultDailyQuests();
+  return {
+    date: typeof raw?.date === 'string' ? raw.date : def.date,
+    progress: { ...def.progress, ...(raw?.progress || {}) },
+    claimed: Array.isArray(raw?.claimed) ? Array.from(new Set(raw.claimed)) : []
+  };
+}
+
 export const STUDENT_AVATARS = ['🦊', '🦉', '🐨', '🐼', '🐯', '🐸', '🦄', '🐙', '🦋', '🐝'];
 export const STUDENT_COLORS = ['#ff8a3d', '#20a497', '#3b82f6', '#8b5cf6', '#ec4899', '#22a06b', '#f59e0b', '#6366f1'];
 
@@ -58,7 +80,14 @@ function normalizeStudent(raw = {}, fallback = {}) {
     questionHistory: { ...(raw.questionHistory || {}) },
     badges: Array.isArray(raw.badges) ? [...raw.badges] : [],
     mascot: normalizeMascot(raw.mascot),
-    stats: { ...DEFAULT_STATS(), ...(raw.stats || {}) }
+    stats: { ...DEFAULT_STATS(), ...(raw.stats || {}) },
+    spentPoints: Math.max(0, Number(raw.spentPoints ?? fallback.spentPoints) || 0),
+    purchases: Array.isArray(raw.purchases)
+      ? Array.from(new Set(raw.purchases))
+      : Array.isArray(fallback.purchases)
+        ? [...fallback.purchases]
+        : [],
+    dailyQuests: normalizeDailyQuests(raw.dailyQuests || fallback.dailyQuests)
   };
 }
 
@@ -77,7 +106,10 @@ function createStudentData(overrides = {}) {
     questionHistory: {},
     badges: [],
     mascot: DEFAULT_MASCOT(),
-    stats: DEFAULT_STATS()
+    stats: DEFAULT_STATS(),
+    spentPoints: 0,
+    purchases: [],
+    dailyQuests: createDefaultDailyQuests()
   };
 }
 
@@ -92,6 +124,9 @@ function applyStudentToTopLevel(state, student) {
   state.badges = student.badges;
   state.mascot = student.mascot;
   state.stats = { ...DEFAULT_STATS(), ...(student.stats || {}) };
+  state.spentPoints = Number(student.spentPoints) || 0;
+  state.purchases = Array.isArray(student.purchases) ? student.purchases : [];
+  state.dailyQuests = student.dailyQuests || createDefaultDailyQuests();
 }
 
 function syncActiveStudent(state) {
@@ -108,6 +143,9 @@ function syncActiveStudent(state) {
   student.badges = state.badges;
   student.mascot = state.mascot;
   student.stats = { ...DEFAULT_STATS(), ...(state.stats || {}) };
+  student.spentPoints = Number(state.spentPoints) || 0;
+  student.purchases = Array.isArray(state.purchases) ? state.purchases : [];
+  student.dailyQuests = state.dailyQuests || createDefaultDailyQuests();
   state.students[idx] = student;
 }
 
@@ -137,7 +175,10 @@ export function createDefaultSave() {
     questionHistory: {},
     badges: [],
     stats: DEFAULT_STATS(),
-    mascot: normalizeMascot()
+    mascot: normalizeMascot(),
+    spentPoints: 0,
+    purchases: [],
+    dailyQuests: createDefaultDailyQuests()
   };
   applyStudentToTopLevel(state, first);
   return state;

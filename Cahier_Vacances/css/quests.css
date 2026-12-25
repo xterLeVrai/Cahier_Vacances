@@ -1,0 +1,472 @@
+/* =========================================================
+   Missions journalières & Boutique
+   ========================================================= */
+.quests-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.quests-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.quests-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.quests-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 22px 24px;
+  border-radius: 26px;
+  border: 1.5px solid #f0dfc9;
+  background:
+    radial-gradient(circle at 92% 8%, rgba(255, 209, 102, 0.34), transparent 36%),
+    radial-gradient(circle at 4% 96%, rgba(31, 169, 155, 0.16), transparent 38%),
+    linear-gradient(135deg, #fffdf8 0%, #fff6ea 100%);
+  box-shadow: var(--shadow-sm);
+}
+
+.quests-hero-main {
+  flex: 1 1 340px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.quests-hero-main h1 {
+  font-size: clamp(1.55rem, 3.4vw, 2.1rem);
+  color: var(--text-primary);
+}
+
+.quests-hero-main p {
+  color: var(--text-secondary);
+  max-width: 62ch;
+  font-size: 0.95rem;
+}
+
+.quests-balance-card {
+  flex: 0 1 270px;
+  min-width: 230px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: 20px;
+  background: #fff;
+  border: 2px solid #eddfcb;
+  box-shadow: 0 4px 0 rgba(235, 223, 203, 0.55);
+}
+
+.quests-balance-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.quests-balance-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: #eef4ff;
+  border: 1.5px solid #cbdcfb;
+  font-size: 1.45rem;
+  flex-shrink: 0;
+}
+
+.quests-balance-top small {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.quests-balance-top strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  line-height: 1.15;
+  color: #1d4ed8;
+}
+
+.quests-balance-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.quests-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.quests-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 14px;
+}
+
+.quest-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 20px;
+  border: 2px solid #ecdfcd;
+  background: #fff;
+  box-shadow: 0 3px 0 #f0e4d4, 0 8px 18px rgba(35, 33, 58, 0.05);
+  transition: transform var(--transition-med), box-shadow var(--transition-med), border-color var(--transition-med);
+}
+
+.quest-card.is-claimable {
+  border-color: var(--brand-orange);
+  background: linear-gradient(180deg, #fffaf2, #fff);
+  box-shadow: 0 4px 0 rgba(255, 138, 61, 0.28), 0 12px 24px rgba(255, 138, 61, 0.12);
+}
+
+.quest-card.is-claimed {
+  opacity: 0.82;
+  background: var(--bg-muted);
+}
+
+.quest-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.quest-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: var(--bg-accent-soft);
+  border: 1.5px solid #f4d8b6;
+  font-size: 1.35rem;
+  flex-shrink: 0;
+}
+
+.quest-card-title {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.quest-card-title strong {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.quest-card-title small {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.quest-reward {
+  flex-shrink: 0;
+  font-size: 0.78rem;
+}
+
+.quest-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.quest-progress-row .progress-track {
+  flex: 1;
+}
+
+.quest-progress-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.quest-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 36px;
+}
+
+.quest-status {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--text-secondary);
+}
+
+.quest-status.is-claimed {
+  color: var(--brand-teal-dark);
+}
+
+.shop-category {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.shop-category + .shop-category {
+  margin-top: 6px;
+}
+
+.shop-category-title {
+  font-size: 1rem;
+  color: var(--text-secondary);
+}
+
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+.shop-item-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 20px;
+  border: 2px solid #ecdfcd;
+  background: #fff;
+  box-shadow: 0 3px 0 #f0e4d4, 0 8px 18px rgba(35, 33, 58, 0.05);
+  transition: transform var(--transition-med), box-shadow var(--transition-med), border-color var(--transition-med);
+}
+
+.shop-item-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 0 #f0e4d4, 0 14px 26px rgba(35, 33, 58, 0.1);
+  border-color: var(--brand-orange);
+}
+
+.shop-item-card.is-owned {
+  border-color: #b6e9e2;
+  background: linear-gradient(180deg, #f3fdfb, #fff);
+}
+
+.shop-item-preview {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 110px;
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.9), transparent 65%),
+    var(--bg-muted);
+  border: 1.5px solid #ece0cf;
+  overflow: hidden;
+}
+
+.shop-mascot-preview svg {
+  display: block;
+  width: 84px;
+  height: 84px;
+  border-radius: 16px;
+}
+
+.shop-theme-swatch {
+  width: 82%;
+  height: 72px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+  background-color: var(--swatch-bg);
+  background-image:
+    radial-gradient(circle at 24% 28%, color-mix(in srgb, var(--swatch-accent) 55%, transparent) 0%, transparent 62%),
+    radial-gradient(circle at 82% 82%, color-mix(in srgb, var(--swatch-accent) 32%, transparent) 0%, transparent 58%);
+  border: 2px solid color-mix(in srgb, var(--swatch-accent) 35%, #fff);
+  box-shadow: inset 0 0 0 1px rgba(35, 33, 58, 0.05);
+}
+
+.shop-item-name-emoji {
+  position: absolute;
+  right: 8px;
+  bottom: 6px;
+  font-size: 1.25rem;
+  filter: drop-shadow(0 2px 2px rgba(35, 33, 58, 0.18));
+}
+
+.shop-item-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+}
+
+.shop-item-body strong {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  line-height: 1.2;
+}
+
+.shop-item-body small {
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.shop-item-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: stretch;
+}
+
+.shop-buy-btn {
+  width: 100%;
+}
+
+.shop-item-note {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--brand-teal-dark);
+  text-align: center;
+}
+
+.quests-footnote {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+/* Aperçu des missions sur l'accueil */
+.home-quests-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 20px;
+  border-radius: 24px;
+  border: 1.5px solid #f0dfc9;
+  background:
+    radial-gradient(circle at 95% 0%, rgba(255, 209, 102, 0.28), transparent 38%),
+    rgba(255, 255, 255, 0.82);
+  box-shadow: var(--shadow-sm);
+}
+
+.home-quests-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.home-quests-head h2 {
+  font-size: 1.2rem;
+}
+
+.home-quests-head p {
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  margin-top: 2px;
+}
+
+.home-quests-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 8px;
+}
+
+.home-quest-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: 14px;
+  border: 1.5px solid #ece0cf;
+  background: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.home-quest-chip.is-claimable {
+  border-color: var(--brand-orange);
+  background: #fff7ec;
+  color: var(--brand-orange-dark);
+}
+
+.home-quest-chip.is-claimed {
+  opacity: 0.72;
+  background: var(--bg-muted);
+}
+
+.home-quest-chip-icon {
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.home-quest-chip-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.home-quest-chip-body strong {
+  font-size: 0.78rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.home-quest-chip-progress {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.home-quest-chip.is-claimable .home-quest-chip-progress {
+  color: var(--brand-orange-dark);
+}
+
+.home-quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+@media (max-width: 600px) {
+  .quests-hero {
+    padding: 18px;
+  }
+
+  .quests-balance-card {
+    flex: 1 1 100%;
+  }
+
+  .shop-grid {
+    grid-template-columns: 1fr;
+  }
+}

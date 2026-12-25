@@ -35,16 +35,20 @@ export const MASCOT_ITEMS = [
   { id: 'crown', slot: 'hat', name: 'Couronne des champions', icon: '👑', reqStars: 10 },
   { id: 'wizard', slot: 'hat', name: 'Chapeau de magicien', icon: '🧙', reqLevel: 6 },
   { id: 'grad', slot: 'hat', name: 'Chapeau de diplômé', icon: '🎓', reqLevel: 8 },
+  { id: 'party_hat', slot: 'hat', name: 'Chapeau de fête', icon: '🎉', shopOnly: true, price: 140 },
+  { id: 'artist_beret', slot: 'hat', name: 'Béret d’artiste', icon: '🎨', shopOnly: true, price: 160 },
   // Lunettes
   { id: 'glasses_sun', slot: 'glasses', name: 'Lunettes de soleil', icon: '🕶️', reqStars: 3 },
   { id: 'glasses_smart', slot: 'glasses', name: 'Lunettes de savant', icon: '👓', reqStars: 6 },
   { id: 'glasses_star', slot: 'glasses', name: 'Lunettes étoilées', icon: '⭐', reqLevel: 5 },
   { id: 'glasses_heart', slot: 'glasses', name: 'Lunettes cœur', icon: '💖', reqLevel: 7 },
+  { id: 'glasses_rainbow', slot: 'glasses', name: 'Lunettes arc-en-ciel', icon: '🌈', shopOnly: true, price: 150 },
   // Accessoires cou
   { id: 'scarf', slot: 'neck', name: 'Foulard d’aventurier', icon: '🧣', reqStars: 4 },
   { id: 'medal', slot: 'neck', name: 'Médaille d’or', icon: '🏅', reqStars: 8 },
   { id: 'bowtie', slot: 'neck', name: 'Nœud papillon', icon: '🎀', reqLevel: 3 },
   { id: 'necklace', slot: 'neck', name: 'Collier de perles', icon: '📿', reqPoints: 900 },
+  { id: 'scarf_stars', slot: 'neck', name: 'Écharpe étoilée', icon: '✨', shopOnly: true, price: 130 },
   // Décors
   { id: 'meadow', slot: 'bg', name: 'Prairie ensoleillée', icon: '🌿', reqStars: 0 },
   { id: 'beach', slot: 'bg', name: 'Plage des vacances', icon: '🏖️', reqStars: 4 },
@@ -52,12 +56,17 @@ export const MASCOT_ITEMS = [
   { id: 'forest', slot: 'bg', name: 'Forêt enchantée', icon: '🌲', reqLevel: 5 },
   { id: 'mountain', slot: 'bg', name: 'Sommet enneigé', icon: '🏔️', reqLevel: 7 },
   { id: 'rainbow', slot: 'bg', name: 'Arc-en-ciel', icon: '🌈', reqPoints: 600 },
-  { id: 'party', slot: 'bg', name: 'Fête confettis', icon: '🎉', reqLevel: 10 }
+  { id: 'party', slot: 'bg', name: 'Fête confettis', icon: '🎉', reqLevel: 10 },
+  { id: 'castle', slot: 'bg', name: 'Château magique', icon: '🏰', shopOnly: true, price: 220 },
+  { id: 'underwater', slot: 'bg', name: 'Fonds marins', icon: '🐠', shopOnly: true, price: 200 },
+  { id: 'candy', slot: 'bg', name: 'Pays des bonbons', icon: '🍭', shopOnly: true, price: 190 }
 ];
 
 export function isItemUnlocked(state, item) {
   if (state.parentUnlockedAll) return true;
+  if (state.purchases?.includes(item.id)) return true;
   if (state.mascot?.unlocked?.includes(item.id)) return true;
+  if (item.shopOnly) return false;
   const stars = state.stars || 0;
   const points = state.points || 0;
   const level = getLevelInfo(points).level;
@@ -68,6 +77,7 @@ export function isItemUnlocked(state, item) {
 }
 
 export function getUnlockLabel(item) {
+  if (item.shopOnly) return `Boutique • ${item.price} 🪙`;
   if (item.reqLevel != null) return `Niveau ${item.reqLevel}`;
   if (item.reqPoints != null) return `${item.reqPoints} points`;
   if (item.reqStars != null) return `${item.reqStars} ⭐`;

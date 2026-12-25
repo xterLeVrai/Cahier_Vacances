@@ -7,6 +7,7 @@ import {
   isDifficultyUnlocked
 } from '../engine/quizEngine.js';
 import { getLevelBonusLabel } from '../engine/levelEngine.js';
+import { getSpendablePoints } from '../engine/shopEngine.js';
 import { notebookRings, notebookThemeStyle, escapeHtml } from './notebookDecor.js';
 
 export async function renderLevelsScreen(container, params, navigate) {
@@ -38,7 +39,7 @@ export async function renderLevelsScreen(container, params, navigate) {
         </div>
         <div class="notebook-levels-foot">
           <span>Choisis ton niveau : 🌱 Facile • 🚀 Moyen • 🏆 Difficile</span>
-          <span>🪙 ${state.points || 0} points</span>
+          <span>🪙 ${getSpendablePoints(state)} points disponibles</span>
         </div>
       </section>
 

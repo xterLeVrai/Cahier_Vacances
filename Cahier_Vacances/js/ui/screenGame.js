@@ -2,6 +2,7 @@ import { loadGradeData, getExercisesFor, pickSeriesWithHistory } from '../engine
 import { validateExerciseAnswer } from '../engine/validators.js';
 import { DIFFICULTIES, recordSeriesResult } from '../engine/quizEngine.js';
 import { evaluateRewards } from '../engine/rewardsEngine.js';
+import { recordDailyQuestProgress } from '../engine/questEngine.js';
 import { loadSave, saveState } from '../storage/saveManager.js';
 import { getMascotForGrade, getMascotInfo } from './mascotRenderer.js';
 import { notebookRings, notebookThemeStyle, escapeHtml } from './notebookDecor.js';
@@ -156,6 +157,7 @@ export async function renderGameScreen(container, params, navigate) {
       actionZone.querySelector('#btn-next-question').addEventListener('click', () => {
         if (isLast) {
           const summary = recordSeriesResult(grade, subjectId, difficulty, correctCount, exercises.length);
+          const questUpdate = recordDailyQuestProgress(summary);
           const rewards = evaluateRewards(loadSave(), {
             ...summary,
             difficulty,
@@ -168,7 +170,8 @@ export async function renderGameScreen(container, params, navigate) {
             subjectId,
             difficulty,
             summary: { ...summary, bestStreak },
-            rewards
+            rewards,
+            questUpdate
           });
         } else {
           currentIndex++;

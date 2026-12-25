@@ -2,12 +2,13 @@ import { loadSave } from '../storage/saveManager.js';
 import { renderMascotSvg, getMascotForGrade } from './mascotRenderer.js';
 import { UNLOCK_THRESHOLD } from '../engine/quizEngine.js';
 import { getLevelInfo } from '../engine/levelEngine.js';
+import { getSpendablePoints } from '../engine/shopEngine.js';
 import { notebookRings, notebookThemeStyle, escapeHtml } from './notebookDecor.js';
 
 const CONFETTI_COLORS = ['#ff8a3d', '#20a497', '#3b82f6', '#8b5cf6', '#f5b700', '#ec4899', '#22a06b'];
 
 export function renderSummaryScreen(container, params, navigate) {
-  const { grade, subjectId, difficulty, summary, rewards } = params;
+  const { grade, subjectId, difficulty, summary, rewards, questUpdate } = params;
   const state = loadSave();
   const species = getMascotForGrade(state, grade);
   const levelInfo = summary.levelInfo || getLevelInfo(state.points || 0);
@@ -91,7 +92,7 @@ export function renderSummaryScreen(container, params, navigate) {
               <small>Niveau ${levelInfo.level}</small>
               <strong>${escapeHtml(levelInfo.title)}</strong>
             </div>
-            <span class="pill pill-points">🪙 ${state.points || 0} pts</span>
+            <span class="pill pill-points" title="Points disponibles pour la boutique">🪙 ${getSpendablePoints(state)} pts dispo</span>
           </div>
           <div class="progress-track progress-track-lg">
             <div class="progress-fill" style="width:${levelInfo.progressPct}%; background:linear-gradient(90deg, ${levelInfo.color}, #ff8a3d)"></div>
@@ -138,9 +139,25 @@ export function renderSummaryScreen(container, params, navigate) {
             : ''
         }
 
+        ${
+          questUpdate?.newlyCompleted?.length
+            ? `
+              <div class="summary-rewards summary-quests">
+                <strong>🎯 Mission${questUpdate.newlyCompleted.length > 1 ? 's' : ''} du jour accomplie${questUpdate.newlyCompleted.length > 1 ? 's' : ''} !</strong>
+                <div class="summary-rewards-list">
+                  ${questUpdate.newlyCompleted
+                    .map((q) => `<span class="pill pill-gold">${q.icon} ${escapeHtml(q.title)} • +${q.reward} 🪙 à récupérer</span>`)
+                    .join('')}
+                </div>
+              </div>
+            `
+            : ''
+        }
+
         <div class="summary-actions">
           <button type="button" class="btn-secondary" id="btn-replay">↻ Rejouer</button>
           <button type="button" class="btn-primary" id="btn-levels">Choisir un niveau</button>
+          <button type="button" class="btn-secondary" id="btn-summary-quests">🎯 Quêtes & Boutique</button>
           <button type="button" class="btn-teal" id="btn-trophies">🏆 Voir mes trophées</button>
         </div>
       </section>
@@ -155,5 +172,8 @@ export function renderSummaryScreen(container, params, navigate) {
   );
   container.querySelector('#btn-trophies').addEventListener('click', () =>
     navigate('trophies', { grade })
+  );
+  container.querySelector('#btn-summary-quests').addEventListener('click', () =>
+    navigate('quests', { grade, from: 'hub' })
   );
 }

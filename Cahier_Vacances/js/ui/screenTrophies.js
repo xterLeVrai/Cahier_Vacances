@@ -1,6 +1,7 @@
 import { loadSave, saveState } from '../storage/saveManager.js';
 import { BADGES, MASCOT_ITEMS, isItemUnlocked, getUnlockLabel } from '../engine/rewardsEngine.js';
 import { getLevelInfo } from '../engine/levelEngine.js';
+import { getSpendablePoints } from '../engine/shopEngine.js';
 import {
   renderMascotSvg,
   MASCOT_SPECIES,
@@ -34,6 +35,7 @@ export function renderTrophiesScreen(container, params, navigate, refreshHeader)
           <div class="trophies-title">
             <span class="pill pill-gold">🏆 ${escapeHtml(state.playerName)} • ${grade.toUpperCase()}</span>
             <h1>Mes trophées & Vestiaire</h1>
+            <button type="button" class="btn-teal btn-sm" id="btn-open-shop">🛍 Boutique</button>
           </div>
         </div>
 
@@ -64,7 +66,7 @@ export function renderTrophiesScreen(container, params, navigate, refreshHeader)
               </small>
             </div>
             <div class="trophies-pills">
-              <span class="pill pill-points">🪙 ${state.points || 0} points</span>
+              <span class="pill pill-points">🪙 ${getSpendablePoints(state)} points disponibles</span>
               <span class="pill pill-gold">⭐ ${state.stars || 0} étoile${(state.stars || 0) !== 1 ? 's' : ''}</span>
             </div>
             <div class="trophies-stats">
@@ -169,6 +171,9 @@ export function renderTrophiesScreen(container, params, navigate, refreshHeader)
 
     container.querySelector('#btn-back-hub').addEventListener('click', () =>
       navigate('hub', { grade })
+    );
+    container.querySelector('#btn-open-shop').addEventListener('click', () =>
+      navigate('quests', { grade, from: 'trophies' })
     );
 
     container.querySelectorAll('[data-species]').forEach((btn) => {

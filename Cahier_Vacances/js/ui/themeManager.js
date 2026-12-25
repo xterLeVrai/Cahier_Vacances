@@ -1,5 +1,8 @@
+import { loadSave } from '../storage/saveManager.js';
+
 /**
- * Thèmes de fond du cahier : 8 ambiances colorées.
+ * Thèmes de fond du cahier : 8 ambiances colorées + 2 thèmes spéciaux
+ * à débloquer dans la boutique.
  * Le choix est enregistré sur l'appareil (localStorage) et s'applique à tout le cahier.
  */
 
@@ -13,10 +16,37 @@ export const THEMES = [
   { id: 'ocean', name: 'Océan', desc: 'Brise marine', bg: '#e6f8f8', accent: '#06b6d4' },
   { id: 'ciel', name: 'Ciel', desc: 'Lumineux et léger', bg: '#edf5ff', accent: '#3b82f6' },
   { id: 'lavande', name: 'Lavande', desc: 'Doux rêve violet', bg: '#f4f0ff', accent: '#8b5cf6' },
-  { id: 'rose', name: 'Rose', desc: 'Tendre et gourmand', bg: '#fff0f6', accent: '#ec4899' }
+  { id: 'rose', name: 'Rose', desc: 'Tendre et gourmand', bg: '#fff0f6', accent: '#ec4899' },
+  {
+    id: 'nuit',
+    name: 'Nuit étoilée',
+    desc: 'Ciel nocturne et étoiles dorées',
+    bg: '#232a4d',
+    accent: '#fbbf24',
+    special: true,
+    price: 280,
+    icon: '🌙'
+  },
+  {
+    id: 'sakura',
+    name: 'Cerisier rose',
+    desc: 'Pétales et douceur printanière',
+    bg: '#fff1f5',
+    accent: '#f472b6',
+    special: true,
+    price: 260,
+    icon: '🌸'
+  }
 ];
 
 const DEFAULT_THEME = 'miel';
+
+export function isThemeUnlocked(themeId, state = loadSave()) {
+  const theme = THEMES.find((t) => t.id === themeId);
+  if (!theme) return false;
+  if (!theme.special) return true;
+  return Boolean(state?.purchases?.includes(`theme_${theme.id}`));
+}
 
 export function getThemeId() {
   try {
@@ -66,6 +96,7 @@ export function openThemeModal(showToast) {
 
   const render = () => {
     const activeId = getThemeId();
+    const state = loadSave();
     modalRoot.innerHTML = `
       <div class="modal-card theme-modal" role="document">
         <div class="student-modal-head">
@@ -76,24 +107,30 @@ export function openThemeModal(showToast) {
           <button type="button" class="btn-ghost btn-sm" id="theme-close" aria-label="Fermer">✕</button>
         </div>
         <div class="theme-grid" role="radiogroup" aria-label="Couleurs de fond">
-          ${THEMES.map(
-            (t) => `
+          ${THEMES.map((t) => {
+            const unlocked = isThemeUnlocked(t.id, state);
+            return `
               <button
                 type="button"
-                class="theme-option${t.id === activeId ? ' is-active' : ''}"
+                class="theme-option${t.id === activeId ? ' is-active' : ''}${unlocked ? '' : ' is-locked'}${t.special ? ' is-special' : ''}"
                 data-theme-id="${t.id}"
                 role="radio"
                 aria-checked="${t.id === activeId}"
+                aria-disabled="${unlocked ? 'false' : 'true'}"
                 style="--swatch-bg:${t.bg}; --swatch-accent:${t.accent};"
               >
                 <span class="theme-swatch" aria-hidden="true"></span>
-                <span class="theme-name">${t.name}</span>
+                <span class="theme-name">${unlocked ? '' : '🔒 '}${t.icon ? `${t.icon} ` : ''}${t.name}</span>
                 <span class="theme-desc">${t.desc}</span>
+                ${t.special ? `<span class="theme-price">${unlocked ? '✨ Débloqué' : `🛍 ${t.price} 🪙`}</span>` : ''}
                 <span class="theme-check" aria-hidden="true">✓</span>
-              </button>`
-          ).join('')}
+              </button>`;
+          }).join('')}
         </div>
-        <p class="theme-hint">Le thème s’applique à tout le cahier et reste enregistré sur cet appareil.</p>
+        <p class="theme-hint">
+          Le thème s’applique à tout le cahier et reste enregistré sur cet appareil.
+          Les thèmes spéciaux se débloquent dans 🎯 Quêtes & Boutique.
+        </p>
         <div class="student-modal-foot">
           <span class="theme-current">Thème actuel : <strong id="theme-current-name">${getThemeInfo(activeId).name}</strong></span>
           <div class="student-modal-actions">
@@ -112,7 +149,15 @@ export function openThemeModal(showToast) {
 
     modalRoot.querySelectorAll('[data-theme-id]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const theme = applyTheme(btn.dataset.themeId);
+        const themeId = btn.dataset.themeId;
+        if (!isThemeUnlocked(themeId, loadSave())) {
+          const theme = THEMES.find((t) => t.id === themeId);
+          if (showToast) {
+            showToast(`Le thème « ${theme?.name || ''} » se débloque dans la boutique 🛍`);
+          }
+          return;
+        }
+        const theme = applyTheme(themeId);
         modalRoot.querySelectorAll('[data-theme-id]').forEach((other) => {
           const isActive = other.dataset.themeId === theme.id;
           other.classList.toggle('is-active', isActive);

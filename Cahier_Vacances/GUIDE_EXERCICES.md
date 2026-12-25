@@ -177,7 +177,23 @@ Chaque étiquette appartient à une catégorie définie dans `categories`.
 
 ---
 
-## 4. Prompt prêt à copier-coller (hors Antigravity)
+## 4. Vérification automatique des schémas
+
+Après avoir ajouté ou modifié des exercices, lance la vérification depuis le dossier `Cahier_Vacances` :
+
+```bash
+python3 tools/validate_exercises.py
+```
+
+Le script contrôle :
+* les champs obligatoires et les valeurs autorisées (`subject`, `difficulty`, `type`) ;
+* l'unicité des `id` dans les trois classes ;
+* les schémas des 6 formats, y compris `problem`, `ordering` et `sorting` ;
+* la présence des 3 nouveaux types dans les 4 matières pour le CE2 et le CM2.
+
+---
+
+## 5. Prompt prêt à copier-coller (hors Antigravity)
 
 Tu peux copier ce prompt tel quel pour demander de nouveaux exercices :
 

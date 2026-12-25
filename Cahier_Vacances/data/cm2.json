@@ -29254,6 +29254,818 @@
       ],
       "hint": "Associe d'abord les mots que tu connais le mieux.",
       "explanation": "Révision du vocabulaire et des structures d'anglais."
+    },
+    {
+      "id": "cm2-ma-fac-prob01",
+      "type": "problem",
+      "subject": "maths",
+      "difficulty": "facile",
+      "question": "Un libraire reçoit 5 cartons de 24 livres. Il en vend 78. Combien de livres lui reste-t-il ?",
+      "illustration": "📚",
+      "steps": [
+        {
+          "type": "choice",
+          "prompt": "Étape 1 : Combien de livres y a-t-il dans les 5 cartons ?",
+          "choices": [
+            "5 + 24 = 29",
+            "5 × 24 = 120",
+            "24 × 24 = 576"
+          ],
+          "answerIndex": 1,
+          "explanation": "5 cartons de 24 livres : 5 × 24 = 120 livres."
+        },
+        {
+          "type": "input",
+          "prompt": "Étape 2 : Combien de livres reste-t-il après la vente de 78 livres ?",
+          "acceptedAnswers": [
+            "42",
+            "42 livres"
+          ],
+          "unit": "livres",
+          "inputMode": "numeric",
+          "explanation": "120 − 78 = 42 livres."
+        }
+      ],
+      "hint": "Calcule d’abord le nombre total de livres reçus.",
+      "explanation": "5 × 24 = 120, puis 120 − 78 = 42 livres."
+    },
+    {
+      "id": "cm2-ma-moy-prob02",
+      "type": "problem",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "question": "Une piscine rectangulaire mesure 25 m de long et 12 m de large. Suis les étapes pour calculer son périmètre puis son aire.",
+      "illustration": "🏊",
+      "steps": [
+        {
+          "type": "choice",
+          "prompt": "Étape 1 : Quelle formule donne le périmètre d’un rectangle ?",
+          "choices": [
+            "longueur × largeur",
+            "(longueur + largeur) × 2",
+            "longueur + largeur"
+          ],
+          "answerIndex": 1,
+          "explanation": "Le périmètre d’un rectangle est (longueur + largeur) × 2."
+        },
+        {
+          "type": "input",
+          "prompt": "Étape 2 : Quel est le périmètre de la piscine ?",
+          "acceptedAnswers": [
+            "74",
+            "74 m",
+            "74 mètres"
+          ],
+          "unit": "m",
+          "inputMode": "numeric",
+          "explanation": "(25 + 12) × 2 = 37 × 2 = 74 m."
+        },
+        {
+          "type": "input",
+          "prompt": "Étape 3 : Quelle est l’aire de la piscine (longueur × largeur) ?",
+          "acceptedAnswers": [
+            "300",
+            "300 m²",
+            "300 m2",
+            "300 mètres carrés"
+          ],
+          "unit": "m²",
+          "inputMode": "numeric",
+          "explanation": "25 × 12 = 300 m²."
+        }
+      ],
+      "hint": "Pour le périmètre, fais le tour du rectangle ; pour l’aire, multiplie la longueur par la largeur.",
+      "explanation": "Périmètre : (25 + 12) × 2 = 74 m. Aire : 25 × 12 = 300 m²."
+    },
+    {
+      "id": "cm2-ma-dif-prob03",
+      "type": "problem",
+      "subject": "maths",
+      "difficulty": "difficile",
+      "question": "Un train part à 8 h 35 et roule pendant 2 h 40. Il s’arrête 15 minutes en gare, puis repart pour 1 h 25. À quelle heure arrive-t-il à destination ?",
+      "illustration": "🚆",
+      "steps": [
+        {
+          "type": "choice",
+          "prompt": "Étape 1 : Quelle heure est-il après le premier trajet de 2 h 40 ?",
+          "choices": [
+            "10 h 15",
+            "11 h 15",
+            "12 h 15"
+          ],
+          "answerIndex": 1,
+          "explanation": "8 h 35 + 2 h 40 = 10 h 75 min = 11 h 15."
+        },
+        {
+          "type": "input",
+          "prompt": "Étape 2 : Quelle heure est-il après l’arrêt de 15 minutes ?",
+          "acceptedAnswers": [
+            "11:30",
+            "11 h 30",
+            "11h30",
+            "11 heures 30"
+          ],
+          "inputMode": "text",
+          "explanation": "11 h 15 + 15 min = 11 h 30."
+        },
+        {
+          "type": "input",
+          "prompt": "Étape 3 : À quelle heure arrive-t-il après le second trajet de 1 h 25 ?",
+          "acceptedAnswers": [
+            "12:55",
+            "12 h 55",
+            "12h55",
+            "12 heures 55"
+          ],
+          "inputMode": "text",
+          "explanation": "11 h 30 + 1 h 25 = 12 h 55."
+        }
+      ],
+      "hint": "Quand les minutes dépassent 60, transforme 60 minutes en 1 heure.",
+      "explanation": "8 h 35 + 2 h 40 = 11 h 15 ; + 15 min = 11 h 30 ; + 1 h 25 = 12 h 55."
+    },
+    {
+      "id": "cm2-ma-moy-ord01",
+      "type": "ordering",
+      "subject": "maths",
+      "difficulty": "moyen",
+      "question": "Range ces nombres décimaux du plus petit au plus grand :",
+      "illustration": "🔢",
+      "items": [
+        "0,5",
+        "0,58",
+        "0,6",
+        "0,65",
+        "0,8"
+      ],
+      "instructions": "Touche les nombres dans l’ordre croissant, puis valide.",
+      "hint": "Compare les dixièmes puis les centièmes.",
+      "explanation": "Ordre croissant : 0,5 < 0,58 < 0,6 < 0,65 < 0,8."
+    },
+    {
+      "id": "cm2-ma-fac-sort01",
+      "type": "sorting",
+      "subject": "maths",
+      "difficulty": "facile",
+      "question": "Classe chaque fraction selon qu’elle est inférieure à 1, égale à 1 ou supérieure à 1 :",
+      "illustration": "➗",
+      "categories": [
+        {
+          "id": "inf",
+          "label": "Inférieure à 1",
+          "icon": "⬇️"
+        },
+        {
+          "id": "egale",
+          "label": "Égale à 1",
+          "icon": "🟰"
+        },
+        {
+          "id": "sup",
+          "label": "Supérieure à 1",
+          "icon": "⬆️"
+        }
+      ],
+      "items": [
+        {
+          "id": "f1",
+          "label": "3/4",
+          "category": "inf"
+        },
+        {
+          "id": "f2",
+          "label": "4/4",
+          "category": "egale"
+        },
+        {
+          "id": "f3",
+          "label": "5/4",
+          "category": "sup"
+        },
+        {
+          "id": "f4",
+          "label": "1/2",
+          "category": "inf"
+        },
+        {
+          "id": "f5",
+          "label": "7/5",
+          "category": "sup"
+        },
+        {
+          "id": "f6",
+          "label": "6/6",
+          "category": "egale"
+        }
+      ],
+      "instructions": "Touche une fraction, puis la bonne catégorie.",
+      "hint": "Si le numérateur est plus petit que le dénominateur, la fraction est inférieure à 1.",
+      "explanation": "3/4 et 1/2 sont inférieures à 1 ; 4/4 et 6/6 sont égales à 1 ; 5/4 et 7/5 sont supérieures à 1."
+    },
+    {
+      "id": "cm2-fr-fac-ord01",
+      "type": "ordering",
+      "subject": "francais",
+      "difficulty": "facile",
+      "question": "Remets les mots dans l’ordre pour former une phrase correcte :",
+      "illustration": "📝",
+      "items": [
+        "Les",
+        "élèves",
+        "préparent",
+        "un",
+        "bel",
+        "exposé"
+      ],
+      "instructions": "Touche les mots dans le bon ordre, puis valide.",
+      "hint": "Le sujet est « Les élèves », le verbe est « préparent ».",
+      "explanation": "La phrase correcte est : « Les élèves préparent un bel exposé. »"
+    },
+    {
+      "id": "cm2-fr-moy-ord02",
+      "type": "ordering",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "question": "Remets ces phrases dans l’ordre de l’histoire :",
+      "illustration": "🗺️",
+      "items": [
+        "Ce matin-là, Camille découvrit une vieille carte dans le grenier.",
+        "Intriguée, elle suivit les indices jusqu’au vieux chêne du jardin.",
+        "Au pied de l’arbre, elle trouva un coffret en bois.",
+        "À l’intérieur, il y avait une lettre de son arrière-grand-père.",
+        "Camille comprit alors que sa famille avait un trésor à raconter."
+      ],
+      "instructions": "Touche les phrases dans l’ordre chronologique, puis valide.",
+      "hint": "Tout commence par la découverte de la carte dans le grenier.",
+      "explanation": "L’histoire suit les découvertes de Camille : la carte, les indices, le coffret, la lettre, puis la compréhension du trésor familial."
+    },
+    {
+      "id": "cm2-fr-moy-sort01",
+      "type": "sorting",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "question": "Classe chaque mot selon sa nature grammaticale :",
+      "illustration": "🧩",
+      "categories": [
+        {
+          "id": "nom",
+          "label": "Noms",
+          "icon": "📦"
+        },
+        {
+          "id": "verbe",
+          "label": "Verbes",
+          "icon": "🏃"
+        },
+        {
+          "id": "adjectif",
+          "label": "Adjectifs",
+          "icon": "🎨"
+        }
+      ],
+      "items": [
+        {
+          "id": "m1",
+          "label": "bâtiment",
+          "category": "nom"
+        },
+        {
+          "id": "m2",
+          "label": "solide",
+          "category": "adjectif"
+        },
+        {
+          "id": "m3",
+          "label": "construire",
+          "category": "verbe"
+        },
+        {
+          "id": "m4",
+          "label": "victoire",
+          "category": "nom"
+        },
+        {
+          "id": "m5",
+          "label": "heureux",
+          "category": "adjectif"
+        },
+        {
+          "id": "m6",
+          "label": "grandir",
+          "category": "verbe"
+        },
+        {
+          "id": "m7",
+          "label": "liberté",
+          "category": "nom"
+        },
+        {
+          "id": "m8",
+          "label": "précieux",
+          "category": "adjectif"
+        }
+      ],
+      "instructions": "Touche un mot, puis la bonne catégorie.",
+      "hint": "Un adjectif qualifie un nom ; un verbe peut être à l’infinitif.",
+      "explanation": "Bâtiment, victoire et liberté sont des noms ; construire et grandir sont des verbes ; solide, heureux et précieux sont des adjectifs."
+    },
+    {
+      "id": "cm2-fr-dif-sort02",
+      "type": "sorting",
+      "subject": "francais",
+      "difficulty": "difficile",
+      "question": "Classe chaque verbe conjugué selon son temps :",
+      "illustration": "⏳",
+      "categories": [
+        {
+          "id": "imparfait",
+          "label": "Imparfait",
+          "icon": "🕰️"
+        },
+        {
+          "id": "passe_simple",
+          "label": "Passé simple",
+          "icon": "📜"
+        },
+        {
+          "id": "futur",
+          "label": "Futur simple",
+          "icon": "🚀"
+        }
+      ],
+      "items": [
+        {
+          "id": "v1",
+          "label": "il chantait",
+          "category": "imparfait"
+        },
+        {
+          "id": "v2",
+          "label": "nous finîmes",
+          "category": "passe_simple"
+        },
+        {
+          "id": "v3",
+          "label": "tu partiras",
+          "category": "futur"
+        },
+        {
+          "id": "v4",
+          "label": "vous jouiez",
+          "category": "imparfait"
+        },
+        {
+          "id": "v5",
+          "label": "elles eurent",
+          "category": "passe_simple"
+        },
+        {
+          "id": "v6",
+          "label": "je choisirai",
+          "category": "futur"
+        },
+        {
+          "id": "v7",
+          "label": "nous allions",
+          "category": "imparfait"
+        },
+        {
+          "id": "v8",
+          "label": "il prit",
+          "category": "passe_simple"
+        }
+      ],
+      "instructions": "Touche un verbe, puis le temps qui lui correspond.",
+      "hint": "L’imparfait se termine souvent par -ait, -ions, -iez ; le futur par -ras, -rai.",
+      "explanation": "Chantait, jouiez et allions sont à l’imparfait ; finîmes, eurent et prit sont au passé simple ; partiras et choisirai sont au futur simple."
+    },
+    {
+      "id": "cm2-fr-moy-prob01",
+      "type": "problem",
+      "subject": "francais",
+      "difficulty": "moyen",
+      "question": "Pour accorder correctement un participe passé avec l’auxiliaire « avoir », suis les étapes.",
+      "illustration": "✍️",
+      "steps": [
+        {
+          "type": "choice",
+          "prompt": "Étape 1 : Avec l’auxiliaire « avoir », le participe passé s’accorde avec…",
+          "choices": [
+            "le sujet",
+            "le complément d’objet direct placé avant",
+            "le complément circonstanciel"
+          ],
+          "answerIndex": 1,
+          "explanation": "Avec « avoir », le participe passé s’accorde avec le COD s’il est placé avant le verbe."
+        },
+        {
+          "type": "choice",
+          "prompt": "Étape 2 : Dans « Les fleurs que j’ai cueillies », quel est le COD ?",
+          "choices": [
+            "j’",
+            "Les fleurs (que)",
+            "cueillies"
+          ],
+          "answerIndex": 1,
+          "explanation": "Le pronom relatif « que » représente « les fleurs », COD placé avant le verbe."
+        },
+        {
+          "type": "input",
+          "prompt": "Étape 3 : Complète « Les lettres que j’ai ... » avec le verbe écrire au participe passé.",
+          "acceptedAnswers": [
+            "écrites",
+            "ecrites"
+          ],
+          "inputMode": "text",
+          "explanation": "Le COD « que » = les lettres (féminin pluriel) est placé avant : « écrites »."
+        }
+      ],
+      "hint": "Cherche le COD et regarde s’il est placé avant ou après le verbe.",
+      "explanation": "Avec « avoir », on accorde avec le COD placé avant : les fleurs cueillies, les lettres écrites."
+    },
+    {
+      "id": "cm2-sh-fac-ord01",
+      "type": "ordering",
+      "subject": "sciences_hg",
+      "difficulty": "facile",
+      "question": "Remets les étapes du cycle de l’eau dans l’ordre :",
+      "illustration": "💧",
+      "items": [
+        "Le soleil chauffe l’eau des océans et la transforme en vapeur.",
+        "La vapeur monte dans l’atmosphère et forme des nuages.",
+        "L’eau retombe sur la Terre sous forme de pluie ou de neige.",
+        "L’eau s’écoule dans les rivières puis retourne à la mer."
+      ],
+      "instructions": "Touche les étapes dans l’ordre du cycle, puis valide.",
+      "hint": "L’eau s’évapore, forme les nuages, tombe puis retourne à la mer.",
+      "explanation": "Évaporation, condensation en nuages, précipitations et ruissellement : c’est le cycle de l’eau."
+    },
+    {
+      "id": "cm2-sh-moy-ord02",
+      "type": "ordering",
+      "subject": "sciences_hg",
+      "difficulty": "moyen",
+      "question": "Remets ces grandes périodes de l’Histoire de la plus ancienne à la plus récente :",
+      "illustration": "🏛️",
+      "items": [
+        "La Préhistoire",
+        "L’Antiquité",
+        "Le Moyen Âge",
+        "Les Temps modernes",
+        "L’époque contemporaine"
+      ],
+      "instructions": "Touche les périodes dans l’ordre chronologique, puis valide.",
+      "hint": "La Préhistoire est la période la plus ancienne.",
+      "explanation": "Ordre chronologique : Préhistoire, Antiquité, Moyen Âge, Temps modernes, époque contemporaine."
+    },
+    {
+      "id": "cm2-sh-fac-sort01",
+      "type": "sorting",
+      "subject": "sciences_hg",
+      "difficulty": "facile",
+      "question": "Classe chaque élément selon qu’il appartient au monde du vivant ou du non-vivant :",
+      "illustration": "🌍",
+      "categories": [
+        {
+          "id": "vivant",
+          "label": "Vivant",
+          "icon": "🌿"
+        },
+        {
+          "id": "non_vivant",
+          "label": "Non vivant",
+          "icon": "🪨"
+        }
+      ],
+      "items": [
+        {
+          "id": "e1",
+          "label": "Une fleur",
+          "category": "vivant"
+        },
+        {
+          "id": "e2",
+          "label": "Une roche",
+          "category": "non_vivant"
+        },
+        {
+          "id": "e3",
+          "label": "Un insecte",
+          "category": "vivant"
+        },
+        {
+          "id": "e4",
+          "label": "L’air",
+          "category": "non_vivant"
+        },
+        {
+          "id": "e5",
+          "label": "Un arbre",
+          "category": "vivant"
+        },
+        {
+          "id": "e6",
+          "label": "L’eau",
+          "category": "non_vivant"
+        }
+      ],
+      "instructions": "Touche un élément, puis la bonne catégorie.",
+      "hint": "Les êtres vivants grandissent et se reproduisent.",
+      "explanation": "La fleur, l’insecte et l’arbre sont vivants ; la roche, l’air et l’eau ne sont pas vivants."
+    },
+    {
+      "id": "cm2-sh-moy-sort02",
+      "type": "sorting",
+      "subject": "sciences_hg",
+      "difficulty": "moyen",
+      "question": "Classe chaque source d’énergie selon qu’elle est renouvelable ou non renouvelable :",
+      "illustration": "⚡",
+      "categories": [
+        {
+          "id": "renouvelable",
+          "label": "Renouvelable",
+          "icon": "♻️"
+        },
+        {
+          "id": "non_renouvelable",
+          "label": "Non renouvelable",
+          "icon": "🛢️"
+        }
+      ],
+      "items": [
+        {
+          "id": "en1",
+          "label": "L’énergie solaire",
+          "category": "renouvelable"
+        },
+        {
+          "id": "en2",
+          "label": "Le pétrole",
+          "category": "non_renouvelable"
+        },
+        {
+          "id": "en3",
+          "label": "L’énergie éolienne",
+          "category": "renouvelable"
+        },
+        {
+          "id": "en4",
+          "label": "Le charbon",
+          "category": "non_renouvelable"
+        },
+        {
+          "id": "en5",
+          "label": "L’énergie hydraulique",
+          "category": "renouvelable"
+        },
+        {
+          "id": "en6",
+          "label": "Le gaz naturel",
+          "category": "non_renouvelable"
+        }
+      ],
+      "instructions": "Touche une énergie, puis la bonne catégorie.",
+      "hint": "Les énergies fossiles (pétrole, charbon, gaz) ne se renouvellent pas à l’échelle humaine.",
+      "explanation": "Solaire, éolien et hydraulique sont renouvelables ; pétrole, charbon et gaz naturel sont non renouvelables."
+    },
+    {
+      "id": "cm2-sh-moy-prob01",
+      "type": "problem",
+      "subject": "sciences_hg",
+      "difficulty": "moyen",
+      "question": "Sur une carte, 1 cm représente 5 km en réalité. Deux villes sont distantes de 8 cm sur la carte. Un cycliste parcourt 30 km. Suis les étapes pour trouver la distance réelle entre les villes et ce qu’il reste à parcourir.",
+      "illustration": "🗺️",
+      "steps": [
+        {
+          "type": "choice",
+          "prompt": "Étape 1 : À quelle distance réelle correspond 1 cm sur la carte ?",
+          "choices": [
+            "5 km",
+            "50 km",
+            "500 m"
+          ],
+          "answerIndex": 0,
+          "explanation": "L’échelle indique que 1 cm sur la carte représente 5 km en réalité."
+        },
+        {
+          "type": "input",
+          "prompt": "Étape 2 : Quelle distance réelle sépare les deux villes (8 cm sur la carte) ?",
+          "acceptedAnswers": [
+            "40",
+            "40 km",
+            "40km",
+            "40 kilomètres"
+          ],
+          "unit": "km",
+          "inputMode": "numeric",
+          "explanation": "8 × 5 = 40 km."
+        },
+        {
+          "type": "input",
+          "prompt": "Étape 3 : Quelle distance reste-t-il à parcourir après avoir roulé 30 km ?",
+          "acceptedAnswers": [
+            "10",
+            "10 km",
+            "10km",
+            "10 kilomètres"
+          ],
+          "unit": "km",
+          "inputMode": "numeric",
+          "explanation": "40 − 30 = 10 km."
+        }
+      ],
+      "hint": "Multiplie la distance sur la carte par la valeur de l’échelle.",
+      "explanation": "8 cm × 5 km = 40 km ; il reste 40 − 30 = 10 km à parcourir."
+    },
+    {
+      "id": "cm2-en-fac-ord01",
+      "type": "ordering",
+      "subject": "anglais",
+      "difficulty": "facile",
+      "question": "Remets les mots dans l’ordre pour former une phrase anglaise correcte :",
+      "illustration": "📖",
+      "items": [
+        "She",
+        "is",
+        "reading",
+        "a",
+        "book"
+      ],
+      "instructions": "Touche les mots dans le bon ordre, puis valide.",
+      "hint": "Le sujet « She » se place en premier, suivi de « is ».",
+      "explanation": "La phrase correcte est : « She is reading a book. »"
+    },
+    {
+      "id": "cm2-en-moy-ord02",
+      "type": "ordering",
+      "subject": "anglais",
+      "difficulty": "moyen",
+      "question": "Remets les mots dans l’ordre pour former une phrase anglaise correcte :",
+      "illustration": "🏰",
+      "items": [
+        "Last",
+        "weekend",
+        "we",
+        "visited",
+        "a",
+        "castle"
+      ],
+      "instructions": "Touche les mots dans le bon ordre, puis valide.",
+      "hint": "L’expression de temps « Last weekend » se place au début.",
+      "explanation": "La phrase correcte est : « Last weekend, we visited a castle. »"
+    },
+    {
+      "id": "cm2-en-fac-sort01",
+      "type": "sorting",
+      "subject": "anglais",
+      "difficulty": "facile",
+      "question": "Classe chaque mot anglais dans la bonne catégorie :",
+      "illustration": "🍽️",
+      "categories": [
+        {
+          "id": "food",
+          "label": "Food",
+          "icon": "🍎"
+        },
+        {
+          "id": "drinks",
+          "label": "Drinks",
+          "icon": "🥤"
+        }
+      ],
+      "items": [
+        {
+          "id": "w1",
+          "label": "bread",
+          "category": "food"
+        },
+        {
+          "id": "w2",
+          "label": "water",
+          "category": "drinks"
+        },
+        {
+          "id": "w3",
+          "label": "cheese",
+          "category": "food"
+        },
+        {
+          "id": "w4",
+          "label": "milk",
+          "category": "drinks"
+        },
+        {
+          "id": "w5",
+          "label": "apple",
+          "category": "food"
+        },
+        {
+          "id": "w6",
+          "label": "juice",
+          "category": "drinks"
+        }
+      ],
+      "instructions": "Touche un mot, puis la bonne catégorie.",
+      "hint": "Water, milk et juice se boivent ; bread, cheese et apple se mangent.",
+      "explanation": "Bread, cheese et apple sont de la nourriture (food) ; water, milk et juice sont des boissons (drinks)."
+    },
+    {
+      "id": "cm2-en-moy-sort02",
+      "type": "sorting",
+      "subject": "anglais",
+      "difficulty": "moyen",
+      "question": "Classe chaque mot anglais dans la bonne catégorie :",
+      "illustration": "🏫",
+      "categories": [
+        {
+          "id": "subjects",
+          "label": "School subjects",
+          "icon": "📚"
+        },
+        {
+          "id": "places",
+          "label": "Places in town",
+          "icon": "🏙️"
+        }
+      ],
+      "items": [
+        {
+          "id": "w1",
+          "label": "maths",
+          "category": "subjects"
+        },
+        {
+          "id": "w2",
+          "label": "library",
+          "category": "places"
+        },
+        {
+          "id": "w3",
+          "label": "history",
+          "category": "subjects"
+        },
+        {
+          "id": "w4",
+          "label": "hospital",
+          "category": "places"
+        },
+        {
+          "id": "w5",
+          "label": "English",
+          "category": "subjects"
+        },
+        {
+          "id": "w6",
+          "label": "market",
+          "category": "places"
+        }
+      ],
+      "instructions": "Touche un mot, puis la bonne catégorie.",
+      "hint": "Maths, history et English sont des matières ; library, hospital et market sont des lieux.",
+      "explanation": "Maths, history et English sont des matières scolaires ; library, hospital et market sont des lieux de la ville."
+    },
+    {
+      "id": "cm2-en-fac-prob01",
+      "type": "problem",
+      "subject": "anglais",
+      "difficulty": "facile",
+      "question": "Tu prépares un petit-déjeuner en anglais. Suis les étapes pour compléter les phrases.",
+      "illustration": "🥐",
+      "steps": [
+        {
+          "type": "choice",
+          "prompt": "Étape 1 : Comment dit-on « Je bois du lait » en anglais ?",
+          "choices": [
+            "I eat milk",
+            "I drink milk",
+            "I read milk"
+          ],
+          "answerIndex": 1,
+          "explanation": "« drink » signifie « boire » : I drink milk."
+        },
+        {
+          "type": "choice",
+          "prompt": "Étape 2 : Comment dit-on « Je mange du pain » en anglais ?",
+          "choices": [
+            "I eat bread",
+            "I drink bread",
+            "I sleep bread"
+          ],
+          "answerIndex": 0,
+          "explanation": "« eat » signifie « manger » et « bread » signifie « pain » : I eat bread."
+        },
+        {
+          "type": "input",
+          "prompt": "Étape 3 : Écris le mot anglais qui signifie « beurre ».",
+          "acceptedAnswers": [
+            "butter"
+          ],
+          "inputMode": "text",
+          "explanation": "« butter » signifie « beurre »."
+        }
+      ],
+      "hint": "Souviens-toi des verbes eat (manger) et drink (boire).",
+      "explanation": "I drink milk (je bois du lait), I eat bread (je mange du pain), et butter signifie beurre."
     }
   ]
 }

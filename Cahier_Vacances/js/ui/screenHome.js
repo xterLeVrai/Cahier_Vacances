@@ -1,5 +1,7 @@
 import { loadSave, saveState, switchStudent } from '../storage/saveManager.js';
 import { getLevelInfo } from '../engine/levelEngine.js';
+import { getDailyQuestsSummary } from '../engine/questEngine.js';
+import { getSpendablePoints } from '../engine/shopEngine.js';
 import {
   renderMascotSvg,
   MASCOT_SPECIES,
@@ -34,6 +36,8 @@ export function renderHomeScreen(container, navigate) {
     const previewInfo = getMascotInfo(previewSpecies);
     const levelInfo = getLevelInfo(state.points || 0);
     const gradeLabel = (GRADE_CARDS.find((g) => g.id === previewGrade) || GRADE_CARDS[2]).label;
+    const questSummary = getDailyQuestsSummary(state);
+    const availablePoints = getSpendablePoints(state);
 
     container.innerHTML = `
       <section class="home-hero home-hero-v2">
@@ -76,14 +80,60 @@ export function renderHomeScreen(container, navigate) {
               </small>
             </div>
             <div class="hero-stat hero-stat-number">
-              <span>🪙 Points</span>
-              <strong>${state.points || 0}</strong>
+              <span>🪙 Points disponibles</span>
+              <strong>${availablePoints}</strong>
             </div>
             <div class="hero-stat hero-stat-number">
               <span>⭐ Étoiles</span>
               <strong>${state.stars || 0}</strong>
             </div>
           </div>
+          <div class="home-quick-actions">
+            <button type="button" class="btn-secondary btn-sm" data-open-quests>
+              🎯 Quêtes du jour
+              <span class="pill pill-gold">${questSummary.completedCount}/${questSummary.totalCount}</span>
+            </button>
+            <button type="button" class="btn-teal btn-sm" data-open-quests>
+              🛍 Boutique
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="home-quests-strip">
+        <div class="home-quests-head">
+          <div>
+            <h2>🎯 Missions du jour</h2>
+            <p>
+              ${questSummary.claimableCount
+                ? `${questSummary.claimableCount} récompense${questSummary.claimableCount > 1 ? 's' : ''} à récupérer !`
+                : 'Termine des séries pour accomplir les missions et gagner des points.'}
+            </p>
+          </div>
+          <button type="button" class="btn-primary btn-sm" data-open-quests>Voir les quêtes & la boutique →</button>
+        </div>
+        <div class="home-quests-list">
+          ${questSummary.quests
+            .map(
+              (quest) => `
+                <div class="home-quest-chip ${quest.claimable ? 'is-claimable' : ''} ${quest.claimed ? 'is-claimed' : ''}">
+                  <span class="home-quest-chip-icon">${quest.icon}</span>
+                  <span class="home-quest-chip-body">
+                    <strong>${escapeHtml(quest.title)}</strong>
+                    <span class="home-quest-chip-progress">
+                      ${
+                        quest.claimed
+                          ? '✓ Récompense récupérée'
+                          : quest.claimable
+                            ? `🎁 +${quest.reward} pts à récupérer`
+                            : `${quest.current}/${quest.target} • +${quest.reward} pts`
+                      }
+                    </span>
+                  </span>
+                </div>
+              `
+            )
+            .join('')}
         </div>
       </section>
 
@@ -221,6 +271,9 @@ export function renderHomeScreen(container, navigate) {
     };
     container.querySelector('#btn-new-student').addEventListener('click', openCreate);
     container.querySelector('#btn-new-student-card').addEventListener('click', openCreate);
+    container.querySelectorAll('[data-open-quests]').forEach((btn) => {
+      btn.addEventListener('click', () => navigate('quests', { grade: previewGrade, from: 'home' }));
+    });
 
     container.querySelectorAll('[data-student-card]').forEach((card) => {
       const activate = () => {

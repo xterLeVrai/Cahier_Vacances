@@ -106,3 +106,23 @@ html[data-theme='rose'] {
   --page-glow-2: rgba(251, 113, 133, 0.13);
   --page-glow-3: rgba(244, 114, 182, 0.11);
 }
+
+/* Thèmes spéciaux débloqués dans la boutique */
+html[data-theme='nuit'] {
+  --bg-page: #232a4d;
+  --page-glow-1: rgba(251, 191, 36, 0.18);
+  --page-glow-2: rgba(129, 140, 248, 0.2);
+  --page-glow-3: rgba(244, 114, 182, 0.12);
+  --seyes-ink: #93b4f5;
+  --seyes-margin-ink: rgba(251, 191, 36, 0.55);
+  --text-primary: #2c2a4a;
+  --text-secondary: #5d5878;
+  --text-muted: #8e88a3;
+}
+
+html[data-theme='sakura'] {
+  --bg-page: #fff1f5;
+  --page-glow-1: rgba(244, 114, 182, 0.2);
+  --page-glow-2: rgba(251, 146, 60, 0.14);
+  --page-glow-3: rgba(232, 121, 249, 0.12);
+}

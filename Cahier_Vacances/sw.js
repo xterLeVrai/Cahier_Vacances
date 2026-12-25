@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cap-rentree-v11';
+const CACHE_NAME = 'cap-rentree-v12';
 
 const ASSETS_TO_CACHE = [
   './',
@@ -8,6 +8,7 @@ const ASSETS_TO_CACHE = [
   './css/variables.css',
   './css/layout.css',
   './css/components.css',
+  './css/quests.css',
   './css/game.css',
   './css/notebook.css',
   './data/ce2.json',
@@ -20,6 +21,8 @@ const ASSETS_TO_CACHE = [
   './js/engine/quizEngine.js',
   './js/engine/levelEngine.js',
   './js/engine/rewardsEngine.js',
+  './js/engine/questEngine.js',
+  './js/engine/shopEngine.js',
   './js/ui/mascotRenderer.js',
   './js/ui/screenHome.js',
   './js/ui/screenHub.js',
@@ -27,6 +30,7 @@ const ASSETS_TO_CACHE = [
   './js/ui/screenGame.js',
   './js/ui/screenSummary.js',
   './js/ui/screenTrophies.js',
+  './js/ui/screenQuests.js',
   './js/ui/modalParent.js',
   './js/ui/notebookDecor.js',
   './js/ui/notebookTransition.js',

@@ -7,6 +7,8 @@ import { renderLevelsScreen } from './ui/screenLevels.js';
 import { renderGameScreen } from './ui/screenGame.js';
 import { renderSummaryScreen } from './ui/screenSummary.js';
 import { renderTrophiesScreen } from './ui/screenTrophies.js';
+import { renderQuestsScreen } from './ui/screenQuests.js';
+import { getSpendablePoints } from './engine/shopEngine.js';
 import { openParentModal } from './ui/modalParent.js';
 import { initTheme, openThemeModal } from './ui/themeManager.js';
 import { isSoundEnabled, setSoundEnabled, playCorrectSound } from './ui/soundManager.js';
@@ -56,7 +58,7 @@ function renderHeader() {
           <div class="header-level-bar"><span style="width:${levelInfo.progressPct}%"></span></div>
         </div>
       </div>
-      <span class="pill pill-points">🪙 ${state.points || 0} pts</span>
+      <span class="pill pill-points" title="Points disponibles pour la boutique">🪙 ${getSpendablePoints(state)} pts</span>
       <span class="pill pill-gold">⭐ ${state.stars || 0}</span>
     </div>
   `;
@@ -93,6 +95,9 @@ export async function navigate(screen, params = {}) {
         break;
       case 'trophies':
         renderTrophiesScreen(mainEl, params, navigate, renderHeader);
+        break;
+      case 'quests':
+        renderQuestsScreen(mainEl, params, navigate, renderHeader);
         break;
       default:
         renderHomeScreen(mainEl, navigate);

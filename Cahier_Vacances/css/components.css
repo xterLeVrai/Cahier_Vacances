@@ -462,6 +462,35 @@ button:disabled {
   box-shadow: 0 3px 0 rgba(255, 138, 61, 0.28), 0 8px 18px rgba(255, 138, 61, 0.16);
 }
 
+.theme-option.is-special {
+  border-color: #e6d5f5;
+}
+
+.theme-option.is-locked {
+  opacity: 0.78;
+  background: var(--bg-muted);
+  border-style: dashed;
+}
+
+.theme-option.is-locked .theme-swatch {
+  filter: saturate(0.65);
+}
+
+.theme-price {
+  margin-top: 2px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #fff6d6;
+  color: #8a5d00;
+  font-size: 0.66rem;
+  font-weight: 800;
+}
+
+.theme-option.is-locked .theme-price {
+  background: #f1e9dc;
+  color: var(--text-muted);
+}
+
 .theme-swatch {
   width: 100%;
   height: 46px;
