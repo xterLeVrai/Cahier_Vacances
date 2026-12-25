@@ -12,6 +12,21 @@ import { getSpendablePoints } from '../engine/shopEngine.js';
 import { notebookRings, notebookThemeStyle, escapeHtml } from './notebookDecor.js';
 import { openImagier } from './english.js';
 
+const CLOCK_WORDS = { '00': 'heures', 15: 'heures et quart', 30: 'heures et demie' };
+
+function clockHtml(time) {
+  const [h, m] = time.split(':');
+  const label = m === '45' ? `${Number(h) + 1} heures moins le quart` : `${h} ${CLOCK_WORDS[m]}`;
+  const hand = (turn, length, width, color) => `<line x1="50" y1="50" x2="${(50 + length * Math.sin(turn * 2 * Math.PI)).toFixed(1)}" y2="${(50 - length * Math.cos(turn * 2 * Math.PI)).toFixed(1)}" stroke="${color}" stroke-width="${width}" stroke-linecap="round"/>`;
+  const numbers = Array.from({ length: 12 }, (_, i) => `<text x="${(50 + 37 * Math.sin((i + 1) * Math.PI / 6)).toFixed(1)}" y="${(53.5 - 37 * Math.cos((i + 1) * Math.PI / 6)).toFixed(1)}">${i + 1}</text>`).join('');
+  return `<figure class="lesson-clock">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#fff" stroke="#23304a" stroke-width="3"/>
+      <g font-size="10" font-weight="800" text-anchor="middle" fill="#23304a">${numbers}</g>
+      ${hand((Number(h) % 12 + Number(m) / 60) / 12, 20, 5, '#e11d48')}${hand(Number(m) / 60, 31, 3, '#2563eb')}<circle cx="50" cy="50" r="3" fill="#23304a"/></svg>
+    <figcaption>${label}</figcaption>
+  </figure>`;
+}
+
 function lessonsHtml(grade, subjectId) {
   const lessons = lessonsFor(grade, subjectId);
   if (!lessons.length) return '';
@@ -21,6 +36,7 @@ function lessonsHtml(grade, subjectId) {
     ${lessons.map((l) => `<details class="lesson">
       <summary>${escapeHtml(l.title)}</summary>
       <ul>${l.points.map((p) => `<li>${escapeHtml(p)}</li>`).join('')}</ul>
+      ${l.clocks.length ? `<div class="lesson-clocks">${l.clocks.map(clockHtml).join('')}</div><p class="lessons-note">Petite aiguille en rouge, grande aiguille en bleu.</p>` : ''}
       <p class="lesson-example"><strong>Exemple :</strong> ${escapeHtml(l.example)}</p>
       ${subjectId !== 'anglais' && window.speechSynthesis ? '<button type="button" class="btn-ghost btn-sm lesson-read">🔊 Écouter</button>' : ''}
     </details>`).join('')}

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cap-rentree-v26';
+const CACHE_NAME = 'cap-rentree-v27';
 
 const ASSETS_TO_CACHE = [
   './',
