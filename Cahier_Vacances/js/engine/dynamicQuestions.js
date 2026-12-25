@@ -3,7 +3,7 @@
  * Le niveau L va de 0 (CE2 facile) à 4 (CM2 difficile).
  */
 import { MORE_MATHS, MORE_FRENCH, MORE_ENGLISH, MORE_SCIENCES, MORE_CIVICS } from './corpus.js';
-import { NEW_BANK, ENGLISH_LISTENING } from './newSubjects.js';
+import { NEW_BANK, ENGLISH_LISTENING, extraMakers } from './newSubjects.js';
 
 const int = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const pick = (arr) => arr[int(0, arr.length - 1)];
@@ -164,7 +164,7 @@ const ENGLISH = [
   (L) => {
     const n = int(1, [12, 20, 50, 99, 99][L]);
     if (Math.random() < 0.5) return input(`Écris en chiffres : « ${words(n)} ».`, [n], `« ${words(n)} » = ${n}.`, 'Compte dans ta tête en anglais.', '🔢');
-    const other = [n + 1, n + 10, n - 1, n + 2, Number(String(n).split('').reverse().join(''))].filter((v) => v >= 0 && v < 100);
+    const other = [n + 1, n + 10, n - 1, n + 2, Number(String(n).split('').reverse().join('')), n - 2, n - 10, n - 11].filter((v) => v >= 0 && v < 100);
     return qcm(`Comment dit-on ${n} en anglais ?`, words(n), other.map(words), `${n} se dit « ${words(n)} ».`, 'Attention à « -teen » et « -ty ».', '🔢');
   }
 ];
@@ -229,7 +229,7 @@ const BANK = {
   anglais: [...ENGLISH, ...MORE_ENGLISH, ...ENGLISH_LISTENING],
   ...NEW_BANK,
   sciences_hg: [...SCIENCES, ...MORE_SCIENCES],
-  emc: [...CIVICS, ...MORE_CIVICS]
+  emc: [...CIVICS, ...MORE_CIVICS, ...extraMakers('emc', '🤝')]
 };
 
 // Identifiant court : l'historique de l'élève reste léger dans le navigateur

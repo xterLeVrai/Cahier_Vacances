@@ -24,8 +24,24 @@ function warn() {
   setTimeout(() => box.remove(), 9000);
 }
 
+const slug = (w) => w.toLowerCase().replace(/[^a-z]+/g, '-');
+/** Mots de l'imagier enregistrés : ils marchent même sans voix anglaise installée. */
+const RECORDED = new Set(VOCAB.flatMap((t) => [t.name, ...t.words.map(([en]) => en)]).map(slug));
+let clip = null;
+
+function playRecorded(text) {
+  const word = String(text).trim().replace(/[.!?]+$/, '');
+  if (!/^[a-z ]+$/i.test(word) || !RECORDED.has(slug(word))) return false;
+  if (supported()) speechSynthesis.cancel();
+  clip?.pause();
+  clip = new Audio(`./assets/sounds/en/${slug(word)}.wav`);
+  duckMusic(2);
+  clip.play().catch(() => {});
+  return true;
+}
+
 export function say(text, { queue = false } = {}) {
-  if (!supported()) return;
+  if (playRecorded(text) || !supported()) return;
   // Une voix française prononcerait mal l'anglais : mieux vaut prévenir
   if (noEnglishVoice()) return warn();
   if (!queue) speechSynthesis.cancel();
@@ -129,7 +145,6 @@ export function openImagier() {
     <div class="imagier-box" role="dialog" aria-modal="true" aria-label="Imagier anglais parlant">
       <div class="imagier-head"><h2>🔊 Imagier anglais</h2><button type="button" class="btn-ghost btn-sm" data-close>✕ Fermer</button></div>
       <p>Clique sur une image pour entendre le mot, puis répète-le.</p>
-      ${noEnglishVoice() ? `<p class="voice-note">🔇 ${NO_VOICE}</p>` : ''}
       <div class="imagier-tabs">${VOCAB.map((t, i) => `<button type="button" data-tab="${i}">${t.icon} ${t.name}</button>`).join('')}</div>
       <div class="imagier-grid"></div>
     </div>`;

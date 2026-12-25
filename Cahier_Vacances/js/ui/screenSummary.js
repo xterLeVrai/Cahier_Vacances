@@ -5,6 +5,7 @@ import { getLevelInfo } from '../engine/levelEngine.js';
 import { getSpendablePoints } from '../engine/shopEngine.js';
 import { notebookRings, notebookThemeStyle, escapeHtml } from './notebookDecor.js';
 import { sfx } from './soundManager.js';
+import { gardenNews } from '../engine/garden.js';
 import { confetti as launchConfetti } from './fx.js';
 
 const CONFETTI_COLORS = ['#ff8a3d', '#20a497', '#3b82f6', '#8b5cf6', '#f5b700', '#ec4899', '#22a06b'];
@@ -28,6 +29,14 @@ export function renderSummaryScreen(container, params, navigate) {
       : success
         ? 'Bravo, objectif réussi !'
         : 'Bien essayé ! Continue comme ça !';
+
+  const total = state.stats?.correctAnswers || 0;
+  const news = gardenNews(Math.max(0, total - summary.correctCount), total);
+  const gardenText = news.arrivals.length
+    ? `Du nouveau : ${news.arrivals.join(', ')} !`
+    : news.grown
+      ? `${news.grown} plante${news.grown > 1 ? 's ont' : ' a'} poussé.`
+      : 'Il attend tes prochaines bonnes réponses.';
 
   const confetti = success
     ? `<div class="confetti-layer" aria-hidden="true">${Array.from({ length: 26 }, (_, i) => {
@@ -165,6 +174,11 @@ export function renderSummaryScreen(container, params, navigate) {
             : ''
         }
 
+        <div class="summary-garden">
+          <span>🌻 <strong>Ton jardin</strong> : ${escapeHtml(gardenText)}</span>
+          <button type="button" class="btn-teal btn-sm" id="btn-summary-garden">Aller voir →</button>
+        </div>
+
         <div class="summary-actions">
           <button type="button" class="btn-secondary" id="btn-replay">↻ Rejouer</button>
           <button type="button" class="btn-primary" id="btn-levels">Choisir un niveau</button>
@@ -181,6 +195,7 @@ export function renderSummaryScreen(container, params, navigate) {
   }
   for (let i = 0; i < summary.earnedStars; i++) setTimeout(() => sfx('star', i), 700 + i * 280);
 
+  container.querySelector('#btn-summary-garden').addEventListener('click', () => navigate('garden', { grade }));
   container.querySelector('#btn-replay').addEventListener('click', () =>
     navigate('game', { grade, subjectId, difficulty })
   );

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cap-rentree-v18';
+const CACHE_NAME = 'cap-rentree-v19';
 
 const ASSETS_TO_CACHE = [
   './',
@@ -53,7 +53,15 @@ const ASSETS_TO_CACHE = [
   './js/engine/dynamicQuestions.js',
   './js/ui/companion.js',
   './js/engine/corpus.js',
-  './js/ui/speech.js'
+  './js/ui/speech.js',
+  './js/engine/extraFacts.js',
+  './js/engine/garden.js',
+  './js/ui/screenGarden.js',
+  './js/ui/parentReport.js',
+  ...['bell', 'flute', 'guitar', 'piano', 'violin'].flatMap((i) => ['C4', 'D4', 'E4', 'F4', 'G4', 'A4', 'B4', 'C5', 'D5'].map((n) => `./assets/sounds/${i}/${n}.mp3`)),
+  './assets/sounds/drum/C3.mp3',
+  ...'animals dog cat horse cow pig sheep hen duck rabbit fish bird mouse food apple banana strawberry bread cheese egg carrot milk water cake rice ice-cream school book pen pencil ruler bag chair scissors computer colours red blue green yellow orange purple black white brown weather sun rain snow wind cloud rainbow storm body head eye ear nose mouth hand foot tooth transport bike car bus train plane boat numbers one two three four five six seven eight nine ten'
+    .split(' ').map((w) => `./assets/sounds/en/${w}.wav`)
 ];
 
 self.addEventListener('install', (event) => {

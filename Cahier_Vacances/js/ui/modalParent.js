@@ -4,6 +4,7 @@ import {
   resetGradeProgress,
   resetAllProgress
 } from '../storage/saveManager.js';
+import { renderReport } from './parentReport.js';
 
 // Code choisi par le parent, gardé à part pour survivre aux remises à zéro
 const CODE_KEY = 'cap_rentree_parent_code';
@@ -85,6 +86,8 @@ export function openParentModal(onStateChanged, showToast) {
           <input id="toggle-unlock-all" type="checkbox" style="width:22px; height:22px;" ${state.parentUnlockedAll ? 'checked' : ''} />
         </label>
 
+        <button type="button" class="btn-teal" id="parent-report">📊 Bilan de l’enfant</button>
+
         <div style="display:flex; flex-direction:column; gap:8px;">
           <strong>Réinitialiser une classe :</strong>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -131,6 +134,7 @@ export function openParentModal(onStateChanged, showToast) {
       }
     });
 
+    modalRoot.querySelector('#parent-report').addEventListener('click', () => renderReport(modalRoot, { back: renderControls, close }));
     modalRoot.querySelector('#parent-change').addEventListener('click', () => renderChallenge(true));
     modalRoot.querySelector('#parent-done').addEventListener('click', close);
   };

@@ -1,4 +1,4 @@
-/** Instruments imités en Web Audio pour les exercices de musique. */
+/** Instruments des exercices de musique : sons échantillonnés (FluidR3_GM), imitation Web Audio en secours. */
 import { duckMusic } from './soundManager.js';
 
 let ctx = null;
@@ -88,7 +88,41 @@ const PLAYERS = {
   }
 };
 
+const samples = new Map();
+let turn = 0;
+
+/** Charge (une seule fois) une note enregistrée ; null si elle n'est pas disponible. */
+function sample(instrument, name) {
+  const url = `./assets/sounds/${instrument}/${name}.mp3`;
+  if (!samples.has(url)) {
+    samples.set(url, fetch(url)
+      .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(r.status))))
+      .then((data) => ctx.decodeAudioData(data))
+      .catch(() => { samples.delete(url); return null; }));
+  }
+  return samples.get(url);
+}
+const VOLUME = { piano: 1.6, flute: 0.9, violin: 1, guitar: 1.6, bell: 1.2, drum: 2 };
+
+function playSample(data, instrument, at, dur) {
+  const hold = instrument === 'drum' ? 0.12 : instrument === 'bell' ? Math.max(dur, 0.9) : dur;
+  const release = instrument === 'drum' ? 0.1 : 0.3;
+  const g = ctx.createGain();
+  const v = VOLUME[instrument] || 1;
+  g.gain.setValueAtTime(v, at);
+  g.gain.setValueAtTime(v, at + hold);
+  g.gain.exponentialRampToValueAtTime(0.0001, at + hold + release);
+  g.connect(out);
+  const s = ctx.createBufferSource();
+  s.buffer = data;
+  s.connect(g);
+  s.start(at);
+  s.stop(at + hold + release);
+  playing.push(s);
+}
+
 export function stopNotes() {
+  turn += 1;
   playing.forEach((n) => { try { n.stop(); } catch { /* déjà arrêté */ } });
   playing = [];
 }
@@ -100,8 +134,16 @@ export function playNotes(notes, instrument = 'piano') {
   out = ctx.createGain();
   out.gain.value = 0.9;
   out.connect(ctx.destination);
-  const t0 = ctx.currentTime + 0.08;
-  notes.forEach(([name, at, dur]) => (PLAYERS[instrument] || PLAYERS.piano)(freq(name), t0 + at, dur));
+  const voice = PLAYERS[instrument] ? instrument : 'piano';
+  const mine = turn;
+  Promise.all(notes.map(([name]) => sample(voice, name))).then((data) => {
+    // Une autre écoute a commencé (ou la question a changé) pendant le chargement
+    if (mine !== turn) return;
+    const t0 = ctx.currentTime + 0.08;
+    notes.forEach(([name, at, dur], i) => (data[i]
+      ? playSample(data[i], voice, t0 + at, dur)
+      : PLAYERS[voice](freq(name), t0 + at, dur)));
+  });
   const total = Math.max(...notes.map(([, at, dur]) => at + dur)) + 0.6;
   duckMusic(total);
   return total;

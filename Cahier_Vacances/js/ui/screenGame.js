@@ -1,6 +1,6 @@
 import { loadGradeData, getExercisesFor, pickSeriesWithHistory, generateGames } from '../engine/dataLoader.js';
 import { validateExerciseAnswer } from '../engine/validators.js';
-import { DIFFICULTIES, recordSeriesResult } from '../engine/quizEngine.js';
+import { DIFFICULTIES, recordSeriesResult, recordAnswer } from '../engine/quizEngine.js';
 import { evaluateRewards } from '../engine/rewardsEngine.js';
 import { recordDailyQuestProgress } from '../engine/questEngine.js';
 import { loadSave, saveState } from '../storage/saveManager.js';
@@ -156,6 +156,7 @@ export async function renderGameScreen(container, params, navigate) {
       if (answered) return;
       answered = true;
       results.push(isCorrect);
+      recordAnswer(grade, subjectId, exo, isCorrect);
       if (!isCorrect) mistakes.push({ question: exo.question, explanation: exo.explanation });
       moveHero(container, exercises.length, results);
       if (isCorrect) {

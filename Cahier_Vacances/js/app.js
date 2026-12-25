@@ -8,6 +8,7 @@ import { renderGameScreen } from './ui/screenGame.js';
 import { renderSummaryScreen } from './ui/screenSummary.js';
 import { renderTrophiesScreen } from './ui/screenTrophies.js';
 import { renderQuestsScreen } from './ui/screenQuests.js';
+import { renderGardenScreen } from './ui/screenGarden.js';
 import { getSpendablePoints } from './engine/shopEngine.js';
 import { openParentModal } from './ui/modalParent.js';
 import { initTheme, openThemeModal } from './ui/themeManager.js';
@@ -96,6 +97,9 @@ export async function navigate(screen, params = {}) {
         break;
       case 'trophies':
         renderTrophiesScreen(mainEl, params, navigate, renderHeader);
+        break;
+      case 'garden':
+        renderGardenScreen(mainEl, params, navigate);
         break;
       case 'quests':
         renderQuestsScreen(mainEl, params, navigate, renderHeader);

@@ -40,6 +40,31 @@ export function computeStarsFromScore(percentage) {
   return 0;
 }
 
+/** Note chaque réponse pour le bilan destiné aux parents. */
+export function recordAnswer(grade, subjectId, exo, isCorrect) {
+  const state = loadSave();
+  if (!state.stats) state.stats = {};
+  const bySubject = { ...(state.stats.bySubject || {}) };
+  const entry = bySubject[subjectId] || { ok: 0, total: 0 };
+  bySubject[subjectId] = { ok: entry.ok + (isCorrect ? 1 : 0), total: entry.total + 1 };
+  state.stats.bySubject = bySubject;
+
+  // Les nombres sont ignorés pour regrouper les erreurs de même nature
+  const text = String(exo.question);
+  const answer = exo.type === 'qcm' && !/\d/.test(text) ? exo.choices?.[exo.answerIndex] : '';
+  const key = `${subjectId}|${text.replace(/\d+/g, '#')}|${answer}`;
+  let mistakes = [...(state.stats.mistakes || [])];
+  const found = mistakes.find((m) => m.key === key);
+  mistakes = mistakes.filter((m) => m.key !== key);
+  if (!isCorrect) {
+    mistakes.unshift({ key, subjectId, grade, question: text, explanation: exo.explanation || '', count: (found?.count || 0) + 1 });
+  } else if (found && found.count > 1) {
+    mistakes.unshift({ ...found, count: found.count - 1 });
+  }
+  state.stats.mistakes = mistakes.slice(0, 60);
+  saveState(state);
+}
+
 /**
  * Enregistre le résultat d'une série et retourne le bilan détaillé
  * (étoiles, points, niveau, déblocage du niveau suivant).

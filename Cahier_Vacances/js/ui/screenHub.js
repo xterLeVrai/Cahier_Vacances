@@ -37,6 +37,7 @@ export async function renderHubScreen(container, params, navigate) {
         </div>
         <span class="pill pill-points">🪙 ${spendablePoints} pts disponibles</span>
         <div class="hub-hero-actions">
+          <button type="button" class="btn-primary btn-sm" id="btn-open-garden">🌻 Mon jardin</button>
           <button type="button" class="btn-secondary btn-sm" id="btn-open-quests">
             🎯 Quêtes & Boutique
             ${questSummary.claimableCount ? `<span class="pill pill-gold">${questSummary.claimableCount} 🎁</span>` : `<span class="pill">${questSummary.completedCount}/${questSummary.totalCount}</span>`}
@@ -106,6 +107,7 @@ export async function renderHubScreen(container, params, navigate) {
   `;
 
   container.querySelector('#btn-back-home').addEventListener('click', () => navigate('home'));
+  container.querySelector('#btn-open-garden').addEventListener('click', () => navigate('garden', { grade }));
   container.querySelector('#btn-open-trophies').addEventListener('click', () =>
     navigate('trophies', { grade })
   );

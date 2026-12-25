@@ -1,5 +1,6 @@
 /** Logique & codage, Musique, Arts, Santé & sport, Nature & jardin, et écoute en anglais. */
 import { VOCAB } from './englishVocab.js';
+import { EXTRA_FACTS, EXTRA_SORTS, EXTRA_MATCHES } from './extraFacts.js';
 
 export const NEW_SUBJECTS = [
   { id: 'logique', name: 'Logique et codage', icon: '🧩' },
@@ -146,7 +147,7 @@ const MUSIC = [
     const keys = L < 2 ? ['flute', 'drum', 'bell', 'piano'] : Object.keys(INSTRUMENTS);
     const k = pick(keys);
     const notes = k === 'drum' ? [['C3', 0, 0.3], ['C3', 0.4, 0.3], ['C3', 0.8, 0.5]] : tune(pick(['C4:1 E4:1 G4:1 C5:2', 'G4:1 F4:1 E4:1 D4:1 C4:2', 'E4:1 G4:1 E4:1 C4:2']), 0.4);
-    return qcm('Écoute : quel instrument joue ?', INSTRUMENTS[k], keys.map((x) => INSTRUMENTS[x]), `C’était : ${INSTRUMENTS[k]} (son imité par l’ordinateur).`, LISTEN, '👂', { audio: { instrument: k, notes }, key: k + notes.map((n) => n[0]).join('') });
+    return qcm('Écoute : quel instrument joue ?', INSTRUMENTS[k], keys.map((x) => INSTRUMENTS[x]), `C’était : ${INSTRUMENTS[k]}.`, LISTEN, '👂', { audio: { instrument: k, notes }, key: k + notes.map((n) => n[0]).join('') });
   },
   (L) => {
     const gap = L < 2 ? int(4, 7) : L < 4 ? int(2, 4) : int(1, 2);
@@ -257,7 +258,27 @@ export const ENGLISH_LISTENING = [
   }
 ];
 
-export const NEW_BANK = { logique: LOGIC, musique: MUSIC, arts: ARTS, sante: HEALTH, nature: NATURE };
+/** Questions supplémentaires : plusieurs entrées pour qu'elles reviennent souvent dans le tirage. */
+export function extraMakers(subject, icon) {
+  const list = EXTRA_FACTS[subject].map((r) => r.split(';'));
+  const fact = () => {
+    const [q, good, expl, ...wrong] = pick(list);
+    return qcm(q, good, wrong, expl, 'Réfléchis bien avant de cliquer.', icon);
+  };
+  return [
+    fact, fact, fact, fact,
+    ...(EXTRA_SORTS[subject] || []).map(([q, groups, expl]) => () => sorting(q, groups, groups.length > 2 ? 2 : 3, expl, icon)),
+    ...(EXTRA_MATCHES[subject] || []).map(([q, pairs]) => () => matching(q, rows(pairs), 'Bien associé.', icon))
+  ];
+}
+
+export const NEW_BANK = {
+  logique: LOGIC,
+  musique: MUSIC,
+  arts: [...ARTS, ...extraMakers('arts', '🎨')],
+  sante: HEALTH,
+  nature: [...NATURE, ...extraMakers('nature', '🌿')]
+};
 
 /* ---------- Jeux à la souris des nouvelles matières ---------- */
 export function programGame(L) {
