@@ -1,0 +1,23 @@
+/* Accessibilité : clavier, lecture « dys » et mode calme */
+.skip-link { position: fixed; left: 10px; top: -80px; z-index: 10000; padding: 10px 16px; border-radius: 12px; background: #262338; color: #fff; font-weight: 800; }
+.skip-link:focus { top: 10px; }
+:is(button, a, input, select, summary, [tabindex], .file-label):focus-visible { outline: 4px solid #1d4ed8 !important; outline-offset: 3px; box-shadow: 0 0 0 7px #fff; }
+#main-content:focus-visible { outline: none !important; box-shadow: none; }
+.slice:focus-visible path { stroke: #1d4ed8; stroke-width: 6; }
+.question-text:focus { outline: none; }
+.notebook-game .speak-btn { width: auto; min-width: 48px; min-height: 48px; padding: 6px 12px; border-radius: 999px; font-weight: 800; font-size: 0.95rem; white-space: nowrap; flex-shrink: 0; }
+.footer-actions [aria-pressed="true"]#btn-calm, .footer-actions [aria-pressed="true"]#btn-dys { background: #262338; color: #fff; }
+.footer-actions button:disabled { opacity: 0.45; }
+.footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin: 6px 0; }
+.footer-links a { color: #1d4ed8; font-weight: 800; text-decoration: underline; padding: 4px 2px; }
+
+/* Police adaptée et texte plus aéré */
+html.dys { --font-sans: 'OpenDyslexic', 'Verdana', sans-serif; --font-display: 'OpenDyslexic', 'Verdana', sans-serif; }
+html.dys body { letter-spacing: 0.02em; word-spacing: 0.12em; line-height: 1.65; }
+html.dys :is(button, input, select, textarea) { font-family: var(--font-sans); letter-spacing: inherit; word-spacing: inherit; }
+html.dys :is(.question-text, .choice-btn, .exercise-instructions) { line-height: 1.8; font-style: normal; text-align: left; }
+
+/* Mode calme */
+html.calm *, html.calm *::before, html.calm *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+html.calm :is(#world .w-item, #world .w-ground, #world .w-star, .fx-canvas, .fx-float, .confetti-layer) { display: none !important; }
+html.calm .floater.is-popped { visibility: hidden; }

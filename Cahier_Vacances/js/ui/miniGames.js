@@ -1,3 +1,4 @@
+import { isCalm } from './accessState.js';
 /** Jeux à la souris et au doigt. Chaque jeu appelle showFeedback(juste ?). */
 import { escapeHtml as esc } from './notebookDecor.js';
 import { sfx } from './soundManager.js';
@@ -52,7 +53,7 @@ function bubbles({ exo, zone, actionZone, showFeedback, isAnswered }) {
     el.innerHTML = `<span>${esc(item.t)}</span>`;
     arena.appendChild(el);
     const size = Math.max(el.offsetWidth, el.offsetHeight);
-    return { el, item, size, x: ((i % cols) + 0.5) * (W / cols) - size / 2, y: (Math.floor(i / cols) + 0.5) * (H / rows) - size / 2, vx: rnd(-0.5, 0.5), vy: rnd(-0.4, 0.4), dead: false };
+    return { el, item, size, x: ((i % cols) + 0.5) * (W / cols) - size / 2, y: (Math.floor(i / cols) + 0.5) * (H / rows) - size / 2, vx: isCalm() ? 0 : rnd(-0.5, 0.5), vy: isCalm() ? 0 : rnd(-0.4, 0.4), dead: false };
   });
   let found = 0;
   let done = false;
@@ -151,8 +152,8 @@ function clock({ exo, zone, actionZone, showFeedback, isAnswered }) {
     return `<text x="${120 + Math.sin(a) * 84}" y="${120 - Math.cos(a) * 84 + 7}">${i + 1}</text>`;
   }).join('');
   const ticks = Array.from({ length: 60 }, (_, i) => `<line x1="120" y1="14" x2="120" y2="${i % 5 ? 19 : 24}" transform="rotate(${i * 6} 120 120)"/>`).join('');
-  zone.innerHTML = `${instructions('Attrape les aiguilles avec la souris : la petite (rouge) pour les heures, la grande (bleue) pour les minutes.')}
-    <div class="clock-wrap no-fx"><svg class="clock" viewBox="0 0 240 240" role="img" aria-label="Horloge à régler">
+  zone.innerHTML = `${instructions('Attrape les aiguilles avec la souris (ou utilise les flèches du clavier) : la petite (rouge) pour les heures, la grande (bleue) pour les minutes.')}
+    <div class="clock-wrap no-fx"><svg class="clock" viewBox="0 0 240 240" tabindex="0" role="group" aria-label="Horloge à régler : flèches gauche et droite pour les minutes, haut et bas pour les heures">
       <circle cx="120" cy="120" r="112" class="clock-face"/><g class="clock-ticks">${ticks}</g><g class="clock-numbers">${numbers}</g>
       <g class="hand hand-h" data-hand="h"><line x1="120" y1="132" x2="120" y2="68"/><circle cx="120" cy="68" r="11"/></g>
       <g class="hand hand-m" data-hand="m"><line x1="120" y1="136" x2="120" y2="32"/><circle cx="120" cy="32" r="11"/></g>
@@ -188,6 +189,16 @@ function clock({ exo, zone, actionZone, showFeedback, isAnswered }) {
   });
   svg.addEventListener('pointermove', move);
   svg.addEventListener('pointerup', () => { drag = null; });
+  svg.addEventListener('keydown', (e) => {
+    const change = { ArrowRight: [0, 5], ArrowLeft: [0, -5], ArrowUp: [1, 0], ArrowDown: [-1, 0] }[e.key];
+    if (!change || isAnswered()) return;
+    e.preventDefault();
+    h = ((h + change[0] + 11) % 12) + 1;
+    m = (m + change[1] + 60) % 60;
+    sfx('tick');
+    draw();
+    svg.setAttribute('aria-label', `Horloge réglée sur ${h} heures ${m} minutes`);
+  });
   draw();
   validateButton(actionZone, 'Valider l’heure', (btn) => {
     btn.disabled = true;

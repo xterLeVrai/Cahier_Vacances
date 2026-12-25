@@ -13,6 +13,7 @@ import { getSpendablePoints } from './engine/shopEngine.js';
 import { openParentModal } from './ui/modalParent.js';
 import { initTheme, openThemeModal } from './ui/themeManager.js';
 import { isSoundEnabled, setSoundEnabled, playCorrectSound, isMusicEnabled, setMusicEnabled, initAudioUnlock } from './ui/soundManager.js';
+import { initAccess } from './ui/access.js';
 import { initFx } from './ui/fx.js';
 import { escapeHtml } from './ui/notebookDecor.js';
 
@@ -199,3 +200,5 @@ if ('scrollRestoration' in history) {
   history.scrollRestoration = 'manual';
 }
 navigate('home');
+
+initAccess(showToast);

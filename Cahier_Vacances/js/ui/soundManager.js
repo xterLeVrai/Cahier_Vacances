@@ -1,3 +1,4 @@
+import { isCalm } from './accessState.js';
 /**
  * Bruitages et musique d'ambiance synthétisés en Web Audio
  * (aucun fichier à charger, fonctionne hors-ligne).
@@ -150,7 +151,7 @@ const SFX = {
 };
 
 export function sfx(name, arg) {
-  if (!soundEnabled || !SFX[name] || !audio()) return;
+  if (!soundEnabled || isCalm() || !SFX[name] || !audio()) return;
   SFX[name](arg);
 }
 export function playCorrectSound(combo) { sfx('correct', combo); }
@@ -189,6 +190,7 @@ function musicStep() {
 }
 
 export function startMusic() {
+  if (isCalm()) return;
   if (!musicEnabled || !audio()) return;
   musicBus.gain.cancelScheduledValues(ctx.currentTime);
   musicBus.gain.setTargetAtTime(0.16, ctx.currentTime, 0.8);

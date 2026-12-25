@@ -1,0 +1,8 @@
+# Licences
+
+- Code : MIT (voir `LICENSE`).
+- Textes et questions (dans la mesure où des droits existent sur eux) : CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/deed.fr — attribution : « Cap sur la Rentrée, Mickaël GERARD ».
+- Polices Fredoka, Nunito, OpenDyslexic : SIL OFL 1.1 (voir `Cahier_Vacances/assets/fonts/`).
+- Notes d'instruments : FluidR3_GM (Frank Wen), CC BY 3.0 (voir `Cahier_Vacances/assets/sounds/CREDITS.md`).
+
+Contenu produit avec l'aide d'une IA : voir `Cahier_Vacances/demarche.html`.

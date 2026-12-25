@@ -1,0 +1,13 @@
+body { margin: 0; background: #fdf6e9; color: #262338; font: 600 1.05rem/1.6 'Nunito', system-ui, sans-serif; }
+main { max-width: 720px; margin: 0 auto; padding: 20px 18px 40px; }
+h1, h2, h3 { font-family: 'Fredoka', system-ui, sans-serif; line-height: 1.25; }
+h2 { margin-top: 1.8em; }
+a { color: #1d4ed8; overflow-wrap: anywhere; }
+a:focus-visible { outline: 4px solid #1d4ed8; outline-offset: 3px; }
+.back { display: inline-block; padding: 8px 0; font-weight: 800; }
+.lead { font-size: 1.2rem; padding: 14px 16px; background: #fff; border-left: 6px solid #ffb52e; border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; background: #fff; font-size: 0.95rem; }
+th, td { border: 1px solid #d8d2c4; padding: 8px; text-align: left; vertical-align: top; }
+.date { margin-top: 2em; font-size: 0.9rem; color: #5b576b; }
+html.dys body { font-family: 'OpenDyslexic', Verdana, sans-serif; letter-spacing: 0.02em; word-spacing: 0.12em; line-height: 1.8; }
+html.dys :is(h1, h2, h3) { font-family: 'OpenDyslexic', Verdana, sans-serif; }

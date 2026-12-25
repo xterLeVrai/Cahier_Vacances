@@ -1,7 +1,8 @@
 /** Effets visuels : confettis, étincelles, textes flottants, secousses. */
 import { sfx } from './soundManager.js';
+import { reduceMotion } from './accessState.js';
 
-const reduce = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+const reduce = () => reduceMotion();
 const COLORS = ['#ff8a3d', '#20c4b2', '#3b82f6', '#8b5cf6', '#ffc61a', '#ec4899', '#22c55e'];
 let canvas;
 let g;

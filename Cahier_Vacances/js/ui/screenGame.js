@@ -1,3 +1,4 @@
+import { usesKeyboard } from './access.js';
 import { loadGradeData, getExercisesFor, pickSeriesWithHistory, generateGames } from '../engine/dataLoader.js';
 import { validateExerciseAnswer } from '../engine/validators.js';
 import { DIFFICULTIES, recordSeriesResult, recordAnswer } from '../engine/quizEngine.js';
@@ -108,8 +109,8 @@ export async function renderGameScreen(container, params, navigate) {
           </div>
           ${GAME_LABELS[exo.type] || NEW_GAME_LABELS[exo.type] ? `<span class="game-tag">${GAME_LABELS[exo.type] || NEW_GAME_LABELS[exo.type]}</span>` : ''}
           <div class="question-header">
-            <p class="question-text">${escapeHtml(exo.question)}</p>
-            ${canSpeak() ? '<button type="button" class="speak-btn" id="btn-speak" title="Écouter la consigne" aria-label="Écouter la consigne">🔈</button>' : ''}
+            <p class="question-text" tabindex="-1">${escapeHtml(exo.question)}</p>
+            ${canSpeak() ? '<button type="button" class="speak-btn" id="btn-speak" title="Lire la consigne à voix haute" aria-label="Lire la consigne à voix haute">🔈 Lire</button>' : ''}
             ${exo.illustration ? `<div class="question-illustration" style="font-size:2.8rem;">${escapeHtml(exo.illustration)}</div>` : ''}
           </div>
 
@@ -135,7 +136,8 @@ export async function renderGameScreen(container, params, navigate) {
       navigate('levels', { grade, subjectId });
     });
 
-    container.querySelector('#btn-speak')?.addEventListener('click', () => speakExercise(exo));
+    container.querySelector('#btn-speak')?.addEventListener('click', () => speakExercise(exo, container.querySelector('#exercise-interactive-zone')));
+    if (usesKeyboard()) container.querySelector('.question-text').focus();
 
     container.querySelector('#btn-hint').addEventListener('click', () => {
       container.querySelector('#hint-container').classList.remove('hidden');
@@ -188,6 +190,7 @@ export async function renderGameScreen(container, params, navigate) {
           ${isLast ? 'Voir mon bilan 🏆' : 'Question suivante →'}
         </button>
       `;
+      if (usesKeyboard()) actionZone.querySelector('#btn-next-question').focus();
       actionZone.querySelector('#btn-next-question').addEventListener('click', () => {
         if (isLast) {
           const summary = recordSeriesResult(grade, subjectId, difficulty, correctCount, exercises.length);

@@ -1,6 +1,7 @@
 import { renderMascotSvg } from './mascotRenderer.js';
 import { escapeHtml } from './notebookDecor.js';
 import { sfx } from './soundManager.js';
+import { reduceMotion } from './accessState.js';
 import { confetti, fireworks, burst } from './fx.js';
 
 const SCENES = {
@@ -26,7 +27,7 @@ const SCENES = {
 
 /** Animation de fin de séance, affichée par-dessus le bilan. */
 export function playSessionFinale({ summary, success, mascot, playerName, rewardCount = 0 }) {
-  if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return false;
+  if (reduceMotion()) return false;
   document.querySelectorAll('.fin-overlay').forEach((el) => el.remove());
 
   const kind = summary.percentage === 100 ? 'perfect' : success ? 'success' : 'retry';

@@ -1,8 +1,16 @@
-const CACHE_NAME = 'cap-rentree-v23';
+const CACHE_NAME = 'cap-rentree-v24';
 
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
+  './demarche.html',
+  './mentions.html',
+  './css/pages.css',
+  './css/fonts.css',
+  './css/access.css',
+  './js/ui/access.js',
+  './js/ui/accessState.js',
+  ...['fredoka-500', 'fredoka-600', 'fredoka-700', 'nunito-500', 'nunito-600', 'nunito-700', 'nunito-800', 'opendyslexic-400', 'opendyslexic-700'].map((f) => `./assets/fonts/${f}.woff2`),
   './manifest.json',
   './assets/icons/favicon.svg',
   './css/variables.css',

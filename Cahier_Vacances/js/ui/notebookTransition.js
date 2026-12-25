@@ -1,6 +1,7 @@
 import { getSubjectTheme, escapeHtml } from './notebookDecor.js';
 import { renderMascotSvg } from './mascotRenderer.js';
 import { sfx } from './soundManager.js';
+import { reduceMotion } from './accessState.js';
 
 // Durée totale de l'ouverture (le bouton permet toujours de passer)
 const OPENING_MS = 6500;
@@ -20,11 +21,9 @@ export function playNotebookOpening(options = {}, onComplete) {
     mascot = null
   } = options;
 
-  const reduceMotion =
-    typeof window.matchMedia === 'function' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const calm = reduceMotion();
 
-  if (reduceMotion) {
+  if (calm) {
     onComplete?.();
     return;
   }

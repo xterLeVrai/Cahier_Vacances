@@ -7,9 +7,7 @@
   <meta name="theme-color" content="#ff8a3d" />
   <meta name="description" content="Cap sur la Rentrée ! — Cahier de vacances interactif (CE2, CM1, CM2) avec Milo le Renard." />
   <title>Cap sur la Rentrée ! — Cahier de vacances</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/fonts.css" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg" />
   <link rel="stylesheet" href="./css/variables.css" />
@@ -22,6 +20,7 @@
   <link rel="stylesheet" href="./css/finale.css" />
   <link rel="stylesheet" href="./css/magic.css" />
   <link rel="stylesheet" href="./css/scene.css" />
+  <link rel="stylesheet" href="./css/access.css" />
   <script>
     (function () {
       try {
@@ -32,6 +31,7 @@
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Aller au contenu</a>
   <div id="app" class="app-shell">
     <header id="app-header" class="app-header hidden" aria-label="En-tête"></header>
     <main id="main-content" class="main-content" tabindex="-1"></main>
@@ -46,6 +46,8 @@
         <button id="btn-music" class="btn-ghost btn-sm" type="button" title="Activer la musique" aria-pressed="false">
           🔕 Musique
         </button>
+        <button id="btn-calm" class="btn-ghost btn-sm" type="button" title="Sans animations ni musique" aria-pressed="false">🧘 Mode calme</button>
+        <button id="btn-dys" class="btn-ghost btn-sm" type="button" title="Police et espacement adaptés" aria-pressed="false">🔤 Lecture dys</button>
         <button id="btn-export-save" class="btn-ghost btn-sm" type="button" title="Exporter la progression">
           Exporter sauvegarde
         </button>
@@ -57,6 +59,10 @@
           🔒 Mode Parent
         </button>
       </div>
+      <nav class="footer-links" aria-label="Informations">
+        <a href="./demarche.html">Notre démarche</a>
+        <a href="./mentions.html">Mentions légales et données</a>
+      </nav>
       <span class="footer-brand">Cap sur la Rentrée ! • Basé sur les programmes scolaires français • Projet créé par Mickaël GERARD</span>
     </footer>
   </div>
