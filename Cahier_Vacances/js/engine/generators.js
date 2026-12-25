@@ -38,7 +38,7 @@ function pizza(L) {
   const num = int(1, den - 1);
   const factor = L >= 3 ? (den <= 4 ? pick([2, 3]) : 2) : 1;
   const slices = den * factor;
-  return { type: 'pizza', slices, num, den, key: `${num}/${den}/${slices}`, illustration: '🍕', question: `Garnis ${num}/${den} de la pizza.`, hint: factor > 1 ? `La pizza a ${slices} parts : combien de parts font 1/${den} ?` : `Le nombre du bas (${den}) dit en combien de parts on coupe, celui du haut (${num}) combien on en prend.`, explanation: `${num}/${den} de la pizza = ${num * factor} part(s) sur ${slices}.` };
+  return { type: 'pizza', slices, num, den, key: `${num}/${den}/${slices}`, illustration: '🍕', question: factor > 1 ? `Garnis ${num}/${den} de la pizza.` : `Coupe la pizza en parts égales, puis garnis ${num}/${den}.`, hint: factor > 1 ? `La pizza a ${slices} parts : combien de parts font 1/${den} ?` : `Le nombre du bas (${den}) dit en combien de parts on coupe, celui du haut (${num}) combien on en prend.`, explanation: `${num}/${den} de la pizza = ${num * factor} part(s) sur ${slices}.` };
 }
 
 function numberline(L) {

@@ -26,6 +26,7 @@ export async function loadGradeData(grade) {
     throw new Error(`Impossible de charger le fichier ${grade}.json (${response.status})`);
   }
   const data = await response.json();
+  data.exercises.forEach(explainPairs);
   if (!data.subjects.some((s) => s.id === CIVIC_SUBJECT.id)) data.subjects.push(CIVIC_SUBJECT);
   data.exercises.push(...buildBonusExercises(grade));
   for (const subject of NEW_SUBJECTS) {
@@ -41,6 +42,13 @@ export async function loadGradeData(grade) {
   data.subjects.splice(sciences, 0, HG_SUBJECT);
   gradeCache.set(grade, data);
   return data;
+}
+
+// Certaines associations avaient une correction passe-partout : on affiche les bonnes paires
+function explainPairs(exo) {
+  if (exo.type !== 'matching' || !/^Révision /.test(exo.explanation || '')) return;
+  exo.explanation = `Les bonnes paires : ${exo.pairs.map((p) => `${p.left} → ${p.right}`).join(' ; ')}.`;
+  exo.question = exo.question.replace(/, série \d+\)/, ')');
 }
 
 export function getExercisesFor(gradeData, subjectId, difficulty) {

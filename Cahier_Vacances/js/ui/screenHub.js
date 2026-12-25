@@ -1,4 +1,4 @@
-import { MODES } from './modes.js';
+import { MODES, sessionDone } from './modes.js';
 import { loadSave } from '../storage/saveManager.js';
 import { loadGradeData, getSubjectExerciseCount } from '../engine/dataLoader.js';
 import { DIFFICULTIES, getLevelStats } from '../engine/quizEngine.js';
@@ -54,10 +54,10 @@ export async function renderHubScreen(container, params, navigate) {
 
     <section class="mode-row" aria-label="Modes de jeu">
       ${MODES.map((m) => `
-        <button type="button" class="card card-interactive mode-card" data-mode="${m.id}">
+        <button type="button" class="card card-interactive mode-card" data-mode="${m.id}" ${m.id === 'seance' && sessionDone(grade) ? 'disabled' : ''}>
           <span class="mode-icon" aria-hidden="true">${m.icon}</span>
           <strong>${m.name}</strong>
-          <small>${m.desc}</small>
+          <small>${m.id === 'seance' && sessionDone(grade) ? '✓ Terminée pour aujourd’hui. À demain.' : m.desc}</small>
         </button>`).join('')}
     </section>
 

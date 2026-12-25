@@ -22,7 +22,7 @@ import { playNotes, stopNotes } from './music.js';
 import { say, learnEnglish, makeSpeakable, listenList, bindListenList } from './english.js';
 import { generateQuestions } from '../engine/dynamicQuestions.js';
 import { applyProgramme } from '../engine/programme.js';
-import { MODES, buildMode } from './modes.js';
+import { MODES, buildMode, today } from './modes.js';
 
 function shuffleArray(items) {
   const arr = [...items];
@@ -34,7 +34,7 @@ function shuffleArray(items) {
 }
 
 export async function renderGameScreen(container, params, navigate) {
-  const { grade, mode } = params;
+  const { grade, mode, kind } = params;
   // En mode de jeu, la matière change à chaque question
   let { subjectId, difficulty = 'moyen' } = params;
   const modeInfo = MODES.find((m) => m.id === mode);
@@ -50,7 +50,7 @@ export async function renderGameScreen(container, params, navigate) {
     ? state.questionHistory[historyKey]
     : [];
   const { series: exercises, history: nextHistory } = modeInfo
-    ? { series: buildMode(mode, gradeData, grade), history: [] }
+    ? { series: buildMode(mode, gradeData, grade, kind), history: [] }
     : pickSeriesWithHistory(
       [...allExercises, ...fresh()],
       5,
@@ -109,21 +109,25 @@ export async function renderGameScreen(container, params, navigate) {
         ? `<p><strong>Nouveau record : ${correctCount}/${total} en ${seconds} secondes.</strong></p>`
         : previous ? `<p>Cette fois : ${seconds} secondes. Ton record : ${previous.score}/${total} en ${previous.seconds} secondes.</p>` : '';
     }
+    const session = mode === 'seance';
+    if (session) save.stats.seance = { ...(save.stats.seance || {}), [grade]: today() };
     saveState(save);
     stopNotes();
     container.innerHTML = `
       <div class="card" style="max-width:640px; margin:0 auto; text-align:center;">
-        <h2 tabindex="-1">${modeInfo.icon} ${escapeHtml(modeInfo.name)}</h2>
+        <h2 tabindex="-1">${session ? '🌙 Tu as fini pour aujourd’hui' : `${modeInfo.icon} ${escapeHtml(modeInfo.name)}`}</h2>
+        ${session ? '<p>Ta séance est terminée. Tu peux fermer le cahier et aller jouer. À demain.</p>' : ''}
         <p style="font-size:1.6rem;"><strong>${correctCount} / ${total}</strong> bonnes réponses</p>
         ${record}
         <p>+ ${gained} points</p>
         ${mistakes.length ? `<div style="text-align:left;"><h3>À retenir</h3><ul>${mistakes.map((m) => `<li>${escapeHtml(m.explanation)}</li>`).join('')}</ul></div>` : '<p>Aucune erreur, bravo.</p>'}
         <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-          <button type="button" class="btn-primary" id="btn-mode-again">Rejouer</button>
+          ${session ? '<button type="button" class="btn-primary" id="btn-mode-garden">🌻 Voir mon jardin</button>' : '<button type="button" class="btn-primary" id="btn-mode-again">Rejouer</button>'}
           <button type="button" class="btn-secondary" id="btn-mode-back">Retour aux matières</button>
         </div>
       </div>`;
-    container.querySelector('#btn-mode-again').addEventListener('click', () => navigate('game', { grade, mode }));
+    container.querySelector('#btn-mode-again')?.addEventListener('click', () => navigate('game', { grade, mode, kind }));
+    container.querySelector('#btn-mode-garden')?.addEventListener('click', () => navigate('garden', { grade }));
     container.querySelector('#btn-mode-back').addEventListener('click', () => navigate('hub', { grade }));
     container.querySelector('h2').focus();
   };
@@ -204,7 +208,7 @@ export async function renderGameScreen(container, params, navigate) {
       setTimeout(() => { if (listenBtn.isConnected && !answered) listen(); }, 450);
     }
 
-    const showFeedback = (isCorrect) => {
+    const showFeedback = (isCorrect, note = '') => {
       if (answered) return;
       answered = true;
       results.push(isCorrect);
@@ -228,6 +232,7 @@ export async function renderGameScreen(container, params, navigate) {
       feedbackEl.innerHTML = `
         ${reactionHtml(grade, isCorrect, currentStreak)}
         <strong>${isCorrect ? '🎉 Bravo ! Bonne réponse !' : '💡 Pas tout à fait, voici l’astuce :'}</strong>
+        ${note ? `<span>${escapeHtml(note)}</span>` : ''}
         <span>${escapeHtml(exo.explanation)}</span>
         ${subjectId === 'anglais' ? listenList(exo) : ''}
       `;

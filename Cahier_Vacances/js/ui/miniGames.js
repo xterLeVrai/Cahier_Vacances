@@ -202,7 +202,12 @@ function clock({ exo, zone, actionZone, showFeedback, isAnswered }) {
   draw();
   validateButton(actionZone, 'Valider l’heure', (btn) => {
     btn.disabled = true;
-    showFeedback(h % 12 === exo.h % 12 && m === exo.m);
+    const ok = h % 12 === exo.h % 12 && m === exo.m;
+    if (!ok) {
+      const ghost = (deg, length) => `<line class="hand-answer" x1="120" y1="120" x2="120" y2="${120 - length}" transform="rotate(${deg} 120 120)"/>`;
+      svg.insertAdjacentHTML('beforeend', ghost((exo.h % 12) * 30 + exo.m * 0.5, 52) + ghost(exo.m * 6, 88));
+    }
+    showFeedback(ok, ok ? '' : `Tu avais réglé ${h} h ${String(m).padStart(2, '0')}. Les pointillés verts montrent la bonne position.`);
   });
 }
 
@@ -237,43 +242,69 @@ function money({ exo, zone, actionZone, showFeedback, isAnswered }) {
 
 /* ---------- Pizza des fractions ---------- */
 function pizza({ exo, zone, actionZone, showFeedback, isAnswered }) {
-  const n = exo.slices;
+  // Quand la fraction demande une équivalence, la pizza est déjà coupée
+  const canCut = exo.slices === exo.den;
+  let n = canCut ? (exo.den === 5 ? 4 : 5) : exo.slices;
   const on = new Set();
   const point = (i, r) => {
     const a = (i / n) * Math.PI * 2 - Math.PI / 2;
-    return `${120 + Math.cos(a) * r} ${120 + Math.sin(a) * r}`;
+    return [120 + Math.cos(a) * r, 120 + Math.sin(a) * r];
   };
-  zone.innerHTML = `${instructions('Clique sur les parts pour les garnir (tu peux faire glisser la souris).')}
-    <div class="pizza-wrap no-fx"><svg class="pizza" viewBox="0 0 240 240">
-      <circle cx="120" cy="120" r="114" class="pizza-plate"/>
-      ${Array.from({ length: n }, (_, i) => `<g class="slice" data-slice="${i}" tabindex="0" role="button" aria-label="Part ${i + 1}">
-        <path d="M120 120 L${point(i, 100)} A100 100 0 0 1 ${point(i + 1, 100)} Z"/>
-        <circle class="topping" cx="${point(i + 0.5, 70).split(' ')[0]}" cy="${point(i + 0.5, 70).split(' ')[1]}" r="10"/>
-        <circle class="topping topping-2" cx="${point(i + 0.5, 42).split(' ')[0]}" cy="${point(i + 0.5, 42).split(' ')[1]}" r="6"/></g>`).join('')}
-    </svg></div><p class="pizza-count">0 part sur ${n}</p>`;
+  zone.innerHTML = `${instructions(canCut ? 'Choisis en combien de parts égales couper la pizza, puis clique sur les parts à garnir.' : 'Clique sur les parts pour les garnir (tu peux faire glisser la souris).')}
+    ${canCut ? '<div class="pizza-cut"><button type="button" class="btn-secondary" data-cut="-1" aria-label="Une part de moins">−</button><strong></strong><button type="button" class="btn-secondary" data-cut="1" aria-label="Une part de plus">+</button></div>' : ''}
+    <div class="pizza-wrap no-fx"><svg class="pizza" viewBox="0 0 240 240"></svg></div><p class="pizza-count" aria-live="polite"></p>`;
+  const svg = zone.querySelector('.pizza');
   let painting = null;
+  const count = () => { zone.querySelector('.pizza-count').textContent = `${on.size} part${on.size > 1 ? 's' : ''} garnie${on.size > 1 ? 's' : ''} sur ${n}`; };
   const set = (g, value) => {
-    const i = g.dataset.slice;
+    const i = Number(g.dataset.slice);
     if (value === on.has(i) || isAnswered()) return;
     value ? on.add(i) : on.delete(i);
     g.classList.toggle('is-on', value);
     sfx(value ? 'pick' : 'drop');
-    zone.querySelector('.pizza-count').textContent = `${on.size} part${on.size > 1 ? 's' : ''} sur ${n}`;
+    count();
   };
-  zone.querySelectorAll('.slice').forEach((g) => {
-    g.addEventListener('pointerdown', (e) => {
-      painting = !on.has(g.dataset.slice);
-      set(g, painting);
-      e.target.releasePointerCapture?.(e.pointerId);
+  const draw = () => {
+    svg.innerHTML = '<circle cx="120" cy="120" r="114" class="pizza-plate"/>' + Array.from({ length: n }, (_, i) => `<g class="slice ${on.has(i) ? 'is-on' : ''}" data-slice="${i}" tabindex="0" role="button" aria-label="Part ${i + 1}">
+      <path d="M120 120 L${point(i, 100).join(' ')} A100 100 0 0 1 ${point(i + 1, 100).join(' ')} Z"/>
+      <circle class="topping" cx="${point(i + 0.5, 70)[0]}" cy="${point(i + 0.5, 70)[1]}" r="10"/>
+      <circle class="topping topping-2" cx="${point(i + 0.5, 42)[0]}" cy="${point(i + 0.5, 42)[1]}" r="6"/></g>`).join('');
+    svg.querySelectorAll('.slice').forEach((g) => {
+      g.addEventListener('pointerdown', (e) => {
+        painting = !on.has(Number(g.dataset.slice));
+        set(g, painting);
+        e.target.releasePointerCapture?.(e.pointerId);
+      });
+      g.addEventListener('pointerenter', (e) => { if (painting !== null && e.buttons) set(g, painting); });
+      g.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); set(g, !on.has(Number(g.dataset.slice))); }
+      });
     });
-    g.addEventListener('pointerenter', (e) => { if (painting !== null && e.buttons) set(g, painting); });
-    g.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); set(g, !on.has(g.dataset.slice)); }
-    });
-  });
+    if (canCut) zone.querySelector('.pizza-cut strong').textContent = `${n} parts`;
+    count();
+  };
+  zone.querySelectorAll('[data-cut]').forEach((btn) => btn.addEventListener('click', () => {
+    if (isAnswered()) return;
+    const next = Math.max(2, Math.min(12, n + Number(btn.dataset.cut)));
+    if (next === n) return;
+    n = next;
+    on.clear();
+    sfx('tick');
+    draw();
+  }));
+  draw();
   validateButton(actionZone, 'Servir la pizza 🍕', (btn) => {
     btn.disabled = true;
-    showFeedback(on.size * exo.den === exo.num * n);
+    const ok = on.size * exo.den === exo.num * n;
+    const note = ok ? '' : `Tu avais garni ${on.size} part${on.size > 1 ? 's' : ''} sur ${n}. La pizza montre maintenant la bonne réponse.`;
+    zone.querySelectorAll('[data-cut]').forEach((b) => (b.disabled = true));
+    showFeedback(ok, note);
+    if (!ok) {
+      n = exo.slices;
+      on.clear();
+      for (let i = 0; i < (exo.num * n) / exo.den; i++) on.add(i);
+      draw();
+    }
   });
 }
 
@@ -312,7 +343,7 @@ function numberline({ exo, zone, actionZone, showFeedback, isAnswered }) {
     btn.disabled = true;
     const ok = Math.abs(min + pos * step - target) < step / 2;
     if (!ok) line.insertAdjacentHTML('beforeend', `<span class="line-answer" style="left:${((target - min) / (max - min)) * 100}%">📍</span>`);
-    showFeedback(ok);
+    showFeedback(ok, ok ? '' : `Tu avais placé le renard sur ${fmt(min + pos * step)}. Le repère 📍 montre la bonne place.`);
   });
 }
 

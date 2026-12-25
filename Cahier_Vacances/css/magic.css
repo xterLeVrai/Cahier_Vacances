@@ -204,3 +204,8 @@ html[data-theme='aurore'] .app-header, html[data-theme='nuit'] .app-header, html
   .w-fall, .w-rise, .w-cross { display: none; }
   .main-content > *, .grade-card, .subject-book-card, .student-card { animation: none; }
 }
+
+.hand-answer { stroke: #15803d; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 3 8; pointer-events: none; }
+.pizza-cut { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 8px; }
+.pizza-cut button { min-width: 48px; min-height: 48px; font-size: 1.4rem; }
+.mode-card:disabled { opacity: .7; cursor: default; }

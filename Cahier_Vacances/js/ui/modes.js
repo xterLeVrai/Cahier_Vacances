@@ -2,8 +2,12 @@
 // revoir ses erreurs (rappel espacé), mélanger les matières (alternance) et
 // entraîner les automatismes (calcul mental, contre son propre record).
 import { loadSave } from '../storage/saveManager.js';
+import { generateGames } from '../engine/generators.js';
+import { applyProgramme } from '../engine/programme.js';
 
 export const MODES = [
+  { id: 'seance', icon: '🌞', name: 'Ma séance du jour', desc: '8 questions choisies pour toi, puis c’est fini pour aujourd’hui.' },
+  { id: 'atelier', icon: '🖐️', name: 'L’atelier à manipuler', desc: 'Horloge, pizza à partager et droite graduée.' },
   { id: 'revoir', icon: '🔁', name: 'Je revois mes erreurs', desc: 'Les notions ratées reviennent jusqu’à ce qu’elles soient sues.' },
   { id: 'melange', icon: '🎲', name: 'Le défi mélangé', desc: '8 questions de matières différentes, pour bien choisir sa méthode.' },
   { id: 'sprint', icon: '⚡', name: 'Calcul mental', desc: '10 calculs de tête. Essaie de battre ton propre record.' }
@@ -43,18 +47,52 @@ function toReview(gradeData, grade) {
     for (let i = 0; !same.length && i < 30 && m.question.startsWith('Calcule de tête'); i++) {
       same = sprint(grade).filter((e) => mistakeKey(e) === m.key);
     }
+    // Les manipulations aussi sont fabriquées à la demande
+    for (let i = 0; !same.length && i < 30 && m.subjectId === 'maths'; i++) {
+      same = manipulations(grade).filter((e) => mistakeKey(e) === m.key);
+    }
     if (same.length) found.push(same[rand(0, same.length - 1)]);
     if (found.length === 8) break;
   }
   return shuffle(found);
 }
 
+// Le niveau le plus avancé déjà validé par l'élève dans cette matière
+function levelFor(grade, subjectId) {
+  const p = loadSave().progress?.[grade]?.[subjectId] || {};
+  return p.moyen?.bestScore >= 70 ? 'difficile' : p.facile?.bestScore >= 70 ? 'moyen' : 'facile';
+}
+
+const HANDS_ON = ['clock', 'pizza', 'numberline'];
+
+function manipulations(grade, kind) {
+  const all = applyProgramme(generateGames(grade, 'maths', levelFor(grade, 'maths')), grade);
+  return shuffle(all.filter((e) => (kind ? e.type === kind : HANDS_ON.includes(e.type))));
+}
+
+function workshop(grade, kind) {
+  if (kind) return manipulations(grade, kind);
+  // Deux exercices de chaque sorte, en alternance
+  const sets = shuffle(HANDS_ON).map((type) => manipulations(grade, type).slice(0, 2));
+  return [0, 1].flatMap((i) => sets.map((set) => set[i])).filter(Boolean);
+}
+
+// Séance courte : d'abord des erreurs à revoir, deux manipulations, puis des matières variées
+function session(gradeData, grade) {
+  const review = toReview(gradeData, grade).slice(0, 3);
+  const taken = new Set(review.map((e) => e.question));
+  const hands = manipulations(grade).filter((e) => !taken.has(e.question)).slice(0, 2);
+  hands.forEach((e) => taken.add(e.question));
+  const others = mixed(gradeData, grade).filter((e) => !taken.has(e.question));
+  return shuffle([...review, ...hands, ...others.slice(0, 8 - review.length - hands.length)]);
+}
+
+export const today = () => new Date().toLocaleDateString('fr-CA');
+export const sessionDone = (grade) => loadSave().stats?.seance?.[grade] === today();
+
 function mixed(gradeData, grade) {
-  const progress = loadSave().progress?.[grade] || {};
   return shuffle(gradeData.subjects).slice(0, 8).map((subject) => {
-    // Le niveau le plus avancé déjà validé par l'élève dans cette matière
-    const p = progress[subject.id] || {};
-    const level = p.moyen?.bestScore >= 70 ? 'difficile' : p.facile?.bestScore >= 70 ? 'moyen' : 'facile';
+    const level = levelFor(grade, subject.id);
     const pool = gradeData.exercises.filter((e) => e.subject === subject.id && e.difficulty === level);
     return pool[rand(0, pool.length - 1)];
   }).filter(Boolean);
@@ -105,7 +143,9 @@ function sprint(grade) {
   return out;
 }
 
-export function buildMode(mode, gradeData, grade) {
+export function buildMode(mode, gradeData, grade, kind) {
   if (mode === 'sprint') return sprint(grade);
-  return (mode === 'revoir' ? toReview(gradeData, grade) : mixed(gradeData, grade)).map(mix);
+  if (mode === 'atelier') return workshop(grade, kind);
+  const build = { revoir: toReview, seance: session }[mode] || mixed;
+  return build(gradeData, grade).map(mix);
 }

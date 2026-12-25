@@ -37,13 +37,15 @@ function lessonsHtml(grade, subjectId) {
       <summary>${escapeHtml(l.title)}</summary>
       <ul>${l.points.map((p) => `<li>${escapeHtml(p)}</li>`).join('')}</ul>
       ${l.clocks.length ? `<div class="lesson-clocks">${l.clocks.map(clockHtml).join('')}</div><p class="lessons-note">Petite aiguille en rouge, grande aiguille en bleu.</p>` : ''}
+      ${l.clocks.length ? '<button type="button" class="btn-primary btn-sm lesson-practice">🖐️ Je m’entraîne avec l’horloge</button>' : ''}
       <p class="lesson-example"><strong>Exemple :</strong> ${escapeHtml(l.example)}</p>
       ${subjectId !== 'anglais' && window.speechSynthesis ? '<button type="button" class="btn-ghost btn-sm lesson-read">🔊 Écouter</button>' : ''}
     </details>`).join('')}
   </section>`;
 }
 
-function bindLessons(container) {
+function bindLessons(container, grade, navigate) {
+  container.querySelectorAll('.lesson-practice').forEach((btn) => btn.addEventListener('click', () => navigate('game', { grade, mode: 'atelier', kind: 'clock' })));
   container.querySelectorAll('.lesson-read').forEach((btn) => btn.addEventListener('click', () => {
     const lesson = btn.closest('.lesson');
     const text = [...lesson.querySelectorAll('summary, li, p')].map((el) => el.textContent).join('. ');
@@ -144,7 +146,7 @@ export async function renderLevelsScreen(container, params, navigate) {
     </div>
   `;
 
-  bindLessons(container);
+  bindLessons(container, grade, navigate);
   container.querySelector('#btn-back-hub').addEventListener('click', () =>
     navigate('hub', { grade })
   );
