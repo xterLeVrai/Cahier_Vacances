@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cap-rentree-v13';
+const CACHE_NAME = 'cap-rentree-v14';
 
 const ASSETS_TO_CACHE = [
   './',
@@ -43,7 +43,8 @@ const ASSETS_TO_CACHE = [
   './js/ui/worlds.js',
   './js/ui/miniGames.js',
   './js/engine/generators.js',
-  './js/engine/bonusBank.js'
+  './js/engine/bonusBank.js',
+  './js/engine/dynamicQuestions.js'
 ];
 
 self.addEventListener('install', (event) => {

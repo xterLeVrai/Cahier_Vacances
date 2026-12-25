@@ -14,6 +14,7 @@ import {
 import { playCorrectSound, playWrongSound, sfx } from './soundManager.js';
 import { MINI_GAMES, GAME_LABELS, enableDragAndDrop } from './miniGames.js';
 import { celebrate, shake } from './fx.js';
+import { generateQuestions } from '../engine/dynamicQuestions.js';
 
 function shuffleArray(items) {
   const arr = [...items];
@@ -37,7 +38,7 @@ export async function renderGameScreen(container, params, navigate) {
     ? state.questionHistory[historyKey]
     : [];
   const { series: exercises, history: nextHistory } = pickSeriesWithHistory(
-    allExercises,
+    [...allExercises, ...generateQuestions(grade, subjectId, difficulty)],
     5,
     previousHistory,
     generateGames(grade, subjectId, difficulty)
