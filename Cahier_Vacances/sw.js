@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cap-rentree-v19';
+const CACHE_NAME = 'cap-rentree-v20';
 
 const ASSETS_TO_CACHE = [
   './',
@@ -23,6 +23,26 @@ const ASSETS_TO_CACHE = [
   './js/ui/music.js',
   './js/ui/english.js',
   './js/storage/saveManager.js',
+  './js/engine/bank/index.js',
+
+  './js/engine/bank/calcul.js',
+
+  './js/engine/bank/francais.js',
+
+  './js/engine/bank/sciences.js',
+
+  './js/engine/bank/anglais.js',
+
+  './js/engine/bank/emc.js',
+
+  './js/engine/bank/musique.js',
+
+  './js/engine/bank/arts.js',
+
+  './js/engine/bank/sante.js',
+
+  './js/engine/bank/nature.js',
+
   './js/engine/dataLoader.js',
   './js/engine/validators.js',
   './js/engine/quizEngine.js',

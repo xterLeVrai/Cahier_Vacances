@@ -18,7 +18,7 @@ export const EXTRA_FACTS = {
     'Comment appelle-t-on la ligne où le ciel et la terre semblent se toucher ?;la ligne d’horizon;Elle aide à dessiner la profondeur.;la diagonale;le contour;la marge',
     'Quel peintre est célèbre pour ses bouquets de tournesols ?;Vincent van Gogh;Il les a peints à Arles.;Claude Monet;Pablo Picasso;Léonard de Vinci',
     'Qui a peint le plafond de la chapelle Sixtine, à Rome ?;Michel-Ange;Il y a travaillé environ quatre ans.;Vincent van Gogh;Claude Monet;Salvador Dalí',
-    'Quel artiste a sculpté le célèbre David de Florence ?;Michel-Ange;La statue mesure plus de 5 mètres avec son socle.;Auguste Rodin;Léonard de Vinci;Pablo Picasso',
+    'Quel artiste a sculpté le célèbre David de Florence ?;Michel-Ange;La statue mesure un peu plus de 5 mètres de haut.;Auguste Rodin;Léonard de Vinci;Pablo Picasso',
     'Que manque-t-il à la célèbre statue de la Vénus de Milo ?;les bras;Elle a été retrouvée sans ses bras.;la tête;les yeux;le socle',
     'Quel peintre a dessiné des montres qui semblent fondre ?;Salvador Dalí;C’est un artiste surréaliste.;Claude Monet;Eugène Delacroix;Auguste Rodin',
     'Quelle artiste a créé de grandes sculptures colorées appelées les « Nanas » ?;Niki de Saint Phalle;Ses Nanas sont rondes et très colorées.;Camille Claudel;Frida Kahlo;Sonia Delaunay',
