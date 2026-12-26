@@ -1,3 +1,4 @@
+import { requireParent } from './ui/modalParent.js';
 import { loadSave, exportSaveAsJson, importSaveFromFile } from './storage/saveManager.js';
 import { initDriveBackup } from './storage/driveBackup.js';
 import { openBackupModal } from './ui/modalBackup.js';
@@ -153,18 +154,36 @@ document.getElementById('btn-export-save').addEventListener('click', () => {
   showToast('Sauvegarde exportée !');
 });
 
-document.getElementById('input-import-save').addEventListener('change', async (e) => {
+document.getElementById('input-import-save').addEventListener('change', (e) => {
   const file = e.target.files?.[0];
+  e.target.value = '';
   if (!file) return;
-  try {
-    await importSaveFromFile(file);
-    showToast('Sauvegarde importée avec succès !');
-    navigate(currentRoute.screen, currentRoute.params);
-  } catch (err) {
-    showToast(err.message || 'Erreur lors de l’import.');
-  } finally {
-    e.target.value = '';
-  }
+  requireParent(async () => {
+    try {
+      await importSaveFromFile(file);
+      showToast('Sauvegarde importée avec succès !');
+      navigate(currentRoute.screen, currentRoute.params);
+    } catch (err) {
+      showToast(err.message || 'Erreur lors de l’import.');
+    }
+  }, showToast);
+});
+
+// Alerte visible si la progression ne peut pas être enregistrée
+window.addEventListener('cap:storage-problem', (event) => {
+  if (document.querySelector('.storage-warning')) return;
+  const box = document.createElement('div');
+  box.className = 'storage-warning';
+  box.setAttribute('role', 'alert');
+  const text = document.createElement('span');
+  text.textContent = `⚠️ ${event.detail}`;
+  const ok = document.createElement('button');
+  ok.type = 'button';
+  ok.className = 'btn-secondary btn-sm';
+  ok.textContent = 'Compris';
+  ok.addEventListener('click', () => box.remove());
+  box.append(text, ok);
+  document.body.appendChild(box);
 });
 
 initDriveBackup();

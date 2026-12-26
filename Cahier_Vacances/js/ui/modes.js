@@ -9,7 +9,7 @@ import { expertExercises } from '../engine/bank/experts.js';
 export const MODES = [
   { id: 'seance', icon: '🌞', name: 'Ma séance du jour', desc: '8 questions choisies pour toi, puis c’est fini pour aujourd’hui.' },
   { id: 'atelier', icon: '🖐️', name: 'L’atelier à manipuler', desc: 'Horloge, balance, abaque, verre doseur, pizza, monnaie, géoplan…' },
-  { id: 'revoir', icon: '🔁', name: 'Je revois mes erreurs', desc: 'Les notions ratées reviennent jusqu’à ce qu’elles soient sues.' },
+  { id: 'revoir', icon: '🔁', name: 'Je revois mes erreurs', desc: 'Les notions ratées reviennent après 1, 3 puis 7 jours, jusqu’à ce qu’elles soient sues.' },
   { id: 'melange', icon: '🎲', name: 'Le défi mélangé', desc: '8 questions de matières différentes, pour bien choisir sa méthode.' },
   { id: 'sprint', icon: '⚡', name: 'Calcul mental', desc: '10 calculs de tête. Essaie de battre ton propre record.' },
   { id: 'expert', icon: '🚀', name: 'Défi expert', desc: '8 questions un peu plus dures, pour aller plus loin. Les étoiles ne changent pas.' }
@@ -40,8 +40,12 @@ function mistakeKey(exo) {
   return `${exo.subject}|${text.replace(DIGITS, '#')}|${answer}`;
 }
 
-function toReview(gradeData, grade) {
-  const mistakes = (loadSave().stats?.mistakes || []).filter((m) => m.grade === grade);
+// dueOnly : seulement les notions dont la date de révision est arrivée
+function toReview(gradeData, grade, dueOnly = false) {
+  const now = today();
+  const mistakes = (loadSave().stats?.mistakes || [])
+    .filter((m) => m.grade === grade && (!dueOnly || !m.due || m.due <= now))
+    .sort((a, b) => String(a.due || '').localeCompare(String(b.due || '')));
   const found = [];
   for (const m of mistakes) {
     let same = [...gradeData.exercises, ...expertExercises(grade)].filter((e) => mistakeKey(e) === m.key);
@@ -80,7 +84,7 @@ function workshop(grade, kind) {
 
 // Séance courte : d'abord des erreurs à revoir, deux manipulations, puis des matières variées
 function session(gradeData, grade) {
-  const review = toReview(gradeData, grade).slice(0, 3);
+  const review = toReview(gradeData, grade, true).slice(0, 3);
   const taken = new Set(review.map((e) => e.question));
   const hands = manipulations(grade).filter((e) => !taken.has(e.question)).slice(0, 2);
   hands.forEach((e) => taken.add(e.question));

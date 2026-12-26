@@ -269,7 +269,12 @@ Autour de quoi la Terre tourne-t-elle en un an ?|le Soleil|la Lune|Mars|elle-mê
 Quel est le satellite naturel de la Terre ?|la Lune|le Soleil|Vénus|une comète|Elle tourne autour de la Terre.
 Que mange un herbivore ?|des végétaux|de la viande|des minéraux seulement|rien|La vache est herbivore.
 Quel objet transforme l’énergie du vent en électricité ?|une éolienne|un radiateur|une pile|un frein|Ses pales font tourner un générateur.
-Quel est le premier maillon d’une chaîne alimentaire ?|un végétal chlorophyllien|un aigle|un renard|un champignon|Il fabrique sa propre matière.`,
+Quel est le premier maillon d’une chaîne alimentaire ?|un végétal chlorophyllien|un aigle|un renard|un champignon|Il fabrique sa propre matière.
+Quel organe permet aux poissons de respirer dans l’eau ?|les branchies|les poumons|les écailles|les nageoires|Les branchies captent le dioxygène dissous dans l’eau.
+Comment s’appelle l’eau à l’état solide ?|la glace|la vapeur|la buée|la rosée|La buée et la rosée sont de l’eau liquide.
+Quel est le rôle principal des racines d’une plante ?|absorber l’eau et les sels minéraux|fabriquer les fleurs|capter la lumière|produire le pollen|Elles fixent aussi la plante au sol.
+Quelle source d’énergie utilise une centrale hydroélectrique ?|l’eau en mouvement|le charbon|le vent|l’uranium|L’eau fait tourner une turbine reliée à un alternateur.
+Quelle étoile est la plus proche de la Terre ?|le Soleil|la Lune|Vénus|l’étoile polaire|La Lune et Vénus ne sont pas des étoiles.`,
     moyen: `
 Un mélange d’eau et de sel dissous est…|homogène|hétérogène|gazeux|solide|On ne distingue plus le sel.
 Que se passe-t-il pour la masse quand on dissout du sucre dans l’eau ?|les masses s’additionnent|le sucre perd sa masse|la masse double|l’eau disparaît|La matière se conserve.
@@ -285,7 +290,12 @@ Que transporte le sang aux organes ?|du dioxygène et des nutriments|seulement d
 Qu’est-ce que la biodiversité ?|la diversité des êtres vivants|la taille d’un animal|une sorte de roche|un appareil|Espèces, individus et milieux.
 Dans un programme, une boucle sert à…|répéter des instructions|éteindre l’ordinateur|effacer le programme|dessiner un fil|Exemple : répéter 4 fois.
 Quel organe commande les mouvements volontaires ?|le cerveau|l’estomac|le foie|le poumon|Les nerfs transmettent l’ordre aux muscles.
-Une énergie fossile, par exemple…|le pétrole|le vent|le Soleil|l’eau d’une rivière|Elle s’est formée sur des millions d’années.`,
+Une énergie fossile, par exemple…|le pétrole|le vent|le Soleil|l’eau d’une rivière|Elle s’est formée sur des millions d’années.
+Un animal qui mange des végétaux et des animaux est…|omnivore|herbivore|carnivore|décomposeur|L’être humain est omnivore.
+Quel est le rôle d’un interrupteur ?|ouvrir ou fermer le circuit|fournir l’énergie|produire de la lumière|augmenter la tension|Circuit ouvert : le courant ne passe plus.
+Comment appelle-t-on le passage de la vapeur d’eau à l’eau liquide ?|la condensation|la fusion|la vaporisation|la solidification|C’est la buée sur une vitre froide.
+Lequel de ces matériaux est attiré par un aimant ?|le fer|l’aluminium|le cuivre|le plastique|Tous les métaux ne sont pas attirés.
+Qu’est-ce qu’un algorithme ?|une suite d’instructions pour résoudre un problème|une pièce de l’ordinateur|un câble électrique|un écran|Une recette de cuisine en est une image.`,
     difficile: `
 Comment s’appelle la transformation des feuilles mortes en matière minérale ?|la décomposition|la germination|la pollinisation|la respiration|Des êtres vivants du sol s’en chargent.
 Quelle est la planète la plus éloignée du Soleil ?|Neptune|Saturne|Uranus|Jupiter|Pluton est classée comme planète naine.
@@ -300,7 +310,12 @@ La fermentation du pain est due à…|des levures|du sel|des cailloux|la farine 
 Un capteur sert à…|recueillir une information|fournir des matières premières|décorer|couper le courant à coup sûr|Lumière, température ou présence.
 Quelle unité mesure le volume ?|le litre|le gramme|le mètre|le degré|Ou le mètre cube.
 Un conducteur électrique, par exemple…|le cuivre|le plastique|le verre|le bois sec|C’est pourquoi les fils sont en cuivre.
-Que devient une chenille après la chrysalide ?|un papillon|un ver de terre|une araignée|une abeille|C’est une métamorphose.`
+Que devient une chenille après la chrysalide ?|un papillon|un ver de terre|une araignée|une abeille|C’est une métamorphose.
+Lors d’un mélange d’huile et d’eau, que voit-on après repos ?|deux couches, l’huile au-dessus|un mélange homogène|deux couches, l’eau au-dessus|l’huile disparaît|Le mélange est hétérogène et l’huile est moins dense.
+Comment appelle-t-on les animaux sans colonne vertébrale ?|les invertébrés|les vertébrés|les mammifères|les reptiles|Insectes, mollusques et vers en font partie.
+Quel est le rôle de la pollinisation ?|transporter le pollen vers le pistil|arroser la fleur|disperser les racines|faire tomber les feuilles|Elle permet ensuite la formation du fruit et des graines.
+Pour obtenir de l’eau potable, il ne suffit pas que l’eau soit limpide, car…|elle peut contenir des microbes ou des substances dissoutes|elle est trop lourde|elle est toujours chaude|elle ne contient rien|Une eau claire n’est pas forcément potable.
+Dans un objet technique, un moteur électrique sert à…|transformer l’énergie électrique en mouvement|stocker des informations|mesurer une température|isoler les fils|Il convertit l’énergie.`
   },
   anglais: {
     facile: `
@@ -316,7 +331,12 @@ Quel est le pluriel de « child » ?|children|childs|childes|childrens|Pluriel i
 Complete: « This is Tom. … bike is red. »|His|Her|Its|Their|His pour un garçon.
 Comment dit-on « quinze » ?|fifteen|fifty|five|fourteen|Fifty veut dire cinquante.
 « Where do you live? » demande…|où tu habites|quand tu viens|comment tu vas|ce que tu aimes|Where : où.
-Quel mot désigne la cuisine ?|kitchen|bedroom|bathroom|garden|La pièce où l’on prépare les repas.`,
+Quel mot désigne la cuisine ?|kitchen|bedroom|bathroom|garden|La pièce où l’on prépare les repas.
+Comment dit-on « jeudi » ?|Thursday|Tuesday|Thirsty|Saturday|« Thirsty » veut dire assoiffé.
+Complete: « We … two dogs. »|have got|has got|are got|is got|Avec we : have got.
+Que veut dire « I’m hungry » ?|J’ai faim|J’ai soif|Je suis fatigué|Je suis en colère|Hungry : affamé.
+Quel mot désigne une chambre ?|bedroom|bathroom|classroom|kitchen|Bed : lit.
+Complete: « … is your name? »|What|Where|When|Who|What : quel.`,
     moyen: `
 « Look! He … now. »|is running|runs|run|ran|Action en cours : be + verbe en -ing.
 Question correcte :|Do you play football?|Play you football?|Does you play football?|You do play football?|Do + sujet + verbe.
@@ -331,7 +351,12 @@ Passé de « make » :|made|maked|make|making|Make, made, made.
 Complete: « … your sister play chess? »|Does|Do|Is|Are|Troisième personne du singulier.
 « It’s half past three » signifie…|il est trois heures et demie|il est deux heures et demie|il est trois heures et quart|il est quatre heures moins le quart|Half past : et demie.
 « Turn left » veut dire…|tourne à gauche|tourne à droite|va tout droit|arrête-toi|Left : gauche.
-Complete: « There isn’t … milk. »|any|some|a|many|Any dans une phrase négative.`,
+Complete: « There isn’t … milk. »|any|some|a|many|Any dans une phrase négative.
+Complete: « My brother … football on Saturdays. »|plays|play|playing|is play|3e personne du singulier : -s.
+Que veut dire « She is older than me » ?|Elle est plus âgée que moi|Elle est plus jeune que moi|Elle est aussi âgée que moi|Elle est la plus âgée|Older than : plus âgé que.
+Passé de « have » :|had|haved|has|having|Have, had, had.
+Complete: « There are … books on the desk. » (quelques)|some|any|a|much|Some dans une phrase affirmative.
+« How much is it? » demande…|le prix|l’heure|l’âge|le chemin|How much : combien.`,
     difficile: `
 Comparatif de « big » :|bigger than|more big than|biger than|the biggest of|La consonne double.
 Superlatif de « good » :|the best|the goodest|the better|the most good|Good, better, the best.
@@ -346,7 +371,12 @@ Comparatif de « interesting » :|more interesting|interestinger|most interestin
 « You don’t have to come » veut dire…|tu n’es pas obligé de venir|tu ne dois pas venir|tu ne peux pas venir|tu n’es jamais venu|Absence d’obligation.
 Complete: « We are going … visit a museum. »|to|for|at|of|Be going to + verbe.
 Complete: « She is good … maths. »|at|in|on|to|Good at.
-« Whose bag is this? » demande…|à qui est ce sac|où est ce sac|quel est ce sac|combien coûte ce sac|Whose : à qui.`
+« Whose bag is this? » demande…|à qui est ce sac|où est ce sac|quel est ce sac|combien coûte ce sac|Whose : à qui.
+Complete: « If it rains, we … at home. »|will stay|stayed|stays|staying|Après « if » + présent, on emploie will.
+Passé de « buy » :|bought|buyed|brought|buys|« Brought » est le passé de « bring ».
+Complete: « I have lived here … 2020. »|since|for|during|from|Since + point de départ.
+Que veut dire « You should sleep » ?|Tu devrais dormir|Tu vas dormir|Tu peux dormir|Tu as dormi|Should exprime un conseil.
+Complete: « This bag is …; I bought it yesterday. »|mine|my|me|I|Mine : le mien.`
   },
   emc: {
     facile: `
@@ -360,7 +390,11 @@ Qu’est-ce que le respect ?|tenir compte de la dignité des autres|être toujou
 Quel emblème est un symbole de la République ?|le drapeau tricolore|un blason de club|une mascotte|un logo commercial|Bleu, blanc, rouge.
 Que fête-t-on le 14 juillet ?|la fête nationale|la fin de l’année scolaire|la fête du travail|l’armistice de 1918|Elle rappelle 1789 et 1790.
 Quel numéro d’urgence européen peut-on composer ?|112|3018 uniquement|118|000|Le 112 fonctionne dans toute l’Union européenne.
-Trier ses déchets, c’est un geste…|de citoyenneté et de protection de l’environnement|obligatoire seulement pour les adultes célèbres|sans effet|interdit au collège|Chacun peut agir à son niveau.`,
+Trier ses déchets, c’est un geste…|de citoyenneté et de protection de l’environnement|obligatoire seulement pour les adultes célèbres|sans effet|interdit au collège|Chacun peut agir à son niveau.
+Au collège, où trouve-t-on des livres et de l’aide pour chercher des informations ?|au CDI|à la vie scolaire|à l’infirmerie|au réfectoire|CDI : centre de documentation et d’information.
+Que faire si l’on est témoin d’un accident ?|se protéger et alerter les secours|filmer sans rien faire|partir sans prévenir|déplacer le blessé à tout prix|Protéger, alerter, puis secourir selon ses capacités.
+Quel personnage féminin représente la République française ?|Marianne|Jeanne d’Arc|Cléopâtre|Victoria|Son buste est souvent présent dans les mairies.
+Quel est l’hymne national ?|La Marseillaise|Le Chant du départ|L’Hymne à la joie|La Parisienne|L’Hymne à la joie est l’hymne européen.`,
     moyen: `
 Quel texte de 1789 affirme des droits fondamentaux ?|la Déclaration des droits de l’homme et du citoyen|le Code de la route|le traité de Rome|le règlement intérieur|Elle date d’août 1789.
 Quelle convention protège les droits des enfants depuis 1989 ?|la Convention internationale des droits de l’enfant|la Convention de Genève|la Charte olympique|le Code civil|Elle a été adoptée par l’ONU.
@@ -372,7 +406,11 @@ Qu’est-ce qu’un préjugé ?|une idée toute faite avant de connaître|une lo
 La liberté d’expression a-t-elle des limites ?|oui, l’injure et la diffamation sont interdites|non, aucune|oui, on ne peut jamais critiquer|seulement le week-end|La loi fixe ces limites.
 Un mot de passe solide est…|long, unique et secret|son prénom|123456|partagé avec la classe|On ne le réutilise pas partout.
 Qu’est-ce que la solidarité ?|aider et soutenir les autres|gagner seul|ignorer les difficultés|juger vite|Elle peut être individuelle ou collective.
-En cas de cyberharcèlement, il faut d’abord…|garder les preuves et en parler à un adulte|répondre par des insultes|tout effacer sans rien dire|créer un faux compte|Les captures d’écran aident à agir.`,
+En cas de cyberharcèlement, il faut d’abord…|garder les preuves et en parler à un adulte|répondre par des insultes|tout effacer sans rien dire|créer un faux compte|Les captures d’écran aident à agir.
+Combien d’étoiles compte le drapeau européen ?|douze|vingt-sept|quinze|six|Le nombre ne dépend pas du nombre d’États membres.
+Qu’est-ce qu’une association ?|un groupe de personnes réunies autour d’un projet sans chercher à partager des bénéfices|une entreprise qui partage ses profits|un tribunal|un parti obligatoire|En France, beaucoup relèvent de la loi de 1901.
+Avant de s’inscrire sur un réseau social, il faut notamment…|connaître l’âge requis et protéger ses données|donner son mot de passe à ses amis|publier son adresse|accepter toutes les demandes|Avant 15 ans, des règles protègent les mineurs : parles-en à tes parents.
+Une règle est juste notamment quand elle…|s’applique à tous de la même façon|favorise ses auteurs|reste secrète|change selon l’humeur|L’égalité devant la règle est essentielle.`,
     difficile: `
 Qui vote les lois en France ?|le Parlement|le maire|le principal|le préfet|Assemblée nationale et Sénat.
 Pourquoi le vote est-il secret ?|pour que chacun choisisse librement|pour aller plus vite|pour cacher le résultat|pour voter deux fois|Personne ne doit pouvoir faire pression.
@@ -383,6 +421,10 @@ Qui fait respecter la loi en jugeant les litiges ?|les juges|les délégués de 
 Qu’est-ce que la présomption d’innocence ?|on est innocent tant que la culpabilité n’est pas établie|on est coupable dès qu’on est accusé|les enfants ne font jamais d’erreur|personne ne peut être jugé|C’est un principe de la justice.
 À partir de quel âge vote-t-on en France ?|18 ans|16 ans|21 ans|15 ans|C’est l’âge de la majorité.
 L’égalité entre les femmes et les hommes signifie…|les mêmes droits pour tous|les mêmes goûts pour tous|la même taille|des métiers réservés|La loi interdit les discriminations liées au sexe.
-Une rumeur devient dangereuse quand…|on la répète sans vérifier|on la vérifie|on refuse de la partager|on cite une source fiable|Elle peut blesser des personnes.`
+Une rumeur devient dangereuse quand…|on la répète sans vérifier|on la vérifie|on refuse de la partager|on cite une source fiable|Elle peut blesser des personnes.
+Qui élit les députés ?|les citoyens|le Président|les maires seuls|les sénateurs|Ils sont élus au suffrage universel direct.
+Depuis quelle année les Françaises ont-elles le droit de vote ?|1944|1789|1848|1981|L’ordonnance date du 21 avril 1944 ; premier vote en 1945.
+Qu’est-ce que la séparation des pouvoirs ?|faire exercer les pouvoirs législatif, exécutif et judiciaire par des institutions distinctes|diviser le pays en deux|séparer les élèves par classe|interdire les élections|Elle évite la concentration du pouvoir.
+Un engagement citoyen possible à ton âge est…|participer au conseil de la vie collégienne|voter aux élections nationales|devenir maire|siéger comme juge|Le CVC donne la parole aux élèves.`
   }
 };

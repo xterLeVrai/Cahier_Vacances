@@ -22,6 +22,39 @@ const shuffle = (list) => {
   return a;
 };
 
+const HINTS = [
+  [/passé|imparfait|prétérit|yesterday|last /i, 'Repère d’abord à quel moment se passe l’action.'],
+  [/complete|complète|choisis/i, 'Lis toute la phrase et cherche le mot qui commande l’accord (le sujet, par exemple).'],
+  [/synonyme/i, 'Remplace le mot par chaque proposition : le sens doit rester le même.'],
+  [/antonyme|contraire/i, 'Cherche le mot qui dit l’inverse.'],
+  [/préfixe|racine|famille/i, 'Cherche un autre mot que tu connais construit de la même façon.'],
+  [/sujet/i, 'Pose la question « Qui est-ce qui… ? » devant le verbe.'],
+  [/classe du mot|est…$/i, 'Demande-toi si le mot peut changer, et ce qu’il précise.'],
+  [/temps|conjug/i, 'Regarde la terminaison du verbe.'],
+  [/comment dit-on|veut dire|signifie|demande…/i, 'Repère un mot que tu connais déjà dans les propositions.'],
+  [/siècle|année|avant|quand|depuis/i, 'Situe d’abord la période sur la frise du temps.'],
+  [/où |capitale|continent|océan|fleuve|pays|ville/i, 'Imagine la carte et cherche où se trouve le lieu.'],
+  [/quel organe|corps|plante|animal|animaux/i, 'Pense à la fonction : à quoi cela sert-il ?'],
+  [/énergie|circuit|électri|objet/i, 'Demande-toi ce qui fournit l’énergie et ce qui la transforme.'],
+  [/eau|mélange|masse|température|matière/i, 'Imagine l’expérience : qu’observerais-tu ?'],
+  [/que faire|il faut|demande son/i, 'Choisis ce qui protège les personnes et respecte leurs droits.'],
+  [/qui |quel texte|république|loi|vote/i, 'Demande-toi qui décide, et pour qui.']
+];
+const hintFor = (question) => HINTS.find(([pattern]) => pattern.test(question))?.[1] || 'Élimine d’abord les réponses impossibles.';
+
+const MATH_HINTS = [
+  [/périmètre/i, 'Le périmètre, c’est la longueur du tour : additionne les côtés.'],
+  [/aire/i, 'L’aire mesure la surface : pense à longueur × largeur.'],
+  [/volume|litre|pavé|cube/i, 'Volume : longueur × largeur × hauteur, dans la même unité.'],
+  [/angle|triangle/i, 'Les trois angles d’un triangle font 180° à eux trois.'],
+  [/cercle|disque|rayon|diamètre/i, 'Le diamètre vaut deux fois le rayon.'],
+  [/fraction|tiers|quart|\d\/\d/i, 'Mets les fractions au même dénominateur, ou dessine des parts.'],
+  [/%|pour cent/i, '10 %, c’est diviser par 10 ; 50 %, c’est la moitié.'],
+  [/virgule|décimal|\d,\d/i, 'Aligne les virgules, ou transforme en dixièmes et centièmes.'],
+  [/symétr|axe|parall|perpendicul|droite|segment/i, 'Fais un petit dessin avec les points de l’énoncé.']
+];
+const mathHint = (question) => MATH_HINTS.find(([pattern]) => pattern.test(question))?.[1] || 'Fais un schéma ou pose le calcul.';
+
 function fromLine(line, icon) {
   const parts = line.split('|');
   if (parts[0] === 'T') {
@@ -46,7 +79,7 @@ function fromLine(line, icon) {
   }
   const [question, good, w1, w2, w3, explanation] = parts;
   const choices = shuffle([good, w1, w2, w3]);
-  return { type: 'qcm', question, choices, answerIndex: choices.indexOf(good), explanation, hint: 'Élimine d’abord les réponses impossibles.', illustration: icon };
+  return { type: 'qcm', question, choices, answerIndex: choices.indexOf(good), explanation, hint: hintFor(question), illustration: icon };
 }
 
 function generated(makers, icon, count = 40) {
@@ -57,7 +90,7 @@ function generated(makers, icon, count = 40) {
     if (seen.has(question)) continue;
     seen.add(question);
     const choices = shuffle([good, ...shuffle(wrong).slice(0, 3)]);
-    out.push({ type: 'qcm', question, choices, answerIndex: choices.indexOf(good), explanation, hint: 'Fais un schéma ou pose le calcul.', illustration: icon });
+    out.push({ type: 'qcm', question, choices, answerIndex: choices.indexOf(good), explanation, hint: mathHint(question), illustration: icon });
   }
   return out;
 }

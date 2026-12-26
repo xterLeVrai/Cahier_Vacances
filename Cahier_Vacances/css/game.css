@@ -1944,3 +1944,21 @@
 .lesson-check p { margin: 6px 0 4px; font-weight: 700; }
 .lesson-figure { margin: 8px 0; text-align: center; }
 .lesson-figure svg { width: 100%; height: auto; background: #fff; border-radius: 10px; }
+
+/* Textes posés sur le décor : une pastille claire les garde lisibles sur tous les thèmes */
+.garden-count, .garden-say, .quests-footnote {
+  background: rgba(255, 255, 255, 0.94);
+  color: #26324a !important;
+  border-radius: 14px;
+  padding: 6px 12px;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+}
+.garden-count *, .garden-say *, .quests-footnote * { color: inherit; }
+.storage-warning {
+  position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 10000;
+  display: flex; gap: 12px; align-items: center; justify-content: space-between;
+  padding: 12px 16px; border-radius: 14px; border: 2px solid #b45309;
+  background: #fff7ed; color: #7c2d12; font-weight: 700;
+}

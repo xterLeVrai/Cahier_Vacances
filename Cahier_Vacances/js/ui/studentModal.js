@@ -1,3 +1,4 @@
+import { requireParent } from './modalParent.js';
 import {
   loadSave,
   createStudent,
@@ -171,14 +172,14 @@ export function openStudentModal({ student = null, onDone, showToast }) {
 
     const deleteBtn = modalRoot.querySelector('#student-delete-btn');
     if (deleteBtn) {
-      deleteBtn.addEventListener('click', () => {
+      deleteBtn.addEventListener('click', () => requireParent(() => {
         if (confirm(`Supprimer le profil de ${student.name} et toute sa progression ?`)) {
           deleteStudent(student.id);
           showToast?.(`Profil de ${student.name} supprimé.`);
           close();
           onDone?.();
         }
-      });
+      }, showToast));
     }
 
     nameInput.focus();

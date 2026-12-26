@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cap-rentree-v34';
+const CACHE_NAME = 'cap-rentree-v35';
 
 const ASSETS_TO_CACHE = [
   './',
@@ -21,6 +21,7 @@ const ASSETS_TO_CACHE = [
   './js/engine/programme.js',
   './js/engine/bank/donnees.js',
   './js/engine/bank/experts.js',
+  './js/storage/sanitize.js',
   './js/ui/modes.js',
   './js/engine/lessons.js',
   './js/engine/lessons/sixieme.js',
@@ -130,13 +131,22 @@ const ASSETS_TO_CACHE = [
   ...['bell', 'flute', 'guitar', 'piano', 'violin'].flatMap((i) => ['C4', 'D4', 'E4', 'F4', 'G4', 'A4', 'B4', 'C5', 'D5'].map((n) => `./assets/sounds/${i}/${n}.mp3`)),
   './assets/sounds/drum/C3.mp3',
   ...'animals dog cat horse cow pig sheep hen duck rabbit fish bird mouse food apple banana strawberry bread cheese egg carrot milk water cake rice ice-cream school book pen pencil ruler bag chair scissors computer colours red blue green yellow orange purple black white brown weather sun rain snow wind cloud rainbow storm body head eye ear nose mouth hand foot tooth transport bike car bus train plane boat numbers one two three four five six seven eight nine ten'
-    .split(' ').map((w) => `./assets/sounds/en/${w}.wav`)
+    .split(' ').map((w) => `./assets/sounds/en/${w}.mp3`)
 ];
 
+const isSound = (url) => url.includes('/sounds/');
+
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS_TO_CACHE))
-  );
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    // Indispensable : sans ces fichiers, l'application ne démarre pas hors ligne
+    await cache.addAll(ASSETS_TO_CACHE.filter((url) => !isSound(url)));
+    // Les sons : repris de l'ancienne version si possible, un échec ne bloque rien
+    await Promise.allSettled(ASSETS_TO_CACHE.filter(isSound).map(async (url) => {
+      const old = await caches.match(url);
+      return old ? cache.put(url, old) : cache.add(url);
+    }));
+  })());
   self.skipWaiting();
 });
 
@@ -149,18 +159,22 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
-// Stratégie Network-First : toujours à jour en ligne, et fonctionne hors-ligne via le cache
+// Réseau d'abord ; après 3 secondes sans réponse, la copie en cache prend le relais
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
-  event.respondWith(
-    fetch(event.request)
-      .then((response) => {
-        if (response && response.status === 200 && response.type === 'basic') {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-        }
-        return response;
-      })
-      .catch(() => caches.match(event.request))
-  );
+  const network = fetch(event.request).then(async (response) => {
+    if (response && response.status === 200 && response.type === 'basic') {
+      const cache = await caches.open(CACHE_NAME);
+      await cache.put(event.request, response.clone());
+    }
+    return response;
+  });
+  event.waitUntil(network.catch(() => {}));
+  event.respondWith((async () => {
+    // Une page ouverte avec des paramètres (?…) doit aussi s'ouvrir hors ligne
+    const cached = await caches.match(event.request, { ignoreSearch: event.request.mode === 'navigate' });
+    if (!cached) return network;
+    const slow = new Promise((resolve) => setTimeout(() => resolve(cached), 3000));
+    return Promise.race([network.catch(() => cached), slow]);
+  })());
 });

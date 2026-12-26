@@ -40,6 +40,13 @@ export function computeStarsFromScore(percentage) {
   return 0;
 }
 
+export const REVIEW_DELAYS = [1, 3, 7];
+export const dayFromNow = (days = 0) => {
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  return d.toLocaleDateString('fr-CA');
+};
+
 /** Note chaque réponse pour le bilan destiné aux parents. */
 export function recordAnswer(grade, subjectId, exo, isCorrect) {
   const state = loadSave();
@@ -55,11 +62,17 @@ export function recordAnswer(grade, subjectId, exo, isCorrect) {
   const key = `${subjectId}|${text.replace(/\d+/g, '#')}|${answer}`;
   let mistakes = [...(state.stats.mistakes || [])];
   const found = mistakes.find((m) => m.key === key);
+  if (isCorrect && found && found.due > dayFromNow()) {
+    // Réussie avant la date prévue : on garde le rendez-vous
+    saveState(state);
+    return;
+  }
   mistakes = mistakes.filter((m) => m.key !== key);
   if (!isCorrect) {
-    mistakes.unshift({ key, subjectId, grade, question: text, explanation: exo.explanation || '', count: (found?.count || 0) + 1 });
-  } else if (found && found.count > 1) {
-    mistakes.unshift({ ...found, count: found.count - 1 });
+    mistakes.unshift({ key, subjectId, grade, question: text, explanation: exo.explanation || '', count: (found?.count || 0) + 1, step: 0, due: dayFromNow(REVIEW_DELAYS[0]) });
+  } else if (found && (found.step || 0) + 1 < REVIEW_DELAYS.length) {
+    const step = (found.step || 0) + 1;
+    mistakes.push({ ...found, step, due: dayFromNow(REVIEW_DELAYS[step]) });
   }
   state.stats.mistakes = mistakes.slice(0, 60);
   saveState(state);

@@ -1259,7 +1259,7 @@
       "subject": "sciences_hg",
       "difficulty": "facile",
       "type": "fill_blank",
-      "question": "Combien de jours dure une rotation complète de la Terre autour du Soleil (une année) ?",
+      "question": "Combien de jours dure une révolution complète de la Terre autour du Soleil (une année) ?",
       "promptBefore": "La Terre met environ",
       "promptAfter": "jours pour faire le tour du Soleil.",
       "acceptedAnswers": [

@@ -16,7 +16,15 @@ const digest = (s) => {
 };
 let misses = 0;
 
-export function openParentModal(onStateChanged, showToast) {
+export const hasParentCode = () => Boolean(localStorage.getItem(CODE_KEY));
+
+/** Lance l'action après saisie du code, s'il en existe un. */
+export function requireParent(action, showToast) {
+  if (!hasParentCode()) return action();
+  return openParentModal(() => {}, showToast, action);
+}
+
+export function openParentModal(onStateChanged, showToast, onVerified) {
   const modalRoot = document.getElementById('modal-root');
   const field = (id, label) => `<input id="${id}" class="input-field" type="password" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="${label}" aria-label="${label}" />`;
 
@@ -57,7 +65,9 @@ export function openParentModal(onStateChanged, showToast) {
       if (wait > 0) return fail(`Trop d’essais. Patientez ${wait} secondes.`);
       if (digest(code) === localStorage.getItem(CODE_KEY)) {
         misses = 0;
-        return renderControls();
+        if (!onVerified) return renderControls();
+        close();
+        return onVerified();
       }
       input.value = '';
       if (++misses >= 3) {
@@ -104,7 +114,7 @@ export function openParentModal(onStateChanged, showToast) {
 
         <div style="display:flex; justify-content:space-between; gap:10px;">
           <button type="button" class="btn-ghost" id="parent-change">Changer le code</button>
-          <button type="button" class="btn-primary" id="parent-done">Fermer</button>
+          <button type="button" class="btn-primary" id="parent-done" data-close>Fermer</button>
         </div>
       </div>
     `;

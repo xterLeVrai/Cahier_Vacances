@@ -1,4 +1,8 @@
+import { parseBackup } from './sanitize.js';
+
 const STORAGE_KEY = 'cap_rentree_save_v1';
+const RESCUE_KEY = 'cap_rentree_save_v1_secours';
+const warn = (message) => globalThis.window?.dispatchEvent(new CustomEvent('cap:storage-problem', { detail: message }));
 
 const DEFAULT_PROGRESS = () => ({
   ce2: {},
@@ -244,10 +248,26 @@ export function loadSave() {
     memoryState = normalizeSave(JSON.parse(raw));
     return memoryState;
   } catch {
+    // Sauvegarde illisible : on la met de côté avant qu'elle soit remplacée
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) localStorage.setItem(RESCUE_KEY, raw);
+    } catch { /* stockage indisponible */ }
     memoryState = createDefaultSave();
+    setTimeout(() => warn('La sauvegarde de cet appareil est illisible. Une copie de secours a été gardée : importez une sauvegarde récente.'), 500);
     return memoryState;
   }
 }
+
+// Un autre onglet a enregistré : on relit, sans changer d'élève dans celui-ci
+globalThis.window?.addEventListener('storage', (event) => {
+  if (event.key !== STORAGE_KEY || !memoryState) return;
+  const current = memoryState.activeStudentId;
+  memoryState = null;
+  const fresh = loadSave();
+  const student = fresh.students.find((st) => st.id === current);
+  if (student) applyStudentToTopLevel(fresh, student);
+});
 
 export function saveState(nextState = memoryState) {
   if (nextState) {
@@ -262,6 +282,7 @@ export function saveState(nextState = memoryState) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(memoryState));
   } catch (err) {
     console.warn('Impossible de sauvegarder dans localStorage :', err);
+    warn('La progression ne peut pas être enregistrée sur cet appareil (stockage plein ou navigation privée). Utilisez « Exporter sauvegarde ».');
   }
   window.dispatchEvent(new CustomEvent('cap:saved'));
   return memoryState;
@@ -283,11 +304,9 @@ export function exportSaveAsJson() {
 }
 
 export async function importSaveFromFile(file) {
-  const text = await file.text();
-  const parsed = JSON.parse(text);
-  if (!parsed || typeof parsed !== 'object' || (!parsed.progress && !Array.isArray(parsed.students))) {
-    throw new Error('Fichier de sauvegarde invalide.');
-  }
+  const parsed = parseBackup(await file.text());
+  // Un fichier importé ne peut pas activer le mode test des parents
+  parsed.parentUnlockedAll = loadSave().parentUnlockedAll;
   return saveState(normalizeSave(parsed));
 }
 

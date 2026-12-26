@@ -125,8 +125,8 @@ export function recordDailyQuestProgress(run) {
       .map((q) => q.id)
   );
   const daily = ensureDailyQuests(state);
-  daily.progress.series += 1;
-  if (Number(run?.percentage) === 100) daily.progress.perfect += 1;
+  if (!run?.partial) daily.progress.series += 1;
+  if (!run?.partial && Number(run?.percentage) === 100) daily.progress.perfect += 1;
   daily.progress.correct += Math.max(0, Number(run?.correctCount) || 0);
   daily.progress.points += Math.max(0, Number(run?.pointsEarned) || 0);
   saveState(state);

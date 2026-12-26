@@ -6,7 +6,8 @@ import { duckMusic } from './soundManager.js';
 const supported = () => 'speechSynthesis' in window;
 const voice = () => {
   const list = supported() ? speechSynthesis.getVoices() : [];
-  return list.find((v) => v.lang.replace('_', '-') === 'en-GB') || list.find((v) => v.lang.startsWith('en'));
+  const en = [...list].sort((x, y) => Number(y.localService) - Number(x.localService));
+  return en.find((v) => v.lang.replace('_', '-') === 'en-GB') || en.find((v) => v.lang.startsWith('en'));
 };
 if (supported()) speechSynthesis.getVoices();
 
@@ -34,7 +35,7 @@ function playRecorded(text) {
   if (!/^[a-z ]+$/i.test(word) || !RECORDED.has(slug(word))) return false;
   if (supported()) speechSynthesis.cancel();
   clip?.pause();
-  clip = new Audio(`./assets/sounds/en/${slug(word)}.wav`);
+  clip = new Audio(`./assets/sounds/en/${slug(word)}.mp3`);
   duckMusic(2);
   clip.play().catch(() => {});
   return true;

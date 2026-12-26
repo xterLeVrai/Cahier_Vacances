@@ -1,3 +1,4 @@
+import { requireParent, hasParentCode } from './modalParent.js';
 import * as backup from '../storage/driveBackup.js';
 import { escapeHtml } from './notebookDecor.js';
 
@@ -8,7 +9,7 @@ export function openBackupModal(onRestored, showToast) {
     modalRoot.innerHTML = '';
   };
 
-  const restore = async () => {
+  const restore = () => requireParent(async () => {
     if (!confirm('Remplacer la progression de cet appareil par la dernière sauvegarde du dossier ?')) return;
     try {
       if (!await backup.restoreLatest()) return showToast('Aucune sauvegarde dans ce dossier.');
@@ -18,7 +19,7 @@ export function openBackupModal(onRestored, showToast) {
     } catch {
       showToast('Cette sauvegarde est illisible.');
     }
-  };
+  }, showToast);
 
   const render = async () => {
     const connected = !!backup.folderName();
@@ -59,15 +60,17 @@ export function openBackupModal(onRestored, showToast) {
         await backup.connectFolder(await window.showDirectoryPicker({ mode: 'readwrite', id: 'cap-rentree' }));
         const found = await backup.latestBackup();
         if (found && confirm('Une sauvegarde existe déjà dans ce dossier. La restaurer sur cet appareil ?')) {
-          await backup.restoreLatest();
-          onRestored();
+          await requireParent(async () => {
+            await backup.restoreLatest();
+            onRestored();
+          }, showToast);
         }
-        await backup.backupNow();
+        if (!(found && hasParentCode())) await backup.backupNow();
         showToast('Sauvegarde automatique activée.');
       } catch (err) {
         if (err.name !== 'AbortError') showToast('Impossible d’utiliser ce dossier.');
       }
-      render();
+      if (!modalRoot.querySelector('#parent-code')) render();
     });
     on('bk-now', async () => {
       const ok = await backup.backupNow().catch(() => false);

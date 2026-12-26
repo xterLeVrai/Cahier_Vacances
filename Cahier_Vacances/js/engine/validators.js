@@ -7,6 +7,9 @@ function normalizeText(value, caseSensitive = false) {
   if (!caseSensitive) {
     str = str.toLowerCase();
   }
+  str = str.normalize('NFC').replace(/[’‘]/g, "'");
+  // « 1 000 » = « 1000 » et « 3.5 » = « 3,5 »
+  if (/^-?(\d{1,3}( \d{3})+|\d+)([.,]\d+)?$/.test(str)) str = str.replace(/ /g, '').replace('.', ',');
   return str;
 }
 

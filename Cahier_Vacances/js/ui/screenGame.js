@@ -111,7 +111,19 @@ export async function renderGameScreen(container, params, navigate) {
     }
     const session = mode === 'seance';
     if (session) save.stats.seance = { ...(save.stats.seance || {}), [grade]: today() };
+    save.stats.correctAnswers = (save.stats.correctAnswers || 0) + correctCount;
+    save.stats.answeredQuestions = (save.stats.answeredQuestions || 0) + total;
+    // Une partie d'au moins 5 questions compte aussi comme une série
+    const fullRun = total >= 5;
+    const percentage = total ? Math.round((correctCount / total) * 100) : 0;
+    if (fullRun) {
+      save.stats.seriesCompleted = (save.stats.seriesCompleted || 0) + 1;
+      if (percentage === 100) save.stats.perfectRuns = (save.stats.perfectRuns || 0) + 1;
+    }
     saveState(save);
+    recordDailyQuestProgress({ percentage, correctCount, pointsEarned: gained, partial: !fullRun });
+    const rewards = evaluateRewards(loadSave(), fullRun ? { percentage, correctCount, totalCount: total, bestStreak, grade } : null);
+    const badges = (rewards?.newBadges || []).map((b) => `<p>${b.icon} Nouveau trophée : <strong>${escapeHtml(b.name)}</strong></p>`).join('');
     stopNotes();
     container.innerHTML = `
       <div class="card" style="max-width:640px; margin:0 auto; text-align:center;">
@@ -120,6 +132,7 @@ export async function renderGameScreen(container, params, navigate) {
         <p style="font-size:1.6rem;"><strong>${correctCount} / ${total}</strong> bonnes réponses</p>
         ${record}
         <p>+ ${gained} points</p>
+        ${badges}
         ${mistakes.length ? `<div style="text-align:left;"><h3>À retenir</h3><ul>${mistakes.map((m) => `<li>${escapeHtml(m.explanation)}</li>`).join('')}</ul></div>` : '<p>Aucune erreur, bravo.</p>'}
         <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
           ${session ? '<button type="button" class="btn-primary" id="btn-mode-garden">🌻 Voir mon jardin</button>' : '<button type="button" class="btn-primary" id="btn-mode-again">Rejouer</button>'}
