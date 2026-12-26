@@ -1970,3 +1970,15 @@
 .lesson-panel { max-height: 22rem; overflow-y: auto; }
 .expert-review > summary { cursor: pointer; font-weight: 800; min-height: 32px; }
 .expert-title { margin: 14px 0 6px; }
+
+/* En-tête de classe compact : le profil et les boutons à côté du titre */
+.hub-hero { gap: 10px 20px; padding: 14px 20px; }
+.hub-hero-main { flex: 1 1 340px; min-width: 0; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 2px 10px; }
+.hub-hero-main .btn-ghost { margin-bottom: 0; }
+.hub-hero-main .page-title, .hub-hero-main p { flex-basis: 100%; }
+.hub-hero-side { flex-direction: row; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px 10px; max-width: min(100%, 570px); margin-left: auto; }
+.hub-hero-actions { flex-basis: 100%; }
+@media (max-width: 860px) {
+  .hub-hero-side { justify-content: flex-start; margin-left: 0; }
+  .hub-hero-actions { justify-content: flex-start; }
+}
