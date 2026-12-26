@@ -13,7 +13,7 @@ const AFTER_CM1 = word('divisible par (?:3|9)|millions?');
 // Au-delà du CE2
 const AFTER_CE2 = word('2e groupe|deuxième groupe|1914|1939|1905|Maastricht|Schengen|Trente Glorieuses|Résistance|Jean Moulin|Ve République|Déclaration des droits de l.homme|Union européenne|DROM|Première Guerre|Seconde Guerre|cm²|m²|aire');
 const AFTER_CE2_ENGLISH = word('past simple|past tense|Present or past|comparative|superlative|present perfect|Which tense|I played|She went|We were|has never been');
-const SECOND_GROUP = word('(?:fin|chois|grand|rempl|réuss|obé|roug)i(?:r|s|t|ssons|ssez|ssent|ssais|ssait|ssions|ssiez|ssaient|rai|ras|ra|rons|rez|ront)');
+const SECOND_GROUP = word('(?:fin|chois|grand|rempl|réuss|obé|roug|applaud|bât|bond|guér|nourr)i(?:r|s|t|ssons|ssez|ssent|ssais|ssait|ssions|ssiez|ssaient|rai|ras|ra|rons|rez|ront)');
 const CONJUGATION = /conjug|imparfait|futur|présent|passé composé|verbe|\(\p{L}+ir\)/iu;
 
 /** Tout ce que l'élève lit ou doit répondre (pas l'indice ni l'explication). */

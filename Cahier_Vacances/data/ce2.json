@@ -1578,7 +1578,7 @@
         },
         {
           "id": "p3",
-          "left": "4 côtés, côtés opposés égaux",
+          "left": "4 angles droits, côtés opposés égaux",
           "right": "Rectangle"
         },
         {
@@ -4790,7 +4790,7 @@
       "type": "qcm",
       "subject": "francais",
       "difficulty": "facile",
-      "question": "Quelle est la nature du mot « petit » ?",
+      "question": "Dans « un petit chat », quelle est la nature du mot « petit » ?",
       "illustration": "🔍",
       "choices": [
         "verbe",
@@ -4853,7 +4853,7 @@
       "type": "qcm",
       "subject": "francais",
       "difficulty": "facile",
-      "question": "Quelle est la nature du mot « rouge » ?",
+      "question": "Dans « un vélo rouge », quelle est la nature du mot « rouge » ?",
       "illustration": "🔴",
       "choices": [
         "verbe",
@@ -10028,7 +10028,7 @@
       "type": "qcm",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Comment s'appelle le squelette qui protège notre cerveau ?",
+      "question": "Quelle partie du squelette protège notre cerveau ?",
       "illustration": "💀",
       "choices": [
         "Les côtes",
@@ -10388,7 +10388,7 @@
         {
           "id": "p2",
           "left": "1789",
-          "right": "Révolution française"
+          "right": "année de la Révolution française"
         },
         {
           "id": "p3",
@@ -15532,653 +15532,6 @@
       "explanation": "Conjugaison de « obéir » à l'imparfait."
     },
     {
-      "id": "ce2-fr-moy-plus-037",
-      "type": "qcm",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Conjugue le verbe du 2e groupe « finir » au présent avec « je ».",
-      "illustration": "📘",
-      "choices": [
-        "finissons",
-        "finis",
-        "finit",
-        "finissez"
-      ],
-      "answerIndex": 1,
-      "hint": "Les verbes du 2e groupe prennent -iss- au pluriel.",
-      "explanation": "Au présent : je finis."
-    },
-    {
-      "id": "ce2-fr-moy-plus-038",
-      "type": "fill_blank",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Écris « finir » au futur simple avec « nous ».",
-      "promptBefore": "Demain, nous ",
-      "promptAfter": ".",
-      "acceptedAnswers": [
-        "finirons"
-      ],
-      "caseSensitive": false,
-      "hint": "Garde l'infinitif et ajoute la terminaison du futur.",
-      "explanation": "Demain, nous finirons."
-    },
-    {
-      "id": "ce2-fr-moy-plus-039",
-      "type": "matching",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Associe chaque pronom au verbe « finir » au présent (série 13).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "je",
-          "right": "finis"
-        },
-        {
-          "id": "p2",
-          "left": "il",
-          "right": "finit"
-        },
-        {
-          "id": "p3",
-          "left": "nous",
-          "right": "finissons"
-        },
-        {
-          "id": "p4",
-          "left": "ils",
-          "right": "finissent"
-        }
-      ],
-      "hint": "Repère les terminaisons du 2e groupe.",
-      "explanation": "Conjugaison de « finir » au présent."
-    },
-    {
-      "id": "ce2-fr-moy-plus-040",
-      "type": "qcm",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Conjugue le verbe du 2e groupe « choisir » au présent avec « tu ».",
-      "illustration": "📘",
-      "choices": [
-        "choisis",
-        "choisissez",
-        "choisissons",
-        "choisit"
-      ],
-      "answerIndex": 0,
-      "hint": "Les verbes du 2e groupe prennent -iss- au pluriel.",
-      "explanation": "Au présent : tu choisis."
-    },
-    {
-      "id": "ce2-fr-moy-plus-041",
-      "type": "fill_blank",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Écris « choisir » au futur simple avec « vous ».",
-      "promptBefore": "Demain, vous ",
-      "promptAfter": ".",
-      "acceptedAnswers": [
-        "choisirez"
-      ],
-      "caseSensitive": false,
-      "hint": "Garde l'infinitif et ajoute la terminaison du futur.",
-      "explanation": "Demain, vous choisirez."
-    },
-    {
-      "id": "ce2-fr-moy-plus-042",
-      "type": "matching",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Associe chaque pronom au verbe « choisir » à l'imparfait (série 14).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "je",
-          "right": "choisissais"
-        },
-        {
-          "id": "p2",
-          "left": "il",
-          "right": "choisissait"
-        },
-        {
-          "id": "p3",
-          "left": "nous",
-          "right": "choisissions"
-        },
-        {
-          "id": "p4",
-          "left": "ils",
-          "right": "choisissaient"
-        }
-      ],
-      "hint": "Repère les terminaisons du 2e groupe.",
-      "explanation": "Conjugaison de « choisir » à l'imparfait."
-    },
-    {
-      "id": "ce2-fr-moy-plus-043",
-      "type": "qcm",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Conjugue le verbe du 2e groupe « grandir » au présent avec « il ».",
-      "illustration": "📘",
-      "choices": [
-        "grandissons",
-        "grandit",
-        "grandissez",
-        "grandis"
-      ],
-      "answerIndex": 1,
-      "hint": "Les verbes du 2e groupe prennent -iss- au pluriel.",
-      "explanation": "Au présent : il grandit."
-    },
-    {
-      "id": "ce2-fr-moy-plus-044",
-      "type": "fill_blank",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Écris « grandir » au futur simple avec « ils ».",
-      "promptBefore": "Demain, ils ",
-      "promptAfter": ".",
-      "acceptedAnswers": [
-        "grandiront"
-      ],
-      "caseSensitive": false,
-      "hint": "Garde l'infinitif et ajoute la terminaison du futur.",
-      "explanation": "Demain, ils grandiront."
-    },
-    {
-      "id": "ce2-fr-moy-plus-045",
-      "type": "matching",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Associe chaque pronom au verbe « grandir » au présent (série 15).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "je",
-          "right": "grandis"
-        },
-        {
-          "id": "p2",
-          "left": "il",
-          "right": "grandit"
-        },
-        {
-          "id": "p3",
-          "left": "nous",
-          "right": "grandissons"
-        },
-        {
-          "id": "p4",
-          "left": "ils",
-          "right": "grandissent"
-        }
-      ],
-      "hint": "Repère les terminaisons du 2e groupe.",
-      "explanation": "Conjugaison de « grandir » au présent."
-    },
-    {
-      "id": "ce2-fr-moy-plus-046",
-      "type": "qcm",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Conjugue le verbe du 2e groupe « réussir » au présent avec « nous ».",
-      "illustration": "📘",
-      "choices": [
-        "réussit",
-        "réussis",
-        "réussissez",
-        "réussissons"
-      ],
-      "answerIndex": 3,
-      "hint": "Les verbes du 2e groupe prennent -iss- au pluriel.",
-      "explanation": "Au présent : nous réussissons."
-    },
-    {
-      "id": "ce2-fr-moy-plus-047",
-      "type": "fill_blank",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Écris « réussir » au futur simple avec « je ».",
-      "promptBefore": "Demain, je ",
-      "promptAfter": ".",
-      "acceptedAnswers": [
-        "réussirai"
-      ],
-      "caseSensitive": false,
-      "hint": "Garde l'infinitif et ajoute la terminaison du futur.",
-      "explanation": "Demain, je réussirai."
-    },
-    {
-      "id": "ce2-fr-moy-plus-048",
-      "type": "matching",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Associe chaque pronom au verbe « réussir » à l'imparfait (série 16).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "je",
-          "right": "réussissais"
-        },
-        {
-          "id": "p2",
-          "left": "il",
-          "right": "réussissait"
-        },
-        {
-          "id": "p3",
-          "left": "nous",
-          "right": "réussissions"
-        },
-        {
-          "id": "p4",
-          "left": "ils",
-          "right": "réussissaient"
-        }
-      ],
-      "hint": "Repère les terminaisons du 2e groupe.",
-      "explanation": "Conjugaison de « réussir » à l'imparfait."
-    },
-    {
-      "id": "ce2-fr-moy-plus-049",
-      "type": "qcm",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Conjugue le verbe du 2e groupe « bondir » au présent avec « vous ».",
-      "illustration": "📘",
-      "choices": [
-        "bondis",
-        "bondissons",
-        "bondit",
-        "bondissez"
-      ],
-      "answerIndex": 3,
-      "hint": "Les verbes du 2e groupe prennent -iss- au pluriel.",
-      "explanation": "Au présent : vous bondissez."
-    },
-    {
-      "id": "ce2-fr-moy-plus-050",
-      "type": "fill_blank",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Écris « bondir » au futur simple avec « tu ».",
-      "promptBefore": "Demain, tu ",
-      "promptAfter": ".",
-      "acceptedAnswers": [
-        "bondiras"
-      ],
-      "caseSensitive": false,
-      "hint": "Garde l'infinitif et ajoute la terminaison du futur.",
-      "explanation": "Demain, tu bondiras."
-    },
-    {
-      "id": "ce2-fr-moy-plus-051",
-      "type": "matching",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Associe chaque pronom au verbe « bondir » au présent (série 17).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "je",
-          "right": "bondis"
-        },
-        {
-          "id": "p2",
-          "left": "il",
-          "right": "bondit"
-        },
-        {
-          "id": "p3",
-          "left": "nous",
-          "right": "bondissons"
-        },
-        {
-          "id": "p4",
-          "left": "ils",
-          "right": "bondissent"
-        }
-      ],
-      "hint": "Repère les terminaisons du 2e groupe.",
-      "explanation": "Conjugaison de « bondir » au présent."
-    },
-    {
-      "id": "ce2-fr-moy-plus-052",
-      "type": "qcm",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Conjugue le verbe du 2e groupe « applaudir » au présent avec « ils ».",
-      "illustration": "📘",
-      "choices": [
-        "applaudissons",
-        "applaudit",
-        "applaudissent",
-        "applaudis"
-      ],
-      "answerIndex": 2,
-      "hint": "Les verbes du 2e groupe prennent -iss- au pluriel.",
-      "explanation": "Au présent : ils applaudissent."
-    },
-    {
-      "id": "ce2-fr-moy-plus-053",
-      "type": "fill_blank",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Écris « applaudir » au futur simple avec « il ».",
-      "promptBefore": "Demain, il ",
-      "promptAfter": ".",
-      "acceptedAnswers": [
-        "applaudira"
-      ],
-      "caseSensitive": false,
-      "hint": "Garde l'infinitif et ajoute la terminaison du futur.",
-      "explanation": "Demain, il applaudira."
-    },
-    {
-      "id": "ce2-fr-moy-plus-054",
-      "type": "matching",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Associe chaque pronom au verbe « applaudir » à l'imparfait (série 18).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "j’",
-          "right": "applaudissais"
-        },
-        {
-          "id": "p2",
-          "left": "il",
-          "right": "applaudissait"
-        },
-        {
-          "id": "p3",
-          "left": "nous",
-          "right": "applaudissions"
-        },
-        {
-          "id": "p4",
-          "left": "ils",
-          "right": "applaudissaient"
-        }
-      ],
-      "hint": "Repère les terminaisons du 2e groupe.",
-      "explanation": "Conjugaison de « applaudir » à l'imparfait."
-    },
-    {
-      "id": "ce2-fr-moy-plus-055",
-      "type": "qcm",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Conjugue le verbe du 2e groupe « rougir » au présent avec « je ».",
-      "illustration": "📘",
-      "choices": [
-        "rougis",
-        "rougit",
-        "rougissez",
-        "rougissons"
-      ],
-      "answerIndex": 0,
-      "hint": "Les verbes du 2e groupe prennent -iss- au pluriel.",
-      "explanation": "Au présent : je rougis."
-    },
-    {
-      "id": "ce2-fr-moy-plus-056",
-      "type": "fill_blank",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Écris « rougir » au futur simple avec « nous ».",
-      "promptBefore": "Demain, nous ",
-      "promptAfter": ".",
-      "acceptedAnswers": [
-        "rougirons"
-      ],
-      "caseSensitive": false,
-      "hint": "Garde l'infinitif et ajoute la terminaison du futur.",
-      "explanation": "Demain, nous rougirons."
-    },
-    {
-      "id": "ce2-fr-moy-plus-057",
-      "type": "matching",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Associe chaque pronom au verbe « rougir » au présent (série 19).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "je",
-          "right": "rougis"
-        },
-        {
-          "id": "p2",
-          "left": "il",
-          "right": "rougit"
-        },
-        {
-          "id": "p3",
-          "left": "nous",
-          "right": "rougissons"
-        },
-        {
-          "id": "p4",
-          "left": "ils",
-          "right": "rougissent"
-        }
-      ],
-      "hint": "Repère les terminaisons du 2e groupe.",
-      "explanation": "Conjugaison de « rougir » au présent."
-    },
-    {
-      "id": "ce2-fr-moy-plus-058",
-      "type": "qcm",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Conjugue le verbe du 2e groupe « bâtir » au présent avec « tu ».",
-      "illustration": "📘",
-      "choices": [
-        "bâtissons",
-        "bâtissez",
-        "bâtis",
-        "bâtit"
-      ],
-      "answerIndex": 2,
-      "hint": "Les verbes du 2e groupe prennent -iss- au pluriel.",
-      "explanation": "Au présent : tu bâtis."
-    },
-    {
-      "id": "ce2-fr-moy-plus-059",
-      "type": "fill_blank",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Écris « bâtir » au futur simple avec « vous ».",
-      "promptBefore": "Demain, vous ",
-      "promptAfter": ".",
-      "acceptedAnswers": [
-        "bâtirez"
-      ],
-      "caseSensitive": false,
-      "hint": "Garde l'infinitif et ajoute la terminaison du futur.",
-      "explanation": "Demain, vous bâtirez."
-    },
-    {
-      "id": "ce2-fr-moy-plus-060",
-      "type": "matching",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Associe chaque pronom au verbe « bâtir » à l'imparfait (série 20).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "je",
-          "right": "bâtissais"
-        },
-        {
-          "id": "p2",
-          "left": "il",
-          "right": "bâtissait"
-        },
-        {
-          "id": "p3",
-          "left": "nous",
-          "right": "bâtissions"
-        },
-        {
-          "id": "p4",
-          "left": "ils",
-          "right": "bâtissaient"
-        }
-      ],
-      "hint": "Repère les terminaisons du 2e groupe.",
-      "explanation": "Conjugaison de « bâtir » à l'imparfait."
-    },
-    {
-      "id": "ce2-fr-moy-plus-061",
-      "type": "qcm",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Conjugue le verbe du 2e groupe « nourrir » au présent avec « il ».",
-      "illustration": "📘",
-      "choices": [
-        "nourris",
-        "nourrit",
-        "nourrissons",
-        "nourrissez"
-      ],
-      "answerIndex": 1,
-      "hint": "Les verbes du 2e groupe prennent -iss- au pluriel.",
-      "explanation": "Au présent : il nourrit."
-    },
-    {
-      "id": "ce2-fr-moy-plus-062",
-      "type": "fill_blank",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Écris « nourrir » au futur simple avec « ils ».",
-      "promptBefore": "Demain, ils ",
-      "promptAfter": ".",
-      "acceptedAnswers": [
-        "nourriront"
-      ],
-      "caseSensitive": false,
-      "hint": "Garde l'infinitif et ajoute la terminaison du futur.",
-      "explanation": "Demain, ils nourriront."
-    },
-    {
-      "id": "ce2-fr-moy-plus-063",
-      "type": "matching",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Associe chaque pronom au verbe « nourrir » au présent (série 21).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "je",
-          "right": "nourris"
-        },
-        {
-          "id": "p2",
-          "left": "il",
-          "right": "nourrit"
-        },
-        {
-          "id": "p3",
-          "left": "nous",
-          "right": "nourrissons"
-        },
-        {
-          "id": "p4",
-          "left": "ils",
-          "right": "nourrissent"
-        }
-      ],
-      "hint": "Repère les terminaisons du 2e groupe.",
-      "explanation": "Conjugaison de « nourrir » au présent."
-    },
-    {
-      "id": "ce2-fr-moy-plus-064",
-      "type": "qcm",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Conjugue le verbe du 2e groupe « remplir » au présent avec « nous ».",
-      "illustration": "📘",
-      "choices": [
-        "remplit",
-        "remplissons",
-        "remplissez",
-        "remplis"
-      ],
-      "answerIndex": 1,
-      "hint": "Les verbes du 2e groupe prennent -iss- au pluriel.",
-      "explanation": "Au présent : nous remplissons."
-    },
-    {
-      "id": "ce2-fr-moy-plus-065",
-      "type": "fill_blank",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Écris « remplir » au futur simple avec « je ».",
-      "promptBefore": "Demain, je ",
-      "promptAfter": ".",
-      "acceptedAnswers": [
-        "remplirai"
-      ],
-      "caseSensitive": false,
-      "hint": "Garde l'infinitif et ajoute la terminaison du futur.",
-      "explanation": "Demain, je remplirai."
-    },
-    {
-      "id": "ce2-fr-moy-plus-066",
-      "type": "matching",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Associe chaque pronom au verbe « remplir » à l'imparfait (série 22).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "je",
-          "right": "remplissais"
-        },
-        {
-          "id": "p2",
-          "left": "il",
-          "right": "remplissait"
-        },
-        {
-          "id": "p3",
-          "left": "nous",
-          "right": "remplissions"
-        },
-        {
-          "id": "p4",
-          "left": "ils",
-          "right": "remplissaient"
-        }
-      ],
-      "hint": "Repère les terminaisons du 2e groupe.",
-      "explanation": "Conjugaison de « remplir » à l'imparfait."
-    },
-    {
-      "id": "ce2-fr-moy-plus-067",
-      "type": "qcm",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Conjugue le verbe du 2e groupe « guérir » au présent avec « vous ».",
-      "illustration": "📘",
-      "choices": [
-        "guérissons",
-        "guéris",
-        "guérissez",
-        "guérit"
-      ],
-      "answerIndex": 2,
-      "hint": "Les verbes du 2e groupe prennent -iss- au pluriel.",
-      "explanation": "Au présent : vous guérissez."
-    },
-    {
       "id": "ce2-fr-dif-plus-001",
       "type": "qcm",
       "subject": "francais",
@@ -18101,37 +17454,6 @@
       "explanation": "64 − 19 = 45."
     },
     {
-      "id": "ce2-ma-fac-plus-027",
-      "type": "matching",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Associe chaque multiplication de la table de 2 (série 9).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "2 × 2",
-          "right": "4"
-        },
-        {
-          "id": "p2",
-          "left": "2 × 6",
-          "right": "12"
-        },
-        {
-          "id": "p3",
-          "left": "2 × 10",
-          "right": "20"
-        },
-        {
-          "id": "p4",
-          "left": "2 × 5",
-          "right": "10"
-        }
-      ],
-      "hint": "Révise la table de 2.",
-      "explanation": "Produits de la table de 2."
-    },
-    {
       "id": "ce2-ma-fac-plus-028",
       "type": "qcm",
       "subject": "maths",
@@ -18162,37 +17484,6 @@
       "caseSensitive": false,
       "hint": "Retire les dizaines, puis les unités.",
       "explanation": "67 − 23 = 44."
-    },
-    {
-      "id": "ce2-ma-fac-plus-030",
-      "type": "matching",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Associe chaque multiplication de la table de 3 (série 10).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "3 × 3",
-          "right": "9"
-        },
-        {
-          "id": "p2",
-          "left": "3 × 7",
-          "right": "21"
-        },
-        {
-          "id": "p3",
-          "left": "3 × 10",
-          "right": "30"
-        },
-        {
-          "id": "p4",
-          "left": "3 × 5",
-          "right": "15"
-        }
-      ],
-      "hint": "Révise la table de 3.",
-      "explanation": "Produits de la table de 3."
     },
     {
       "id": "ce2-ma-fac-plus-031",
@@ -18227,37 +17518,6 @@
       "explanation": "70 − 7 = 63."
     },
     {
-      "id": "ce2-ma-fac-plus-033",
-      "type": "matching",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Associe chaque multiplication de la table de 4 (série 11).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "4 × 4",
-          "right": "16"
-        },
-        {
-          "id": "p2",
-          "left": "4 × 8",
-          "right": "32"
-        },
-        {
-          "id": "p3",
-          "left": "4 × 10",
-          "right": "40"
-        },
-        {
-          "id": "p4",
-          "left": "4 × 5",
-          "right": "20"
-        }
-      ],
-      "hint": "Révise la table de 4.",
-      "explanation": "Produits de la table de 4."
-    },
-    {
       "id": "ce2-ma-fac-plus-034",
       "type": "qcm",
       "subject": "maths",
@@ -18288,37 +17548,6 @@
       "caseSensitive": false,
       "hint": "Retire les dizaines, puis les unités.",
       "explanation": "73 − 11 = 62."
-    },
-    {
-      "id": "ce2-ma-fac-plus-036",
-      "type": "matching",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Associe chaque multiplication de la table de 5 (série 12).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "5 × 2",
-          "right": "10"
-        },
-        {
-          "id": "p2",
-          "left": "5 × 3",
-          "right": "15"
-        },
-        {
-          "id": "p3",
-          "left": "5 × 5",
-          "right": "25"
-        },
-        {
-          "id": "p4",
-          "left": "5 × 10",
-          "right": "50"
-        }
-      ],
-      "hint": "Révise la table de 5.",
-      "explanation": "Produits de la table de 5."
     },
     {
       "id": "ce2-ma-fac-plus-037",
@@ -18353,37 +17582,6 @@
       "explanation": "76 − 15 = 61."
     },
     {
-      "id": "ce2-ma-fac-plus-039",
-      "type": "matching",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Associe chaque multiplication de la table de 6 (série 13).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "6 × 2",
-          "right": "12"
-        },
-        {
-          "id": "p2",
-          "left": "6 × 6",
-          "right": "36"
-        },
-        {
-          "id": "p3",
-          "left": "6 × 10",
-          "right": "60"
-        },
-        {
-          "id": "p4",
-          "left": "6 × 5",
-          "right": "30"
-        }
-      ],
-      "hint": "Révise la table de 6.",
-      "explanation": "Produits de la table de 6."
-    },
-    {
       "id": "ce2-ma-fac-plus-040",
       "type": "qcm",
       "subject": "maths",
@@ -18414,37 +17612,6 @@
       "caseSensitive": false,
       "hint": "Retire les dizaines, puis les unités.",
       "explanation": "79 − 19 = 60."
-    },
-    {
-      "id": "ce2-ma-fac-plus-042",
-      "type": "matching",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Associe chaque multiplication de la table de 7 (série 14).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "7 × 3",
-          "right": "21"
-        },
-        {
-          "id": "p2",
-          "left": "7 × 7",
-          "right": "49"
-        },
-        {
-          "id": "p3",
-          "left": "7 × 10",
-          "right": "70"
-        },
-        {
-          "id": "p4",
-          "left": "7 × 5",
-          "right": "35"
-        }
-      ],
-      "hint": "Révise la table de 7.",
-      "explanation": "Produits de la table de 7."
     },
     {
       "id": "ce2-ma-fac-plus-043",
@@ -18479,37 +17646,6 @@
       "explanation": "82 − 23 = 59."
     },
     {
-      "id": "ce2-ma-fac-plus-045",
-      "type": "matching",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Associe chaque multiplication de la table de 8 (série 15).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "8 × 4",
-          "right": "32"
-        },
-        {
-          "id": "p2",
-          "left": "8 × 8",
-          "right": "64"
-        },
-        {
-          "id": "p3",
-          "left": "8 × 10",
-          "right": "80"
-        },
-        {
-          "id": "p4",
-          "left": "8 × 5",
-          "right": "40"
-        }
-      ],
-      "hint": "Révise la table de 8.",
-      "explanation": "Produits de la table de 8."
-    },
-    {
       "id": "ce2-ma-fac-plus-046",
       "type": "qcm",
       "subject": "maths",
@@ -18540,37 +17676,6 @@
       "caseSensitive": false,
       "hint": "Retire les dizaines, puis les unités.",
       "explanation": "85 − 7 = 78."
-    },
-    {
-      "id": "ce2-ma-fac-plus-048",
-      "type": "matching",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Associe chaque multiplication de la table de 9 (série 16).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "9 × 2",
-          "right": "18"
-        },
-        {
-          "id": "p2",
-          "left": "9 × 3",
-          "right": "27"
-        },
-        {
-          "id": "p3",
-          "left": "9 × 5",
-          "right": "45"
-        },
-        {
-          "id": "p4",
-          "left": "9 × 10",
-          "right": "90"
-        }
-      ],
-      "hint": "Révise la table de 9.",
-      "explanation": "Produits de la table de 9."
     },
     {
       "id": "ce2-ma-fac-plus-049",
@@ -18605,37 +17710,6 @@
       "explanation": "88 − 11 = 77."
     },
     {
-      "id": "ce2-ma-fac-plus-051",
-      "type": "matching",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Associe chaque multiplication de la table de 2 (série 17).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "2 × 2",
-          "right": "4"
-        },
-        {
-          "id": "p2",
-          "left": "2 × 6",
-          "right": "12"
-        },
-        {
-          "id": "p3",
-          "left": "2 × 10",
-          "right": "20"
-        },
-        {
-          "id": "p4",
-          "left": "2 × 5",
-          "right": "10"
-        }
-      ],
-      "hint": "Révise la table de 2.",
-      "explanation": "Produits de la table de 2."
-    },
-    {
       "id": "ce2-ma-fac-plus-052",
       "type": "qcm",
       "subject": "maths",
@@ -18666,37 +17740,6 @@
       "caseSensitive": false,
       "hint": "Retire les dizaines, puis les unités.",
       "explanation": "91 − 15 = 76."
-    },
-    {
-      "id": "ce2-ma-fac-plus-054",
-      "type": "matching",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Associe chaque multiplication de la table de 3 (série 18).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "3 × 3",
-          "right": "9"
-        },
-        {
-          "id": "p2",
-          "left": "3 × 7",
-          "right": "21"
-        },
-        {
-          "id": "p3",
-          "left": "3 × 10",
-          "right": "30"
-        },
-        {
-          "id": "p4",
-          "left": "3 × 5",
-          "right": "15"
-        }
-      ],
-      "hint": "Révise la table de 3.",
-      "explanation": "Produits de la table de 3."
     },
     {
       "id": "ce2-ma-fac-plus-055",
@@ -18731,37 +17774,6 @@
       "explanation": "94 − 19 = 75."
     },
     {
-      "id": "ce2-ma-fac-plus-057",
-      "type": "matching",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Associe chaque multiplication de la table de 4 (série 19).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "4 × 4",
-          "right": "16"
-        },
-        {
-          "id": "p2",
-          "left": "4 × 8",
-          "right": "32"
-        },
-        {
-          "id": "p3",
-          "left": "4 × 10",
-          "right": "40"
-        },
-        {
-          "id": "p4",
-          "left": "4 × 5",
-          "right": "20"
-        }
-      ],
-      "hint": "Révise la table de 4.",
-      "explanation": "Produits de la table de 4."
-    },
-    {
       "id": "ce2-ma-fac-plus-058",
       "type": "qcm",
       "subject": "maths",
@@ -18792,37 +17804,6 @@
       "caseSensitive": false,
       "hint": "Retire les dizaines, puis les unités.",
       "explanation": "97 − 23 = 74."
-    },
-    {
-      "id": "ce2-ma-fac-plus-060",
-      "type": "matching",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Associe chaque multiplication de la table de 5 (série 20).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "5 × 2",
-          "right": "10"
-        },
-        {
-          "id": "p2",
-          "left": "5 × 3",
-          "right": "15"
-        },
-        {
-          "id": "p3",
-          "left": "5 × 5",
-          "right": "25"
-        },
-        {
-          "id": "p4",
-          "left": "5 × 10",
-          "right": "50"
-        }
-      ],
-      "hint": "Révise la table de 5.",
-      "explanation": "Produits de la table de 5."
     },
     {
       "id": "ce2-ma-fac-plus-061",
@@ -18857,37 +17838,6 @@
       "explanation": "100 − 7 = 93."
     },
     {
-      "id": "ce2-ma-fac-plus-063",
-      "type": "matching",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Associe chaque multiplication de la table de 6 (série 21).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "6 × 2",
-          "right": "12"
-        },
-        {
-          "id": "p2",
-          "left": "6 × 6",
-          "right": "36"
-        },
-        {
-          "id": "p3",
-          "left": "6 × 10",
-          "right": "60"
-        },
-        {
-          "id": "p4",
-          "left": "6 × 5",
-          "right": "30"
-        }
-      ],
-      "hint": "Révise la table de 6.",
-      "explanation": "Produits de la table de 6."
-    },
-    {
       "id": "ce2-ma-fac-plus-064",
       "type": "qcm",
       "subject": "maths",
@@ -18918,37 +17868,6 @@
       "caseSensitive": false,
       "hint": "Retire les dizaines, puis les unités.",
       "explanation": "103 − 11 = 92."
-    },
-    {
-      "id": "ce2-ma-fac-plus-066",
-      "type": "matching",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Associe chaque multiplication de la table de 7 (série 22).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "7 × 3",
-          "right": "21"
-        },
-        {
-          "id": "p2",
-          "left": "7 × 7",
-          "right": "49"
-        },
-        {
-          "id": "p3",
-          "left": "7 × 10",
-          "right": "70"
-        },
-        {
-          "id": "p4",
-          "left": "7 × 5",
-          "right": "35"
-        }
-      ],
-      "hint": "Révise la table de 7.",
-      "explanation": "Produits de la table de 7."
     },
     {
       "id": "ce2-ma-fac-plus-067",
@@ -19850,23 +18769,6 @@
       "explanation": "Conversions usuelles d'unités."
     },
     {
-      "id": "ce2-ma-moy-plus-043",
-      "type": "qcm",
-      "subject": "maths",
-      "difficulty": "moyen",
-      "question": "Calcule le produit : 3 × 4.",
-      "illustration": "✖️",
-      "choices": [
-        "15",
-        "9",
-        "16",
-        "12"
-      ],
-      "answerIndex": 3,
-      "hint": "Utilise ta table de 3 ou de 4.",
-      "explanation": "3 × 4 = 12."
-    },
-    {
       "id": "ce2-ma-moy-plus-044",
       "type": "fill_blank",
       "subject": "maths",
@@ -19911,23 +18813,6 @@
       ],
       "hint": "1 m = 100 cm, 1 cm = 10 mm, 1 km = 1 000 m, 1 L = 100 cL.",
       "explanation": "Conversions usuelles d'unités."
-    },
-    {
-      "id": "ce2-ma-moy-plus-046",
-      "type": "qcm",
-      "subject": "maths",
-      "difficulty": "moyen",
-      "question": "Calcule le produit : 4 × 7.",
-      "illustration": "✖️",
-      "choices": [
-        "28",
-        "32",
-        "35",
-        "24"
-      ],
-      "answerIndex": 0,
-      "hint": "Utilise ta table de 4 ou de 7.",
-      "explanation": "4 × 7 = 28."
     },
     {
       "id": "ce2-ma-moy-plus-047",
@@ -19976,23 +18861,6 @@
       "explanation": "Conversions usuelles d'unités."
     },
     {
-      "id": "ce2-ma-moy-plus-049",
-      "type": "qcm",
-      "subject": "maths",
-      "difficulty": "moyen",
-      "question": "Calcule le produit : 5 × 4.",
-      "illustration": "✖️",
-      "choices": [
-        "15",
-        "24",
-        "25",
-        "20"
-      ],
-      "answerIndex": 3,
-      "hint": "Utilise ta table de 5 ou de 4.",
-      "explanation": "5 × 4 = 20."
-    },
-    {
       "id": "ce2-ma-moy-plus-050",
       "type": "fill_blank",
       "subject": "maths",
@@ -20037,23 +18905,6 @@
       ],
       "hint": "1 m = 100 cm, 1 cm = 10 mm, 1 km = 1 000 m, 1 L = 100 cL.",
       "explanation": "Conversions usuelles d'unités."
-    },
-    {
-      "id": "ce2-ma-moy-plus-052",
-      "type": "qcm",
-      "subject": "maths",
-      "difficulty": "moyen",
-      "question": "Calcule le produit : 6 × 7.",
-      "illustration": "✖️",
-      "choices": [
-        "42",
-        "49",
-        "48",
-        "36"
-      ],
-      "answerIndex": 0,
-      "hint": "Utilise ta table de 6 ou de 7.",
-      "explanation": "6 × 7 = 42."
     },
     {
       "id": "ce2-ma-moy-plus-053",
@@ -20102,23 +18953,6 @@
       "explanation": "Conversions usuelles d'unités."
     },
     {
-      "id": "ce2-ma-moy-plus-055",
-      "type": "qcm",
-      "subject": "maths",
-      "difficulty": "moyen",
-      "question": "Calcule le produit : 7 × 4.",
-      "illustration": "✖️",
-      "choices": [
-        "21",
-        "35",
-        "28",
-        "32"
-      ],
-      "answerIndex": 2,
-      "hint": "Utilise ta table de 7 ou de 4.",
-      "explanation": "7 × 4 = 28."
-    },
-    {
       "id": "ce2-ma-moy-plus-056",
       "type": "fill_blank",
       "subject": "maths",
@@ -20163,23 +18997,6 @@
       ],
       "hint": "1 m = 100 cm, 1 cm = 10 mm, 1 km = 1 000 m, 1 L = 100 cL.",
       "explanation": "Conversions usuelles d'unités."
-    },
-    {
-      "id": "ce2-ma-moy-plus-058",
-      "type": "qcm",
-      "subject": "maths",
-      "difficulty": "moyen",
-      "question": "Calcule le produit : 8 × 7.",
-      "illustration": "✖️",
-      "choices": [
-        "63",
-        "48",
-        "56",
-        "64"
-      ],
-      "answerIndex": 2,
-      "hint": "Utilise ta table de 8 ou de 7.",
-      "explanation": "8 × 7 = 56."
     },
     {
       "id": "ce2-ma-moy-plus-059",
@@ -20228,23 +19045,6 @@
       "explanation": "Conversions usuelles d'unités."
     },
     {
-      "id": "ce2-ma-moy-plus-061",
-      "type": "qcm",
-      "subject": "maths",
-      "difficulty": "moyen",
-      "question": "Calcule le produit : 9 × 4.",
-      "illustration": "✖️",
-      "choices": [
-        "40",
-        "45",
-        "27",
-        "36"
-      ],
-      "answerIndex": 3,
-      "hint": "Utilise ta table de 9 ou de 4.",
-      "explanation": "9 × 4 = 36."
-    },
-    {
       "id": "ce2-ma-moy-plus-062",
       "type": "fill_blank",
       "subject": "maths",
@@ -20291,23 +19091,6 @@
       "explanation": "Conversions usuelles d'unités."
     },
     {
-      "id": "ce2-ma-moy-plus-064",
-      "type": "qcm",
-      "subject": "maths",
-      "difficulty": "moyen",
-      "question": "Calcule le produit : 3 × 7.",
-      "illustration": "✖️",
-      "choices": [
-        "24",
-        "28",
-        "21",
-        "18"
-      ],
-      "answerIndex": 2,
-      "hint": "Utilise ta table de 3 ou de 7.",
-      "explanation": "3 × 7 = 21."
-    },
-    {
       "id": "ce2-ma-moy-plus-065",
       "type": "fill_blank",
       "subject": "maths",
@@ -20352,23 +19135,6 @@
       ],
       "hint": "1 m = 100 cm, 1 cm = 10 mm, 1 km = 1 000 m, 1 L = 100 cL.",
       "explanation": "Conversions usuelles d'unités."
-    },
-    {
-      "id": "ce2-ma-moy-plus-067",
-      "type": "qcm",
-      "subject": "maths",
-      "difficulty": "moyen",
-      "question": "Calcule le produit : 4 × 4.",
-      "illustration": "✖️",
-      "choices": [
-        "12",
-        "20",
-        "18",
-        "16"
-      ],
-      "answerIndex": 3,
-      "hint": "Utilise ta table de 4 ou de 4.",
-      "explanation": "4 × 4 = 16."
     },
     {
       "id": "ce2-ma-dif-plus-001",
@@ -21765,9 +20531,9 @@
       "illustration": "🌸",
       "choices": [
         "saison des bourgeons et des fleurs",
-        "oiseau ovipare",
-        "organe de la digestion",
-        "eau à l'état solide"
+        "saison la plus chaude",
+        "saison où tombent les feuilles",
+        "saison la plus froide"
       ],
       "answerIndex": 0,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -21778,15 +20544,22 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « captent la lumière » ?",
+      "question": "Trouve le mot ou le nom : « captent la lumière ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Feuilles"
+        "Feuilles",
+        "le Feuilles",
+        "la Feuilles",
+        "les Feuilles",
+        "feuille",
+        "le feuille",
+        "la feuille",
+        "les feuille"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Fe... ».",
-      "explanation": "Il s'agit de Feuilles (captent la lumière)."
+      "explanation": "Réponse : Feuilles (captent la lumière)."
     },
     {
       "id": "ce2-sh-fac-plus-003",
@@ -21827,29 +20600,14 @@
       "question": "À quoi correspond « Été » ?",
       "illustration": "☀️",
       "choices": [
-        "organe qui commande les mouvements",
-        "eau à l'état liquide",
+        "saison où tombent les feuilles",
+        "saison la plus froide",
         "saison la plus chaude",
-        "mammifère marin"
+        "saison des bourgeons et des fleurs"
       ],
       "answerIndex": 2,
       "hint": "Relie ce repère à la leçon correspondante.",
       "explanation": "Été : saison la plus chaude."
-    },
-    {
-      "id": "ce2-sh-fac-plus-005",
-      "type": "fill_blank",
-      "subject": "sciences_hg",
-      "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « eau à l'état solide » ?",
-      "promptBefore": "Réponse : ",
-      "promptAfter": "",
-      "acceptedAnswers": [
-        "Glaçon"
-      ],
-      "caseSensitive": false,
-      "hint": "Indice : cela commence par « Gl... ».",
-      "explanation": "Il s'agit de Glaçon (eau à l'état solide)."
     },
     {
       "id": "ce2-sh-fac-plus-006",
@@ -21891,28 +20649,13 @@
       "illustration": "🍂",
       "choices": [
         "saison où tombent les feuilles",
-        "insecte à 6 pattes",
-        "eau à l'état gazeux",
-        "protège le cerveau"
+        "saison la plus froide",
+        "saison des bourgeons et des fleurs",
+        "saison la plus chaude"
       ],
       "answerIndex": 0,
       "hint": "Relie ce repère à la leçon correspondante.",
       "explanation": "Automne : saison où tombent les feuilles."
-    },
-    {
-      "id": "ce2-sh-fac-plus-008",
-      "type": "fill_blank",
-      "subject": "sciences_hg",
-      "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « eau à l'état liquide » ?",
-      "promptBefore": "Réponse : ",
-      "promptAfter": "",
-      "acceptedAnswers": [
-        "Rivière"
-      ],
-      "caseSensitive": false,
-      "hint": "Indice : cela commence par « Ri... ».",
-      "explanation": "Il s'agit de Rivière (eau à l'état liquide)."
     },
     {
       "id": "ce2-sh-fac-plus-009",
@@ -21953,10 +20696,10 @@
       "question": "À quoi correspond « Hiver » ?",
       "illustration": "❄️",
       "choices": [
-        "température de congélation de l'eau",
+        "saison des bourgeons et des fleurs",
         "saison la plus froide",
-        "protègent le cœur et les poumons",
-        "arachnide à 8 pattes"
+        "saison la plus chaude",
+        "saison où tombent les feuilles"
       ],
       "answerIndex": 1,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -21967,15 +20710,19 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « eau à l'état gazeux » ?",
+      "question": "Trouve le mot ou le nom : « eau à l'état gazeux ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Vapeur"
+        "Vapeur",
+        "le Vapeur",
+        "la Vapeur",
+        "les Vapeur",
+        "vapeur d'eau"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Va... ».",
-      "explanation": "Il s'agit de Vapeur (eau à l'état gazeux)."
+      "explanation": "Réponse : Vapeur (eau à l'état gazeux)."
     },
     {
       "id": "ce2-sh-fac-plus-012",
@@ -22016,29 +20763,41 @@
       "question": "À quoi correspond « Nord » ?",
       "illustration": "🧭",
       "choices": [
-        "mammifère herbivore",
-        "mollusque invertébré",
-        "indiqué par N sur la boussole",
-        "température d'ébullition de l'eau"
+        "direction opposée au nord",
+        "côté où le Soleil se lève",
+        "direction indiquée par la lettre N sur la boussole",
+        "côté où le Soleil se couche"
       ],
       "answerIndex": 2,
       "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Nord : indiqué par N sur la boussole."
+      "explanation": "Nord : direction indiquée par la lettre N sur la boussole."
     },
     {
       "id": "ce2-sh-fac-plus-014",
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « température de congélation de l'eau » ?",
+      "question": "Trouve la mesure ou le nombre : « température de congélation de l'eau ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "0 °C"
+        "0 °C",
+        "0",
+        "0°C",
+        "0 degré",
+        "0 degre",
+        "zéro",
+        "le zéro",
+        "la zéro",
+        "les zéro",
+        "zero",
+        "le zero",
+        "la zero",
+        "les zero"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « 0 ... ».",
-      "explanation": "Il s'agit de 0 °C (température de congélation de l'eau)."
+      "explanation": "Réponse : 0 °C (température de congélation de l'eau)."
     },
     {
       "id": "ce2-sh-fac-plus-015",
@@ -22058,11 +20817,6 @@
           "right": "puisent l'eau dans le sol"
         },
         {
-          "id": "p3",
-          "left": "Rivière",
-          "right": "eau à l'état liquide"
-        },
-        {
           "id": "p4",
           "left": "100 °C",
           "right": "température d'ébullition de l'eau"
@@ -22079,29 +20833,33 @@
       "question": "À quoi correspond « Sud » ?",
       "illustration": "🧭",
       "choices": [
-        "opposé au Nord",
-        "puisent l'eau dans le sol",
-        "mammifère carnivore",
-        "durée d'une journée"
+        "direction opposée au nord",
+        "côté où le Soleil se lève",
+        "côté où le Soleil se couche",
+        "direction indiquée par la lettre N sur la boussole"
       ],
       "answerIndex": 0,
       "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Sud : opposé au Nord."
+      "explanation": "Sud : direction opposée au nord."
     },
     {
       "id": "ce2-sh-fac-plus-017",
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « température d'ébullition de l'eau » ?",
+      "question": "Trouve la mesure ou le nombre : « température d'ébullition de l'eau ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "100 °C"
+        "100 °C",
+        "100",
+        "100°C",
+        "100 degrés",
+        "100 degres"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « 10... ».",
-      "explanation": "Il s'agit de 100 °C (température d'ébullition de l'eau)."
+      "explanation": "Réponse : 100 °C (température d'ébullition de l'eau)."
     },
     {
       "id": "ce2-sh-fac-plus-018",
@@ -22142,10 +20900,10 @@
       "question": "À quoi correspond « Est » ?",
       "illustration": "🌅",
       "choices": [
-        "durée d'une année normale",
+        "côté où le Soleil se couche",
         "côté où le Soleil se lève",
-        "captent la lumière",
-        "mammifère omnivore"
+        "direction indiquée par la lettre N sur la boussole",
+        "direction opposée au nord"
       ],
       "answerIndex": 1,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -22156,15 +20914,22 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « durée d'une journée » ?",
+      "question": "Trouve la mesure ou le nombre : « durée d'une journée ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "24 heures"
+        "24 heures",
+        "24",
+        "24 h",
+        "24h",
+        "vingt-quatre heures",
+        "le vingt-quatre heures",
+        "la vingt-quatre heures",
+        "les vingt-quatre heures"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « 24... ».",
-      "explanation": "Il s'agit de 24 heures (durée d'une journée)."
+      "explanation": "Réponse : 24 heures (durée d'une journée)."
     },
     {
       "id": "ce2-sh-fac-plus-021",
@@ -22191,7 +20956,7 @@
         {
           "id": "p4",
           "left": "Pyrénées",
-          "right": "frontière avec l'Espagne"
+          "right": "chaîne de montagnes à la frontière avec l'Espagne"
         }
       ],
       "hint": "Vérifie chaque définition avant d'associer.",
@@ -22205,10 +20970,10 @@
       "question": "À quoi correspond « Ouest » ?",
       "illustration": "🌇",
       "choices": [
-        "eau à l'état solide",
+        "direction indiquée par la lettre N sur la boussole",
         "côté où le Soleil se couche",
-        "durée d'une décennie",
-        "oiseau ovipare"
+        "direction opposée au nord",
+        "côté où le Soleil se lève"
       ],
       "answerIndex": 1,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -22219,15 +20984,16 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « durée d'une année normale » ?",
+      "question": "Trouve la mesure ou le nombre : « durée d'une année normale ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "365 jours"
+        "365 jours",
+        "365"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « 36... ».",
-      "explanation": "Il s'agit de 365 jours (durée d'une année normale)."
+      "explanation": "Réponse : 365 jours (durée d'une année normale)."
     },
     {
       "id": "ce2-sh-fac-plus-024",
@@ -22268,10 +21034,10 @@
       "question": "À quoi correspond « Cœur » ?",
       "illustration": "❤️",
       "choices": [
-        "durée d'un siècle",
-        "eau à l'état liquide",
+        "organes de la respiration",
+        "organe de la digestion",
         "organe qui pompe le sang",
-        "mammifère marin"
+        "organe qui commande les mouvements"
       ],
       "answerIndex": 2,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -22282,15 +21048,20 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « durée d'une décennie » ?",
+      "question": "Trouve la mesure ou le nombre : « durée d'une décennie ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "10 ans"
+        "10 ans",
+        "10",
+        "dix ans",
+        "le dix ans",
+        "la dix ans",
+        "les dix ans"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « 10... ».",
-      "explanation": "Il s'agit de 10 ans (durée d'une décennie)."
+      "explanation": "Réponse : 10 ans (durée d'une décennie)."
     },
     {
       "id": "ce2-sh-fac-plus-027",
@@ -22302,7 +21073,7 @@
         {
           "id": "p1",
           "left": "Alpes",
-          "right": "chaîne du Mont Blanc"
+          "right": "chaîne de montagnes où se trouve le mont Blanc"
         },
         {
           "id": "p2",
@@ -22331,9 +21102,9 @@
       "question": "À quoi correspond « Poumons » ?",
       "illustration": "🫁",
       "choices": [
-        "eau à l'état gazeux",
-        "durée d'un millénaire",
-        "insecte à 6 pattes",
+        "organe de la digestion",
+        "organe qui commande les mouvements",
+        "protège le cerveau",
         "organes de la respiration"
       ],
       "answerIndex": 3,
@@ -22345,15 +21116,22 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « durée d'un siècle » ?",
+      "question": "Trouve la mesure ou le nombre : « durée d'un siècle ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "100 ans"
+        "100 ans",
+        "100",
+        "cent ans",
+        "le cent ans",
+        "la cent ans",
+        "les cent ans",
+        "un siècle",
+        "un siecle"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « 10... ».",
-      "explanation": "Il s'agit de 100 ans (durée d'un siècle)."
+      "explanation": "Réponse : 100 ans (durée d'un siècle)."
     },
     {
       "id": "ce2-sh-fac-plus-030",
@@ -22365,7 +21143,7 @@
         {
           "id": "p1",
           "left": "Manche",
-          "right": "mer entre France et Angleterre"
+          "right": "mer entre la France et l'Angleterre"
         },
         {
           "id": "p2",
@@ -22394,10 +21172,10 @@
       "question": "À quoi correspond « Estomac » ?",
       "illustration": "🍽️",
       "choices": [
-        "capitale de la France",
+        "organe qui commande les mouvements",
         "organe de la digestion",
-        "arachnide à 8 pattes",
-        "température de congélation de l'eau"
+        "protège le cerveau",
+        "protègent le cœur et les poumons"
       ],
       "answerIndex": 1,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -22408,15 +21186,21 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « durée d'un millénaire » ?",
+      "question": "Trouve la mesure ou le nombre : « durée d'un millénaire ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "1 000 ans"
+        "1 000 ans",
+        "1000",
+        "mille ans",
+        "le mille ans",
+        "la mille ans",
+        "les mille ans",
+        "1000 ans"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « 1 ... ».",
-      "explanation": "Il s'agit de 1 000 ans (durée d'un millénaire)."
+      "explanation": "Réponse : 1 000 ans (durée d'un millénaire)."
     },
     {
       "id": "ce2-sh-fac-plus-033",
@@ -22457,10 +21241,10 @@
       "question": "À quoi correspond « Cerveau » ?",
       "illustration": "🧠",
       "choices": [
-        "chaîne du Mont Blanc",
+        "protège le cerveau",
         "organe qui commande les mouvements",
-        "température d'ébullition de l'eau",
-        "mollusque invertébré"
+        "protègent le cœur et les poumons",
+        "organe qui pompe le sang"
       ],
       "answerIndex": 1,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -22471,15 +21255,18 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « capitale de la France » ?",
+      "question": "Trouve le mot ou le nom : « capitale de la France ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Paris"
+        "Paris",
+        "le Paris",
+        "la Paris",
+        "les Paris"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Pa... ».",
-      "explanation": "Il s'agit de Paris (capitale de la France)."
+      "explanation": "Réponse : Paris (capitale de la France)."
     },
     {
       "id": "ce2-sh-fac-plus-036",
@@ -22506,7 +21293,7 @@
         {
           "id": "p4",
           "left": "1789",
-          "right": "Révolution française"
+          "right": "année de la Révolution française"
         }
       ],
       "hint": "Vérifie chaque définition avant d'associer.",
@@ -22520,10 +21307,10 @@
       "question": "À quoi correspond « Crâne » ?",
       "illustration": "💀",
       "choices": [
-        "durée d'une journée",
-        "frontière avec l'Espagne",
+        "protègent le cœur et les poumons",
+        "organe qui pompe le sang",
         "protège le cerveau",
-        "puisent l'eau dans le sol"
+        "organes de la respiration"
       ],
       "answerIndex": 2,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -22534,15 +21321,19 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « chaîne du Mont Blanc » ?",
+      "question": "Trouve le mot ou le nom : « chaîne de montagnes où se trouve le mont Blanc ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Alpes"
+        "Alpes",
+        "le Alpes",
+        "la Alpes",
+        "les Alpes",
+        "l'Alpes"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Al... ».",
-      "explanation": "Il s'agit de Alpes (chaîne du Mont Blanc)."
+      "explanation": "Réponse : Alpes (chaîne de montagnes où se trouve le mont Blanc)."
     },
     {
       "id": "ce2-sh-fac-plus-039",
@@ -22564,7 +21355,7 @@
         {
           "id": "p3",
           "left": "1969",
-          "right": "premier homme sur la Lune"
+          "right": "année du premier pas sur la Lune"
         },
         {
           "id": "p4",
@@ -22583,10 +21374,10 @@
       "question": "À quoi correspond « Côtes » ?",
       "illustration": "🦴",
       "choices": [
-        "captent la lumière",
-        "durée d'une année normale",
+        "organe qui pompe le sang",
+        "organes de la respiration",
         "protègent le cœur et les poumons",
-        "océan à l'ouest de la France"
+        "organe de la digestion"
       ],
       "answerIndex": 2,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -22597,15 +21388,22 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « frontière avec l'Espagne » ?",
+      "question": "Trouve le mot ou le nom : « chaîne de montagnes à la frontière avec l'Espagne ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Pyrénées"
+        "Pyrénées",
+        "le Pyrénées",
+        "la Pyrénées",
+        "les Pyrénées",
+        "Pyrenees",
+        "le Pyrenees",
+        "la Pyrenees",
+        "les Pyrenees"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Py... ».",
-      "explanation": "Il s'agit de Pyrénées (frontière avec l'Espagne)."
+      "explanation": "Réponse : Pyrénées (chaîne de montagnes à la frontière avec l'Espagne)."
     },
     {
       "id": "ce2-sh-fac-plus-042",
@@ -22617,7 +21415,7 @@
         {
           "id": "p1",
           "left": "1492",
-          "right": "Christophe Colomb atteint l'Amérique"
+          "right": "année où Christophe Colomb atteint l'Amérique"
         },
         {
           "id": "p2",
@@ -22647,9 +21445,9 @@
       "illustration": "🐄",
       "choices": [
         "mammifère herbivore",
-        "durée d'une décennie",
-        "eau à l'état solide",
-        "mer au sud-est de la France"
+        "mammifère carnivore",
+        "oiseau ovipare",
+        "insecte à 6 pattes"
       ],
       "answerIndex": 0,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -22660,15 +21458,29 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « océan à l'ouest de la France » ?",
+      "question": "Trouve le mot ou le nom : « océan à l'ouest de la France ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Atlantique"
+        "Atlantique",
+        "le Atlantique",
+        "la Atlantique",
+        "les Atlantique",
+        "l'Atlantique",
+        "océan Atlantique",
+        "le océan Atlantique",
+        "la océan Atlantique",
+        "les océan Atlantique",
+        "l'océan Atlantique",
+        "ocean Atlantique",
+        "le ocean Atlantique",
+        "la ocean Atlantique",
+        "les ocean Atlantique",
+        "l'ocean Atlantique"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « At... ».",
-      "explanation": "Il s'agit de Atlantique (océan à l'ouest de la France)."
+      "explanation": "Réponse : Atlantique (océan à l'ouest de la France)."
     },
     {
       "id": "ce2-sh-fac-plus-045",
@@ -22685,7 +21497,7 @@
         {
           "id": "p2",
           "left": "Nord",
-          "right": "indiqué par N sur la boussole"
+          "right": "direction indiquée par la lettre N sur la boussole"
         },
         {
           "id": "p3",
@@ -22709,9 +21521,9 @@
       "question": "À quoi correspond « Lion » ?",
       "illustration": "🦁",
       "choices": [
-        "mer entre France et Angleterre",
-        "durée d'un siècle",
-        "eau à l'état liquide",
+        "oiseau ovipare",
+        "insecte à 6 pattes",
+        "arachnide à 8 pattes",
         "mammifère carnivore"
       ],
       "answerIndex": 3,
@@ -22723,15 +21535,30 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « mer au sud-est de la France » ?",
+      "question": "Trouve le mot ou le nom : « mer au sud-est de la France ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Méditerranée"
+        "Méditerranée",
+        "le Méditerranée",
+        "la Méditerranée",
+        "les Méditerranée",
+        "Mediterranee",
+        "le Mediterranee",
+        "la Mediterranee",
+        "les Mediterranee",
+        "mer Méditerranée",
+        "le mer Méditerranée",
+        "la mer Méditerranée",
+        "les mer Méditerranée",
+        "mer Mediterranee",
+        "le mer Mediterranee",
+        "la mer Mediterranee",
+        "les mer Mediterranee"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Mé... ».",
-      "explanation": "Il s'agit de Méditerranée (mer au sud-est de la France)."
+      "explanation": "Réponse : Méditerranée (mer au sud-est de la France)."
     },
     {
       "id": "ce2-sh-fac-plus-048",
@@ -22743,7 +21570,7 @@
         {
           "id": "p1",
           "left": "Sud",
-          "right": "opposé au Nord"
+          "right": "direction opposée au nord"
         },
         {
           "id": "p2",
@@ -22772,10 +21599,10 @@
       "question": "À quoi correspond « Ours » ?",
       "illustration": "🐻",
       "choices": [
-        "eau à l'état gazeux",
-        "durée d'un millénaire",
+        "oiseau ovipare",
+        "insecte à 6 pattes",
         "mammifère omnivore",
-        "plus long fleuve de France"
+        "arachnide à 8 pattes"
       ],
       "answerIndex": 2,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -22786,15 +21613,18 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « mer entre France et Angleterre » ?",
+      "question": "Trouve le mot ou le nom : « mer entre la France et l'Angleterre ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Manche"
+        "Manche",
+        "le Manche",
+        "la Manche",
+        "les Manche"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Ma... ».",
-      "explanation": "Il s'agit de Manche (mer entre France et Angleterre)."
+      "explanation": "Réponse : Manche (mer entre la France et l'Angleterre)."
     },
     {
       "id": "ce2-sh-fac-plus-051",
@@ -22836,9 +21666,9 @@
       "illustration": "🐔",
       "choices": [
         "oiseau ovipare",
-        "température de congélation de l'eau",
-        "fleuve qui traverse Paris",
-        "capitale de la France"
+        "mammifère marin",
+        "arachnide à 8 pattes",
+        "mammifère herbivore"
       ],
       "answerIndex": 0,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -22849,15 +21679,22 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « plus long fleuve de France » ?",
+      "question": "Trouve le mot ou le nom : « plus long fleuve de France ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Loire"
+        "Loire",
+        "le Loire",
+        "la Loire",
+        "les Loire",
+        "Garonne",
+        "le Garonne",
+        "la Garonne",
+        "les Garonne"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Lo... ».",
-      "explanation": "Il s'agit de Loire (plus long fleuve de France)."
+      "explanation": "Réponse : Loire (plus long fleuve de France)."
     },
     {
       "id": "ce2-sh-fac-plus-054",
@@ -22898,10 +21735,10 @@
       "question": "À quoi correspond « Dauphin » ?",
       "illustration": "🐬",
       "choices": [
-        "température d'ébullition de l'eau",
-        "métal conducteur d'électricité",
+        "insecte à 6 pattes",
+        "arachnide à 8 pattes",
         "mammifère marin",
-        "chaîne du Mont Blanc"
+        "mollusque invertébré"
       ],
       "answerIndex": 2,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -22912,15 +21749,18 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « fleuve qui traverse Paris » ?",
+      "question": "Trouve le mot ou le nom : « fleuve qui traverse Paris ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Seine"
+        "Seine",
+        "le Seine",
+        "la Seine",
+        "les Seine"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Se... ».",
-      "explanation": "Il s'agit de Seine (fleuve qui traverse Paris)."
+      "explanation": "Réponse : Seine (fleuve qui traverse Paris)."
     },
     {
       "id": "ce2-sh-fac-plus-057",
@@ -22961,29 +21801,14 @@
       "question": "À quoi correspond « Coccinelle » ?",
       "illustration": "🐞",
       "choices": [
-        "matériau isolant électrique",
-        "frontière avec l'Espagne",
-        "durée d'une journée",
+        "arachnide à 8 pattes",
+        "mammifère herbivore",
+        "mammifère omnivore",
         "insecte à 6 pattes"
       ],
       "answerIndex": 3,
       "hint": "Relie ce repère à la leçon correspondante.",
       "explanation": "Coccinelle : insecte à 6 pattes."
-    },
-    {
-      "id": "ce2-sh-fac-plus-059",
-      "type": "fill_blank",
-      "subject": "sciences_hg",
-      "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « métal conducteur d'électricité » ?",
-      "promptBefore": "Réponse : ",
-      "promptAfter": "",
-      "acceptedAnswers": [
-        "Cuivre"
-      ],
-      "caseSensitive": false,
-      "hint": "Indice : cela commence par « Cu... ».",
-      "explanation": "Il s'agit de Cuivre (métal conducteur d'électricité)."
     },
     {
       "id": "ce2-sh-fac-plus-060",
@@ -23024,29 +21849,14 @@
       "question": "À quoi correspond « Araignée » ?",
       "illustration": "🕷️",
       "choices": [
-        "durée d'une année normale",
+        "mollusque invertébré",
         "arachnide à 8 pattes",
-        "attire les objets en fer",
-        "océan à l'ouest de la France"
+        "mammifère carnivore",
+        "oiseau ovipare"
       ],
       "answerIndex": 1,
       "hint": "Relie ce repère à la leçon correspondante.",
       "explanation": "Araignée : arachnide à 8 pattes."
-    },
-    {
-      "id": "ce2-sh-fac-plus-062",
-      "type": "fill_blank",
-      "subject": "sciences_hg",
-      "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « matériau isolant électrique » ?",
-      "promptBefore": "Réponse : ",
-      "promptAfter": "",
-      "acceptedAnswers": [
-        "Plastique"
-      ],
-      "caseSensitive": false,
-      "hint": "Indice : cela commence par « Pl... ».",
-      "explanation": "Il s'agit de Plastique (matériau isolant électrique)."
     },
     {
       "id": "ce2-sh-fac-plus-063",
@@ -23055,11 +21865,6 @@
       "difficulty": "facile",
       "question": "Associe chaque repère de sciences ou d'histoire-géo (facile, série 21).",
       "pairs": [
-        {
-          "id": "p1",
-          "left": "Rivière",
-          "right": "eau à l'état liquide"
-        },
         {
           "id": "p2",
           "left": "100 °C",
@@ -23088,9 +21893,9 @@
       "illustration": "🐌",
       "choices": [
         "mollusque invertébré",
-        "mer au sud-est de la France",
-        "mesure la température",
-        "durée d'une décennie"
+        "mammifère herbivore",
+        "mammifère omnivore",
+        "mammifère marin"
       ],
       "answerIndex": 0,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -23101,15 +21906,19 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « attire les objets en fer » ?",
+      "question": "Trouve le mot ou le nom : « attire les objets en fer ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Aimant"
+        "Aimant",
+        "le Aimant",
+        "la Aimant",
+        "les Aimant",
+        "l'Aimant"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Ai... ».",
-      "explanation": "Il s'agit de Aimant (attire les objets en fer)."
+      "explanation": "Réponse : Aimant (attire les objets en fer)."
     },
     {
       "id": "ce2-sh-fac-plus-066",
@@ -23131,7 +21940,7 @@
         {
           "id": "p3",
           "left": "Alpes",
-          "right": "chaîne du Mont Blanc"
+          "right": "chaîne de montagnes où se trouve le mont Blanc"
         },
         {
           "id": "p4",
@@ -23151,45 +21960,13 @@
       "illustration": "🌱",
       "choices": [
         "puisent l'eau dans le sol",
-        "mesure la masse",
-        "durée d'un siècle",
-        "mer entre France et Angleterre"
+        "captent la lumière",
+        "attirent les insectes",
+        "contiennent les graines"
       ],
       "answerIndex": 0,
       "hint": "Relie ce repère à la leçon correspondante.",
       "explanation": "Racines : puisent l'eau dans le sol."
-    },
-    {
-      "id": "ce2-sh-moy-plus-001",
-      "type": "qcm",
-      "subject": "sciences_hg",
-      "difficulty": "moyen",
-      "question": "À quoi correspond « Coccinelle » ?",
-      "illustration": "🐞",
-      "choices": [
-        "frontière avec l'Espagne",
-        "insecte à 6 pattes",
-        "durée d'une journée",
-        "matériau isolant électrique"
-      ],
-      "answerIndex": 1,
-      "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Coccinelle : insecte à 6 pattes."
-    },
-    {
-      "id": "ce2-sh-moy-plus-002",
-      "type": "fill_blank",
-      "subject": "sciences_hg",
-      "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « métal conducteur d'électricité » ?",
-      "promptBefore": "Réponse : ",
-      "promptAfter": "",
-      "acceptedAnswers": [
-        "Cuivre"
-      ],
-      "caseSensitive": false,
-      "hint": "Indice : cela commence par « Cu... ».",
-      "explanation": "Il s'agit de Cuivre (métal conducteur d'électricité)."
     },
     {
       "id": "ce2-sh-moy-plus-003",
@@ -23204,11 +21981,6 @@
           "right": "puisent l'eau dans le sol"
         },
         {
-          "id": "p2",
-          "left": "Rivière",
-          "right": "eau à l'état liquide"
-        },
-        {
           "id": "p3",
           "left": "100 °C",
           "right": "température d'ébullition de l'eau"
@@ -23221,38 +21993,6 @@
       ],
       "hint": "Vérifie chaque définition avant d'associer.",
       "explanation": "Révision structurée des repères du programme."
-    },
-    {
-      "id": "ce2-sh-moy-plus-004",
-      "type": "qcm",
-      "subject": "sciences_hg",
-      "difficulty": "moyen",
-      "question": "À quoi correspond « Araignée » ?",
-      "illustration": "🕷️",
-      "choices": [
-        "océan à l'ouest de la France",
-        "arachnide à 8 pattes",
-        "attire les objets en fer",
-        "durée d'une année normale"
-      ],
-      "answerIndex": 1,
-      "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Araignée : arachnide à 8 pattes."
-    },
-    {
-      "id": "ce2-sh-moy-plus-005",
-      "type": "fill_blank",
-      "subject": "sciences_hg",
-      "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « matériau isolant électrique » ?",
-      "promptBefore": "Réponse : ",
-      "promptAfter": "",
-      "acceptedAnswers": [
-        "Plastique"
-      ],
-      "caseSensitive": false,
-      "hint": "Indice : cela commence par « Pl... ».",
-      "explanation": "Il s'agit de Plastique (matériau isolant électrique)."
     },
     {
       "id": "ce2-sh-moy-plus-006",
@@ -23279,43 +22019,11 @@
         {
           "id": "p4",
           "left": "Alpes",
-          "right": "chaîne du Mont Blanc"
+          "right": "chaîne de montagnes où se trouve le mont Blanc"
         }
       ],
       "hint": "Vérifie chaque définition avant d'associer.",
       "explanation": "Révision structurée des repères du programme."
-    },
-    {
-      "id": "ce2-sh-moy-plus-007",
-      "type": "qcm",
-      "subject": "sciences_hg",
-      "difficulty": "moyen",
-      "question": "À quoi correspond « Escargot » ?",
-      "illustration": "🐌",
-      "choices": [
-        "mollusque invertébré",
-        "mesure la température",
-        "durée d'une décennie",
-        "mer au sud-est de la France"
-      ],
-      "answerIndex": 0,
-      "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Escargot : mollusque invertébré."
-    },
-    {
-      "id": "ce2-sh-moy-plus-008",
-      "type": "fill_blank",
-      "subject": "sciences_hg",
-      "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « attire les objets en fer » ?",
-      "promptBefore": "Réponse : ",
-      "promptAfter": "",
-      "acceptedAnswers": [
-        "Aimant"
-      ],
-      "caseSensitive": false,
-      "hint": "Indice : cela commence par « Ai... ».",
-      "explanation": "Il s'agit de Aimant (attire les objets en fer)."
     },
     {
       "id": "ce2-sh-moy-plus-009",
@@ -23337,48 +22045,38 @@
         {
           "id": "p3",
           "left": "Pyrénées",
-          "right": "frontière avec l'Espagne"
+          "right": "chaîne de montagnes à la frontière avec l'Espagne"
         },
         {
           "id": "p4",
           "left": "Manche",
-          "right": "mer entre France et Angleterre"
+          "right": "mer entre la France et l'Angleterre"
         }
       ],
       "hint": "Vérifie chaque définition avant d'associer.",
       "explanation": "Révision structurée des repères du programme."
     },
     {
-      "id": "ce2-sh-moy-plus-010",
-      "type": "qcm",
-      "subject": "sciences_hg",
-      "difficulty": "moyen",
-      "question": "À quoi correspond « Racines » ?",
-      "illustration": "🌱",
-      "choices": [
-        "durée d'un siècle",
-        "mer entre France et Angleterre",
-        "puisent l'eau dans le sol",
-        "mesure la masse"
-      ],
-      "answerIndex": 2,
-      "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Racines : puisent l'eau dans le sol."
-    },
-    {
       "id": "ce2-sh-moy-plus-011",
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « mesure la température » ?",
+      "question": "Trouve le mot ou le nom : « mesure la température ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Thermomètre"
+        "Thermomètre",
+        "le Thermomètre",
+        "la Thermomètre",
+        "les Thermomètre",
+        "Thermometre",
+        "le Thermometre",
+        "la Thermometre",
+        "les Thermometre"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Th... ».",
-      "explanation": "Il s'agit de Thermomètre (mesure la température)."
+      "explanation": "Réponse : Thermomètre (mesure la température)."
     },
     {
       "id": "ce2-sh-moy-plus-012",
@@ -23419,10 +22117,10 @@
       "question": "À quoi correspond « Feuilles » ?",
       "illustration": "🍃",
       "choices": [
-        "durée d'un millénaire",
+        "puisent l'eau dans le sol",
         "captent la lumière",
-        "plus long fleuve de France",
-        "mesure la pluie"
+        "attirent les insectes",
+        "contiennent les graines"
       ],
       "answerIndex": 1,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -23433,15 +22131,18 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « mesure la masse » ?",
+      "question": "Trouve le mot ou le nom : « mesure la masse ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Balance"
+        "Balance",
+        "le Balance",
+        "la Balance",
+        "les Balance"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Ba... ».",
-      "explanation": "Il s'agit de Balance (mesure la masse)."
+      "explanation": "Réponse : Balance (mesure la masse)."
     },
     {
       "id": "ce2-sh-moy-plus-015",
@@ -23483,9 +22184,9 @@
       "illustration": "🧊",
       "choices": [
         "eau à l'état solide",
-        "fleuve qui traverse Paris",
-        "capitale de la France",
-        "indique la direction du vent"
+        "eau à l'état liquide",
+        "eau à l'état gazeux",
+        "eau très salée"
       ],
       "answerIndex": 0,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -23496,15 +22197,22 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « mesure la pluie » ?",
+      "question": "Trouve le mot ou le nom : « mesure la pluie ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Pluviomètre"
+        "Pluviomètre",
+        "le Pluviomètre",
+        "la Pluviomètre",
+        "les Pluviomètre",
+        "Pluviometre",
+        "le Pluviometre",
+        "la Pluviometre",
+        "les Pluviometre"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Pl... ».",
-      "explanation": "Il s'agit de Pluviomètre (mesure la pluie)."
+      "explanation": "Réponse : Pluviomètre (mesure la pluie)."
     },
     {
       "id": "ce2-sh-moy-plus-018",
@@ -23538,36 +22246,22 @@
       "explanation": "Révision structurée des repères du programme."
     },
     {
-      "id": "ce2-sh-moy-plus-019",
-      "type": "qcm",
-      "subject": "sciences_hg",
-      "difficulty": "moyen",
-      "question": "À quoi correspond « Rivière » ?",
-      "illustration": "💧",
-      "choices": [
-        "satellite naturel de la Terre",
-        "métal conducteur d'électricité",
-        "chaîne du Mont Blanc",
-        "eau à l'état liquide"
-      ],
-      "answerIndex": 3,
-      "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Rivière : eau à l'état liquide."
-    },
-    {
       "id": "ce2-sh-moy-plus-020",
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « indique la direction du vent » ?",
+      "question": "Trouve le mot ou le nom : « indique la direction du vent ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Girouette"
+        "Girouette",
+        "le Girouette",
+        "la Girouette",
+        "les Girouette"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Gi... ».",
-      "explanation": "Il s'agit de Girouette (indique la direction du vent)."
+      "explanation": "Réponse : Girouette (indique la direction du vent)."
     },
     {
       "id": "ce2-sh-moy-plus-021",
@@ -23594,7 +22288,7 @@
         {
           "id": "p4",
           "left": "1492",
-          "right": "Christophe Colomb atteint l'Amérique"
+          "right": "année où Christophe Colomb atteint l'Amérique"
         }
       ],
       "hint": "Vérifie chaque définition avant d'associer.",
@@ -23608,10 +22302,10 @@
       "question": "À quoi correspond « Vapeur » ?",
       "illustration": "💨",
       "choices": [
-        "matériau isolant électrique",
+        "eau à l'état liquide",
         "eau à l'état gazeux",
-        "frontière avec l'Espagne",
-        "étoile au centre du Système solaire"
+        "eau à l'état solide",
+        "eau très salée"
       ],
       "answerIndex": 1,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -23622,15 +22316,18 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « satellite naturel de la Terre » ?",
+      "question": "Trouve le mot ou le nom : « satellite naturel de la Terre ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Lune"
+        "Lune",
+        "le Lune",
+        "la Lune",
+        "les Lune"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Lu... ».",
-      "explanation": "Il s'agit de Lune (satellite naturel de la Terre)."
+      "explanation": "Réponse : Lune (satellite naturel de la Terre)."
     },
     {
       "id": "ce2-sh-moy-plus-024",
@@ -23652,7 +22349,7 @@
         {
           "id": "p3",
           "left": "1789",
-          "right": "Révolution française"
+          "right": "année de la Révolution française"
         },
         {
           "id": "p4",
@@ -23671,10 +22368,10 @@
       "question": "À quoi correspond « 0 °C » ?",
       "illustration": "❄️",
       "choices": [
-        "continent où se trouve la France",
-        "océan à l'ouest de la France",
+        "température d'ébullition de l'eau",
+        "température normale du corps",
         "température de congélation de l'eau",
-        "attire les objets en fer"
+        "température d'une journée d'été"
       ],
       "answerIndex": 2,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -23685,15 +22382,18 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « étoile au centre du Système solaire » ?",
+      "question": "Trouve le mot ou le nom : « étoile au centre du Système solaire ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Soleil"
+        "Soleil",
+        "le Soleil",
+        "la Soleil",
+        "les Soleil"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « So... ».",
-      "explanation": "Il s'agit de Soleil (étoile au centre du Système solaire)."
+      "explanation": "Réponse : Soleil (étoile au centre du Système solaire)."
     },
     {
       "id": "ce2-sh-moy-plus-027",
@@ -23710,7 +22410,7 @@
         {
           "id": "p2",
           "left": "1969",
-          "right": "premier homme sur la Lune"
+          "right": "année du premier pas sur la Lune"
         },
         {
           "id": "p3",
@@ -23720,7 +22420,7 @@
         {
           "id": "p4",
           "left": "Sud",
-          "right": "opposé au Nord"
+          "right": "direction opposée au nord"
         }
       ],
       "hint": "Vérifie chaque définition avant d'associer.",
@@ -23734,10 +22434,10 @@
       "question": "À quoi correspond « 100 °C » ?",
       "illustration": "♨️",
       "choices": [
-        "époque des grottes de Lascaux",
+        "température de congélation de l'eau",
         "température d'ébullition de l'eau",
-        "mesure la température",
-        "mer au sud-est de la France"
+        "température normale du corps",
+        "température d'une journée d'été"
       ],
       "answerIndex": 1,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -23748,15 +22448,19 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « continent où se trouve la France » ?",
+      "question": "Trouve le mot ou le nom : « continent où se trouve la France ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Europe"
+        "Europe",
+        "le Europe",
+        "la Europe",
+        "les Europe",
+        "l'Europe"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Eu... ».",
-      "explanation": "Il s'agit de Europe (continent où se trouve la France)."
+      "explanation": "Réponse : Europe (continent où se trouve la France)."
     },
     {
       "id": "ce2-sh-moy-plus-030",
@@ -23798,9 +22502,9 @@
       "illustration": "⏰",
       "choices": [
         "durée d'une journée",
-        "époque des Gaulois et Romains",
-        "mer entre France et Angleterre",
-        "mesure la masse"
+        "durée d'une année normale",
+        "durée d'une décennie",
+        "durée d'un siècle"
       ],
       "answerIndex": 0,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -23811,15 +22515,22 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « époque des grottes de Lascaux » ?",
+      "question": "Trouve le mot ou le nom : « époque des grottes de Lascaux ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Préhistoire"
+        "Préhistoire",
+        "le Préhistoire",
+        "la Préhistoire",
+        "les Préhistoire",
+        "Prehistoire",
+        "le Prehistoire",
+        "la Prehistoire",
+        "les Prehistoire"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Pr... ».",
-      "explanation": "Il s'agit de Préhistoire (époque des grottes de Lascaux)."
+      "explanation": "Réponse : Préhistoire (époque des grottes de Lascaux)."
     },
     {
       "id": "ce2-sh-moy-plus-033",
@@ -23831,7 +22542,7 @@
         {
           "id": "p1",
           "left": "Nord",
-          "right": "indiqué par N sur la boussole"
+          "right": "direction indiquée par la lettre N sur la boussole"
         },
         {
           "id": "p2",
@@ -23860,10 +22571,10 @@
       "question": "À quoi correspond « 365 jours » ?",
       "illustration": "📅",
       "choices": [
-        "mesure la pluie",
+        "durée d'une décennie",
         "durée d'une année normale",
-        "plus long fleuve de France",
-        "époque des châteaux forts"
+        "durée d'un siècle",
+        "durée d'un millénaire"
       ],
       "answerIndex": 1,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -23874,15 +22585,24 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « époque des Gaulois et Romains » ?",
+      "question": "Trouve le mot ou le nom : « époque des Gaulois et Romains ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Antiquité"
+        "Antiquité",
+        "le Antiquité",
+        "la Antiquité",
+        "les Antiquité",
+        "l'Antiquité",
+        "Antiquite",
+        "le Antiquite",
+        "la Antiquite",
+        "les Antiquite",
+        "l'Antiquite"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « An... ».",
-      "explanation": "Il s'agit de Antiquité (époque des Gaulois et Romains)."
+      "explanation": "Réponse : Antiquité (époque des Gaulois et Romains)."
     },
     {
       "id": "ce2-sh-moy-plus-036",
@@ -23924,9 +22644,9 @@
       "illustration": "⏳",
       "choices": [
         "durée d'une décennie",
-        "fleuve qui traverse Paris",
-        "Christophe Colomb atteint l'Amérique",
-        "indique la direction du vent"
+        "durée d'un siècle",
+        "durée d'un millénaire",
+        "durée d'une journée"
       ],
       "answerIndex": 0,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -23937,15 +22657,30 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « époque des châteaux forts » ?",
+      "question": "Trouve le mot ou le nom : « époque des châteaux forts ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Moyen Âge"
+        "Moyen Âge",
+        "le Moyen Âge",
+        "la Moyen Âge",
+        "les Moyen Âge",
+        "Moyen Age",
+        "le Moyen Age",
+        "la Moyen Age",
+        "les Moyen Age",
+        "Moyen-Âge",
+        "le Moyen-Âge",
+        "la Moyen-Âge",
+        "les Moyen-Âge",
+        "Moyen-Age",
+        "le Moyen-Age",
+        "la Moyen-Age",
+        "les Moyen-Age"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Mo... ».",
-      "explanation": "Il s'agit de Moyen Âge (époque des châteaux forts)."
+      "explanation": "Réponse : Moyen Âge (époque des châteaux forts)."
     },
     {
       "id": "ce2-sh-moy-plus-039",
@@ -23986,10 +22721,10 @@
       "question": "À quoi correspond « 100 ans » ?",
       "illustration": "⏳",
       "choices": [
-        "Révolution française",
-        "métal conducteur d'électricité",
+        "durée d'un millénaire",
+        "durée d'une journée",
         "durée d'un siècle",
-        "satellite naturel de la Terre"
+        "durée d'une année normale"
       ],
       "answerIndex": 2,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -24000,7 +22735,7 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « Christophe Colomb atteint l'Amérique » ?",
+      "question": "Trouve la date : « année où Christophe Colomb atteint l'Amérique ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
@@ -24008,7 +22743,7 @@
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « 14... ».",
-      "explanation": "Il s'agit de 1492 (Christophe Colomb atteint l'Amérique)."
+      "explanation": "Réponse : 1492 (année où Christophe Colomb atteint l'Amérique)."
     },
     {
       "id": "ce2-sh-moy-plus-042",
@@ -24031,11 +22766,6 @@
           "id": "p3",
           "left": "Racines",
           "right": "puisent l'eau dans le sol"
-        },
-        {
-          "id": "p4",
-          "left": "Rivière",
-          "right": "eau à l'état liquide"
         }
       ],
       "hint": "Vérifie chaque définition avant d'associer.",
@@ -24050,9 +22780,9 @@
       "illustration": "⏳",
       "choices": [
         "durée d'un millénaire",
-        "étoile au centre du Système solaire",
-        "premier homme sur la Lune",
-        "matériau isolant électrique"
+        "durée d'une journée",
+        "durée d'une année normale",
+        "durée d'une décennie"
       ],
       "answerIndex": 0,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -24063,7 +22793,7 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « Révolution française » ?",
+      "question": "Trouve la date : « année de la Révolution française ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
@@ -24071,7 +22801,7 @@
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « 17... ».",
-      "explanation": "Il s'agit de 1789 (Révolution française)."
+      "explanation": "Réponse : 1789 (année de la Révolution française)."
     },
     {
       "id": "ce2-sh-moy-plus-045",
@@ -24112,10 +22842,10 @@
       "question": "À quoi correspond « Paris » ?",
       "illustration": "🗼",
       "choices": [
-        "saison des bourgeons et des fleurs",
-        "attire les objets en fer",
+        "chaîne de montagnes où se trouve le mont Blanc",
+        "océan à l'ouest de la France",
         "capitale de la France",
-        "continent où se trouve la France"
+        "mer entre la France et l'Angleterre"
       ],
       "answerIndex": 2,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -24126,7 +22856,7 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « premier homme sur la Lune » ?",
+      "question": "Trouve la date : « année du premier pas sur la Lune ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
@@ -24134,7 +22864,7 @@
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « 19... ».",
-      "explanation": "Il s'agit de 1969 (premier homme sur la Lune)."
+      "explanation": "Réponse : 1969 (année du premier pas sur la Lune)."
     },
     {
       "id": "ce2-sh-moy-plus-048",
@@ -24175,29 +22905,32 @@
       "question": "À quoi correspond « Alpes » ?",
       "illustration": "🏔️",
       "choices": [
-        "époque des grottes de Lascaux",
-        "saison la plus chaude",
-        "chaîne du Mont Blanc",
-        "mesure la température"
+        "chaîne de montagnes à la frontière avec l'Espagne",
+        "mer au sud-est de la France",
+        "chaîne de montagnes où se trouve le mont Blanc",
+        "plus long fleuve de France"
       ],
       "answerIndex": 2,
       "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Alpes : chaîne du Mont Blanc."
+      "explanation": "Alpes : chaîne de montagnes où se trouve le mont Blanc."
     },
     {
       "id": "ce2-sh-moy-plus-050",
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « saison des bourgeons et des fleurs » ?",
+      "question": "Trouve le mot ou le nom : « saison des bourgeons et des fleurs ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Printemps"
+        "Printemps",
+        "le Printemps",
+        "la Printemps",
+        "les Printemps"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Pr... ».",
-      "explanation": "Il s'agit de Printemps (saison des bourgeons et des fleurs)."
+      "explanation": "Réponse : Printemps (saison des bourgeons et des fleurs)."
     },
     {
       "id": "ce2-sh-moy-plus-051",
@@ -24238,29 +22971,38 @@
       "question": "À quoi correspond « Pyrénées » ?",
       "illustration": "⛰️",
       "choices": [
-        "saison où tombent les feuilles",
-        "mesure la masse",
-        "frontière avec l'Espagne",
-        "époque des Gaulois et Romains"
+        "océan à l'ouest de la France",
+        "mer entre la France et l'Angleterre",
+        "chaîne de montagnes à la frontière avec l'Espagne",
+        "fleuve qui traverse Paris"
       ],
       "answerIndex": 2,
       "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Pyrénées : frontière avec l'Espagne."
+      "explanation": "Pyrénées : chaîne de montagnes à la frontière avec l'Espagne."
     },
     {
       "id": "ce2-sh-moy-plus-053",
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « saison la plus chaude » ?",
+      "question": "Trouve le mot ou le nom : « saison la plus chaude ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Été"
+        "Été",
+        "le Été",
+        "la Été",
+        "les Été",
+        "l'Été",
+        "Ete",
+        "le Ete",
+        "la Ete",
+        "les Ete",
+        "l'Ete"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Ét... ».",
-      "explanation": "Il s'agit de Été (saison la plus chaude)."
+      "explanation": "Réponse : Été (saison la plus chaude)."
     },
     {
       "id": "ce2-sh-moy-plus-054",
@@ -24277,7 +23019,7 @@
         {
           "id": "p2",
           "left": "Alpes",
-          "right": "chaîne du Mont Blanc"
+          "right": "chaîne de montagnes où se trouve le mont Blanc"
         },
         {
           "id": "p3",
@@ -24302,9 +23044,9 @@
       "illustration": "🌊",
       "choices": [
         "océan à l'ouest de la France",
-        "époque des châteaux forts",
-        "mesure la pluie",
-        "saison la plus froide"
+        "mer au sud-est de la France",
+        "plus long fleuve de France",
+        "continent où se trouve la France"
       ],
       "answerIndex": 0,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -24315,15 +23057,19 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « saison où tombent les feuilles » ?",
+      "question": "Trouve le mot ou le nom : « saison où tombent les feuilles ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Automne"
+        "Automne",
+        "le Automne",
+        "la Automne",
+        "les Automne",
+        "l'Automne"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Au... ».",
-      "explanation": "Il s'agit de Automne (saison où tombent les feuilles)."
+      "explanation": "Réponse : Automne (saison où tombent les feuilles)."
     },
     {
       "id": "ce2-sh-moy-plus-057",
@@ -24335,12 +23081,12 @@
         {
           "id": "p1",
           "left": "Pyrénées",
-          "right": "frontière avec l'Espagne"
+          "right": "chaîne de montagnes à la frontière avec l'Espagne"
         },
         {
           "id": "p2",
           "left": "Manche",
-          "right": "mer entre France et Angleterre"
+          "right": "mer entre la France et l'Angleterre"
         },
         {
           "id": "p3",
@@ -24364,10 +23110,10 @@
       "question": "À quoi correspond « Méditerranée » ?",
       "illustration": "🏖️",
       "choices": [
-        "indique la direction du vent",
-        "indiqué par N sur la boussole",
+        "mer entre la France et l'Angleterre",
+        "fleuve qui traverse Paris",
         "mer au sud-est de la France",
-        "Christophe Colomb atteint l'Amérique"
+        "capitale de la France"
       ],
       "answerIndex": 2,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -24378,15 +23124,19 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « saison la plus froide » ?",
+      "question": "Trouve le mot ou le nom : « saison la plus froide ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Hiver"
+        "Hiver",
+        "le Hiver",
+        "la Hiver",
+        "les Hiver",
+        "l'Hiver"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Hi... ».",
-      "explanation": "Il s'agit de Hiver (saison la plus froide)."
+      "explanation": "Réponse : Hiver (saison la plus froide)."
     },
     {
       "id": "ce2-sh-moy-plus-060",
@@ -24427,29 +23177,32 @@
       "question": "À quoi correspond « Manche » ?",
       "illustration": "🌊",
       "choices": [
-        "opposé au Nord",
-        "mer entre France et Angleterre",
-        "Révolution française",
-        "satellite naturel de la Terre"
+        "plus long fleuve de France",
+        "mer entre la France et l'Angleterre",
+        "continent où se trouve la France",
+        "chaîne de montagnes où se trouve le mont Blanc"
       ],
       "answerIndex": 1,
       "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Manche : mer entre France et Angleterre."
+      "explanation": "Manche : mer entre la France et l'Angleterre."
     },
     {
       "id": "ce2-sh-moy-plus-062",
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « indiqué par N sur la boussole » ?",
+      "question": "Trouve le mot ou le nom : « direction indiquée par la lettre N sur la boussole ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Nord"
+        "Nord",
+        "le Nord",
+        "la Nord",
+        "les Nord"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « No... ».",
-      "explanation": "Il s'agit de Nord (indiqué par N sur la boussole)."
+      "explanation": "Réponse : Nord (direction indiquée par la lettre N sur la boussole)."
     },
     {
       "id": "ce2-sh-moy-plus-063",
@@ -24490,10 +23243,10 @@
       "question": "À quoi correspond « Loire » ?",
       "illustration": "🏞️",
       "choices": [
-        "côté où le Soleil se lève",
+        "fleuve qui traverse Paris",
         "plus long fleuve de France",
-        "étoile au centre du Système solaire",
-        "premier homme sur la Lune"
+        "capitale de la France",
+        "chaîne de montagnes à la frontière avec l'Espagne"
       ],
       "answerIndex": 1,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -24504,15 +23257,18 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « opposé au Nord » ?",
+      "question": "Trouve le mot ou le nom : « direction opposée au nord ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Sud"
+        "Sud",
+        "le Sud",
+        "la Sud",
+        "les Sud"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Su... ».",
-      "explanation": "Il s'agit de Sud (opposé au Nord)."
+      "explanation": "Réponse : Sud (direction opposée au nord)."
     },
     {
       "id": "ce2-sh-moy-plus-066",
@@ -24539,7 +23295,7 @@
         {
           "id": "p4",
           "left": "1969",
-          "right": "premier homme sur la Lune"
+          "right": "année du premier pas sur la Lune"
         }
       ],
       "hint": "Vérifie chaque définition avant d'associer.",
@@ -24554,45 +23310,13 @@
       "illustration": "🏞️",
       "choices": [
         "fleuve qui traverse Paris",
-        "saison des bourgeons et des fleurs",
-        "côté où le Soleil se couche",
-        "continent où se trouve la France"
+        "continent où se trouve la France",
+        "chaîne de montagnes où se trouve le mont Blanc",
+        "océan à l'ouest de la France"
       ],
       "answerIndex": 0,
       "hint": "Relie ce repère à la leçon correspondante.",
       "explanation": "Seine : fleuve qui traverse Paris."
-    },
-    {
-      "id": "ce2-sh-dif-plus-001",
-      "type": "qcm",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "À quoi correspond « Méditerranée » ?",
-      "illustration": "🏖️",
-      "choices": [
-        "indique la direction du vent",
-        "indiqué par N sur la boussole",
-        "mer au sud-est de la France",
-        "Christophe Colomb atteint l'Amérique"
-      ],
-      "answerIndex": 2,
-      "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Méditerranée : mer au sud-est de la France."
-    },
-    {
-      "id": "ce2-sh-dif-plus-002",
-      "type": "fill_blank",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « saison où tombent les feuilles » ?",
-      "promptBefore": "Réponse : ",
-      "promptAfter": "",
-      "acceptedAnswers": [
-        "Automne"
-      ],
-      "caseSensitive": false,
-      "hint": "Indice : cela commence par « Au... ».",
-      "explanation": "Il s'agit de Automne (saison où tombent les feuilles)."
     },
     {
       "id": "ce2-sh-dif-plus-003",
@@ -24626,38 +23350,6 @@
       "explanation": "Révision structurée des repères du programme."
     },
     {
-      "id": "ce2-sh-dif-plus-004",
-      "type": "qcm",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "À quoi correspond « Manche » ?",
-      "illustration": "🌊",
-      "choices": [
-        "satellite naturel de la Terre",
-        "Révolution française",
-        "opposé au Nord",
-        "mer entre France et Angleterre"
-      ],
-      "answerIndex": 3,
-      "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Manche : mer entre France et Angleterre."
-    },
-    {
-      "id": "ce2-sh-dif-plus-005",
-      "type": "fill_blank",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « saison la plus froide » ?",
-      "promptBefore": "Réponse : ",
-      "promptAfter": "",
-      "acceptedAnswers": [
-        "Hiver"
-      ],
-      "caseSensitive": false,
-      "hint": "Indice : cela commence par « Hi... ».",
-      "explanation": "Il s'agit de Hiver (saison la plus froide)."
-    },
-    {
       "id": "ce2-sh-dif-plus-006",
       "type": "matching",
       "subject": "sciences_hg",
@@ -24689,38 +23381,6 @@
       "explanation": "Révision structurée des repères du programme."
     },
     {
-      "id": "ce2-sh-dif-plus-007",
-      "type": "qcm",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "À quoi correspond « Loire » ?",
-      "illustration": "🏞️",
-      "choices": [
-        "côté où le Soleil se lève",
-        "étoile au centre du Système solaire",
-        "plus long fleuve de France",
-        "premier homme sur la Lune"
-      ],
-      "answerIndex": 2,
-      "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Loire : plus long fleuve de France."
-    },
-    {
-      "id": "ce2-sh-dif-plus-008",
-      "type": "fill_blank",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « indiqué par N sur la boussole » ?",
-      "promptBefore": "Réponse : ",
-      "promptAfter": "",
-      "acceptedAnswers": [
-        "Nord"
-      ],
-      "caseSensitive": false,
-      "hint": "Indice : cela commence par « No... ».",
-      "explanation": "Il s'agit de Nord (indiqué par N sur la boussole)."
-    },
-    {
       "id": "ce2-sh-dif-plus-009",
       "type": "matching",
       "subject": "sciences_hg",
@@ -24740,7 +23400,7 @@
         {
           "id": "p3",
           "left": "1492",
-          "right": "Christophe Colomb atteint l'Amérique"
+          "right": "année où Christophe Colomb atteint l'Amérique"
         },
         {
           "id": "p4",
@@ -24750,38 +23410,6 @@
       ],
       "hint": "Vérifie chaque définition avant d'associer.",
       "explanation": "Révision structurée des repères du programme."
-    },
-    {
-      "id": "ce2-sh-dif-plus-010",
-      "type": "qcm",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "À quoi correspond « Seine » ?",
-      "illustration": "🏞️",
-      "choices": [
-        "côté où le Soleil se couche",
-        "fleuve qui traverse Paris",
-        "saison des bourgeons et des fleurs",
-        "continent où se trouve la France"
-      ],
-      "answerIndex": 1,
-      "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Seine : fleuve qui traverse Paris."
-    },
-    {
-      "id": "ce2-sh-dif-plus-011",
-      "type": "fill_blank",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « opposé au Nord » ?",
-      "promptBefore": "Réponse : ",
-      "promptAfter": "",
-      "acceptedAnswers": [
-        "Sud"
-      ],
-      "caseSensitive": false,
-      "hint": "Indice : cela commence par « Su... ».",
-      "explanation": "Il s'agit de Sud (opposé au Nord)."
     },
     {
       "id": "ce2-sh-dif-plus-012",
@@ -24798,7 +23426,7 @@
         {
           "id": "p2",
           "left": "1789",
-          "right": "Révolution française"
+          "right": "année de la Révolution française"
         },
         {
           "id": "p3",
@@ -24808,7 +23436,7 @@
         {
           "id": "p4",
           "left": "Nord",
-          "right": "indiqué par N sur la boussole"
+          "right": "direction indiquée par la lettre N sur la boussole"
         }
       ],
       "hint": "Vérifie chaque définition avant d'associer.",
@@ -24822,10 +23450,10 @@
       "question": "À quoi correspond « Cuivre » ?",
       "illustration": "💡",
       "choices": [
-        "organe qui pompe le sang",
-        "époque des grottes de Lascaux",
+        "matériau isolant électrique",
+        "matière qui vient des arbres",
         "métal conducteur d'électricité",
-        "saison la plus chaude"
+        "matière transparente et fragile"
       ],
       "answerIndex": 2,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -24836,15 +23464,19 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « côté où le Soleil se lève » ?",
+      "question": "Trouve le mot ou le nom : « côté où le Soleil se lève ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Est"
+        "Est",
+        "le Est",
+        "la Est",
+        "les Est",
+        "l'Est"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Es... ».",
-      "explanation": "Il s'agit de Est (côté où le Soleil se lève)."
+      "explanation": "Réponse : Est (côté où le Soleil se lève)."
     },
     {
       "id": "ce2-sh-dif-plus-015",
@@ -24856,7 +23488,7 @@
         {
           "id": "p1",
           "left": "1969",
-          "right": "premier homme sur la Lune"
+          "right": "année du premier pas sur la Lune"
         },
         {
           "id": "p2",
@@ -24866,7 +23498,7 @@
         {
           "id": "p3",
           "left": "Sud",
-          "right": "opposé au Nord"
+          "right": "direction opposée au nord"
         },
         {
           "id": "p4",
@@ -24885,10 +23517,10 @@
       "question": "À quoi correspond « Plastique » ?",
       "illustration": "🔌",
       "choices": [
-        "organes de la respiration",
-        "saison où tombent les feuilles",
+        "métal conducteur d'électricité",
+        "matière qui vient des arbres",
         "matériau isolant électrique",
-        "époque des Gaulois et Romains"
+        "roche qui vient des volcans"
       ],
       "answerIndex": 2,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -24899,46 +23531,19 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « côté où le Soleil se couche » ?",
+      "question": "Trouve le mot ou le nom : « côté où le Soleil se couche ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Ouest"
+        "Ouest",
+        "le Ouest",
+        "la Ouest",
+        "les Ouest",
+        "l'Ouest"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Ou... ».",
-      "explanation": "Il s'agit de Ouest (côté où le Soleil se couche)."
-    },
-    {
-      "id": "ce2-sh-dif-plus-018",
-      "type": "matching",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Associe chaque repère de sciences ou d'histoire-géo (difficile, série 6).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "Hiver",
-          "right": "saison la plus froide"
-        },
-        {
-          "id": "p2",
-          "left": "Est",
-          "right": "côté où le Soleil se lève"
-        },
-        {
-          "id": "p3",
-          "left": "Poumons",
-          "right": "organes de la respiration"
-        },
-        {
-          "id": "p4",
-          "left": "Crâne",
-          "right": "protège le cerveau"
-        }
-      ],
-      "hint": "Vérifie chaque définition avant d'associer.",
-      "explanation": "Révision structurée des repères du programme."
+      "explanation": "Réponse : Ouest (côté où le Soleil se couche)."
     },
     {
       "id": "ce2-sh-dif-plus-019",
@@ -24948,10 +23553,10 @@
       "question": "À quoi correspond « Aimant » ?",
       "illustration": "🧲",
       "choices": [
-        "organe de la digestion",
+        "mesure la température",
         "attire les objets en fer",
-        "époque des châteaux forts",
-        "saison la plus froide"
+        "indique la direction du vent",
+        "éclaire quand il fait nuit"
       ],
       "answerIndex": 1,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -24962,46 +23567,22 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « organe qui pompe le sang » ?",
+      "question": "Trouve le mot ou le nom : « organe qui pompe le sang ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Cœur"
+        "Cœur",
+        "le Cœur",
+        "la Cœur",
+        "les Cœur",
+        "Coeur",
+        "le Coeur",
+        "la Coeur",
+        "les Coeur"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Cœ... ».",
-      "explanation": "Il s'agit de Cœur (organe qui pompe le sang)."
-    },
-    {
-      "id": "ce2-sh-dif-plus-021",
-      "type": "matching",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Associe chaque repère de sciences ou d'histoire-géo (difficile, série 7).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "Ouest",
-          "right": "côté où le Soleil se couche"
-        },
-        {
-          "id": "p2",
-          "left": "Estomac",
-          "right": "organe de la digestion"
-        },
-        {
-          "id": "p3",
-          "left": "Côtes",
-          "right": "protègent le cœur et les poumons"
-        },
-        {
-          "id": "p4",
-          "left": "Ours",
-          "right": "mammifère omnivore"
-        }
-      ],
-      "hint": "Vérifie chaque définition avant d'associer.",
-      "explanation": "Révision structurée des repères du programme."
+      "explanation": "Réponse : Cœur (organe qui pompe le sang)."
     },
     {
       "id": "ce2-sh-dif-plus-022",
@@ -25011,10 +23592,10 @@
       "question": "À quoi correspond « Thermomètre » ?",
       "illustration": "🌡️",
       "choices": [
-        "organe qui commande les mouvements",
+        "mesure la masse",
         "mesure la température",
-        "indiqué par N sur la boussole",
-        "Christophe Colomb atteint l'Amérique"
+        "mesure la pluie",
+        "indique la direction du vent"
       ],
       "answerIndex": 1,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -25025,46 +23606,22 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « organes de la respiration » ?",
+      "question": "Trouve le mot ou le nom : « organes de la respiration ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Poumons"
+        "Poumons",
+        "le Poumons",
+        "la Poumons",
+        "les Poumons",
+        "poumon",
+        "le poumon",
+        "la poumon",
+        "les poumon"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Po... ».",
-      "explanation": "Il s'agit de Poumons (organes de la respiration)."
-    },
-    {
-      "id": "ce2-sh-dif-plus-024",
-      "type": "matching",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Associe chaque repère de sciences ou d'histoire-géo (difficile, série 8).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "Cerveau",
-          "right": "organe qui commande les mouvements"
-        },
-        {
-          "id": "p2",
-          "left": "Vache",
-          "right": "mammifère herbivore"
-        },
-        {
-          "id": "p3",
-          "left": "Poule",
-          "right": "oiseau ovipare"
-        },
-        {
-          "id": "p4",
-          "left": "Araignée",
-          "right": "arachnide à 8 pattes"
-        }
-      ],
-      "hint": "Vérifie chaque définition avant d'associer.",
-      "explanation": "Révision structurée des repères du programme."
+      "explanation": "Réponse : Poumons (organes de la respiration)."
     },
     {
       "id": "ce2-sh-dif-plus-025",
@@ -25075,59 +23632,13 @@
       "illustration": "⚖️",
       "choices": [
         "mesure la masse",
-        "Révolution française",
-        "opposé au Nord",
-        "protège le cerveau"
+        "mesure la pluie",
+        "indique la direction du vent",
+        "mesure la température"
       ],
       "answerIndex": 0,
       "hint": "Relie ce repère à la leçon correspondante.",
       "explanation": "Balance : mesure la masse."
-    },
-    {
-      "id": "ce2-sh-dif-plus-026",
-      "type": "fill_blank",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « organe de la digestion » ?",
-      "promptBefore": "Réponse : ",
-      "promptAfter": "",
-      "acceptedAnswers": [
-        "Estomac"
-      ],
-      "caseSensitive": false,
-      "hint": "Indice : cela commence par « Es... ».",
-      "explanation": "Il s'agit de Estomac (organe de la digestion)."
-    },
-    {
-      "id": "ce2-sh-dif-plus-027",
-      "type": "matching",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Associe chaque repère de sciences ou d'histoire-géo (difficile, série 9).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "Lion",
-          "right": "mammifère carnivore"
-        },
-        {
-          "id": "p2",
-          "left": "Dauphin",
-          "right": "mammifère marin"
-        },
-        {
-          "id": "p3",
-          "left": "Escargot",
-          "right": "mollusque invertébré"
-        },
-        {
-          "id": "p4",
-          "left": "Glaçon",
-          "right": "eau à l'état solide"
-        }
-      ],
-      "hint": "Vérifie chaque définition avant d'associer.",
-      "explanation": "Révision structurée des repères du programme."
     },
     {
       "id": "ce2-sh-dif-plus-028",
@@ -25138,9 +23649,9 @@
       "illustration": "🌧️",
       "choices": [
         "mesure la pluie",
-        "protègent le cœur et les poumons",
-        "premier homme sur la Lune",
-        "côté où le Soleil se lève"
+        "indique la direction du vent",
+        "mesure la température",
+        "mesure la masse"
       ],
       "answerIndex": 0,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -25151,46 +23662,18 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « organe qui commande les mouvements » ?",
+      "question": "Trouve le mot ou le nom : « organe qui commande les mouvements ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Cerveau"
+        "Cerveau",
+        "le Cerveau",
+        "la Cerveau",
+        "les Cerveau"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Ce... ».",
-      "explanation": "Il s'agit de Cerveau (organe qui commande les mouvements)."
-    },
-    {
-      "id": "ce2-sh-dif-plus-030",
-      "type": "matching",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Associe chaque repère de sciences ou d'histoire-géo (difficile, série 10).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "Coccinelle",
-          "right": "insecte à 6 pattes"
-        },
-        {
-          "id": "p2",
-          "left": "Racines",
-          "right": "puisent l'eau dans le sol"
-        },
-        {
-          "id": "p3",
-          "left": "Rivière",
-          "right": "eau à l'état liquide"
-        },
-        {
-          "id": "p4",
-          "left": "100 °C",
-          "right": "température d'ébullition de l'eau"
-        }
-      ],
-      "hint": "Vérifie chaque définition avant d'associer.",
-      "explanation": "Révision structurée des repères du programme."
+      "explanation": "Réponse : Cerveau (organe qui commande les mouvements)."
     },
     {
       "id": "ce2-sh-dif-plus-031",
@@ -25201,9 +23684,9 @@
       "illustration": "💨",
       "choices": [
         "indique la direction du vent",
-        "côté où le Soleil se couche",
-        "saison des bourgeons et des fleurs",
-        "mammifère herbivore"
+        "mesure la température",
+        "mesure la masse",
+        "mesure la pluie"
       ],
       "answerIndex": 0,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -25214,46 +23697,22 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « protège le cerveau » ?",
+      "question": "Trouve le mot ou le nom : « protège le cerveau ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Crâne"
+        "Crâne",
+        "le Crâne",
+        "la Crâne",
+        "les Crâne",
+        "Crane",
+        "le Crane",
+        "la Crane",
+        "les Crane"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Cr... ».",
-      "explanation": "Il s'agit de Crâne (protège le cerveau)."
-    },
-    {
-      "id": "ce2-sh-dif-plus-033",
-      "type": "matching",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Associe chaque repère de sciences ou d'histoire-géo (difficile, série 11).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "Feuilles",
-          "right": "captent la lumière"
-        },
-        {
-          "id": "p2",
-          "left": "Vapeur",
-          "right": "eau à l'état gazeux"
-        },
-        {
-          "id": "p3",
-          "left": "24 heures",
-          "right": "durée d'une journée"
-        },
-        {
-          "id": "p4",
-          "left": "100 ans",
-          "right": "durée d'un siècle"
-        }
-      ],
-      "hint": "Vérifie chaque définition avant d'associer.",
-      "explanation": "Révision structurée des repères du programme."
+      "explanation": "Réponse : Crâne (protège le cerveau)."
     },
     {
       "id": "ce2-sh-dif-plus-034",
@@ -25263,10 +23722,10 @@
       "question": "À quoi correspond « Lune » ?",
       "illustration": "🌙",
       "choices": [
-        "mammifère carnivore",
+        "étoile au centre du Système solaire",
         "satellite naturel de la Terre",
-        "saison la plus chaude",
-        "organe qui pompe le sang"
+        "planète où nous vivons",
+        "planète aux grands anneaux"
       ],
       "answerIndex": 1,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -25277,46 +23736,34 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « protègent le cœur et les poumons » ?",
+      "question": "Trouve le mot ou le nom : « protègent le cœur et les poumons ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Côtes"
+        "Côtes",
+        "le Côtes",
+        "la Côtes",
+        "les Côtes",
+        "Cotes",
+        "le Cotes",
+        "la Cotes",
+        "les Cotes",
+        "côte",
+        "le côte",
+        "la côte",
+        "les côte",
+        "cote",
+        "le cote",
+        "la cote",
+        "les cote",
+        "cage thoracique",
+        "le cage thoracique",
+        "la cage thoracique",
+        "les cage thoracique"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Cô... ».",
-      "explanation": "Il s'agit de Côtes (protègent le cœur et les poumons)."
-    },
-    {
-      "id": "ce2-sh-dif-plus-036",
-      "type": "matching",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Associe chaque repère de sciences ou d'histoire-géo (difficile, série 12).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "0 °C",
-          "right": "température de congélation de l'eau"
-        },
-        {
-          "id": "p2",
-          "left": "365 jours",
-          "right": "durée d'une année normale"
-        },
-        {
-          "id": "p3",
-          "left": "1 000 ans",
-          "right": "durée d'un millénaire"
-        },
-        {
-          "id": "p4",
-          "left": "Pyrénées",
-          "right": "frontière avec l'Espagne"
-        }
-      ],
-      "hint": "Vérifie chaque définition avant d'associer.",
-      "explanation": "Révision structurée des repères du programme."
+      "explanation": "Réponse : Côtes (protègent le cœur et les poumons)."
     },
     {
       "id": "ce2-sh-dif-plus-037",
@@ -25326,60 +23773,14 @@
       "question": "À quoi correspond « Soleil » ?",
       "illustration": "☀️",
       "choices": [
-        "saison où tombent les feuilles",
-        "organes de la respiration",
+        "satellite naturel de la Terre",
+        "planète où nous vivons",
         "étoile au centre du Système solaire",
-        "mammifère omnivore"
+        "planète aux grands anneaux"
       ],
       "answerIndex": 2,
       "hint": "Relie ce repère à la leçon correspondante.",
       "explanation": "Soleil : étoile au centre du Système solaire."
-    },
-    {
-      "id": "ce2-sh-dif-plus-038",
-      "type": "fill_blank",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « mammifère herbivore » ?",
-      "promptBefore": "Réponse : ",
-      "promptAfter": "",
-      "acceptedAnswers": [
-        "Vache"
-      ],
-      "caseSensitive": false,
-      "hint": "Indice : cela commence par « Va... ».",
-      "explanation": "Il s'agit de Vache (mammifère herbivore)."
-    },
-    {
-      "id": "ce2-sh-dif-plus-039",
-      "type": "matching",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Associe chaque repère de sciences ou d'histoire-géo (difficile, série 13).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "10 ans",
-          "right": "durée d'une décennie"
-        },
-        {
-          "id": "p2",
-          "left": "Paris",
-          "right": "capitale de la France"
-        },
-        {
-          "id": "p3",
-          "left": "Atlantique",
-          "right": "océan à l'ouest de la France"
-        },
-        {
-          "id": "p4",
-          "left": "Loire",
-          "right": "plus long fleuve de France"
-        }
-      ],
-      "hint": "Vérifie chaque définition avant d'associer.",
-      "explanation": "Révision structurée des repères du programme."
     },
     {
       "id": "ce2-sh-dif-plus-040",
@@ -25390,59 +23791,13 @@
       "illustration": "🗺️",
       "choices": [
         "continent où se trouve la France",
-        "organe de la digestion",
-        "saison la plus froide",
-        "oiseau ovipare"
+        "capitale de la France",
+        "chaîne de montagnes à la frontière avec l'Espagne",
+        "mer au sud-est de la France"
       ],
       "answerIndex": 0,
       "hint": "Relie ce repère à la leçon correspondante.",
       "explanation": "Europe : continent où se trouve la France."
-    },
-    {
-      "id": "ce2-sh-dif-plus-041",
-      "type": "fill_blank",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « mammifère carnivore » ?",
-      "promptBefore": "Réponse : ",
-      "promptAfter": "",
-      "acceptedAnswers": [
-        "Lion"
-      ],
-      "caseSensitive": false,
-      "hint": "Indice : cela commence par « Li... ».",
-      "explanation": "Il s'agit de Lion (mammifère carnivore)."
-    },
-    {
-      "id": "ce2-sh-dif-plus-042",
-      "type": "matching",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Associe chaque repère de sciences ou d'histoire-géo (difficile, série 14).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "Alpes",
-          "right": "chaîne du Mont Blanc"
-        },
-        {
-          "id": "p2",
-          "left": "Méditerranée",
-          "right": "mer au sud-est de la France"
-        },
-        {
-          "id": "p3",
-          "left": "Seine",
-          "right": "fleuve qui traverse Paris"
-        },
-        {
-          "id": "p4",
-          "left": "Aimant",
-          "right": "attire les objets en fer"
-        }
-      ],
-      "hint": "Vérifie chaque définition avant d'associer.",
-      "explanation": "Révision structurée des repères du programme."
     },
     {
       "id": "ce2-sh-dif-plus-043",
@@ -25452,60 +23807,14 @@
       "question": "À quoi correspond « Préhistoire » ?",
       "illustration": "🦣",
       "choices": [
-        "organe qui commande les mouvements",
-        "indiqué par N sur la boussole",
+        "époque des Gaulois et Romains",
+        "époque des châteaux forts",
         "époque des grottes de Lascaux",
-        "mammifère marin"
+        "époque des premiers trains"
       ],
       "answerIndex": 2,
       "hint": "Relie ce repère à la leçon correspondante.",
       "explanation": "Préhistoire : époque des grottes de Lascaux."
-    },
-    {
-      "id": "ce2-sh-dif-plus-044",
-      "type": "fill_blank",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « mammifère omnivore » ?",
-      "promptBefore": "Réponse : ",
-      "promptAfter": "",
-      "acceptedAnswers": [
-        "Ours"
-      ],
-      "caseSensitive": false,
-      "hint": "Indice : cela commence par « Ou... ».",
-      "explanation": "Il s'agit de Ours (mammifère omnivore)."
-    },
-    {
-      "id": "ce2-sh-dif-plus-045",
-      "type": "matching",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Associe chaque repère de sciences ou d'histoire-géo (difficile, série 15).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "Manche",
-          "right": "mer entre France et Angleterre"
-        },
-        {
-          "id": "p2",
-          "left": "Cuivre",
-          "right": "métal conducteur d'électricité"
-        },
-        {
-          "id": "p3",
-          "left": "Thermomètre",
-          "right": "mesure la température"
-        },
-        {
-          "id": "p4",
-          "left": "Girouette",
-          "right": "indique la direction du vent"
-        }
-      ],
-      "hint": "Vérifie chaque définition avant d'associer.",
-      "explanation": "Révision structurée des repères du programme."
     },
     {
       "id": "ce2-sh-dif-plus-046",
@@ -25516,59 +23825,13 @@
       "illustration": "🏛️",
       "choices": [
         "époque des Gaulois et Romains",
-        "opposé au Nord",
-        "insecte à 6 pattes",
-        "protège le cerveau"
+        "époque des grottes de Lascaux",
+        "époque des châteaux forts",
+        "époque des premiers trains"
       ],
       "answerIndex": 0,
       "hint": "Relie ce repère à la leçon correspondante.",
       "explanation": "Antiquité : époque des Gaulois et Romains."
-    },
-    {
-      "id": "ce2-sh-dif-plus-047",
-      "type": "fill_blank",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « oiseau ovipare » ?",
-      "promptBefore": "Réponse : ",
-      "promptAfter": "",
-      "acceptedAnswers": [
-        "Poule"
-      ],
-      "caseSensitive": false,
-      "hint": "Indice : cela commence par « Po... ».",
-      "explanation": "Il s'agit de Poule (oiseau ovipare)."
-    },
-    {
-      "id": "ce2-sh-dif-plus-048",
-      "type": "matching",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Associe chaque repère de sciences ou d'histoire-géo (difficile, série 16).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "Plastique",
-          "right": "matériau isolant électrique"
-        },
-        {
-          "id": "p2",
-          "left": "Balance",
-          "right": "mesure la masse"
-        },
-        {
-          "id": "p3",
-          "left": "Lune",
-          "right": "satellite naturel de la Terre"
-        },
-        {
-          "id": "p4",
-          "left": "Préhistoire",
-          "right": "époque des grottes de Lascaux"
-        }
-      ],
-      "hint": "Vérifie chaque définition avant d'associer.",
-      "explanation": "Révision structurée des repères du programme."
     },
     {
       "id": "ce2-sh-dif-plus-049",
@@ -25578,375 +23841,87 @@
       "question": "À quoi correspond « Moyen Âge » ?",
       "illustration": "🏰",
       "choices": [
-        "côté où le Soleil se lève",
-        "arachnide à 8 pattes",
+        "époque des grottes de Lascaux",
+        "époque des Gaulois et Romains",
         "époque des châteaux forts",
-        "protègent le cœur et les poumons"
+        "époque des premiers trains"
       ],
       "answerIndex": 2,
       "hint": "Relie ce repère à la leçon correspondante.",
       "explanation": "Moyen Âge : époque des châteaux forts."
     },
     {
-      "id": "ce2-sh-dif-plus-050",
-      "type": "fill_blank",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « mammifère marin » ?",
-      "promptBefore": "Réponse : ",
-      "promptAfter": "",
-      "acceptedAnswers": [
-        "Dauphin"
-      ],
-      "caseSensitive": false,
-      "hint": "Indice : cela commence par « Da... ».",
-      "explanation": "Il s'agit de Dauphin (mammifère marin)."
-    },
-    {
-      "id": "ce2-sh-dif-plus-051",
-      "type": "matching",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Associe chaque repère de sciences ou d'histoire-géo (difficile, série 17).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "Pluviomètre",
-          "right": "mesure la pluie"
-        },
-        {
-          "id": "p2",
-          "left": "Soleil",
-          "right": "étoile au centre du Système solaire"
-        },
-        {
-          "id": "p3",
-          "left": "Antiquité",
-          "right": "époque des Gaulois et Romains"
-        },
-        {
-          "id": "p4",
-          "left": "1789",
-          "right": "Révolution française"
-        }
-      ],
-      "hint": "Vérifie chaque définition avant d'associer.",
-      "explanation": "Révision structurée des repères du programme."
-    },
-    {
       "id": "ce2-sh-dif-plus-052",
       "type": "qcm",
       "subject": "sciences_hg",
       "difficulty": "difficile",
-      "question": "À quoi correspond « 1492 » ?",
+      "question": "Que rappelle la date « 1492 » ?",
       "illustration": "⛵",
       "choices": [
-        "mammifère herbivore",
-        "côté où le Soleil se couche",
-        "Christophe Colomb atteint l'Amérique",
-        "mollusque invertébré"
+        "année de la Révolution française",
+        "année du premier pas sur la Lune",
+        "année où Christophe Colomb atteint l'Amérique",
+        "année de construction de la tour Eiffel"
       ],
       "answerIndex": 2,
       "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "1492 : Christophe Colomb atteint l'Amérique."
-    },
-    {
-      "id": "ce2-sh-dif-plus-053",
-      "type": "fill_blank",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « insecte à 6 pattes » ?",
-      "promptBefore": "Réponse : ",
-      "promptAfter": "",
-      "acceptedAnswers": [
-        "Coccinelle"
-      ],
-      "caseSensitive": false,
-      "hint": "Indice : cela commence par « Co... ».",
-      "explanation": "Il s'agit de Coccinelle (insecte à 6 pattes)."
-    },
-    {
-      "id": "ce2-sh-dif-plus-054",
-      "type": "matching",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Associe chaque repère de sciences ou d'histoire-géo (difficile, série 18).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "Europe",
-          "right": "continent où se trouve la France"
-        },
-        {
-          "id": "p2",
-          "left": "Moyen Âge",
-          "right": "époque des châteaux forts"
-        },
-        {
-          "id": "p3",
-          "left": "1969",
-          "right": "premier homme sur la Lune"
-        },
-        {
-          "id": "p4",
-          "left": "Automne",
-          "right": "saison où tombent les feuilles"
-        }
-      ],
-      "hint": "Vérifie chaque définition avant d'associer.",
-      "explanation": "Révision structurée des repères du programme."
+      "explanation": "1492 : année où Christophe Colomb atteint l'Amérique."
     },
     {
       "id": "ce2-sh-dif-plus-055",
       "type": "qcm",
       "subject": "sciences_hg",
       "difficulty": "difficile",
-      "question": "À quoi correspond « 1789 » ?",
+      "question": "Que rappelle la date « 1789 » ?",
       "illustration": "🇫🇷",
       "choices": [
-        "organe qui pompe le sang",
-        "Révolution française",
-        "mammifère carnivore",
-        "puisent l'eau dans le sol"
+        "année où Christophe Colomb atteint l'Amérique",
+        "année de la Révolution française",
+        "année du premier pas sur la Lune",
+        "année de construction de la tour Eiffel"
       ],
       "answerIndex": 1,
       "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "1789 : Révolution française."
-    },
-    {
-      "id": "ce2-sh-dif-plus-056",
-      "type": "fill_blank",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « arachnide à 8 pattes » ?",
-      "promptBefore": "Réponse : ",
-      "promptAfter": "",
-      "acceptedAnswers": [
-        "Araignée"
-      ],
-      "caseSensitive": false,
-      "hint": "Indice : cela commence par « Ar... ».",
-      "explanation": "Il s'agit de Araignée (arachnide à 8 pattes)."
-    },
-    {
-      "id": "ce2-sh-dif-plus-057",
-      "type": "matching",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Associe chaque repère de sciences ou d'histoire-géo (difficile, série 19).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "1492",
-          "right": "Christophe Colomb atteint l'Amérique"
-        },
-        {
-          "id": "p2",
-          "left": "Printemps",
-          "right": "saison des bourgeons et des fleurs"
-        },
-        {
-          "id": "p3",
-          "left": "Hiver",
-          "right": "saison la plus froide"
-        },
-        {
-          "id": "p4",
-          "left": "Est",
-          "right": "côté où le Soleil se lève"
-        }
-      ],
-      "hint": "Vérifie chaque définition avant d'associer.",
-      "explanation": "Révision structurée des repères du programme."
+      "explanation": "1789 : année de la Révolution française."
     },
     {
       "id": "ce2-sh-dif-plus-058",
       "type": "qcm",
       "subject": "sciences_hg",
       "difficulty": "difficile",
-      "question": "À quoi correspond « 1969 » ?",
+      "question": "Que rappelle la date « 1969 » ?",
       "illustration": "🚀",
       "choices": [
-        "premier homme sur la Lune",
-        "captent la lumière",
-        "organes de la respiration",
-        "mammifère omnivore"
+        "année du premier pas sur la Lune",
+        "année où Christophe Colomb atteint l'Amérique",
+        "année de la Révolution française",
+        "année de construction de la tour Eiffel"
       ],
       "answerIndex": 0,
       "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "1969 : premier homme sur la Lune."
-    },
-    {
-      "id": "ce2-sh-dif-plus-059",
-      "type": "fill_blank",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « mollusque invertébré » ?",
-      "promptBefore": "Réponse : ",
-      "promptAfter": "",
-      "acceptedAnswers": [
-        "Escargot"
-      ],
-      "caseSensitive": false,
-      "hint": "Indice : cela commence par « Es... ».",
-      "explanation": "Il s'agit de Escargot (mollusque invertébré)."
-    },
-    {
-      "id": "ce2-sh-dif-plus-060",
-      "type": "matching",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Associe chaque repère de sciences ou d'histoire-géo (difficile, série 20).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "Été",
-          "right": "saison la plus chaude"
-        },
-        {
-          "id": "p2",
-          "left": "Nord",
-          "right": "indiqué par N sur la boussole"
-        },
-        {
-          "id": "p3",
-          "left": "Ouest",
-          "right": "côté où le Soleil se couche"
-        },
-        {
-          "id": "p4",
-          "left": "Estomac",
-          "right": "organe de la digestion"
-        }
-      ],
-      "hint": "Vérifie chaque définition avant d'associer.",
-      "explanation": "Révision structurée des repères du programme."
-    },
-    {
-      "id": "ce2-sh-dif-plus-061",
-      "type": "qcm",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "À quoi correspond « Printemps » ?",
-      "illustration": "🌸",
-      "choices": [
-        "eau à l'état solide",
-        "saison des bourgeons et des fleurs",
-        "organe de la digestion",
-        "oiseau ovipare"
-      ],
-      "answerIndex": 1,
-      "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Printemps : saison des bourgeons et des fleurs."
+      "explanation": "1969 : année du premier pas sur la Lune."
     },
     {
       "id": "ce2-sh-dif-plus-062",
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « puisent l'eau dans le sol » ?",
+      "question": "Trouve le mot ou le nom : « puisent l'eau dans le sol ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Racines"
+        "Racines",
+        "le Racines",
+        "la Racines",
+        "les Racines",
+        "racine",
+        "le racine",
+        "la racine",
+        "les racine"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Ra... ».",
-      "explanation": "Il s'agit de Racines (puisent l'eau dans le sol)."
-    },
-    {
-      "id": "ce2-sh-dif-plus-063",
-      "type": "matching",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Associe chaque repère de sciences ou d'histoire-géo (difficile, série 21).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "Sud",
-          "right": "opposé au Nord"
-        },
-        {
-          "id": "p2",
-          "left": "Cœur",
-          "right": "organe qui pompe le sang"
-        },
-        {
-          "id": "p3",
-          "left": "Cerveau",
-          "right": "organe qui commande les mouvements"
-        },
-        {
-          "id": "p4",
-          "left": "Vache",
-          "right": "mammifère herbivore"
-        }
-      ],
-      "hint": "Vérifie chaque définition avant d'associer.",
-      "explanation": "Révision structurée des repères du programme."
-    },
-    {
-      "id": "ce2-sh-dif-plus-064",
-      "type": "qcm",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "À quoi correspond « Été » ?",
-      "illustration": "☀️",
-      "choices": [
-        "organe qui commande les mouvements",
-        "eau à l'état liquide",
-        "mammifère marin",
-        "saison la plus chaude"
-      ],
-      "answerIndex": 3,
-      "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Été : saison la plus chaude."
-    },
-    {
-      "id": "ce2-sh-dif-plus-065",
-      "type": "fill_blank",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « captent la lumière » ?",
-      "promptBefore": "Réponse : ",
-      "promptAfter": "",
-      "acceptedAnswers": [
-        "Feuilles"
-      ],
-      "caseSensitive": false,
-      "hint": "Indice : cela commence par « Fe... ».",
-      "explanation": "Il s'agit de Feuilles (captent la lumière)."
-    },
-    {
-      "id": "ce2-sh-dif-plus-066",
-      "type": "matching",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Associe chaque repère de sciences ou d'histoire-géo (difficile, série 22).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "Poumons",
-          "right": "organes de la respiration"
-        },
-        {
-          "id": "p2",
-          "left": "Crâne",
-          "right": "protège le cerveau"
-        },
-        {
-          "id": "p3",
-          "left": "Lion",
-          "right": "mammifère carnivore"
-        },
-        {
-          "id": "p4",
-          "left": "Dauphin",
-          "right": "mammifère marin"
-        }
-      ],
-      "hint": "Vérifie chaque définition avant d'associer.",
-      "explanation": "Révision structurée des repères du programme."
+      "explanation": "Réponse : Racines (puisent l'eau dans le sol)."
     },
     {
       "id": "ce2-en-fac-plus-001",
@@ -27352,38 +25327,6 @@
       "explanation": "« purple » se traduit par « violet »."
     },
     {
-      "id": "ce2-en-moy-plus-001",
-      "type": "qcm",
-      "subject": "anglais",
-      "difficulty": "moyen",
-      "question": "Que signifie « pink » en français ?",
-      "illustration": "🇬🇧",
-      "choices": [
-        "pomme",
-        "cochon",
-        "oiseau",
-        "rose"
-      ],
-      "answerIndex": 3,
-      "hint": "Lis le mot anglais à voix haute pour reconnaître son sens.",
-      "explanation": "« pink » se traduit par « rose »."
-    },
-    {
-      "id": "ce2-en-moy-plus-002",
-      "type": "fill_blank",
-      "subject": "anglais",
-      "difficulty": "moyen",
-      "question": "Traduis « gâteau » en anglais.",
-      "promptBefore": "En anglais : ",
-      "promptAfter": "",
-      "acceptedAnswers": [
-        "cake"
-      ],
-      "caseSensitive": false,
-      "hint": "Ce mot commence par « ca... ».",
-      "explanation": "« gâteau » se dit « cake » en anglais."
-    },
-    {
       "id": "ce2-en-moy-plus-003",
       "type": "matching",
       "subject": "anglais",
@@ -27413,23 +25356,6 @@
       ],
       "hint": "Associe d'abord les mots que tu connais le mieux.",
       "explanation": "Révision du vocabulaire et des structures d'anglais."
-    },
-    {
-      "id": "ce2-en-moy-plus-004",
-      "type": "qcm",
-      "subject": "anglais",
-      "difficulty": "moyen",
-      "question": "Que signifie « purple » en français ?",
-      "illustration": "🇬🇧",
-      "choices": [
-        "banane",
-        "mouton",
-        "violet",
-        "poisson"
-      ],
-      "answerIndex": 2,
-      "hint": "Lis le mot anglais à voix haute pour reconnaître son sens.",
-      "explanation": "« purple » se traduit par « violet »."
     },
     {
       "id": "ce2-en-moy-plus-005",
@@ -28070,7 +25996,8 @@
       "promptBefore": "En anglais : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "rubber"
+        "rubber",
+        "eraser"
       ],
       "caseSensitive": false,
       "hint": "Ce mot commence par « ru... ».",
@@ -28196,7 +26123,8 @@
       "promptBefore": "En anglais : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "bag"
+        "bag",
+        "schoolbag"
       ],
       "caseSensitive": false,
       "hint": "Ce mot commence par « ba... ».",
@@ -28755,38 +26683,6 @@
       "explanation": "« milk » se traduit par « lait »."
     },
     {
-      "id": "ce2-en-dif-plus-001",
-      "type": "qcm",
-      "subject": "anglais",
-      "difficulty": "difficile",
-      "question": "Que signifie « water » en français ?",
-      "illustration": "🇬🇧",
-      "choices": [
-        "nuage",
-        "crayon",
-        "bureau",
-        "eau"
-      ],
-      "answerIndex": 3,
-      "hint": "Lis le mot anglais à voix haute pour reconnaître son sens.",
-      "explanation": "« water » se traduit par « eau »."
-    },
-    {
-      "id": "ce2-en-dif-plus-002",
-      "type": "fill_blank",
-      "subject": "anglais",
-      "difficulty": "difficile",
-      "question": "Traduis « vendredi » en anglais.",
-      "promptBefore": "En anglais : ",
-      "promptAfter": "",
-      "acceptedAnswers": [
-        "Friday"
-      ],
-      "caseSensitive": false,
-      "hint": "Ce mot commence par « Fr... ».",
-      "explanation": "« vendredi » se dit « Friday » en anglais."
-    },
-    {
       "id": "ce2-en-dif-plus-003",
       "type": "matching",
       "subject": "anglais",
@@ -28816,38 +26712,6 @@
       ],
       "hint": "Associe d'abord les mots que tu connais le mieux.",
       "explanation": "Révision du vocabulaire et des structures d'anglais."
-    },
-    {
-      "id": "ce2-en-dif-plus-004",
-      "type": "qcm",
-      "subject": "anglais",
-      "difficulty": "difficile",
-      "question": "Que signifie « milk » en français ?",
-      "illustration": "🇬🇧",
-      "choices": [
-        "lundi",
-        "pluie",
-        "gomme",
-        "lait"
-      ],
-      "answerIndex": 3,
-      "hint": "Lis le mot anglais à voix haute pour reconnaître son sens.",
-      "explanation": "« milk » se traduit par « lait »."
-    },
-    {
-      "id": "ce2-en-dif-plus-005",
-      "type": "fill_blank",
-      "subject": "anglais",
-      "difficulty": "difficile",
-      "question": "Traduis « samedi » en anglais.",
-      "promptBefore": "En anglais : ",
-      "promptAfter": "",
-      "acceptedAnswers": [
-        "Saturday"
-      ],
-      "caseSensitive": false,
-      "hint": "Ce mot commence par « Sa... ».",
-      "explanation": "« samedi » se dit « Saturday » en anglais."
     },
     {
       "id": "ce2-en-dif-plus-006",
@@ -29291,37 +27155,6 @@
       "explanation": "« bouche » se dit « mouth » en anglais."
     },
     {
-      "id": "ce2-en-dif-plus-027",
-      "type": "matching",
-      "subject": "anglais",
-      "difficulty": "difficile",
-      "question": "Associe chaque mot anglais à sa traduction (difficile, série 9).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "four",
-          "right": "4"
-        },
-        {
-          "id": "p2",
-          "left": "seven",
-          "right": "7"
-        },
-        {
-          "id": "p3",
-          "left": "ten",
-          "right": "10"
-        },
-        {
-          "id": "p4",
-          "left": "thirteen",
-          "right": "13"
-        }
-      ],
-      "hint": "Associe d'abord les mots que tu connais le mieux.",
-      "explanation": "Révision du vocabulaire et des structures d'anglais."
-    },
-    {
       "id": "ce2-en-dif-plus-028",
       "type": "qcm",
       "subject": "anglais",
@@ -29352,37 +27185,6 @@
       "caseSensitive": false,
       "hint": "Ce mot commence par « ea... ».",
       "explanation": "« oreille » se dit « ear » en anglais."
-    },
-    {
-      "id": "ce2-en-dif-plus-030",
-      "type": "matching",
-      "subject": "anglais",
-      "difficulty": "difficile",
-      "question": "Associe chaque mot anglais à sa traduction (difficile, série 10).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "eight",
-          "right": "8"
-        },
-        {
-          "id": "p2",
-          "left": "eleven",
-          "right": "11"
-        },
-        {
-          "id": "p3",
-          "left": "fourteen",
-          "right": "14"
-        },
-        {
-          "id": "p4",
-          "left": "red",
-          "right": "rouge"
-        }
-      ],
-      "hint": "Associe d'abord les mots que tu connais le mieux.",
-      "explanation": "Révision du vocabulaire et des structures d'anglais."
     },
     {
       "id": "ce2-en-dif-plus-031",
@@ -29417,37 +27219,6 @@
       "explanation": "« 1 » se dit « one » en anglais."
     },
     {
-      "id": "ce2-en-dif-plus-033",
-      "type": "matching",
-      "subject": "anglais",
-      "difficulty": "difficile",
-      "question": "Associe chaque mot anglais à sa traduction (difficile, série 11).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "twelve",
-          "right": "12"
-        },
-        {
-          "id": "p2",
-          "left": "fifteen",
-          "right": "15"
-        },
-        {
-          "id": "p3",
-          "left": "blue",
-          "right": "bleu"
-        },
-        {
-          "id": "p4",
-          "left": "orange",
-          "right": "orange"
-        }
-      ],
-      "hint": "Associe d'abord les mots que tu connais le mieux.",
-      "explanation": "Révision du vocabulaire et des structures d'anglais."
-    },
-    {
       "id": "ce2-en-dif-plus-034",
       "type": "qcm",
       "subject": "anglais",
@@ -29478,37 +27249,6 @@
       "caseSensitive": false,
       "hint": "Ce mot commence par « tw... ».",
       "explanation": "« 2 » se dit « two » en anglais."
-    },
-    {
-      "id": "ce2-en-dif-plus-036",
-      "type": "matching",
-      "subject": "anglais",
-      "difficulty": "difficile",
-      "question": "Associe chaque mot anglais à sa traduction (difficile, série 12).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "twenty",
-          "right": "20"
-        },
-        {
-          "id": "p2",
-          "left": "green",
-          "right": "vert"
-        },
-        {
-          "id": "p3",
-          "left": "pink",
-          "right": "rose"
-        },
-        {
-          "id": "p4",
-          "left": "white",
-          "right": "blanc"
-        }
-      ],
-      "hint": "Associe d'abord les mots que tu connais le mieux.",
-      "explanation": "Révision du vocabulaire et des structures d'anglais."
     },
     {
       "id": "ce2-en-dif-plus-037",
@@ -29543,37 +27283,6 @@
       "explanation": "« 3 » se dit « three » en anglais."
     },
     {
-      "id": "ce2-en-dif-plus-039",
-      "type": "matching",
-      "subject": "anglais",
-      "difficulty": "difficile",
-      "question": "Associe chaque mot anglais à sa traduction (difficile, série 13).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "yellow",
-          "right": "jaune"
-        },
-        {
-          "id": "p2",
-          "left": "purple",
-          "right": "violet"
-        },
-        {
-          "id": "p3",
-          "left": "brown",
-          "right": "marron"
-        },
-        {
-          "id": "p4",
-          "left": "bird",
-          "right": "oiseau"
-        }
-      ],
-      "hint": "Associe d'abord les mots que tu connais le mieux.",
-      "explanation": "Révision du vocabulaire et des structures d'anglais."
-    },
-    {
       "id": "ce2-en-dif-plus-040",
       "type": "qcm",
       "subject": "anglais",
@@ -29604,37 +27313,6 @@
       "caseSensitive": false,
       "hint": "Ce mot commence par « fo... ».",
       "explanation": "« 4 » se dit « four » en anglais."
-    },
-    {
-      "id": "ce2-en-dif-plus-042",
-      "type": "matching",
-      "subject": "anglais",
-      "difficulty": "difficile",
-      "question": "Associe chaque mot anglais à sa traduction (difficile, série 14).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "black",
-          "right": "noir"
-        },
-        {
-          "id": "p2",
-          "left": "cat",
-          "right": "chat"
-        },
-        {
-          "id": "p3",
-          "left": "fish",
-          "right": "poisson"
-        },
-        {
-          "id": "p4",
-          "left": "cow",
-          "right": "vache"
-        }
-      ],
-      "hint": "Associe d'abord les mots que tu connais le mieux.",
-      "explanation": "Révision du vocabulaire et des structures d'anglais."
     },
     {
       "id": "ce2-en-dif-plus-043",
@@ -29669,37 +27347,6 @@
       "explanation": "« 5 » se dit « five » en anglais."
     },
     {
-      "id": "ce2-en-dif-plus-045",
-      "type": "matching",
-      "subject": "anglais",
-      "difficulty": "difficile",
-      "question": "Associe chaque mot anglais à sa traduction (difficile, série 15).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "dog",
-          "right": "chien"
-        },
-        {
-          "id": "p2",
-          "left": "rabbit",
-          "right": "lapin"
-        },
-        {
-          "id": "p3",
-          "left": "pig",
-          "right": "cochon"
-        },
-        {
-          "id": "p4",
-          "left": "mouse",
-          "right": "souris"
-        }
-      ],
-      "hint": "Associe d'abord les mots que tu connais le mieux.",
-      "explanation": "Révision du vocabulaire et des structures d'anglais."
-    },
-    {
       "id": "ce2-en-dif-plus-046",
       "type": "qcm",
       "subject": "anglais",
@@ -29730,37 +27377,6 @@
       "caseSensitive": false,
       "hint": "Ce mot commence par « si... ».",
       "explanation": "« 6 » se dit « six » en anglais."
-    },
-    {
-      "id": "ce2-en-dif-plus-048",
-      "type": "matching",
-      "subject": "anglais",
-      "difficulty": "difficile",
-      "question": "Associe chaque mot anglais à sa traduction (difficile, série 16).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "horse",
-          "right": "cheval"
-        },
-        {
-          "id": "p2",
-          "left": "sheep",
-          "right": "mouton"
-        },
-        {
-          "id": "p3",
-          "left": "bear",
-          "right": "ours"
-        },
-        {
-          "id": "p4",
-          "left": "pear",
-          "right": "poire"
-        }
-      ],
-      "hint": "Associe d'abord les mots que tu connais le mieux.",
-      "explanation": "Révision du vocabulaire et des structures d'anglais."
     },
     {
       "id": "ce2-en-dif-plus-049",
@@ -29795,37 +27411,6 @@
       "explanation": "« 7 » se dit « seven » en anglais."
     },
     {
-      "id": "ce2-en-dif-plus-051",
-      "type": "matching",
-      "subject": "anglais",
-      "difficulty": "difficile",
-      "question": "Associe chaque mot anglais à sa traduction (difficile, série 17).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "duck",
-          "right": "canard"
-        },
-        {
-          "id": "p2",
-          "left": "apple",
-          "right": "pomme"
-        },
-        {
-          "id": "p3",
-          "left": "bread",
-          "right": "pain"
-        },
-        {
-          "id": "p4",
-          "left": "cake",
-          "right": "gâteau"
-        }
-      ],
-      "hint": "Associe d'abord les mots que tu connais le mieux.",
-      "explanation": "Révision du vocabulaire et des structures d'anglais."
-    },
-    {
       "id": "ce2-en-dif-plus-052",
       "type": "qcm",
       "subject": "anglais",
@@ -29856,37 +27441,6 @@
       "caseSensitive": false,
       "hint": "Ce mot commence par « ei... ».",
       "explanation": "« 8 » se dit « eight » en anglais."
-    },
-    {
-      "id": "ce2-en-dif-plus-054",
-      "type": "matching",
-      "subject": "anglais",
-      "difficulty": "difficile",
-      "question": "Associe chaque mot anglais à sa traduction (difficile, série 18).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "banana",
-          "right": "banane"
-        },
-        {
-          "id": "p2",
-          "left": "water",
-          "right": "eau"
-        },
-        {
-          "id": "p3",
-          "left": "cheese",
-          "right": "fromage"
-        },
-        {
-          "id": "p4",
-          "left": "star",
-          "right": "étoile"
-        }
-      ],
-      "hint": "Associe d'abord les mots que tu connais le mieux.",
-      "explanation": "Révision du vocabulaire et des structures d'anglais."
     },
     {
       "id": "ce2-en-dif-plus-055",
@@ -29921,37 +27475,6 @@
       "explanation": "« 9 » se dit « nine » en anglais."
     },
     {
-      "id": "ce2-en-dif-plus-057",
-      "type": "matching",
-      "subject": "anglais",
-      "difficulty": "difficile",
-      "question": "Associe chaque mot anglais à sa traduction (difficile, série 19).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "milk",
-          "right": "lait"
-        },
-        {
-          "id": "p2",
-          "left": "sun",
-          "right": "soleil"
-        },
-        {
-          "id": "p3",
-          "left": "cloud",
-          "right": "nuage"
-        },
-        {
-          "id": "p4",
-          "left": "book",
-          "right": "livre"
-        }
-      ],
-      "hint": "Associe d'abord les mots que tu connais le mieux.",
-      "explanation": "Révision du vocabulaire et des structures d'anglais."
-    },
-    {
       "id": "ce2-en-dif-plus-058",
       "type": "qcm",
       "subject": "anglais",
@@ -29982,37 +27505,6 @@
       "caseSensitive": false,
       "hint": "Ce mot commence par « te... ».",
       "explanation": "« 10 » se dit « ten » en anglais."
-    },
-    {
-      "id": "ce2-en-dif-plus-060",
-      "type": "matching",
-      "subject": "anglais",
-      "difficulty": "difficile",
-      "question": "Associe chaque mot anglais à sa traduction (difficile, série 20).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "moon",
-          "right": "lune"
-        },
-        {
-          "id": "p2",
-          "left": "rain",
-          "right": "pluie"
-        },
-        {
-          "id": "p3",
-          "left": "pen",
-          "right": "stylo"
-        },
-        {
-          "id": "p4",
-          "left": "ruler",
-          "right": "règle"
-        }
-      ],
-      "hint": "Associe d'abord les mots que tu connais le mieux.",
-      "explanation": "Révision du vocabulaire et des structures d'anglais."
     },
     {
       "id": "ce2-en-dif-plus-061",
@@ -30047,37 +27539,6 @@
       "explanation": "« 11 » se dit « eleven » en anglais."
     },
     {
-      "id": "ce2-en-dif-plus-063",
-      "type": "matching",
-      "subject": "anglais",
-      "difficulty": "difficile",
-      "question": "Associe chaque mot anglais à sa traduction (difficile, série 21).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "snow",
-          "right": "neige"
-        },
-        {
-          "id": "p2",
-          "left": "pencil",
-          "right": "crayon"
-        },
-        {
-          "id": "p3",
-          "left": "bag",
-          "right": "sac"
-        },
-        {
-          "id": "p4",
-          "left": "Monday",
-          "right": "lundi"
-        }
-      ],
-      "hint": "Associe d'abord les mots que tu connais le mieux.",
-      "explanation": "Révision du vocabulaire et des structures d'anglais."
-    },
-    {
       "id": "ce2-en-dif-plus-064",
       "type": "qcm",
       "subject": "anglais",
@@ -30108,37 +27569,6 @@
       "caseSensitive": false,
       "hint": "Ce mot commence par « tw... ».",
       "explanation": "« 12 » se dit « twelve » en anglais."
-    },
-    {
-      "id": "ce2-en-dif-plus-066",
-      "type": "matching",
-      "subject": "anglais",
-      "difficulty": "difficile",
-      "question": "Associe chaque mot anglais à sa traduction (difficile, série 22).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "rubber",
-          "right": "gomme"
-        },
-        {
-          "id": "p2",
-          "left": "chair",
-          "right": "chaise"
-        },
-        {
-          "id": "p3",
-          "left": "Tuesday",
-          "right": "mardi"
-        },
-        {
-          "id": "p4",
-          "left": "Friday",
-          "right": "vendredi"
-        }
-      ],
-      "hint": "Associe d'abord les mots que tu connais le mieux.",
-      "explanation": "Révision du vocabulaire et des structures d'anglais."
     },
     {
       "id": "ce2-ma-fac-prob01",

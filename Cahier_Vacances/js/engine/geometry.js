@@ -40,7 +40,7 @@ const FACTS = [
   [0, 'Quel instrument sert à vérifier un angle droit ?', 'l’équerre', ['le compas', 'la gomme', 'le thermomètre'], 'On place l’équerre dans le coin.'],
   [0, 'Quel instrument sert à tracer un cercle ?', 'le compas', ['l’équerre', 'le rapporteur', 'la règle'], 'La pointe marque le centre.'],
   [0, 'Qu’est-ce qu’un carré a de particulier ?', '4 côtés égaux et 4 angles droits', ['3 côtés égaux', 'aucun angle droit', '5 côtés'], 'C’est aussi un rectangle particulier.'],
-  [0, 'Un point du milieu d’un segment est…', 'à la même distance des deux bouts', ['plus près d’un bout', 'en dehors du segment', 'à un des bouts'], 'Il partage le segment en deux parties égales.'],
+  [0, 'Le milieu d’un segment est un point placé…', 'à la même distance des deux bouts', ['plus près d’un bout', 'en dehors du segment', 'à un des bouts'], 'Il partage le segment en deux parties égales.'],
   [0, 'Une figure a un axe de symétrie si…', 'en la pliant, les deux moitiés se superposent', ['elle a quatre côtés', 'elle est coloriée', 'elle est très grande'], 'Le pli est l’axe de symétrie.'],
   [0, 'Combien d’axes de symétrie possède un carré ?', '4', ['1', '2', '8'], 'Deux passent par les milieux, deux par les diagonales.'],
   [1, 'Combien d’axes de symétrie possède un rectangle qui n’est pas un carré ?', '2', ['4', '1', '0'], 'Les diagonales ne sont pas des axes de symétrie.'],

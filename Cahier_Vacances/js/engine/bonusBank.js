@@ -100,7 +100,7 @@ const SORTS = {
 /* Ordre : question | éléments déjà dans le bon ordre   (paliers 0 à 4) */
 const ORDERS = {
   emc: [
-    ['Pour traverser la rue, dans quel ordre ?|Je m’arrête au bord;Je regarde à gauche et à droite;J’attends le bonhomme vert;Je traverse en marchant', 'Avant de partir à vélo|Je mets mon casque;Je vérifie mes freins;Je regarde derrière moi;Je démarre'],
+    ['Pour traverser la rue, dans quel ordre ?|Je m’arrête au bord;J’attends le bonhomme vert;Je regarde à gauche et à droite;Je traverse en marchant', 'Pour voter en classe|On présente les propositions;Chacun vote en secret;On compte les voix;On annonce le résultat'],
     ['Du plus petit au plus grand territoire|Commune;Département;Région;Pays', 'En cas d’accident|Je protège la zone;J’alerte un adulte ou le 112;Je réponds aux questions;J’attends sans raccrocher trop tôt'],
     ['Le déroulement d’un vote|Je prends une enveloppe et des bulletins;Je m’isole dans l’isoloir;Je montre qui je suis au bureau;Je glisse l’enveloppe dans l’urne;Je signe la liste d’émargement', 'Du plus petit au plus grand|Conseil municipal;Conseil départemental;Conseil régional;Parlement'],
     ['De la proposition à la loi appliquée|Proposition de loi;Débat au Parlement;Vote;Signature du Président;Publication au Journal officiel', 'Du plus ancien au plus récent|Déclaration des droits de l’homme;Loi de séparation de 1905;Droit de vote des femmes;Constitution de 1958'],
@@ -132,7 +132,7 @@ const ORDERS = {
     ['The days of the week|Monday;Tuesday;Wednesday;Thursday;Friday', 'Make a question|How;old;are;you?'],
     ['The months|January;April;July;October', 'Make a sentence|I;don’t;like;green;beans.'],
     ['A school day|I wake up;I have breakfast;I go to school;I go to bed', 'Make a question|What;time;is;it?'],
-    ['From smallest to biggest|tiny;small;big;huge', 'Make a sentence|She;has;never;been;to;London.']
+    ['From smallest to biggest|tiny;small;big;huge', 'Make a sentence|She;went;to;London;last;summer.']
   ]
 };
 

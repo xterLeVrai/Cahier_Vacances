@@ -919,12 +919,11 @@
       "type": "fill_blank",
       "subject": "francais",
       "difficulty": "moyen",
-      "question": "Complète au passé composé :",
+      "question": "Complète au passé composé avec le verbe « manger » :",
       "promptBefore": "Hier, nous",
       "promptAfter": "une tarte.",
       "acceptedAnswers": [
-        "avons mangé",
-        "avons mange"
+        "avons mangé"
       ],
       "caseSensitive": false,
       "hint": "Avec l'auxiliaire avoir, le participe passé de manger se termine par -é.",
@@ -935,7 +934,7 @@
       "type": "fill_blank",
       "subject": "francais",
       "difficulty": "moyen",
-      "question": "Complète au passé composé :",
+      "question": "Complète au passé composé avec le verbe « partir » :",
       "promptBefore": "Elle",
       "promptAfter": "très tôt.",
       "acceptedAnswers": [
@@ -950,7 +949,7 @@
       "type": "fill_blank",
       "subject": "francais",
       "difficulty": "moyen",
-      "question": "Complète à l'imparfait :",
+      "question": "Complète à l'imparfait avec le verbe « aller » :",
       "promptBefore": "Chaque été, nous",
       "promptAfter": "à la plage.",
       "acceptedAnswers": [
@@ -965,7 +964,7 @@
       "type": "fill_blank",
       "subject": "francais",
       "difficulty": "moyen",
-      "question": "Complète au futur simple :",
+      "question": "Complète au futur simple avec le verbe « faire » :",
       "promptBefore": "Demain, ils",
       "promptAfter": "un gâteau.",
       "acceptedAnswers": [
@@ -980,7 +979,7 @@
       "type": "fill_blank",
       "subject": "francais",
       "difficulty": "moyen",
-      "question": "Complète à l'imparfait :",
+      "question": "Complète à l'imparfait avec le verbe « avoir » :",
       "promptBefore": "Quand tu étais petit, tu",
       "promptAfter": "peur du noir.",
       "acceptedAnswers": [
@@ -1500,7 +1499,7 @@
       "type": "fill_blank",
       "subject": "francais",
       "difficulty": "difficile",
-      "question": "Complète au passé composé :",
+      "question": "Complète au passé composé avec le verbe « pleuvoir » :",
       "promptBefore": "Hier, il",
       "promptAfter": "toute la journée.",
       "acceptedAnswers": [
@@ -1549,8 +1548,7 @@
       "promptBefore": "Les pommes que Léa a",
       "promptAfter": "étaient sucrées.",
       "acceptedAnswers": [
-        "mangées",
-        "mangees"
+        "mangées"
       ],
       "caseSensitive": false,
       "hint": "Le COD « que » (les pommes) est placé avant l'auxiliaire avoir.",
@@ -1653,7 +1651,7 @@
       "type": "fill_blank",
       "subject": "francais",
       "difficulty": "difficile",
-      "question": "Complète au futur simple :",
+      "question": "Complète au futur simple avec le verbe « pouvoir » :",
       "promptBefore": "Demain, nous",
       "promptAfter": "venir.",
       "acceptedAnswers": [
@@ -1683,7 +1681,7 @@
       "type": "fill_blank",
       "subject": "francais",
       "difficulty": "difficile",
-      "question": "Complète :",
+      "question": "Écris le nom « gâteau » au pluriel :",
       "promptBefore": "J'ai acheté des",
       "promptAfter": "délicieux.",
       "acceptedAnswers": [
@@ -3898,12 +3896,19 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel gaz les êtres vivants respirent-ils ?",
-      "promptBefore": "Les êtres vivants respirent l'",
+      "question": "Quel gaz de l’air est indispensable à notre respiration ?",
+      "promptBefore": "C’est",
       "promptAfter": ".",
       "acceptedAnswers": [
+        "l'oxygène",
+        "l'oxygene",
         "oxygène",
-        "oxygene"
+        "oxygene",
+        "le dioxygène",
+        "le dioxygene",
+        "dioxygène",
+        "dioxygene",
+        "O2"
       ],
       "caseSensitive": false,
       "hint": "Il est présent dans l'air que nous respirons.",
@@ -5130,7 +5135,7 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "difficile",
-      "question": "Dans quel pays la Renaissance italienne commence-t-elle ?",
+      "question": "Dans quel pays la Renaissance commence-t-elle ?",
       "promptBefore": "La Renaissance commence en",
       "promptAfter": ".",
       "acceptedAnswers": [
@@ -6908,7 +6913,7 @@
       "type": "fill_blank",
       "subject": "anglais",
       "difficulty": "difficile",
-      "question": "Complète au passé :",
+      "question": "Complète au passé avec le verbe « go » :",
       "promptBefore": "Yesterday, I",
       "promptAfter": "to the cinema.",
       "acceptedAnswers": [
@@ -6923,7 +6928,7 @@
       "type": "fill_blank",
       "subject": "anglais",
       "difficulty": "difficile",
-      "question": "Complète au passé :",
+      "question": "Complète au passé avec le verbe « make » :",
       "promptBefore": "She",
       "promptAfter": "a cake yesterday.",
       "acceptedAnswers": [
@@ -6987,7 +6992,8 @@
       "promptBefore": "She",
       "promptAfter": "blue eyes.",
       "acceptedAnswers": [
-        "has"
+        "has",
+        "has got"
       ],
       "caseSensitive": false,
       "hint": "Avec « she », le verbe avoir au présent est « has ».",
@@ -8817,7 +8823,7 @@
       "type": "qcm",
       "subject": "francais",
       "difficulty": "difficile",
-      "question": "Choisis le bon homophone : « Léo a oublié ___ clés sur la table. »",
+      "question": "Choisis le bon homophone : « Léo a oublié ___ clés (les clés de Léo) sur la table. »",
       "illustration": "✍️",
       "choices": [
         "ces",
@@ -13547,7 +13553,7 @@
         {
           "id": "p3",
           "left": "Intestin grêle",
-          "right": "absorption des nutriments"
+          "right": "organe où les nutriments passent dans le sang"
         },
         {
           "id": "p4",
@@ -18500,653 +18506,6 @@
       "explanation": "Conjugaison de « obéir » à l'imparfait."
     },
     {
-      "id": "cm1-fr-moy-plus-037",
-      "type": "qcm",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Conjugue « finir » à l'imparfait avec « je ».",
-      "illustration": "📘",
-      "choices": [
-        "finissait",
-        "finissiez",
-        "finissais",
-        "finissions"
-      ],
-      "answerIndex": 2,
-      "hint": "N'oublie pas -iss- avant la terminaison de l'imparfait.",
-      "explanation": "À l'imparfait : je finissais."
-    },
-    {
-      "id": "cm1-fr-moy-plus-038",
-      "type": "fill_blank",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Écris « finir » au passé composé avec « nous ».",
-      "promptBefore": "Hier, nous ",
-      "promptAfter": ".",
-      "acceptedAnswers": [
-        "avons fini"
-      ],
-      "caseSensitive": false,
-      "hint": "Participe passé des verbes du 2e groupe en -i.",
-      "explanation": "Hier, nous avons fini."
-    },
-    {
-      "id": "cm1-fr-moy-plus-039",
-      "type": "matching",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Associe chaque pronom au verbe « finir » au présent (série 13).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "je",
-          "right": "finis"
-        },
-        {
-          "id": "p2",
-          "left": "il",
-          "right": "finit"
-        },
-        {
-          "id": "p3",
-          "left": "nous",
-          "right": "finissons"
-        },
-        {
-          "id": "p4",
-          "left": "ils",
-          "right": "finissent"
-        }
-      ],
-      "hint": "Repère les terminaisons du 2e groupe.",
-      "explanation": "Conjugaison de « finir » au présent."
-    },
-    {
-      "id": "cm1-fr-moy-plus-040",
-      "type": "qcm",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Conjugue « choisir » à l'imparfait avec « tu ».",
-      "illustration": "📘",
-      "choices": [
-        "choisissions",
-        "choisissait",
-        "choisissais",
-        "choisissiez"
-      ],
-      "answerIndex": 2,
-      "hint": "N'oublie pas -iss- avant la terminaison de l'imparfait.",
-      "explanation": "À l'imparfait : tu choisissais."
-    },
-    {
-      "id": "cm1-fr-moy-plus-041",
-      "type": "fill_blank",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Écris « choisir » au passé composé avec « vous ».",
-      "promptBefore": "Hier, vous ",
-      "promptAfter": ".",
-      "acceptedAnswers": [
-        "avez choisi"
-      ],
-      "caseSensitive": false,
-      "hint": "Participe passé des verbes du 2e groupe en -i.",
-      "explanation": "Hier, vous avez choisi."
-    },
-    {
-      "id": "cm1-fr-moy-plus-042",
-      "type": "matching",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Associe chaque pronom au verbe « choisir » à l'imparfait (série 14).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "je",
-          "right": "choisissais"
-        },
-        {
-          "id": "p2",
-          "left": "il",
-          "right": "choisissait"
-        },
-        {
-          "id": "p3",
-          "left": "nous",
-          "right": "choisissions"
-        },
-        {
-          "id": "p4",
-          "left": "ils",
-          "right": "choisissaient"
-        }
-      ],
-      "hint": "Repère les terminaisons du 2e groupe.",
-      "explanation": "Conjugaison de « choisir » à l'imparfait."
-    },
-    {
-      "id": "cm1-fr-moy-plus-043",
-      "type": "qcm",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Conjugue « grandir » à l'imparfait avec « il ».",
-      "illustration": "📘",
-      "choices": [
-        "grandissions",
-        "grandissait",
-        "grandissiez",
-        "grandissais"
-      ],
-      "answerIndex": 1,
-      "hint": "N'oublie pas -iss- avant la terminaison de l'imparfait.",
-      "explanation": "À l'imparfait : il grandissait."
-    },
-    {
-      "id": "cm1-fr-moy-plus-044",
-      "type": "fill_blank",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Écris « grandir » au passé composé avec « ils ».",
-      "promptBefore": "Hier, ils ",
-      "promptAfter": ".",
-      "acceptedAnswers": [
-        "ont grandi"
-      ],
-      "caseSensitive": false,
-      "hint": "Participe passé des verbes du 2e groupe en -i.",
-      "explanation": "Hier, ils ont grandi."
-    },
-    {
-      "id": "cm1-fr-moy-plus-045",
-      "type": "matching",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Associe chaque pronom au verbe « grandir » au présent (série 15).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "je",
-          "right": "grandis"
-        },
-        {
-          "id": "p2",
-          "left": "il",
-          "right": "grandit"
-        },
-        {
-          "id": "p3",
-          "left": "nous",
-          "right": "grandissons"
-        },
-        {
-          "id": "p4",
-          "left": "ils",
-          "right": "grandissent"
-        }
-      ],
-      "hint": "Repère les terminaisons du 2e groupe.",
-      "explanation": "Conjugaison de « grandir » au présent."
-    },
-    {
-      "id": "cm1-fr-moy-plus-046",
-      "type": "qcm",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Conjugue « réussir » à l'imparfait avec « nous ».",
-      "illustration": "📘",
-      "choices": [
-        "réussissait",
-        "réussissiez",
-        "réussissais",
-        "réussissions"
-      ],
-      "answerIndex": 3,
-      "hint": "N'oublie pas -iss- avant la terminaison de l'imparfait.",
-      "explanation": "À l'imparfait : nous réussissions."
-    },
-    {
-      "id": "cm1-fr-moy-plus-047",
-      "type": "fill_blank",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Écris « réussir » au passé composé avec « je ».",
-      "promptBefore": "Hier, j'",
-      "promptAfter": ".",
-      "acceptedAnswers": [
-        "ai réussi"
-      ],
-      "caseSensitive": false,
-      "hint": "Participe passé des verbes du 2e groupe en -i.",
-      "explanation": "Hier, j'ai réussi."
-    },
-    {
-      "id": "cm1-fr-moy-plus-048",
-      "type": "matching",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Associe chaque pronom au verbe « réussir » à l'imparfait (série 16).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "je",
-          "right": "réussissais"
-        },
-        {
-          "id": "p2",
-          "left": "il",
-          "right": "réussissait"
-        },
-        {
-          "id": "p3",
-          "left": "nous",
-          "right": "réussissions"
-        },
-        {
-          "id": "p4",
-          "left": "ils",
-          "right": "réussissaient"
-        }
-      ],
-      "hint": "Repère les terminaisons du 2e groupe.",
-      "explanation": "Conjugaison de « réussir » à l'imparfait."
-    },
-    {
-      "id": "cm1-fr-moy-plus-049",
-      "type": "qcm",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Conjugue « bondir » à l'imparfait avec « vous ».",
-      "illustration": "📘",
-      "choices": [
-        "bondissais",
-        "bondissiez",
-        "bondissait",
-        "bondissions"
-      ],
-      "answerIndex": 1,
-      "hint": "N'oublie pas -iss- avant la terminaison de l'imparfait.",
-      "explanation": "À l'imparfait : vous bondissiez."
-    },
-    {
-      "id": "cm1-fr-moy-plus-050",
-      "type": "fill_blank",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Écris « bondir » au passé composé avec « tu ».",
-      "promptBefore": "Hier, tu ",
-      "promptAfter": ".",
-      "acceptedAnswers": [
-        "as bondi"
-      ],
-      "caseSensitive": false,
-      "hint": "Participe passé des verbes du 2e groupe en -i.",
-      "explanation": "Hier, tu as bondi."
-    },
-    {
-      "id": "cm1-fr-moy-plus-051",
-      "type": "matching",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Associe chaque pronom au verbe « bondir » au présent (série 17).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "je",
-          "right": "bondis"
-        },
-        {
-          "id": "p2",
-          "left": "il",
-          "right": "bondit"
-        },
-        {
-          "id": "p3",
-          "left": "nous",
-          "right": "bondissons"
-        },
-        {
-          "id": "p4",
-          "left": "ils",
-          "right": "bondissent"
-        }
-      ],
-      "hint": "Repère les terminaisons du 2e groupe.",
-      "explanation": "Conjugaison de « bondir » au présent."
-    },
-    {
-      "id": "cm1-fr-moy-plus-052",
-      "type": "qcm",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Conjugue « applaudir » à l'imparfait avec « ils ».",
-      "illustration": "📘",
-      "choices": [
-        "applaudissaient",
-        "applaudissions",
-        "applaudissait",
-        "applaudissais"
-      ],
-      "answerIndex": 0,
-      "hint": "N'oublie pas -iss- avant la terminaison de l'imparfait.",
-      "explanation": "À l'imparfait : ils applaudissaient."
-    },
-    {
-      "id": "cm1-fr-moy-plus-053",
-      "type": "fill_blank",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Écris « applaudir » au passé composé avec « il ».",
-      "promptBefore": "Hier, il ",
-      "promptAfter": ".",
-      "acceptedAnswers": [
-        "a applaudi"
-      ],
-      "caseSensitive": false,
-      "hint": "Participe passé des verbes du 2e groupe en -i.",
-      "explanation": "Hier, il a applaudi."
-    },
-    {
-      "id": "cm1-fr-moy-plus-054",
-      "type": "matching",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Associe chaque pronom au verbe « applaudir » à l'imparfait (série 18).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "j’",
-          "right": "applaudissais"
-        },
-        {
-          "id": "p2",
-          "left": "il",
-          "right": "applaudissait"
-        },
-        {
-          "id": "p3",
-          "left": "nous",
-          "right": "applaudissions"
-        },
-        {
-          "id": "p4",
-          "left": "ils",
-          "right": "applaudissaient"
-        }
-      ],
-      "hint": "Repère les terminaisons du 2e groupe.",
-      "explanation": "Conjugaison de « applaudir » à l'imparfait."
-    },
-    {
-      "id": "cm1-fr-moy-plus-055",
-      "type": "qcm",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Conjugue « rougir » à l'imparfait avec « je ».",
-      "illustration": "📘",
-      "choices": [
-        "rougissais",
-        "rougissiez",
-        "rougissions",
-        "rougissait"
-      ],
-      "answerIndex": 0,
-      "hint": "N'oublie pas -iss- avant la terminaison de l'imparfait.",
-      "explanation": "À l'imparfait : je rougissais."
-    },
-    {
-      "id": "cm1-fr-moy-plus-056",
-      "type": "fill_blank",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Écris « rougir » au passé composé avec « nous ».",
-      "promptBefore": "Hier, nous ",
-      "promptAfter": ".",
-      "acceptedAnswers": [
-        "avons rougi"
-      ],
-      "caseSensitive": false,
-      "hint": "Participe passé des verbes du 2e groupe en -i.",
-      "explanation": "Hier, nous avons rougi."
-    },
-    {
-      "id": "cm1-fr-moy-plus-057",
-      "type": "matching",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Associe chaque pronom au verbe « rougir » au présent (série 19).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "je",
-          "right": "rougis"
-        },
-        {
-          "id": "p2",
-          "left": "il",
-          "right": "rougit"
-        },
-        {
-          "id": "p3",
-          "left": "nous",
-          "right": "rougissons"
-        },
-        {
-          "id": "p4",
-          "left": "ils",
-          "right": "rougissent"
-        }
-      ],
-      "hint": "Repère les terminaisons du 2e groupe.",
-      "explanation": "Conjugaison de « rougir » au présent."
-    },
-    {
-      "id": "cm1-fr-moy-plus-058",
-      "type": "qcm",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Conjugue « bâtir » à l'imparfait avec « tu ».",
-      "illustration": "📘",
-      "choices": [
-        "bâtissait",
-        "bâtissions",
-        "bâtissiez",
-        "bâtissais"
-      ],
-      "answerIndex": 3,
-      "hint": "N'oublie pas -iss- avant la terminaison de l'imparfait.",
-      "explanation": "À l'imparfait : tu bâtissais."
-    },
-    {
-      "id": "cm1-fr-moy-plus-059",
-      "type": "fill_blank",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Écris « bâtir » au passé composé avec « vous ».",
-      "promptBefore": "Hier, vous ",
-      "promptAfter": ".",
-      "acceptedAnswers": [
-        "avez bâti"
-      ],
-      "caseSensitive": false,
-      "hint": "Participe passé des verbes du 2e groupe en -i.",
-      "explanation": "Hier, vous avez bâti."
-    },
-    {
-      "id": "cm1-fr-moy-plus-060",
-      "type": "matching",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Associe chaque pronom au verbe « bâtir » à l'imparfait (série 20).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "je",
-          "right": "bâtissais"
-        },
-        {
-          "id": "p2",
-          "left": "il",
-          "right": "bâtissait"
-        },
-        {
-          "id": "p3",
-          "left": "nous",
-          "right": "bâtissions"
-        },
-        {
-          "id": "p4",
-          "left": "ils",
-          "right": "bâtissaient"
-        }
-      ],
-      "hint": "Repère les terminaisons du 2e groupe.",
-      "explanation": "Conjugaison de « bâtir » à l'imparfait."
-    },
-    {
-      "id": "cm1-fr-moy-plus-061",
-      "type": "qcm",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Conjugue « nourrir » à l'imparfait avec « il ».",
-      "illustration": "📘",
-      "choices": [
-        "nourrissiez",
-        "nourrissais",
-        "nourrissions",
-        "nourrissait"
-      ],
-      "answerIndex": 3,
-      "hint": "N'oublie pas -iss- avant la terminaison de l'imparfait.",
-      "explanation": "À l'imparfait : il nourrissait."
-    },
-    {
-      "id": "cm1-fr-moy-plus-062",
-      "type": "fill_blank",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Écris « nourrir » au passé composé avec « ils ».",
-      "promptBefore": "Hier, ils ",
-      "promptAfter": ".",
-      "acceptedAnswers": [
-        "ont nourri"
-      ],
-      "caseSensitive": false,
-      "hint": "Participe passé des verbes du 2e groupe en -i.",
-      "explanation": "Hier, ils ont nourri."
-    },
-    {
-      "id": "cm1-fr-moy-plus-063",
-      "type": "matching",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Associe chaque pronom au verbe « nourrir » au présent (série 21).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "je",
-          "right": "nourris"
-        },
-        {
-          "id": "p2",
-          "left": "il",
-          "right": "nourrit"
-        },
-        {
-          "id": "p3",
-          "left": "nous",
-          "right": "nourrissons"
-        },
-        {
-          "id": "p4",
-          "left": "ils",
-          "right": "nourrissent"
-        }
-      ],
-      "hint": "Repère les terminaisons du 2e groupe.",
-      "explanation": "Conjugaison de « nourrir » au présent."
-    },
-    {
-      "id": "cm1-fr-moy-plus-064",
-      "type": "qcm",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Conjugue « remplir » à l'imparfait avec « nous ».",
-      "illustration": "📘",
-      "choices": [
-        "remplissions",
-        "remplissait",
-        "remplissiez",
-        "remplissais"
-      ],
-      "answerIndex": 0,
-      "hint": "N'oublie pas -iss- avant la terminaison de l'imparfait.",
-      "explanation": "À l'imparfait : nous remplissions."
-    },
-    {
-      "id": "cm1-fr-moy-plus-065",
-      "type": "fill_blank",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Écris « remplir » au passé composé avec « je ».",
-      "promptBefore": "Hier, j'",
-      "promptAfter": ".",
-      "acceptedAnswers": [
-        "ai rempli"
-      ],
-      "caseSensitive": false,
-      "hint": "Participe passé des verbes du 2e groupe en -i.",
-      "explanation": "Hier, j'ai rempli."
-    },
-    {
-      "id": "cm1-fr-moy-plus-066",
-      "type": "matching",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Associe chaque pronom au verbe « remplir » à l'imparfait (série 22).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "je",
-          "right": "remplissais"
-        },
-        {
-          "id": "p2",
-          "left": "il",
-          "right": "remplissait"
-        },
-        {
-          "id": "p3",
-          "left": "nous",
-          "right": "remplissions"
-        },
-        {
-          "id": "p4",
-          "left": "ils",
-          "right": "remplissaient"
-        }
-      ],
-      "hint": "Repère les terminaisons du 2e groupe.",
-      "explanation": "Conjugaison de « remplir » à l'imparfait."
-    },
-    {
-      "id": "cm1-fr-moy-plus-067",
-      "type": "qcm",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Conjugue « guérir » à l'imparfait avec « vous ».",
-      "illustration": "📘",
-      "choices": [
-        "guérissions",
-        "guérissait",
-        "guérissais",
-        "guérissiez"
-      ],
-      "answerIndex": 3,
-      "hint": "N'oublie pas -iss- avant la terminaison de l'imparfait.",
-      "explanation": "À l'imparfait : vous guérissiez."
-    },
-    {
       "id": "cm1-fr-dif-plus-001",
       "type": "qcm",
       "subject": "francais",
@@ -19298,7 +18657,8 @@
       "promptBefore": "Réponse : je ",
       "promptAfter": ".",
       "acceptedAnswers": [
-        "suis allé"
+        "suis allé",
+        "suis allée"
       ],
       "caseSensitive": false,
       "hint": "Attention au radical irrégulier de « aller ».",
@@ -19487,7 +18847,8 @@
       "promptBefore": "Réponse : je ",
       "promptAfter": ".",
       "acceptedAnswers": [
-        "suis venu"
+        "suis venu",
+        "suis venue"
       ],
       "caseSensitive": false,
       "hint": "Attention au radical irrégulier de « venir ».",
@@ -21069,37 +20430,6 @@
       "explanation": "500 − 117 = 383."
     },
     {
-      "id": "cm1-ma-fac-plus-027",
-      "type": "matching",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Associe chaque multiplication de la table de 2 (série 9).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "2 × 2",
-          "right": "4"
-        },
-        {
-          "id": "p2",
-          "left": "2 × 6",
-          "right": "12"
-        },
-        {
-          "id": "p3",
-          "left": "2 × 10",
-          "right": "20"
-        },
-        {
-          "id": "p4",
-          "left": "2 × 5",
-          "right": "10"
-        }
-      ],
-      "hint": "Révise la table de 2.",
-      "explanation": "Produits de la table de 2."
-    },
-    {
       "id": "cm1-ma-fac-plus-028",
       "type": "qcm",
       "subject": "maths",
@@ -21130,37 +20460,6 @@
       "caseSensitive": false,
       "hint": "Tu peux compter à rebours par dizaines.",
       "explanation": "525 − 126 = 399."
-    },
-    {
-      "id": "cm1-ma-fac-plus-030",
-      "type": "matching",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Associe chaque multiplication de la table de 3 (série 10).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "3 × 3",
-          "right": "9"
-        },
-        {
-          "id": "p2",
-          "left": "3 × 7",
-          "right": "21"
-        },
-        {
-          "id": "p3",
-          "left": "3 × 10",
-          "right": "30"
-        },
-        {
-          "id": "p4",
-          "left": "3 × 5",
-          "right": "15"
-        }
-      ],
-      "hint": "Révise la table de 3.",
-      "explanation": "Produits de la table de 3."
     },
     {
       "id": "cm1-ma-fac-plus-031",
@@ -21195,37 +20494,6 @@
       "explanation": "550 − 45 = 505."
     },
     {
-      "id": "cm1-ma-fac-plus-033",
-      "type": "matching",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Associe chaque multiplication de la table de 4 (série 11).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "4 × 4",
-          "right": "16"
-        },
-        {
-          "id": "p2",
-          "left": "4 × 8",
-          "right": "32"
-        },
-        {
-          "id": "p3",
-          "left": "4 × 10",
-          "right": "40"
-        },
-        {
-          "id": "p4",
-          "left": "4 × 5",
-          "right": "20"
-        }
-      ],
-      "hint": "Révise la table de 4.",
-      "explanation": "Produits de la table de 4."
-    },
-    {
       "id": "cm1-ma-fac-plus-034",
       "type": "qcm",
       "subject": "maths",
@@ -21256,37 +20524,6 @@
       "caseSensitive": false,
       "hint": "Tu peux compter à rebours par dizaines.",
       "explanation": "575 − 54 = 521."
-    },
-    {
-      "id": "cm1-ma-fac-plus-036",
-      "type": "matching",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Associe chaque multiplication de la table de 5 (série 12).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "5 × 2",
-          "right": "10"
-        },
-        {
-          "id": "p2",
-          "left": "5 × 3",
-          "right": "15"
-        },
-        {
-          "id": "p3",
-          "left": "5 × 5",
-          "right": "25"
-        },
-        {
-          "id": "p4",
-          "left": "5 × 10",
-          "right": "50"
-        }
-      ],
-      "hint": "Révise la table de 5.",
-      "explanation": "Produits de la table de 5."
     },
     {
       "id": "cm1-ma-fac-plus-037",
@@ -21321,37 +20558,6 @@
       "explanation": "600 − 63 = 537."
     },
     {
-      "id": "cm1-ma-fac-plus-039",
-      "type": "matching",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Associe chaque multiplication de la table de 6 (série 13).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "6 × 2",
-          "right": "12"
-        },
-        {
-          "id": "p2",
-          "left": "6 × 6",
-          "right": "36"
-        },
-        {
-          "id": "p3",
-          "left": "6 × 10",
-          "right": "60"
-        },
-        {
-          "id": "p4",
-          "left": "6 × 5",
-          "right": "30"
-        }
-      ],
-      "hint": "Révise la table de 6.",
-      "explanation": "Produits de la table de 6."
-    },
-    {
       "id": "cm1-ma-fac-plus-040",
       "type": "qcm",
       "subject": "maths",
@@ -21382,37 +20588,6 @@
       "caseSensitive": false,
       "hint": "Tu peux compter à rebours par dizaines.",
       "explanation": "625 − 72 = 553."
-    },
-    {
-      "id": "cm1-ma-fac-plus-042",
-      "type": "matching",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Associe chaque multiplication de la table de 7 (série 14).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "7 × 3",
-          "right": "21"
-        },
-        {
-          "id": "p2",
-          "left": "7 × 7",
-          "right": "49"
-        },
-        {
-          "id": "p3",
-          "left": "7 × 10",
-          "right": "70"
-        },
-        {
-          "id": "p4",
-          "left": "7 × 5",
-          "right": "35"
-        }
-      ],
-      "hint": "Révise la table de 7.",
-      "explanation": "Produits de la table de 7."
     },
     {
       "id": "cm1-ma-fac-plus-043",
@@ -21447,37 +20622,6 @@
       "explanation": "650 − 81 = 569."
     },
     {
-      "id": "cm1-ma-fac-plus-045",
-      "type": "matching",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Associe chaque multiplication de la table de 8 (série 15).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "8 × 4",
-          "right": "32"
-        },
-        {
-          "id": "p2",
-          "left": "8 × 8",
-          "right": "64"
-        },
-        {
-          "id": "p3",
-          "left": "8 × 10",
-          "right": "80"
-        },
-        {
-          "id": "p4",
-          "left": "8 × 5",
-          "right": "40"
-        }
-      ],
-      "hint": "Révise la table de 8.",
-      "explanation": "Produits de la table de 8."
-    },
-    {
       "id": "cm1-ma-fac-plus-046",
       "type": "qcm",
       "subject": "maths",
@@ -21508,37 +20652,6 @@
       "caseSensitive": false,
       "hint": "Tu peux compter à rebours par dizaines.",
       "explanation": "675 − 90 = 585."
-    },
-    {
-      "id": "cm1-ma-fac-plus-048",
-      "type": "matching",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Associe chaque multiplication de la table de 9 (série 16).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "9 × 2",
-          "right": "18"
-        },
-        {
-          "id": "p2",
-          "left": "9 × 3",
-          "right": "27"
-        },
-        {
-          "id": "p3",
-          "left": "9 × 5",
-          "right": "45"
-        },
-        {
-          "id": "p4",
-          "left": "9 × 10",
-          "right": "90"
-        }
-      ],
-      "hint": "Révise la table de 9.",
-      "explanation": "Produits de la table de 9."
     },
     {
       "id": "cm1-ma-fac-plus-049",
@@ -21573,37 +20686,6 @@
       "explanation": "700 − 99 = 601."
     },
     {
-      "id": "cm1-ma-fac-plus-051",
-      "type": "matching",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Associe chaque multiplication de la table de 2 (série 17).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "2 × 2",
-          "right": "4"
-        },
-        {
-          "id": "p2",
-          "left": "2 × 6",
-          "right": "12"
-        },
-        {
-          "id": "p3",
-          "left": "2 × 10",
-          "right": "20"
-        },
-        {
-          "id": "p4",
-          "left": "2 × 5",
-          "right": "10"
-        }
-      ],
-      "hint": "Révise la table de 2.",
-      "explanation": "Produits de la table de 2."
-    },
-    {
       "id": "cm1-ma-fac-plus-052",
       "type": "qcm",
       "subject": "maths",
@@ -21634,37 +20716,6 @@
       "caseSensitive": false,
       "hint": "Tu peux compter à rebours par dizaines.",
       "explanation": "725 − 108 = 617."
-    },
-    {
-      "id": "cm1-ma-fac-plus-054",
-      "type": "matching",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Associe chaque multiplication de la table de 3 (série 18).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "3 × 3",
-          "right": "9"
-        },
-        {
-          "id": "p2",
-          "left": "3 × 7",
-          "right": "21"
-        },
-        {
-          "id": "p3",
-          "left": "3 × 10",
-          "right": "30"
-        },
-        {
-          "id": "p4",
-          "left": "3 × 5",
-          "right": "15"
-        }
-      ],
-      "hint": "Révise la table de 3.",
-      "explanation": "Produits de la table de 3."
     },
     {
       "id": "cm1-ma-fac-plus-055",
@@ -21699,37 +20750,6 @@
       "explanation": "750 − 117 = 633."
     },
     {
-      "id": "cm1-ma-fac-plus-057",
-      "type": "matching",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Associe chaque multiplication de la table de 4 (série 19).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "4 × 4",
-          "right": "16"
-        },
-        {
-          "id": "p2",
-          "left": "4 × 8",
-          "right": "32"
-        },
-        {
-          "id": "p3",
-          "left": "4 × 10",
-          "right": "40"
-        },
-        {
-          "id": "p4",
-          "left": "4 × 5",
-          "right": "20"
-        }
-      ],
-      "hint": "Révise la table de 4.",
-      "explanation": "Produits de la table de 4."
-    },
-    {
       "id": "cm1-ma-fac-plus-058",
       "type": "qcm",
       "subject": "maths",
@@ -21760,37 +20780,6 @@
       "caseSensitive": false,
       "hint": "Tu peux compter à rebours par dizaines.",
       "explanation": "775 − 126 = 649."
-    },
-    {
-      "id": "cm1-ma-fac-plus-060",
-      "type": "matching",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Associe chaque multiplication de la table de 5 (série 20).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "5 × 2",
-          "right": "10"
-        },
-        {
-          "id": "p2",
-          "left": "5 × 3",
-          "right": "15"
-        },
-        {
-          "id": "p3",
-          "left": "5 × 5",
-          "right": "25"
-        },
-        {
-          "id": "p4",
-          "left": "5 × 10",
-          "right": "50"
-        }
-      ],
-      "hint": "Révise la table de 5.",
-      "explanation": "Produits de la table de 5."
     },
     {
       "id": "cm1-ma-fac-plus-061",
@@ -21825,37 +20814,6 @@
       "explanation": "800 − 45 = 755."
     },
     {
-      "id": "cm1-ma-fac-plus-063",
-      "type": "matching",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Associe chaque multiplication de la table de 6 (série 21).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "6 × 2",
-          "right": "12"
-        },
-        {
-          "id": "p2",
-          "left": "6 × 6",
-          "right": "36"
-        },
-        {
-          "id": "p3",
-          "left": "6 × 10",
-          "right": "60"
-        },
-        {
-          "id": "p4",
-          "left": "6 × 5",
-          "right": "30"
-        }
-      ],
-      "hint": "Révise la table de 6.",
-      "explanation": "Produits de la table de 6."
-    },
-    {
       "id": "cm1-ma-fac-plus-064",
       "type": "qcm",
       "subject": "maths",
@@ -21886,37 +20844,6 @@
       "caseSensitive": false,
       "hint": "Tu peux compter à rebours par dizaines.",
       "explanation": "825 − 54 = 771."
-    },
-    {
-      "id": "cm1-ma-fac-plus-066",
-      "type": "matching",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Associe chaque multiplication de la table de 7 (série 22).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "7 × 3",
-          "right": "21"
-        },
-        {
-          "id": "p2",
-          "left": "7 × 7",
-          "right": "49"
-        },
-        {
-          "id": "p3",
-          "left": "7 × 10",
-          "right": "70"
-        },
-        {
-          "id": "p4",
-          "left": "7 × 5",
-          "right": "35"
-        }
-      ],
-      "hint": "Révise la table de 7.",
-      "explanation": "Produits de la table de 7."
     },
     {
       "id": "cm1-ma-fac-plus-067",
@@ -24754,10 +23681,10 @@
       "question": "À quoi correspond « Vercingétorix » ?",
       "illustration": "🛡️",
       "choices": [
-        "vainqueur à Marignan (1515)",
-        "ministre des Finances de Louis XIV",
+        "général romain conquérant de la Gaule",
+        "premier roi capétien (987)",
         "chef gaulois à Alésia (-52)",
-        "cathédrales hautes et lumineuses"
+        "libère Orléans en 1429"
       ],
       "answerIndex": 2,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -24768,15 +23695,23 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « églises aux murs épais » ?",
+      "question": "Trouve le mot ou le nom : « églises aux murs épais ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Art roman"
+        "Art roman",
+        "le Art roman",
+        "la Art roman",
+        "les Art roman",
+        "l'Art roman",
+        "roman",
+        "le roman",
+        "la roman",
+        "les roman"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Ar... ».",
-      "explanation": "Il s'agit de Art roman (églises aux murs épais)."
+      "explanation": "Réponse : Art roman (églises aux murs épais)."
     },
     {
       "id": "cm1-sh-fac-plus-003",
@@ -24803,7 +23738,7 @@
         {
           "id": "p4",
           "left": "Magellan",
-          "right": "premier tour du monde (1519-1522)"
+          "right": "dirige le premier tour du monde (1519-1522), mais meurt en route"
         }
       ],
       "hint": "Vérifie chaque définition avant d'associer.",
@@ -24817,10 +23752,10 @@
       "question": "À quoi correspond « Jules César » ?",
       "illustration": "🏛️",
       "choices": [
-        "peintre de La Joconde",
+        "premier roi franc baptisé à Reims",
         "général romain conquérant de la Gaule",
-        "architecte des fortifications",
-        "mouvement intellectuel de la Renaissance"
+        "vainqueur à Bouvines (1214)",
+        "vainqueur à Marignan (1515)"
       ],
       "answerIndex": 1,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -24831,15 +23766,23 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « cathédrales hautes et lumineuses » ?",
+      "question": "Trouve le mot ou le nom : « cathédrales hautes et lumineuses ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Art gothique"
+        "Art gothique",
+        "le Art gothique",
+        "la Art gothique",
+        "les Art gothique",
+        "l'Art gothique",
+        "gothique",
+        "le gothique",
+        "la gothique",
+        "les gothique"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Ar... ».",
-      "explanation": "Il s'agit de Art gothique (cathédrales hautes et lumineuses)."
+      "explanation": "Réponse : Art gothique (cathédrales hautes et lumineuses)."
     },
     {
       "id": "cm1-sh-fac-plus-006",
@@ -24881,9 +23824,9 @@
       "illustration": "👑",
       "choices": [
         "premier roi franc baptisé à Reims",
-        "chasseurs-cueilleurs nomades",
-        "premier tour du monde (1519-1522)",
-        "auteur de théâtre sous Louis XIV"
+        "empereur sacré en l'an 800",
+        "roi célèbre pour sa justice",
+        "signe l'édit de Nantes en 1598"
       ],
       "answerIndex": 0,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -24894,15 +23837,19 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « mouvement intellectuel de la Renaissance » ?",
+      "question": "Trouve le mot ou le nom : « mouvement intellectuel de la Renaissance ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Humanisme"
+        "Humanisme",
+        "le Humanisme",
+        "la Humanisme",
+        "les Humanisme",
+        "l'Humanisme"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Hu... ».",
-      "explanation": "Il s'agit de Humanisme (mouvement intellectuel de la Renaissance)."
+      "explanation": "Réponse : Humanisme (mouvement intellectuel de la Renaissance)."
     },
     {
       "id": "cm1-sh-fac-plus-009",
@@ -24919,7 +23866,7 @@
         {
           "id": "p2",
           "left": "Villers-Cotterêts",
-          "right": "impose le français en 1539"
+          "right": "ordonnance de 1539 qui impose le français dans les actes officiels"
         },
         {
           "id": "p3",
@@ -24943,10 +23890,10 @@
       "question": "À quoi correspond « Charlemagne » ?",
       "illustration": "📜",
       "choices": [
-        "explore le Canada (1534)",
-        "château symbole de Louis XIV",
+        "premier roi capétien (987)",
+        "libère Orléans en 1429",
         "empereur sacré en l'an 800",
-        "agriculture et villages sédentaires"
+        "Roi-Soleil, monarchie absolue"
       ],
       "answerIndex": 2,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -24957,15 +23904,22 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « chasseurs-cueilleurs nomades » ?",
+      "question": "Trouve le mot ou le nom : « chasseurs-cueilleurs nomades ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Paléolithique"
+        "Paléolithique",
+        "le Paléolithique",
+        "la Paléolithique",
+        "les Paléolithique",
+        "Paleolithique",
+        "le Paleolithique",
+        "la Paleolithique",
+        "les Paleolithique"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Pa... ».",
-      "explanation": "Il s'agit de Paléolithique (chasseurs-cueilleurs nomades)."
+      "explanation": "Réponse : Paléolithique (chasseurs-cueilleurs nomades)."
     },
     {
       "id": "cm1-sh-fac-plus-012",
@@ -25006,10 +23960,10 @@
       "question": "À quoi correspond « Hugues Capet » ?",
       "illustration": "👑",
       "choices": [
-        "château de la Renaissance",
+        "vainqueur à Bouvines (1214)",
         "premier roi capétien (987)",
-        "impose le français en 1539",
-        "se jette dans la Manche"
+        "vainqueur à Marignan (1515)",
+        "chef gaulois à Alésia (-52)"
       ],
       "answerIndex": 1,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -25020,15 +23974,22 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « agriculture et villages sédentaires » ?",
+      "question": "Trouve le mot ou le nom : « agriculture et villages sédentaires ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Néolithique"
+        "Néolithique",
+        "le Néolithique",
+        "la Néolithique",
+        "les Néolithique",
+        "Neolithique",
+        "le Neolithique",
+        "la Neolithique",
+        "les Neolithique"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Né... ».",
-      "explanation": "Il s'agit de Néolithique (agriculture et villages sédentaires)."
+      "explanation": "Réponse : Néolithique (agriculture et villages sédentaires)."
     },
     {
       "id": "cm1-sh-fac-plus-015",
@@ -25069,10 +24030,10 @@
       "question": "À quoi correspond « Philippe Auguste » ?",
       "illustration": "⚔️",
       "choices": [
-        "signe l'édit de Nantes en 1598",
+        "libère Orléans en 1429",
         "vainqueur à Bouvines (1214)",
-        "se jette dans l'Atlantique",
-        "aqueduc romain"
+        "Roi-Soleil, monarchie absolue",
+        "premier roi franc baptisé à Reims"
       ],
       "answerIndex": 1,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -25083,15 +24044,18 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « se jette dans la Manche » ?",
+      "question": "Trouve le mot ou le nom : « se jette dans la Manche ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Seine"
+        "Seine",
+        "le Seine",
+        "la Seine",
+        "les Seine"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Se... ».",
-      "explanation": "Il s'agit de Seine (se jette dans la Manche)."
+      "explanation": "Réponse : Seine (se jette dans la Manche)."
     },
     {
       "id": "cm1-sh-fac-plus-018",
@@ -25118,7 +24082,7 @@
         {
           "id": "p4",
           "left": "Mont Blanc",
-          "right": "4 808 m dans les Alpes"
+          "right": "plus haut sommet des Alpes"
         }
       ],
       "hint": "Vérifie chaque définition avant d'associer.",
@@ -25132,10 +24096,10 @@
       "question": "À quoi correspond « Saint Louis » ?",
       "illustration": "🌳",
       "choices": [
-        "Roi-Soleil, monarchie absolue",
+        "libère Orléans en 1429",
         "roi célèbre pour sa justice",
-        "églises aux murs épais",
-        "se jette en Méditerranée"
+        "Roi-Soleil, monarchie absolue",
+        "premier roi franc baptisé à Reims"
       ],
       "answerIndex": 1,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -25146,15 +24110,22 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « se jette dans l'Atlantique » ?",
+      "question": "Trouve le mot ou le nom : « se jette dans l'Atlantique ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Loire"
+        "Loire",
+        "le Loire",
+        "la Loire",
+        "les Loire",
+        "Garonne",
+        "le Garonne",
+        "la Garonne",
+        "les Garonne"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Lo... ».",
-      "explanation": "Il s'agit de Loire (se jette dans l'Atlantique)."
+      "explanation": "Réponse : Loire (se jette dans l'Atlantique)."
     },
     {
       "id": "cm1-sh-fac-plus-021",
@@ -25195,9 +24166,9 @@
       "question": "À quoi correspond « Jeanne d'Arc » ?",
       "illustration": "⚔️",
       "choices": [
-        "traverse Bordeaux",
-        "cathédrales hautes et lumineuses",
-        "ministre des Finances de Louis XIV",
+        "vainqueur à Marignan (1515)",
+        "chef gaulois à Alésia (-52)",
+        "empereur sacré en l'an 800",
         "libère Orléans en 1429"
       ],
       "answerIndex": 3,
@@ -25209,15 +24180,22 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « se jette en Méditerranée » ?",
+      "question": "Trouve le mot ou le nom : « se jette en Méditerranée ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Rhône"
+        "Rhône",
+        "le Rhône",
+        "la Rhône",
+        "les Rhône",
+        "Rhone",
+        "le Rhone",
+        "la Rhone",
+        "les Rhone"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Rh... ».",
-      "explanation": "Il s'agit de Rhône (se jette en Méditerranée)."
+      "explanation": "Réponse : Rhône (se jette en Méditerranée)."
     },
     {
       "id": "cm1-sh-fac-plus-024",
@@ -25234,7 +24212,7 @@
         {
           "id": "p2",
           "left": "13 régions",
-          "right": "nombre de régions métropolitaines"
+          "right": "nombre de régions en France métropolitaine"
         },
         {
           "id": "p3",
@@ -25244,7 +24222,7 @@
         {
           "id": "p4",
           "left": "Intestin grêle",
-          "right": "absorption des nutriments"
+          "right": "organe où les nutriments passent dans le sang"
         }
       ],
       "hint": "Vérifie chaque définition avant d'associer.",
@@ -25258,10 +24236,10 @@
       "question": "À quoi correspond « Gutenberg » ?",
       "illustration": "🖨️",
       "choices": [
-        "mouvement intellectuel de la Renaissance",
+        "atteint l'Amérique en 1492",
         "invente l'imprimerie vers 1450",
-        "architecte des fortifications",
-        "4 808 m dans les Alpes"
+        "dirige le premier tour du monde (1519-1522), mais meurt en route",
+        "ministre des Finances de Louis XIV"
       ],
       "answerIndex": 1,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -25272,15 +24250,18 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « traverse Bordeaux » ?",
+      "question": "Trouve le mot ou le nom : « traverse Bordeaux ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Garonne"
+        "Garonne",
+        "le Garonne",
+        "la Garonne",
+        "les Garonne"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Ga... ».",
-      "explanation": "Il s'agit de Garonne (traverse Bordeaux)."
+      "explanation": "Réponse : Garonne (traverse Bordeaux)."
     },
     {
       "id": "cm1-sh-fac-plus-027",
@@ -25302,7 +24283,7 @@
         {
           "id": "p3",
           "left": "Artères",
-          "right": "du cœur vers les organes"
+          "right": "vaisseaux qui vont du cœur vers les organes"
         },
         {
           "id": "p4",
@@ -25321,9 +24302,9 @@
       "question": "À quoi correspond « Christophe Colomb » ?",
       "illustration": "⛵",
       "choices": [
-        "chasseurs-cueilleurs nomades",
-        "volcan du Massif central",
-        "auteur de théâtre sous Louis XIV",
+        "peintre de La Joconde",
+        "explore le Canada (1534)",
+        "architecte des fortifications",
         "atteint l'Amérique en 1492"
       ],
       "answerIndex": 3,
@@ -25335,15 +24316,22 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « 4 808 m dans les Alpes » ?",
+      "question": "Trouve le mot ou le nom : « plus haut sommet des Alpes ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Mont Blanc"
+        "Mont Blanc",
+        "le Mont Blanc",
+        "la Mont Blanc",
+        "les Mont Blanc",
+        "Mont-Blanc",
+        "le Mont-Blanc",
+        "la Mont-Blanc",
+        "les Mont-Blanc"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Mo... ».",
-      "explanation": "Il s'agit de Mont Blanc (4 808 m dans les Alpes)."
+      "explanation": "Réponse : Mont Blanc (plus haut sommet des Alpes)."
     },
     {
       "id": "cm1-sh-fac-plus-030",
@@ -25360,7 +24348,7 @@
         {
           "id": "p2",
           "left": "Veines",
-          "right": "des organes vers le cœur"
+          "right": "vaisseaux qui vont des organes vers le cœur"
         },
         {
           "id": "p3",
@@ -25384,29 +24372,14 @@
       "question": "À quoi correspond « François Ier » ?",
       "illustration": "👑",
       "choices": [
-        "agriculture et villages sédentaires",
+        "signe l'édit de Nantes en 1598",
         "vainqueur à Marignan (1515)",
-        "nombre de régions métropolitaines",
-        "château symbole de Louis XIV"
+        "général romain conquérant de la Gaule",
+        "premier roi capétien (987)"
       ],
       "answerIndex": 1,
       "hint": "Relie ce repère à la leçon correspondante.",
       "explanation": "François Ier : vainqueur à Marignan (1515)."
-    },
-    {
-      "id": "cm1-sh-fac-plus-032",
-      "type": "fill_blank",
-      "subject": "sciences_hg",
-      "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « volcan du Massif central » ?",
-      "promptBefore": "Réponse : ",
-      "promptAfter": "",
-      "acceptedAnswers": [
-        "Puy de Dôme"
-      ],
-      "caseSensitive": false,
-      "hint": "Indice : cela commence par « Pu... ».",
-      "explanation": "Il s'agit de Puy de Dôme (volcan du Massif central)."
     },
     {
       "id": "cm1-sh-fac-plus-033",
@@ -25433,7 +24406,7 @@
         {
           "id": "p4",
           "left": "Gibraltar",
-          "right": "détroit entre Espagne et Maroc"
+          "right": "détroit entre l'Espagne et le Maroc"
         }
       ],
       "hint": "Vérifie chaque définition avant d'associer.",
@@ -25448,9 +24421,9 @@
       "illustration": "🎨",
       "choices": [
         "peintre de La Joconde",
-        "château de la Renaissance",
-        "rivière qui se jette dans un fleuve",
-        "se jette dans la Manche"
+        "dirige le premier tour du monde (1519-1522), mais meurt en route",
+        "ministre des Finances de Louis XIV",
+        "auteur de théâtre sous Louis XIV"
       ],
       "answerIndex": 0,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -25461,15 +24434,17 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « nombre de régions métropolitaines » ?",
+      "question": "Trouve la mesure ou le nombre : « nombre de régions en France métropolitaine ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "13 régions"
+        "13 régions",
+        "13 regions",
+        "13"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « 13... ».",
-      "explanation": "Il s'agit de 13 régions (nombre de régions métropolitaines)."
+      "explanation": "Réponse : 13 régions (nombre de régions en France métropolitaine)."
     },
     {
       "id": "cm1-sh-fac-plus-036",
@@ -25486,7 +24461,7 @@
         {
           "id": "p2",
           "left": "Énergie hydraulique",
-          "right": "produite par l'eau"
+          "right": "énergie produite par la force de l'eau"
         },
         {
           "id": "p3",
@@ -25510,29 +24485,33 @@
       "question": "À quoi correspond « Magellan » ?",
       "illustration": "🌍",
       "choices": [
-        "se jette dans l'Atlantique",
-        "eau propre à la consommation",
-        "premier tour du monde (1519-1522)",
-        "aqueduc romain"
+        "explore le Canada (1534)",
+        "architecte des fortifications",
+        "dirige le premier tour du monde (1519-1522), mais meurt en route",
+        "invente l'imprimerie vers 1450"
       ],
       "answerIndex": 2,
       "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Magellan : premier tour du monde (1519-1522)."
+      "explanation": "Magellan : dirige le premier tour du monde (1519-1522), mais meurt en route."
     },
     {
       "id": "cm1-sh-fac-plus-038",
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « rivière qui se jette dans un fleuve » ?",
+      "question": "Trouve le mot ou le nom : « rivière qui se jette dans un fleuve ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Affluent"
+        "Affluent",
+        "le Affluent",
+        "la Affluent",
+        "les Affluent",
+        "l'Affluent"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Af... ».",
-      "explanation": "Il s'agit de Affluent (rivière qui se jette dans un fleuve)."
+      "explanation": "Réponse : Affluent (rivière qui se jette dans un fleuve)."
     },
     {
       "id": "cm1-sh-fac-plus-039",
@@ -25544,7 +24523,7 @@
         {
           "id": "p1",
           "left": "Énergie fossile",
-          "right": "pétrole, charbon, gaz"
+          "right": "énergie tirée du pétrole, du charbon ou du gaz"
         },
         {
           "id": "p2",
@@ -25574,9 +24553,9 @@
       "illustration": "⛵",
       "choices": [
         "explore le Canada (1534)",
-        "nettoie les eaux usées",
-        "se jette en Méditerranée",
-        "églises aux murs épais"
+        "ministre des Finances de Louis XIV",
+        "auteur de théâtre sous Louis XIV",
+        "atteint l'Amérique en 1492"
       ],
       "answerIndex": 0,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -25587,15 +24566,23 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « eau propre à la consommation » ?",
+      "question": "Trouve le mot ou le nom : « eau propre à la consommation ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Eau potable"
+        "Eau potable",
+        "le Eau potable",
+        "la Eau potable",
+        "les Eau potable",
+        "l'Eau potable",
+        "potable",
+        "le potable",
+        "la potable",
+        "les potable"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Ea... ».",
-      "explanation": "Il s'agit de Eau potable (eau propre à la consommation)."
+      "explanation": "Réponse : Eau potable (eau propre à la consommation)."
     },
     {
       "id": "cm1-sh-fac-plus-042",
@@ -25636,29 +24623,30 @@
       "question": "À quoi correspond « Villers-Cotterêts » ?",
       "illustration": "📜",
       "choices": [
-        "cathédrales hautes et lumineuses",
-        "traverse Bordeaux",
-        "diversité des êtres vivants",
-        "impose le français en 1539"
+        "édit de 1598 qui autorise le culte protestant",
+        "traité qui partage un empire en 843",
+        "texte de 1789 sur les droits de l’homme",
+        "ordonnance de 1539 qui impose le français dans les actes officiels"
       ],
       "answerIndex": 3,
       "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Villers-Cotterêts : impose le français en 1539."
+      "explanation": "Villers-Cotterêts : ordonnance de 1539 qui impose le français dans les actes officiels."
     },
     {
       "id": "cm1-sh-fac-plus-044",
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « nettoie les eaux usées » ?",
+      "question": "Trouve le mot ou le nom : « nettoie les eaux usées ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Station d'épuration"
+        "Station d'épuration",
+        "Station d'epuration"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « St... ».",
-      "explanation": "Il s'agit de Station d'épuration (nettoie les eaux usées)."
+      "explanation": "Réponse : Station d'épuration (nettoie les eaux usées)."
     },
     {
       "id": "cm1-sh-fac-plus-045",
@@ -25685,7 +24673,7 @@
         {
           "id": "p4",
           "left": "Villers-Cotterêts",
-          "right": "impose le français en 1539"
+          "right": "ordonnance de 1539 qui impose le français dans les actes officiels"
         }
       ],
       "hint": "Vérifie chaque définition avant d'associer.",
@@ -25699,10 +24687,10 @@
       "question": "À quoi correspond « Henri IV » ?",
       "illustration": "🕊️",
       "choices": [
-        "4 808 m dans les Alpes",
+        "Roi-Soleil, monarchie absolue",
         "signe l'édit de Nantes en 1598",
-        "mouvement intellectuel de la Renaissance",
-        "transforment la matière en humus"
+        "premier roi franc baptisé à Reims",
+        "vainqueur à Bouvines (1214)"
       ],
       "answerIndex": 1,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -25713,15 +24701,22 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « diversité des êtres vivants » ?",
+      "question": "Trouve le mot ou le nom : « diversité des êtres vivants ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Biodiversité"
+        "Biodiversité",
+        "le Biodiversité",
+        "la Biodiversité",
+        "les Biodiversité",
+        "Biodiversite",
+        "le Biodiversite",
+        "la Biodiversite",
+        "les Biodiversite"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Bi... ».",
-      "explanation": "Il s'agit de Biodiversité (diversité des êtres vivants)."
+      "explanation": "Réponse : Biodiversité (diversité des êtres vivants)."
     },
     {
       "id": "cm1-sh-fac-plus-048",
@@ -25738,7 +24733,7 @@
         {
           "id": "p2",
           "left": "Magellan",
-          "right": "premier tour du monde (1519-1522)"
+          "right": "dirige le premier tour du monde (1519-1522), mais meurt en route"
         },
         {
           "id": "p3",
@@ -25762,10 +24757,10 @@
       "question": "À quoi correspond « Louis XIV » ?",
       "illustration": "☀️",
       "choices": [
-        "absorption des nutriments",
+        "chef gaulois à Alésia (-52)",
         "Roi-Soleil, monarchie absolue",
-        "chasseurs-cueilleurs nomades",
-        "volcan du Massif central"
+        "empereur sacré en l'an 800",
+        "roi célèbre pour sa justice"
       ],
       "answerIndex": 1,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -25776,15 +24771,30 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « transforment la matière en humus » ?",
+      "question": "Trouve le mot ou le nom : « transforment la matière en humus ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Décomposeurs"
+        "Décomposeurs",
+        "le Décomposeurs",
+        "la Décomposeurs",
+        "les Décomposeurs",
+        "Decomposeurs",
+        "le Decomposeurs",
+        "la Decomposeurs",
+        "les Decomposeurs",
+        "décomposeur",
+        "le décomposeur",
+        "la décomposeur",
+        "les décomposeur",
+        "decomposeur",
+        "le decomposeur",
+        "la decomposeur",
+        "les decomposeur"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Dé... ».",
-      "explanation": "Il s'agit de Décomposeurs (transforment la matière en humus)."
+      "explanation": "Réponse : Décomposeurs (transforment la matière en humus)."
     },
     {
       "id": "cm1-sh-fac-plus-051",
@@ -25825,9 +24835,9 @@
       "question": "À quoi correspond « Colbert » ?",
       "illustration": "🏛️",
       "choices": [
-        "nombre de régions métropolitaines",
-        "du cœur vers les organes",
-        "agriculture et villages sédentaires",
+        "architecte des fortifications",
+        "invente l'imprimerie vers 1450",
+        "peintre de La Joconde",
         "ministre des Finances de Louis XIV"
       ],
       "answerIndex": 3,
@@ -25839,15 +24849,24 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « absorption des nutriments » ?",
+      "question": "Trouve le mot ou le nom : « organe où les nutriments passent dans le sang ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Intestin grêle"
+        "Intestin grêle",
+        "le Intestin grêle",
+        "la Intestin grêle",
+        "les Intestin grêle",
+        "l'Intestin grêle",
+        "Intestin grele",
+        "le Intestin grele",
+        "la Intestin grele",
+        "les Intestin grele",
+        "l'Intestin grele"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « In... ».",
-      "explanation": "Il s'agit de Intestin grêle (absorption des nutriments)."
+      "explanation": "Réponse : Intestin grêle (organe où les nutriments passent dans le sang)."
     },
     {
       "id": "cm1-sh-fac-plus-054",
@@ -25888,10 +24907,10 @@
       "question": "À quoi correspond « Vauban » ?",
       "illustration": "🏰",
       "choices": [
-        "se jette dans la Manche",
+        "auteur de théâtre sous Louis XIV",
         "architecte des fortifications",
-        "des organes vers le cœur",
-        "rivière qui se jette dans un fleuve"
+        "atteint l'Amérique en 1492",
+        "dirige le premier tour du monde (1519-1522), mais meurt en route"
       ],
       "answerIndex": 1,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -25902,15 +24921,34 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « du cœur vers les organes » ?",
+      "question": "Trouve le mot ou le nom : « vaisseaux qui vont du cœur vers les organes ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Artères"
+        "Artères",
+        "le Artères",
+        "la Artères",
+        "les Artères",
+        "l'Artères",
+        "Arteres",
+        "le Arteres",
+        "la Arteres",
+        "les Arteres",
+        "l'Arteres",
+        "artère",
+        "le artère",
+        "la artère",
+        "les artère",
+        "l'artère",
+        "artere",
+        "le artere",
+        "la artere",
+        "les artere",
+        "l'artere"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Ar... ».",
-      "explanation": "Il s'agit de Artères (du cœur vers les organes)."
+      "explanation": "Réponse : Artères (vaisseaux qui vont du cœur vers les organes)."
     },
     {
       "id": "cm1-sh-fac-plus-057",
@@ -25952,9 +24990,9 @@
       "illustration": "🎭",
       "choices": [
         "auteur de théâtre sous Louis XIV",
-        "eau propre à la consommation",
-        "relie deux os mobiles",
-        "se jette dans l'Atlantique"
+        "invente l'imprimerie vers 1450",
+        "peintre de La Joconde",
+        "explore le Canada (1534)"
       ],
       "answerIndex": 0,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -25965,15 +25003,22 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « des organes vers le cœur » ?",
+      "question": "Trouve le mot ou le nom : « vaisseaux qui vont des organes vers le cœur ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Veines"
+        "Veines",
+        "le Veines",
+        "la Veines",
+        "les Veines",
+        "veine",
+        "le veine",
+        "la veine",
+        "les veine"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Ve... ».",
-      "explanation": "Il s'agit de Veines (des organes vers le cœur)."
+      "explanation": "Réponse : Veines (vaisseaux qui vont des organes vers le cœur)."
     },
     {
       "id": "cm1-sh-fac-plus-060",
@@ -26000,7 +25045,7 @@
         {
           "id": "p4",
           "left": "13 régions",
-          "right": "nombre de régions métropolitaines"
+          "right": "nombre de régions en France métropolitaine"
         }
       ],
       "hint": "Vérifie chaque définition avant d'associer.",
@@ -26014,9 +25059,9 @@
       "question": "À quoi correspond « Versailles » ?",
       "illustration": "🏰",
       "choices": [
-        "nettoie les eaux usées",
-        "passage de solide à liquide",
-        "se jette en Méditerranée",
+        "château de la Renaissance au bord de la Loire",
+        "aqueduc romain",
+        "forteresse du Moyen Âge",
         "château symbole de Louis XIV"
       ],
       "answerIndex": 3,
@@ -26028,15 +25073,24 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « relie deux os mobiles » ?",
+      "question": "Trouve le mot ou le nom : « relie deux os mobiles ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Articulation"
+        "Articulation",
+        "le Articulation",
+        "la Articulation",
+        "les Articulation",
+        "l'Articulation",
+        "articulations",
+        "le articulations",
+        "la articulations",
+        "les articulations",
+        "l'articulations"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Ar... ».",
-      "explanation": "Il s'agit de Articulation (relie deux os mobiles)."
+      "explanation": "Réponse : Articulation (relie deux os mobiles)."
     },
     {
       "id": "cm1-sh-fac-plus-063",
@@ -26053,7 +25107,7 @@
         {
           "id": "p2",
           "left": "Mont Blanc",
-          "right": "4 808 m dans les Alpes"
+          "right": "plus haut sommet des Alpes"
         },
         {
           "id": "p3",
@@ -26077,9 +25131,9 @@
       "question": "À quoi correspond « Chambord » ?",
       "illustration": "🏰",
       "choices": [
-        "traverse Bordeaux",
-        "passage de liquide à solide",
-        "diversité des êtres vivants",
+        "château symbole de Louis XIV",
+        "aqueduc romain",
+        "cathédrale gothique de Paris",
         "château de la Renaissance"
       ],
       "answerIndex": 3,
@@ -26091,15 +25145,18 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « passage de solide à liquide » ?",
+      "question": "Trouve le mot ou le nom : « passage de solide à liquide ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Fusion"
+        "Fusion",
+        "le Fusion",
+        "la Fusion",
+        "les Fusion"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Fu... ».",
-      "explanation": "Il s'agit de Fusion (passage de solide à liquide)."
+      "explanation": "Réponse : Fusion (passage de solide à liquide)."
     },
     {
       "id": "cm1-sh-fac-plus-066",
@@ -26126,7 +25183,7 @@
         {
           "id": "p4",
           "left": "Veines",
-          "right": "des organes vers le cœur"
+          "right": "vaisseaux qui vont des organes vers le cœur"
         }
       ],
       "hint": "Vérifie chaque définition avant d'associer.",
@@ -26141,45 +25198,13 @@
       "illustration": "🏛️",
       "choices": [
         "aqueduc romain",
-        "4 808 m dans les Alpes",
-        "transforment la matière en humus",
-        "passage de liquide à gaz"
+        "château symbole de Louis XIV",
+        "château de la Renaissance",
+        "cathédrale gothique de Paris"
       ],
       "answerIndex": 0,
       "hint": "Relie ce repère à la leçon correspondante.",
       "explanation": "Pont du Gard : aqueduc romain."
-    },
-    {
-      "id": "cm1-sh-moy-plus-001",
-      "type": "qcm",
-      "subject": "sciences_hg",
-      "difficulty": "moyen",
-      "question": "À quoi correspond « Molière » ?",
-      "illustration": "🎭",
-      "choices": [
-        "relie deux os mobiles",
-        "eau propre à la consommation",
-        "auteur de théâtre sous Louis XIV",
-        "se jette dans l'Atlantique"
-      ],
-      "answerIndex": 2,
-      "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Molière : auteur de théâtre sous Louis XIV."
-    },
-    {
-      "id": "cm1-sh-moy-plus-002",
-      "type": "fill_blank",
-      "subject": "sciences_hg",
-      "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « des organes vers le cœur » ?",
-      "promptBefore": "Réponse : ",
-      "promptAfter": "",
-      "acceptedAnswers": [
-        "Veines"
-      ],
-      "caseSensitive": false,
-      "hint": "Indice : cela commence par « Ve... ».",
-      "explanation": "Il s'agit de Veines (des organes vers le cœur)."
     },
     {
       "id": "cm1-sh-moy-plus-003",
@@ -26213,38 +25238,6 @@
       "explanation": "Révision structurée des repères du programme."
     },
     {
-      "id": "cm1-sh-moy-plus-004",
-      "type": "qcm",
-      "subject": "sciences_hg",
-      "difficulty": "moyen",
-      "question": "À quoi correspond « Versailles » ?",
-      "illustration": "🏰",
-      "choices": [
-        "château symbole de Louis XIV",
-        "passage de solide à liquide",
-        "nettoie les eaux usées",
-        "se jette en Méditerranée"
-      ],
-      "answerIndex": 0,
-      "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Versailles : château symbole de Louis XIV."
-    },
-    {
-      "id": "cm1-sh-moy-plus-005",
-      "type": "fill_blank",
-      "subject": "sciences_hg",
-      "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « relie deux os mobiles » ?",
-      "promptBefore": "Réponse : ",
-      "promptAfter": "",
-      "acceptedAnswers": [
-        "Articulation"
-      ],
-      "caseSensitive": false,
-      "hint": "Indice : cela commence par « Ar... ».",
-      "explanation": "Il s'agit de Articulation (relie deux os mobiles)."
-    },
-    {
       "id": "cm1-sh-moy-plus-006",
       "type": "matching",
       "subject": "sciences_hg",
@@ -26264,7 +25257,7 @@
         {
           "id": "p3",
           "left": "Mont Blanc",
-          "right": "4 808 m dans les Alpes"
+          "right": "plus haut sommet des Alpes"
         },
         {
           "id": "p4",
@@ -26274,38 +25267,6 @@
       ],
       "hint": "Vérifie chaque définition avant d'associer.",
       "explanation": "Révision structurée des repères du programme."
-    },
-    {
-      "id": "cm1-sh-moy-plus-007",
-      "type": "qcm",
-      "subject": "sciences_hg",
-      "difficulty": "moyen",
-      "question": "À quoi correspond « Chambord » ?",
-      "illustration": "🏰",
-      "choices": [
-        "passage de liquide à solide",
-        "diversité des êtres vivants",
-        "traverse Bordeaux",
-        "château de la Renaissance"
-      ],
-      "answerIndex": 3,
-      "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Chambord : château de la Renaissance."
-    },
-    {
-      "id": "cm1-sh-moy-plus-008",
-      "type": "fill_blank",
-      "subject": "sciences_hg",
-      "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « passage de solide à liquide » ?",
-      "promptBefore": "Réponse : ",
-      "promptAfter": "",
-      "acceptedAnswers": [
-        "Fusion"
-      ],
-      "caseSensitive": false,
-      "hint": "Indice : cela commence par « Fu... ».",
-      "explanation": "Il s'agit de Fusion (passage de solide à liquide)."
     },
     {
       "id": "cm1-sh-moy-plus-009",
@@ -26339,36 +25300,22 @@
       "explanation": "Révision structurée des repères du programme."
     },
     {
-      "id": "cm1-sh-moy-plus-010",
-      "type": "qcm",
-      "subject": "sciences_hg",
-      "difficulty": "moyen",
-      "question": "À quoi correspond « Pont du Gard » ?",
-      "illustration": "🏛️",
-      "choices": [
-        "transforment la matière en humus",
-        "aqueduc romain",
-        "4 808 m dans les Alpes",
-        "passage de liquide à gaz"
-      ],
-      "answerIndex": 1,
-      "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Pont du Gard : aqueduc romain."
-    },
-    {
       "id": "cm1-sh-moy-plus-011",
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « passage de liquide à solide » ?",
+      "question": "Trouve le mot ou le nom : « passage de liquide à solide ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Solidification"
+        "Solidification",
+        "le Solidification",
+        "la Solidification",
+        "les Solidification"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « So... ».",
-      "explanation": "Il s'agit de Solidification (passage de liquide à solide)."
+      "explanation": "Réponse : Solidification (passage de liquide à solide)."
     },
     {
       "id": "cm1-sh-moy-plus-012",
@@ -26380,7 +25327,7 @@
         {
           "id": "p1",
           "left": "13 régions",
-          "right": "nombre de régions métropolitaines"
+          "right": "nombre de régions en France métropolitaine"
         },
         {
           "id": "p2",
@@ -26390,7 +25337,7 @@
         {
           "id": "p3",
           "left": "Intestin grêle",
-          "right": "absorption des nutriments"
+          "right": "organe où les nutriments passent dans le sang"
         },
         {
           "id": "p4",
@@ -26409,10 +25356,10 @@
       "question": "À quoi correspond « Art roman » ?",
       "illustration": "⛪",
       "choices": [
-        "absorption des nutriments",
-        "passage de gaz à liquide",
+        "cathédrales hautes et lumineuses",
+        "mouvement intellectuel de la Renaissance",
         "églises aux murs épais",
-        "volcan du Massif central"
+        "chasseurs-cueilleurs nomades"
       ],
       "answerIndex": 2,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -26423,15 +25370,38 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « passage de liquide à gaz » ?",
+      "question": "Trouve le mot ou le nom : « passage de liquide à gaz ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Évaporation"
+        "Évaporation",
+        "le Évaporation",
+        "la Évaporation",
+        "les Évaporation",
+        "l'Évaporation",
+        "Evaporation",
+        "le Evaporation",
+        "la Evaporation",
+        "les Evaporation",
+        "l'Evaporation",
+        "vaporisation",
+        "le vaporisation",
+        "la vaporisation",
+        "les vaporisation",
+        "ébullition",
+        "le ébullition",
+        "la ébullition",
+        "les ébullition",
+        "l'ébullition",
+        "ebullition",
+        "le ebullition",
+        "la ebullition",
+        "les ebullition",
+        "l'ebullition"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Év... ».",
-      "explanation": "Il s'agit de Évaporation (passage de liquide à gaz)."
+      "explanation": "Réponse : Évaporation (passage de liquide à gaz)."
     },
     {
       "id": "cm1-sh-moy-plus-015",
@@ -26448,7 +25418,7 @@
         {
           "id": "p2",
           "left": "Artères",
-          "right": "du cœur vers les organes"
+          "right": "vaisseaux qui vont du cœur vers les organes"
         },
         {
           "id": "p3",
@@ -26472,10 +25442,10 @@
       "question": "À quoi correspond « Art gothique » ?",
       "illustration": "⛪",
       "choices": [
-        "nombre de régions métropolitaines",
-        "du cœur vers les organes",
+        "mouvement intellectuel de la Renaissance",
+        "chasseurs-cueilleurs nomades",
         "cathédrales hautes et lumineuses",
-        "produite par le Soleil"
+        "agriculture et villages sédentaires"
       ],
       "answerIndex": 2,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -26486,15 +25456,26 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « passage de gaz à liquide » ?",
+      "question": "Trouve le mot ou le nom : « passage de gaz à liquide ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Condensation"
+        "Condensation",
+        "le Condensation",
+        "la Condensation",
+        "les Condensation",
+        "liquéfaction",
+        "le liquéfaction",
+        "la liquéfaction",
+        "les liquéfaction",
+        "liquefaction",
+        "le liquefaction",
+        "la liquefaction",
+        "les liquefaction"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Co... ».",
-      "explanation": "Il s'agit de Condensation (passage de gaz à liquide)."
+      "explanation": "Réponse : Condensation (passage de gaz à liquide)."
     },
     {
       "id": "cm1-sh-moy-plus-018",
@@ -26506,7 +25487,7 @@
         {
           "id": "p1",
           "left": "Veines",
-          "right": "des organes vers le cœur"
+          "right": "vaisseaux qui vont des organes vers le cœur"
         },
         {
           "id": "p2",
@@ -26521,7 +25502,7 @@
         {
           "id": "p4",
           "left": "Énergie fossile",
-          "right": "pétrole, charbon, gaz"
+          "right": "énergie tirée du pétrole, du charbon ou du gaz"
         }
       ],
       "hint": "Vérifie chaque définition avant d'associer.",
@@ -26535,10 +25516,10 @@
       "question": "À quoi correspond « Humanisme » ?",
       "illustration": "📚",
       "choices": [
-        "rivière qui se jette dans un fleuve",
+        "chasseurs-cueilleurs nomades",
         "mouvement intellectuel de la Renaissance",
-        "produite par le vent",
-        "des organes vers le cœur"
+        "agriculture et villages sédentaires",
+        "églises aux murs épais"
       ],
       "answerIndex": 1,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -26549,15 +25530,28 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « produite par le Soleil » ?",
+      "question": "Trouve le mot ou le nom : « produite par le Soleil ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Énergie solaire"
+        "Énergie solaire",
+        "le Énergie solaire",
+        "la Énergie solaire",
+        "les Énergie solaire",
+        "l'Énergie solaire",
+        "Energie solaire",
+        "le Energie solaire",
+        "la Energie solaire",
+        "les Energie solaire",
+        "l'Energie solaire",
+        "solaire",
+        "le solaire",
+        "la solaire",
+        "les solaire"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Én... ».",
-      "explanation": "Il s'agit de Énergie solaire (produite par le Soleil)."
+      "explanation": "Réponse : Énergie solaire (produite par le Soleil)."
     },
     {
       "id": "cm1-sh-moy-plus-021",
@@ -26579,7 +25573,7 @@
         {
           "id": "p3",
           "left": "Gibraltar",
-          "right": "détroit entre Espagne et Maroc"
+          "right": "détroit entre l'Espagne et le Maroc"
         },
         {
           "id": "p4",
@@ -26598,10 +25592,10 @@
       "question": "À quoi correspond « Paléolithique » ?",
       "illustration": "🦣",
       "choices": [
-        "produite par l'eau",
-        "eau propre à la consommation",
+        "agriculture et villages sédentaires",
+        "églises aux murs épais",
         "chasseurs-cueilleurs nomades",
-        "relie deux os mobiles"
+        "cathédrales hautes et lumineuses"
       ],
       "answerIndex": 2,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -26612,15 +25606,34 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « produite par le vent » ?",
+      "question": "Trouve le mot ou le nom : « produite par le vent ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Énergie éolienne"
+        "Énergie éolienne",
+        "le Énergie éolienne",
+        "la Énergie éolienne",
+        "les Énergie éolienne",
+        "l'Énergie éolienne",
+        "Energie eolienne",
+        "le Energie eolienne",
+        "la Energie eolienne",
+        "les Energie eolienne",
+        "l'Energie eolienne",
+        "éolienne",
+        "le éolienne",
+        "la éolienne",
+        "les éolienne",
+        "l'éolienne",
+        "eolienne",
+        "le eolienne",
+        "la eolienne",
+        "les eolienne",
+        "l'eolienne"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Én... ».",
-      "explanation": "Il s'agit de Énergie éolienne (produite par le vent)."
+      "explanation": "Réponse : Énergie éolienne (produite par le vent)."
     },
     {
       "id": "cm1-sh-moy-plus-024",
@@ -26632,7 +25645,7 @@
         {
           "id": "p1",
           "left": "Énergie hydraulique",
-          "right": "produite par l'eau"
+          "right": "énergie produite par la force de l'eau"
         },
         {
           "id": "p2",
@@ -26661,10 +25674,10 @@
       "question": "À quoi correspond « Néolithique » ?",
       "illustration": "🌾",
       "choices": [
-        "nettoie les eaux usées",
+        "églises aux murs épais",
         "agriculture et villages sédentaires",
-        "passage de solide à liquide",
-        "pétrole, charbon, gaz"
+        "cathédrales hautes et lumineuses",
+        "mouvement intellectuel de la Renaissance"
       ],
       "answerIndex": 1,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -26675,15 +25688,39 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « produite par l'eau » ?",
+      "question": "Trouve le mot ou le nom : « énergie produite par la force de l'eau ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Énergie hydraulique"
+        "Énergie hydraulique",
+        "le Énergie hydraulique",
+        "la Énergie hydraulique",
+        "les Énergie hydraulique",
+        "l'Énergie hydraulique",
+        "Energie hydraulique",
+        "le Energie hydraulique",
+        "la Energie hydraulique",
+        "les Energie hydraulique",
+        "l'Energie hydraulique",
+        "hydraulique",
+        "le hydraulique",
+        "la hydraulique",
+        "les hydraulique",
+        "l'hydraulique",
+        "énergie hydroélectrique",
+        "le énergie hydroélectrique",
+        "la énergie hydroélectrique",
+        "les énergie hydroélectrique",
+        "l'énergie hydroélectrique",
+        "energie hydroelectrique",
+        "le energie hydroelectrique",
+        "la energie hydroelectrique",
+        "les energie hydroelectrique",
+        "l'energie hydroelectrique"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Én... ».",
-      "explanation": "Il s'agit de Énergie hydraulique (produite par l'eau)."
+      "explanation": "Réponse : Énergie hydraulique (énergie produite par la force de l'eau)."
     },
     {
       "id": "cm1-sh-moy-plus-027",
@@ -26724,10 +25761,10 @@
       "question": "À quoi correspond « Seine » ?",
       "illustration": "🏞️",
       "choices": [
-        "détroit entre Espagne et Maroc",
-        "diversité des êtres vivants",
+        "se jette dans l'Atlantique",
+        "traverse Bordeaux",
         "se jette dans la Manche",
-        "passage de liquide à solide"
+        "volcan du Massif central"
       ],
       "answerIndex": 2,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -26738,15 +25775,38 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « pétrole, charbon, gaz » ?",
+      "question": "Trouve le mot ou le nom : « énergie tirée du pétrole, du charbon ou du gaz ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Énergie fossile"
+        "Énergie fossile",
+        "le Énergie fossile",
+        "la Énergie fossile",
+        "les Énergie fossile",
+        "l'Énergie fossile",
+        "Energie fossile",
+        "le Energie fossile",
+        "la Energie fossile",
+        "les Energie fossile",
+        "l'Energie fossile",
+        "fossile",
+        "le fossile",
+        "la fossile",
+        "les fossile",
+        "énergies fossiles",
+        "le énergies fossiles",
+        "la énergies fossiles",
+        "les énergies fossiles",
+        "l'énergies fossiles",
+        "energies fossiles",
+        "le energies fossiles",
+        "la energies fossiles",
+        "les energies fossiles",
+        "l'energies fossiles"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Én... ».",
-      "explanation": "Il s'agit de Énergie fossile (pétrole, charbon, gaz)."
+      "explanation": "Réponse : Énergie fossile (énergie tirée du pétrole, du charbon ou du gaz)."
     },
     {
       "id": "cm1-sh-moy-plus-030",
@@ -26787,10 +25847,10 @@
       "question": "À quoi correspond « Loire » ?",
       "illustration": "🏞️",
       "choices": [
-        "passage de liquide à gaz",
+        "se jette en Méditerranée",
         "se jette dans l'Atlantique",
-        "transforment la matière en humus",
-        "disparition des forêts"
+        "volcan du Massif central",
+        "détroit entre l'Espagne et le Maroc"
       ],
       "answerIndex": 1,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -26801,15 +25861,18 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « détroit entre Espagne et Maroc » ?",
+      "question": "Trouve le mot ou le nom : « détroit entre l'Espagne et le Maroc ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Gibraltar"
+        "Gibraltar",
+        "le Gibraltar",
+        "la Gibraltar",
+        "les Gibraltar"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Gi... ».",
-      "explanation": "Il s'agit de Gibraltar (détroit entre Espagne et Maroc)."
+      "explanation": "Réponse : Gibraltar (détroit entre l'Espagne et le Maroc)."
     },
     {
       "id": "cm1-sh-moy-plus-033",
@@ -26831,7 +25894,7 @@
         {
           "id": "p3",
           "left": "Villers-Cotterêts",
-          "right": "impose le français en 1539"
+          "right": "ordonnance de 1539 qui impose le français dans les actes officiels"
         },
         {
           "id": "p4",
@@ -26850,10 +25913,10 @@
       "question": "À quoi correspond « Rhône » ?",
       "illustration": "🏞️",
       "choices": [
-        "passage de gaz à liquide",
+        "traverse Bordeaux",
         "se jette en Méditerranée",
-        "chef gaulois à Alésia (-52)",
-        "absorption des nutriments"
+        "volcan du Massif central",
+        "détroit entre l'Espagne et le Maroc"
       ],
       "answerIndex": 1,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -26864,15 +25927,22 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « disparition des forêts » ?",
+      "question": "Trouve le mot ou le nom : « disparition des forêts ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Déforestation"
+        "Déforestation",
+        "le Déforestation",
+        "la Déforestation",
+        "les Déforestation",
+        "Deforestation",
+        "le Deforestation",
+        "la Deforestation",
+        "les Deforestation"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Dé... ».",
-      "explanation": "Il s'agit de Déforestation (disparition des forêts)."
+      "explanation": "Réponse : Déforestation (disparition des forêts)."
     },
     {
       "id": "cm1-sh-moy-plus-036",
@@ -26884,7 +25954,7 @@
         {
           "id": "p1",
           "left": "Magellan",
-          "right": "premier tour du monde (1519-1522)"
+          "right": "dirige le premier tour du monde (1519-1522), mais meurt en route"
         },
         {
           "id": "p2",
@@ -26914,9 +25984,9 @@
       "illustration": "🏞️",
       "choices": [
         "traverse Bordeaux",
-        "du cœur vers les organes",
-        "général romain conquérant de la Gaule",
-        "produite par le Soleil"
+        "plus haut sommet des Alpes",
+        "rivière qui se jette dans un fleuve",
+        "se jette dans la Manche"
       ],
       "answerIndex": 0,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -26927,15 +25997,22 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « chef gaulois à Alésia (-52) » ?",
+      "question": "Trouve le mot ou le nom : « chef gaulois à Alésia (-52) ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Vercingétorix"
+        "Vercingétorix",
+        "le Vercingétorix",
+        "la Vercingétorix",
+        "les Vercingétorix",
+        "Vercingetorix",
+        "le Vercingetorix",
+        "la Vercingetorix",
+        "les Vercingetorix"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Ve... ».",
-      "explanation": "Il s'agit de Vercingétorix (chef gaulois à Alésia (-52))."
+      "explanation": "Réponse : Vercingétorix (chef gaulois à Alésia (-52))."
     },
     {
       "id": "cm1-sh-moy-plus-039",
@@ -26976,29 +26053,44 @@
       "question": "À quoi correspond « Mont Blanc » ?",
       "illustration": "🏔️",
       "choices": [
-        "premier roi franc baptisé à Reims",
-        "produite par le vent",
-        "des organes vers le cœur",
-        "4 808 m dans les Alpes"
+        "volcan du Massif central",
+        "détroit entre l'Espagne et le Maroc",
+        "se jette dans l'Atlantique",
+        "plus haut sommet des Alpes"
       ],
       "answerIndex": 3,
       "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Mont Blanc : 4 808 m dans les Alpes."
+      "explanation": "Mont Blanc : plus haut sommet des Alpes."
     },
     {
       "id": "cm1-sh-moy-plus-041",
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « général romain conquérant de la Gaule » ?",
+      "question": "Trouve le mot ou le nom : « général romain conquérant de la Gaule ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Jules César"
+        "Jules César",
+        "le Jules César",
+        "la Jules César",
+        "les Jules César",
+        "Jules Cesar",
+        "le Jules Cesar",
+        "la Jules Cesar",
+        "les Jules Cesar",
+        "César",
+        "le César",
+        "la César",
+        "les César",
+        "Cesar",
+        "le Cesar",
+        "la Cesar",
+        "les Cesar"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Ju... ».",
-      "explanation": "Il s'agit de Jules César (général romain conquérant de la Gaule)."
+      "explanation": "Réponse : Jules César (général romain conquérant de la Gaule)."
     },
     {
       "id": "cm1-sh-moy-plus-042",
@@ -27039,10 +26131,10 @@
       "question": "À quoi correspond « Puy de Dôme » ?",
       "illustration": "🌋",
       "choices": [
-        "empereur sacré en l'an 800",
+        "rivière qui se jette dans un fleuve",
         "volcan du Massif central",
-        "relie deux os mobiles",
-        "produite par l'eau"
+        "se jette dans la Manche",
+        "se jette en Méditerranée"
       ],
       "answerIndex": 1,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -27053,15 +26145,18 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « premier roi franc baptisé à Reims » ?",
+      "question": "Trouve le mot ou le nom : « premier roi franc baptisé à Reims ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Clovis"
+        "Clovis",
+        "le Clovis",
+        "la Clovis",
+        "les Clovis"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Cl... ».",
-      "explanation": "Il s'agit de Clovis (premier roi franc baptisé à Reims)."
+      "explanation": "Réponse : Clovis (premier roi franc baptisé à Reims)."
     },
     {
       "id": "cm1-sh-moy-plus-045",
@@ -27102,29 +26197,32 @@
       "question": "À quoi correspond « 13 régions » ?",
       "illustration": "🗺️",
       "choices": [
-        "pétrole, charbon, gaz",
-        "passage de solide à liquide",
-        "premier roi capétien (987)",
-        "nombre de régions métropolitaines"
+        "nombre de départements en France métropolitaine",
+        "nombre de continents",
+        "nombre de pays en Europe",
+        "nombre de régions en France métropolitaine"
       ],
       "answerIndex": 3,
       "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "13 régions : nombre de régions métropolitaines."
+      "explanation": "13 régions : nombre de régions en France métropolitaine."
     },
     {
       "id": "cm1-sh-moy-plus-047",
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « empereur sacré en l'an 800 » ?",
+      "question": "Trouve le mot ou le nom : « empereur sacré en l'an 800 ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Charlemagne"
+        "Charlemagne",
+        "le Charlemagne",
+        "la Charlemagne",
+        "les Charlemagne"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Ch... ».",
-      "explanation": "Il s'agit de Charlemagne (empereur sacré en l'an 800)."
+      "explanation": "Réponse : Charlemagne (empereur sacré en l'an 800)."
     },
     {
       "id": "cm1-sh-moy-plus-048",
@@ -27146,7 +26244,7 @@
         {
           "id": "p3",
           "left": "13 régions",
-          "right": "nombre de régions métropolitaines"
+          "right": "nombre de régions en France métropolitaine"
         },
         {
           "id": "p4",
@@ -27165,10 +26263,10 @@
       "question": "À quoi correspond « Affluent » ?",
       "illustration": "💧",
       "choices": [
-        "passage de liquide à solide",
-        "détroit entre Espagne et Maroc",
+        "détroit entre l'Espagne et le Maroc",
+        "se jette dans l'Atlantique",
         "rivière qui se jette dans un fleuve",
-        "vainqueur à Bouvines (1214)"
+        "traverse Bordeaux"
       ],
       "answerIndex": 2,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -27179,15 +26277,19 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « premier roi capétien (987) » ?",
+      "question": "Trouve le mot ou le nom : « premier roi capétien (987) ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Hugues Capet"
+        "Hugues Capet",
+        "le Hugues Capet",
+        "la Hugues Capet",
+        "les Hugues Capet",
+        "l'Hugues Capet"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Hu... ».",
-      "explanation": "Il s'agit de Hugues Capet (premier roi capétien (987))."
+      "explanation": "Réponse : Hugues Capet (premier roi capétien (987))."
     },
     {
       "id": "cm1-sh-moy-plus-051",
@@ -27199,7 +26301,7 @@
         {
           "id": "p1",
           "left": "Mont Blanc",
-          "right": "4 808 m dans les Alpes"
+          "right": "plus haut sommet des Alpes"
         },
         {
           "id": "p2",
@@ -27214,7 +26316,7 @@
         {
           "id": "p4",
           "left": "Artères",
-          "right": "du cœur vers les organes"
+          "right": "vaisseaux qui vont du cœur vers les organes"
         }
       ],
       "hint": "Vérifie chaque définition avant d'associer.",
@@ -27228,10 +26330,10 @@
       "question": "À quoi correspond « Eau potable » ?",
       "illustration": "🚰",
       "choices": [
-        "roi célèbre pour sa justice",
+        "nettoie les eaux usées",
         "eau propre à la consommation",
-        "disparition des forêts",
-        "passage de liquide à gaz"
+        "diversité des êtres vivants",
+        "transforment la matière en humus"
       ],
       "answerIndex": 1,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -27242,15 +26344,18 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « vainqueur à Bouvines (1214) » ?",
+      "question": "Trouve le mot ou le nom : « vainqueur à Bouvines (1214) ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Philippe Auguste"
+        "Philippe Auguste",
+        "le Philippe Auguste",
+        "la Philippe Auguste",
+        "les Philippe Auguste"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Ph... ».",
-      "explanation": "Il s'agit de Philippe Auguste (vainqueur à Bouvines (1214))."
+      "explanation": "Réponse : Philippe Auguste (vainqueur à Bouvines (1214))."
     },
     {
       "id": "cm1-sh-moy-plus-054",
@@ -27272,7 +26377,7 @@
         {
           "id": "p3",
           "left": "Veines",
-          "right": "des organes vers le cœur"
+          "right": "vaisseaux qui vont des organes vers le cœur"
         },
         {
           "id": "p4",
@@ -27291,9 +26396,9 @@
       "question": "À quoi correspond « Station d'épuration » ?",
       "illustration": "♻️",
       "choices": [
-        "chef gaulois à Alésia (-52)",
-        "libère Orléans en 1429",
-        "passage de gaz à liquide",
+        "diversité des êtres vivants",
+        "transforment la matière en humus",
+        "disparition des forêts",
         "nettoie les eaux usées"
       ],
       "answerIndex": 3,
@@ -27305,15 +26410,26 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « roi célèbre pour sa justice » ?",
+      "question": "Trouve le mot ou le nom : « roi célèbre pour sa justice ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Saint Louis"
+        "Saint Louis",
+        "le Saint Louis",
+        "la Saint Louis",
+        "les Saint Louis",
+        "Louis IX",
+        "le Louis IX",
+        "la Louis IX",
+        "les Louis IX",
+        "Saint-Louis",
+        "le Saint-Louis",
+        "la Saint-Louis",
+        "les Saint-Louis"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Sa... ».",
-      "explanation": "Il s'agit de Saint Louis (roi célèbre pour sa justice)."
+      "explanation": "Réponse : Saint Louis (roi célèbre pour sa justice)."
     },
     {
       "id": "cm1-sh-moy-plus-057",
@@ -27325,7 +26441,7 @@
         {
           "id": "p1",
           "left": "Intestin grêle",
-          "right": "absorption des nutriments"
+          "right": "organe où les nutriments passent dans le sang"
         },
         {
           "id": "p2",
@@ -27354,9 +26470,9 @@
       "question": "À quoi correspond « Biodiversité » ?",
       "illustration": "🌿",
       "choices": [
-        "invente l'imprimerie vers 1450",
-        "produite par le Soleil",
-        "général romain conquérant de la Gaule",
+        "transforment la matière en humus",
+        "disparition des forêts",
+        "eau propre à la consommation",
         "diversité des êtres vivants"
       ],
       "answerIndex": 3,
@@ -27368,7 +26484,7 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « libère Orléans en 1429 » ?",
+      "question": "Trouve le mot ou le nom : « libère Orléans en 1429 ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
@@ -27376,7 +26492,7 @@
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Je... ».",
-      "explanation": "Il s'agit de Jeanne d'Arc (libère Orléans en 1429)."
+      "explanation": "Réponse : Jeanne d'Arc (libère Orléans en 1429)."
     },
     {
       "id": "cm1-sh-moy-plus-060",
@@ -27398,7 +26514,7 @@
         {
           "id": "p3",
           "left": "Énergie hydraulique",
-          "right": "produite par l'eau"
+          "right": "énergie produite par la force de l'eau"
         },
         {
           "id": "p4",
@@ -27417,9 +26533,9 @@
       "question": "À quoi correspond « Décomposeurs » ?",
       "illustration": "🪱",
       "choices": [
-        "atteint l'Amérique en 1492",
-        "premier roi franc baptisé à Reims",
-        "produite par le vent",
+        "disparition des forêts",
+        "eau propre à la consommation",
+        "nettoie les eaux usées",
         "transforment la matière en humus"
       ],
       "answerIndex": 3,
@@ -27431,15 +26547,18 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « invente l'imprimerie vers 1450 » ?",
+      "question": "Trouve le mot ou le nom : « invente l'imprimerie vers 1450 ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Gutenberg"
+        "Gutenberg",
+        "le Gutenberg",
+        "la Gutenberg",
+        "les Gutenberg"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Gu... ».",
-      "explanation": "Il s'agit de Gutenberg (invente l'imprimerie vers 1450)."
+      "explanation": "Réponse : Gutenberg (invente l'imprimerie vers 1450)."
     },
     {
       "id": "cm1-sh-moy-plus-063",
@@ -27456,7 +26575,7 @@
         {
           "id": "p2",
           "left": "Énergie fossile",
-          "right": "pétrole, charbon, gaz"
+          "right": "énergie tirée du pétrole, du charbon ou du gaz"
         },
         {
           "id": "p3",
@@ -27480,29 +26599,36 @@
       "question": "À quoi correspond « Intestin grêle » ?",
       "illustration": "🩺",
       "choices": [
-        "absorption des nutriments",
-        "produite par l'eau",
-        "empereur sacré en l'an 800",
-        "vainqueur à Marignan (1515)"
+        "organe où les nutriments passent dans le sang",
+        "vaisseaux qui vont du cœur vers les organes",
+        "vaisseaux qui vont des organes vers le cœur",
+        "relie deux os mobiles"
       ],
       "answerIndex": 0,
       "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Intestin grêle : absorption des nutriments."
+      "explanation": "Intestin grêle : organe où les nutriments passent dans le sang."
     },
     {
       "id": "cm1-sh-moy-plus-065",
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « atteint l'Amérique en 1492 » ?",
+      "question": "Trouve le mot ou le nom : « atteint l'Amérique en 1492 ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Christophe Colomb"
+        "Christophe Colomb",
+        "le Christophe Colomb",
+        "la Christophe Colomb",
+        "les Christophe Colomb",
+        "Colomb",
+        "le Colomb",
+        "la Colomb",
+        "les Colomb"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Ch... ».",
-      "explanation": "Il s'agit de Christophe Colomb (atteint l'Amérique en 1492)."
+      "explanation": "Réponse : Christophe Colomb (atteint l'Amérique en 1492)."
     },
     {
       "id": "cm1-sh-moy-plus-066",
@@ -27514,7 +26640,7 @@
         {
           "id": "p1",
           "left": "Gibraltar",
-          "right": "détroit entre Espagne et Maroc"
+          "right": "détroit entre l'Espagne et le Maroc"
         },
         {
           "id": "p2",
@@ -27543,46 +26669,14 @@
       "question": "À quoi correspond « Artères » ?",
       "illustration": "❤️",
       "choices": [
-        "premier roi capétien (987)",
-        "peintre de La Joconde",
-        "du cœur vers les organes",
-        "pétrole, charbon, gaz"
+        "vaisseaux qui vont des organes vers le cœur",
+        "relie deux os mobiles",
+        "vaisseaux qui vont du cœur vers les organes",
+        "organe où les nutriments passent dans le sang"
       ],
       "answerIndex": 2,
       "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Artères : du cœur vers les organes."
-    },
-    {
-      "id": "cm1-sh-dif-plus-001",
-      "type": "qcm",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "À quoi correspond « Biodiversité » ?",
-      "illustration": "🌿",
-      "choices": [
-        "diversité des êtres vivants",
-        "produite par le Soleil",
-        "général romain conquérant de la Gaule",
-        "invente l'imprimerie vers 1450"
-      ],
-      "answerIndex": 0,
-      "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Biodiversité : diversité des êtres vivants."
-    },
-    {
-      "id": "cm1-sh-dif-plus-002",
-      "type": "fill_blank",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « roi célèbre pour sa justice » ?",
-      "promptBefore": "Réponse : ",
-      "promptAfter": "",
-      "acceptedAnswers": [
-        "Saint Louis"
-      ],
-      "caseSensitive": false,
-      "hint": "Indice : cela commence par « Sa... ».",
-      "explanation": "Il s'agit de Saint Louis (roi célèbre pour sa justice)."
+      "explanation": "Artères : vaisseaux qui vont du cœur vers les organes."
     },
     {
       "id": "cm1-sh-dif-plus-003",
@@ -27594,7 +26688,7 @@
         {
           "id": "p1",
           "left": "Artères",
-          "right": "du cœur vers les organes"
+          "right": "vaisseaux qui vont du cœur vers les organes"
         },
         {
           "id": "p2",
@@ -27609,43 +26703,11 @@
         {
           "id": "p4",
           "left": "Énergie hydraulique",
-          "right": "produite par l'eau"
+          "right": "énergie produite par la force de l'eau"
         }
       ],
       "hint": "Vérifie chaque définition avant d'associer.",
       "explanation": "Révision structurée des repères du programme."
-    },
-    {
-      "id": "cm1-sh-dif-plus-004",
-      "type": "qcm",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "À quoi correspond « Décomposeurs » ?",
-      "illustration": "🪱",
-      "choices": [
-        "premier roi franc baptisé à Reims",
-        "produite par le vent",
-        "transforment la matière en humus",
-        "atteint l'Amérique en 1492"
-      ],
-      "answerIndex": 2,
-      "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Décomposeurs : transforment la matière en humus."
-    },
-    {
-      "id": "cm1-sh-dif-plus-005",
-      "type": "fill_blank",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « libère Orléans en 1429 » ?",
-      "promptBefore": "Réponse : ",
-      "promptAfter": "",
-      "acceptedAnswers": [
-        "Jeanne d'Arc"
-      ],
-      "caseSensitive": false,
-      "hint": "Indice : cela commence par « Je... ».",
-      "explanation": "Il s'agit de Jeanne d'Arc (libère Orléans en 1429)."
     },
     {
       "id": "cm1-sh-dif-plus-006",
@@ -27667,7 +26729,7 @@
         {
           "id": "p3",
           "left": "Énergie fossile",
-          "right": "pétrole, charbon, gaz"
+          "right": "énergie tirée du pétrole, du charbon ou du gaz"
         },
         {
           "id": "p4",
@@ -27677,38 +26739,6 @@
       ],
       "hint": "Vérifie chaque définition avant d'associer.",
       "explanation": "Révision structurée des repères du programme."
-    },
-    {
-      "id": "cm1-sh-dif-plus-007",
-      "type": "qcm",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "À quoi correspond « Intestin grêle » ?",
-      "illustration": "🩺",
-      "choices": [
-        "vainqueur à Marignan (1515)",
-        "produite par l'eau",
-        "absorption des nutriments",
-        "empereur sacré en l'an 800"
-      ],
-      "answerIndex": 2,
-      "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Intestin grêle : absorption des nutriments."
-    },
-    {
-      "id": "cm1-sh-dif-plus-008",
-      "type": "fill_blank",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « invente l'imprimerie vers 1450 » ?",
-      "promptBefore": "Réponse : ",
-      "promptAfter": "",
-      "acceptedAnswers": [
-        "Gutenberg"
-      ],
-      "caseSensitive": false,
-      "hint": "Indice : cela commence par « Gu... ».",
-      "explanation": "Il s'agit de Gutenberg (invente l'imprimerie vers 1450)."
     },
     {
       "id": "cm1-sh-dif-plus-009",
@@ -27725,7 +26755,7 @@
         {
           "id": "p2",
           "left": "Gibraltar",
-          "right": "détroit entre Espagne et Maroc"
+          "right": "détroit entre l'Espagne et le Maroc"
         },
         {
           "id": "p3",
@@ -27740,38 +26770,6 @@
       ],
       "hint": "Vérifie chaque définition avant d'associer.",
       "explanation": "Révision structurée des repères du programme."
-    },
-    {
-      "id": "cm1-sh-dif-plus-010",
-      "type": "qcm",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "À quoi correspond « Artères » ?",
-      "illustration": "❤️",
-      "choices": [
-        "peintre de La Joconde",
-        "du cœur vers les organes",
-        "pétrole, charbon, gaz",
-        "premier roi capétien (987)"
-      ],
-      "answerIndex": 1,
-      "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Artères : du cœur vers les organes."
-    },
-    {
-      "id": "cm1-sh-dif-plus-011",
-      "type": "fill_blank",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « atteint l'Amérique en 1492 » ?",
-      "promptBefore": "Réponse : ",
-      "promptAfter": "",
-      "acceptedAnswers": [
-        "Christophe Colomb"
-      ],
-      "caseSensitive": false,
-      "hint": "Indice : cela commence par « Ch... ».",
-      "explanation": "Il s'agit de Christophe Colomb (atteint l'Amérique en 1492)."
     },
     {
       "id": "cm1-sh-dif-plus-012",
@@ -27812,60 +26810,46 @@
       "question": "À quoi correspond « Veines » ?",
       "illustration": "❤️",
       "choices": [
-        "premier tour du monde (1519-1522)",
-        "vainqueur à Bouvines (1214)",
-        "détroit entre Espagne et Maroc",
-        "des organes vers le cœur"
+        "relie deux os mobiles",
+        "organe où les nutriments passent dans le sang",
+        "vaisseaux qui vont du cœur vers les organes",
+        "vaisseaux qui vont des organes vers le cœur"
       ],
       "answerIndex": 3,
       "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Veines : des organes vers le cœur."
+      "explanation": "Veines : vaisseaux qui vont des organes vers le cœur."
     },
     {
       "id": "cm1-sh-dif-plus-014",
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « vainqueur à Marignan (1515) » ?",
+      "question": "Trouve le mot ou le nom : « vainqueur à Marignan (1515) ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "François Ier"
+        "François Ier",
+        "le François Ier",
+        "la François Ier",
+        "les François Ier",
+        "Francois Ier",
+        "le Francois Ier",
+        "la Francois Ier",
+        "les Francois Ier",
+        "François 1er",
+        "Francois 1er",
+        "François premier",
+        "le François premier",
+        "la François premier",
+        "les François premier",
+        "Francois premier",
+        "le Francois premier",
+        "la Francois premier",
+        "les Francois premier"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Fr... ».",
-      "explanation": "Il s'agit de François Ier (vainqueur à Marignan (1515))."
-    },
-    {
-      "id": "cm1-sh-dif-plus-015",
-      "type": "matching",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Associe chaque repère de sciences ou d'histoire-géo (difficile, série 5).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "Charlemagne",
-          "right": "empereur sacré en l'an 800"
-        },
-        {
-          "id": "p2",
-          "left": "Saint Louis",
-          "right": "roi célèbre pour sa justice"
-        },
-        {
-          "id": "p3",
-          "left": "Christophe Colomb",
-          "right": "atteint l'Amérique en 1492"
-        },
-        {
-          "id": "p4",
-          "left": "Magellan",
-          "right": "premier tour du monde (1519-1522)"
-        }
-      ],
-      "hint": "Vérifie chaque définition avant d'associer.",
-      "explanation": "Révision structurée des repères du programme."
+      "explanation": "Réponse : François Ier (vainqueur à Marignan (1515))."
     },
     {
       "id": "cm1-sh-dif-plus-016",
@@ -27875,9 +26859,9 @@
       "question": "À quoi correspond « Articulation » ?",
       "illustration": "🦴",
       "choices": [
-        "disparition des forêts",
-        "explore le Canada (1534)",
-        "roi célèbre pour sa justice",
+        "organe où les nutriments passent dans le sang",
+        "vaisseaux qui vont du cœur vers les organes",
+        "vaisseaux qui vont des organes vers le cœur",
         "relie deux os mobiles"
       ],
       "answerIndex": 3,
@@ -27889,46 +26873,27 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « peintre de La Joconde » ?",
+      "question": "Trouve le mot ou le nom : « peintre de La Joconde ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Léonard de Vinci"
+        "Léonard de Vinci",
+        "le Léonard de Vinci",
+        "la Léonard de Vinci",
+        "les Léonard de Vinci",
+        "Leonard de Vinci",
+        "le Leonard de Vinci",
+        "la Leonard de Vinci",
+        "les Leonard de Vinci",
+        "Vinci",
+        "le Vinci",
+        "la Vinci",
+        "les Vinci",
+        "de Vinci"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Lé... ».",
-      "explanation": "Il s'agit de Léonard de Vinci (peintre de La Joconde)."
-    },
-    {
-      "id": "cm1-sh-dif-plus-018",
-      "type": "matching",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Associe chaque repère de sciences ou d'histoire-géo (difficile, série 6).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "Jeanne d'Arc",
-          "right": "libère Orléans en 1429"
-        },
-        {
-          "id": "p2",
-          "left": "François Ier",
-          "right": "vainqueur à Marignan (1515)"
-        },
-        {
-          "id": "p3",
-          "left": "Jacques Cartier",
-          "right": "explore le Canada (1534)"
-        },
-        {
-          "id": "p4",
-          "left": "Louis XIV",
-          "right": "Roi-Soleil, monarchie absolue"
-        }
-      ],
-      "hint": "Vérifie chaque définition avant d'associer.",
-      "explanation": "Révision structurée des repères du programme."
+      "explanation": "Réponse : Léonard de Vinci (peintre de La Joconde)."
     },
     {
       "id": "cm1-sh-dif-plus-019",
@@ -27938,10 +26903,10 @@
       "question": "À quoi correspond « Fusion » ?",
       "illustration": "🧊",
       "choices": [
-        "libère Orléans en 1429",
-        "chef gaulois à Alésia (-52)",
+        "passage de liquide à solide",
+        "passage de liquide à gaz",
         "passage de solide à liquide",
-        "impose le français en 1539"
+        "passage de gaz à liquide"
       ],
       "answerIndex": 2,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -27952,46 +26917,22 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « premier tour du monde (1519-1522) » ?",
+      "question": "Trouve le mot ou le nom : « dirige le premier tour du monde (1519-1522), mais meurt en route ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Magellan"
+        "Magellan",
+        "le Magellan",
+        "la Magellan",
+        "les Magellan",
+        "Fernand de Magellan",
+        "le Fernand de Magellan",
+        "la Fernand de Magellan",
+        "les Fernand de Magellan"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Ma... ».",
-      "explanation": "Il s'agit de Magellan (premier tour du monde (1519-1522))."
-    },
-    {
-      "id": "cm1-sh-dif-plus-021",
-      "type": "matching",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Associe chaque repère de sciences ou d'histoire-géo (difficile, série 7).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "Léonard de Vinci",
-          "right": "peintre de La Joconde"
-        },
-        {
-          "id": "p2",
-          "left": "Villers-Cotterêts",
-          "right": "impose le français en 1539"
-        },
-        {
-          "id": "p3",
-          "left": "Colbert",
-          "right": "ministre des Finances de Louis XIV"
-        },
-        {
-          "id": "p4",
-          "left": "Versailles",
-          "right": "château symbole de Louis XIV"
-        }
-      ],
-      "hint": "Vérifie chaque définition avant d'associer.",
-      "explanation": "Révision structurée des repères du programme."
+      "explanation": "Réponse : Magellan (dirige le premier tour du monde (1519-1522), mais meurt en route)."
     },
     {
       "id": "cm1-sh-dif-plus-022",
@@ -28001,10 +26942,10 @@
       "question": "À quoi correspond « Solidification » ?",
       "illustration": "❄️",
       "choices": [
-        "invente l'imprimerie vers 1450",
-        "général romain conquérant de la Gaule",
+        "passage de liquide à gaz",
+        "passage de gaz à liquide",
         "passage de liquide à solide",
-        "signe l'édit de Nantes en 1598"
+        "passage de solide à liquide"
       ],
       "answerIndex": 2,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -28015,46 +26956,22 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « explore le Canada (1534) » ?",
+      "question": "Trouve le mot ou le nom : « explore le Canada (1534) ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Jacques Cartier"
+        "Jacques Cartier",
+        "le Jacques Cartier",
+        "la Jacques Cartier",
+        "les Jacques Cartier",
+        "Cartier",
+        "le Cartier",
+        "la Cartier",
+        "les Cartier"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Ja... ».",
-      "explanation": "Il s'agit de Jacques Cartier (explore le Canada (1534))."
-    },
-    {
-      "id": "cm1-sh-dif-plus-024",
-      "type": "matching",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Associe chaque repère de sciences ou d'histoire-géo (difficile, série 8).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "Henri IV",
-          "right": "signe l'édit de Nantes en 1598"
-        },
-        {
-          "id": "p2",
-          "left": "Vauban",
-          "right": "architecte des fortifications"
-        },
-        {
-          "id": "p3",
-          "left": "Chambord",
-          "right": "château de la Renaissance"
-        },
-        {
-          "id": "p4",
-          "left": "Art gothique",
-          "right": "cathédrales hautes et lumineuses"
-        }
-      ],
-      "hint": "Vérifie chaque définition avant d'associer.",
-      "explanation": "Révision structurée des repères du programme."
+      "explanation": "Réponse : Jacques Cartier (explore le Canada (1534))."
     },
     {
       "id": "cm1-sh-dif-plus-025",
@@ -28064,9 +26981,9 @@
       "question": "À quoi correspond « Évaporation » ?",
       "illustration": "💨",
       "choices": [
-        "atteint l'Amérique en 1492",
-        "Roi-Soleil, monarchie absolue",
-        "premier roi franc baptisé à Reims",
+        "passage de gaz à liquide",
+        "passage de solide à liquide",
+        "passage de liquide à solide",
         "passage de liquide à gaz"
       ],
       "answerIndex": 3,
@@ -28078,46 +26995,22 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « impose le français en 1539 » ?",
+      "question": "Trouve le mot ou le nom : « ordonnance de 1539 qui impose le français dans les actes officiels ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Villers-Cotterêts"
+        "Villers-Cotterêts",
+        "le Villers-Cotterêts",
+        "la Villers-Cotterêts",
+        "les Villers-Cotterêts",
+        "Villers-Cotterets",
+        "le Villers-Cotterets",
+        "la Villers-Cotterets",
+        "les Villers-Cotterets"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Vi... ».",
-      "explanation": "Il s'agit de Villers-Cotterêts (impose le français en 1539)."
-    },
-    {
-      "id": "cm1-sh-dif-plus-027",
-      "type": "matching",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Associe chaque repère de sciences ou d'histoire-géo (difficile, série 9).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "Molière",
-          "right": "auteur de théâtre sous Louis XIV"
-        },
-        {
-          "id": "p2",
-          "left": "Pont du Gard",
-          "right": "aqueduc romain"
-        },
-        {
-          "id": "p3",
-          "left": "Humanisme",
-          "right": "mouvement intellectuel de la Renaissance"
-        },
-        {
-          "id": "p4",
-          "left": "Seine",
-          "right": "se jette dans la Manche"
-        }
-      ],
-      "hint": "Vérifie chaque définition avant d'associer.",
-      "explanation": "Révision structurée des repères du programme."
+      "explanation": "Réponse : Villers-Cotterêts (ordonnance de 1539 qui impose le français dans les actes officiels)."
     },
     {
       "id": "cm1-sh-dif-plus-028",
@@ -28127,10 +27020,10 @@
       "question": "À quoi correspond « Condensation » ?",
       "illustration": "☁️",
       "choices": [
-        "vainqueur à Marignan (1515)",
+        "passage de solide à liquide",
         "passage de gaz à liquide",
-        "ministre des Finances de Louis XIV",
-        "empereur sacré en l'an 800"
+        "passage de liquide à solide",
+        "passage de liquide à gaz"
       ],
       "answerIndex": 1,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -28141,46 +27034,19 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « signe l'édit de Nantes en 1598 » ?",
+      "question": "Trouve le mot ou le nom : « signe l'édit de Nantes en 1598 ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Henri IV"
+        "Henri IV",
+        "le Henri IV",
+        "la Henri IV",
+        "les Henri IV",
+        "l'Henri IV"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « He... ».",
-      "explanation": "Il s'agit de Henri IV (signe l'édit de Nantes en 1598)."
-    },
-    {
-      "id": "cm1-sh-dif-plus-030",
-      "type": "matching",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Associe chaque repère de sciences ou d'histoire-géo (difficile, série 10).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "Art roman",
-          "right": "églises aux murs épais"
-        },
-        {
-          "id": "p2",
-          "left": "Paléolithique",
-          "right": "chasseurs-cueilleurs nomades"
-        },
-        {
-          "id": "p3",
-          "left": "Loire",
-          "right": "se jette dans l'Atlantique"
-        },
-        {
-          "id": "p4",
-          "left": "Mont Blanc",
-          "right": "4 808 m dans les Alpes"
-        }
-      ],
-      "hint": "Vérifie chaque définition avant d'associer.",
-      "explanation": "Révision structurée des repères du programme."
+      "explanation": "Réponse : Henri IV (signe l'édit de Nantes en 1598)."
     },
     {
       "id": "cm1-sh-dif-plus-031",
@@ -28190,10 +27056,10 @@
       "question": "À quoi correspond « Énergie solaire » ?",
       "illustration": "☀️",
       "choices": [
-        "peintre de La Joconde",
+        "produite par le vent",
         "produite par le Soleil",
-        "architecte des fortifications",
-        "premier roi capétien (987)"
+        "énergie produite par la force de l'eau",
+        "énergie tirée du pétrole, du charbon ou du gaz"
       ],
       "answerIndex": 1,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -28204,46 +27070,18 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « Roi-Soleil, monarchie absolue » ?",
+      "question": "Trouve le mot ou le nom : « Roi-Soleil, monarchie absolue ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Louis XIV"
+        "Louis XIV",
+        "le Louis XIV",
+        "la Louis XIV",
+        "les Louis XIV"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Lo... ».",
-      "explanation": "Il s'agit de Louis XIV (Roi-Soleil, monarchie absolue)."
-    },
-    {
-      "id": "cm1-sh-dif-plus-033",
-      "type": "matching",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Associe chaque repère de sciences ou d'histoire-géo (difficile, série 11).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "Néolithique",
-          "right": "agriculture et villages sédentaires"
-        },
-        {
-          "id": "p2",
-          "left": "Rhône",
-          "right": "se jette en Méditerranée"
-        },
-        {
-          "id": "p3",
-          "left": "Puy de Dôme",
-          "right": "volcan du Massif central"
-        },
-        {
-          "id": "p4",
-          "left": "Eau potable",
-          "right": "eau propre à la consommation"
-        }
-      ],
-      "hint": "Vérifie chaque définition avant d'associer.",
-      "explanation": "Révision structurée des repères du programme."
+      "explanation": "Réponse : Louis XIV (Roi-Soleil, monarchie absolue)."
     },
     {
       "id": "cm1-sh-dif-plus-034",
@@ -28253,10 +27091,10 @@
       "question": "À quoi correspond « Énergie éolienne » ?",
       "illustration": "🌬️",
       "choices": [
-        "vainqueur à Bouvines (1214)",
+        "énergie produite par la force de l'eau",
         "produite par le vent",
-        "premier tour du monde (1519-1522)",
-        "auteur de théâtre sous Louis XIV"
+        "énergie tirée du pétrole, du charbon ou du gaz",
+        "produite par le Soleil"
       ],
       "answerIndex": 1,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -28267,46 +27105,18 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « ministre des Finances de Louis XIV » ?",
+      "question": "Trouve le mot ou le nom : « ministre des Finances de Louis XIV ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Colbert"
+        "Colbert",
+        "le Colbert",
+        "la Colbert",
+        "les Colbert"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Co... ».",
-      "explanation": "Il s'agit de Colbert (ministre des Finances de Louis XIV)."
-    },
-    {
-      "id": "cm1-sh-dif-plus-036",
-      "type": "matching",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Associe chaque repère de sciences ou d'histoire-géo (difficile, série 12).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "Garonne",
-          "right": "traverse Bordeaux"
-        },
-        {
-          "id": "p2",
-          "left": "13 régions",
-          "right": "nombre de régions métropolitaines"
-        },
-        {
-          "id": "p3",
-          "left": "Station d'épuration",
-          "right": "nettoie les eaux usées"
-        },
-        {
-          "id": "p4",
-          "left": "Intestin grêle",
-          "right": "absorption des nutriments"
-        }
-      ],
-      "hint": "Vérifie chaque définition avant d'associer.",
-      "explanation": "Révision structurée des repères du programme."
+      "explanation": "Réponse : Colbert (ministre des Finances de Louis XIV)."
     },
     {
       "id": "cm1-sh-dif-plus-037",
@@ -28316,60 +27126,32 @@
       "question": "À quoi correspond « Énergie hydraulique » ?",
       "illustration": "💧",
       "choices": [
-        "explore le Canada (1534)",
-        "roi célèbre pour sa justice",
-        "château symbole de Louis XIV",
-        "produite par l'eau"
+        "énergie tirée du pétrole, du charbon ou du gaz",
+        "produite par le Soleil",
+        "produite par le vent",
+        "énergie produite par la force de l'eau"
       ],
       "answerIndex": 3,
       "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Énergie hydraulique : produite par l'eau."
+      "explanation": "Énergie hydraulique : énergie produite par la force de l'eau."
     },
     {
       "id": "cm1-sh-dif-plus-038",
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « architecte des fortifications » ?",
+      "question": "Trouve le mot ou le nom : « architecte des fortifications ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Vauban"
+        "Vauban",
+        "le Vauban",
+        "la Vauban",
+        "les Vauban"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Va... ».",
-      "explanation": "Il s'agit de Vauban (architecte des fortifications)."
-    },
-    {
-      "id": "cm1-sh-dif-plus-039",
-      "type": "matching",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Associe chaque repère de sciences ou d'histoire-géo (difficile, série 13).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "Affluent",
-          "right": "rivière qui se jette dans un fleuve"
-        },
-        {
-          "id": "p2",
-          "left": "Biodiversité",
-          "right": "diversité des êtres vivants"
-        },
-        {
-          "id": "p3",
-          "left": "Artères",
-          "right": "du cœur vers les organes"
-        },
-        {
-          "id": "p4",
-          "left": "Fusion",
-          "right": "passage de solide à liquide"
-        }
-      ],
-      "hint": "Vérifie chaque définition avant d'associer.",
-      "explanation": "Révision structurée des repères du programme."
+      "explanation": "Réponse : Vauban (architecte des fortifications)."
     },
     {
       "id": "cm1-sh-dif-plus-040",
@@ -28379,60 +27161,36 @@
       "question": "À quoi correspond « Énergie fossile » ?",
       "illustration": "⛽",
       "choices": [
-        "château de la Renaissance",
-        "libère Orléans en 1429",
-        "pétrole, charbon, gaz",
-        "impose le français en 1539"
+        "produite par le Soleil",
+        "produite par le vent",
+        "énergie tirée du pétrole, du charbon ou du gaz",
+        "énergie produite par la force de l'eau"
       ],
       "answerIndex": 2,
       "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Énergie fossile : pétrole, charbon, gaz."
+      "explanation": "Énergie fossile : énergie tirée du pétrole, du charbon ou du gaz."
     },
     {
       "id": "cm1-sh-dif-plus-041",
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « auteur de théâtre sous Louis XIV » ?",
+      "question": "Trouve le mot ou le nom : « auteur de théâtre sous Louis XIV ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Molière"
+        "Molière",
+        "le Molière",
+        "la Molière",
+        "les Molière",
+        "Moliere",
+        "le Moliere",
+        "la Moliere",
+        "les Moliere"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Mo... ».",
-      "explanation": "Il s'agit de Molière (auteur de théâtre sous Louis XIV)."
-    },
-    {
-      "id": "cm1-sh-dif-plus-042",
-      "type": "matching",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Associe chaque repère de sciences ou d'histoire-géo (difficile, série 14).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "Décomposeurs",
-          "right": "transforment la matière en humus"
-        },
-        {
-          "id": "p2",
-          "left": "Veines",
-          "right": "des organes vers le cœur"
-        },
-        {
-          "id": "p3",
-          "left": "Solidification",
-          "right": "passage de liquide à solide"
-        },
-        {
-          "id": "p4",
-          "left": "Énergie solaire",
-          "right": "produite par le Soleil"
-        }
-      ],
-      "hint": "Vérifie chaque définition avant d'associer.",
-      "explanation": "Révision structurée des repères du programme."
+      "explanation": "Réponse : Molière (auteur de théâtre sous Louis XIV)."
     },
     {
       "id": "cm1-sh-dif-plus-043",
@@ -28442,60 +27200,32 @@
       "question": "À quoi correspond « Gibraltar » ?",
       "illustration": "🌊",
       "choices": [
-        "signe l'édit de Nantes en 1598",
-        "aqueduc romain",
-        "détroit entre Espagne et Maroc",
-        "invente l'imprimerie vers 1450"
+        "se jette dans la Manche",
+        "se jette en Méditerranée",
+        "détroit entre l'Espagne et le Maroc",
+        "plus haut sommet des Alpes"
       ],
       "answerIndex": 2,
       "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Gibraltar : détroit entre Espagne et Maroc."
+      "explanation": "Gibraltar : détroit entre l'Espagne et le Maroc."
     },
     {
       "id": "cm1-sh-dif-plus-044",
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « château symbole de Louis XIV » ?",
+      "question": "Trouve le mot ou le nom : « château symbole de Louis XIV ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Versailles"
+        "Versailles",
+        "le Versailles",
+        "la Versailles",
+        "les Versailles"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Ve... ».",
-      "explanation": "Il s'agit de Versailles (château symbole de Louis XIV)."
-    },
-    {
-      "id": "cm1-sh-dif-plus-045",
-      "type": "matching",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Associe chaque repère de sciences ou d'histoire-géo (difficile, série 15).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "Articulation",
-          "right": "relie deux os mobiles"
-        },
-        {
-          "id": "p2",
-          "left": "Évaporation",
-          "right": "passage de liquide à gaz"
-        },
-        {
-          "id": "p3",
-          "left": "Énergie éolienne",
-          "right": "produite par le vent"
-        },
-        {
-          "id": "p4",
-          "left": "Gibraltar",
-          "right": "détroit entre Espagne et Maroc"
-        }
-      ],
-      "hint": "Vérifie chaque définition avant d'associer.",
-      "explanation": "Révision structurée des repères du programme."
+      "explanation": "Réponse : Versailles (château symbole de Louis XIV)."
     },
     {
       "id": "cm1-sh-dif-plus-046",
@@ -28506,437 +27236,31 @@
       "illustration": "🌳",
       "choices": [
         "disparition des forêts",
-        "Roi-Soleil, monarchie absolue",
-        "églises aux murs épais",
-        "atteint l'Amérique en 1492"
+        "eau propre à la consommation",
+        "nettoie les eaux usées",
+        "diversité des êtres vivants"
       ],
       "answerIndex": 0,
       "hint": "Relie ce repère à la leçon correspondante.",
       "explanation": "Déforestation : disparition des forêts."
     },
     {
-      "id": "cm1-sh-dif-plus-047",
-      "type": "fill_blank",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « château de la Renaissance » ?",
-      "promptBefore": "Réponse : ",
-      "promptAfter": "",
-      "acceptedAnswers": [
-        "Chambord"
-      ],
-      "caseSensitive": false,
-      "hint": "Indice : cela commence par « Ch... ».",
-      "explanation": "Il s'agit de Chambord (château de la Renaissance)."
-    },
-    {
-      "id": "cm1-sh-dif-plus-048",
-      "type": "matching",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Associe chaque repère de sciences ou d'histoire-géo (difficile, série 16).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "Condensation",
-          "right": "passage de gaz à liquide"
-        },
-        {
-          "id": "p2",
-          "left": "Énergie hydraulique",
-          "right": "produite par l'eau"
-        },
-        {
-          "id": "p3",
-          "left": "Déforestation",
-          "right": "disparition des forêts"
-        },
-        {
-          "id": "p4",
-          "left": "Clovis",
-          "right": "premier roi franc baptisé à Reims"
-        }
-      ],
-      "hint": "Vérifie chaque définition avant d'associer.",
-      "explanation": "Révision structurée des repères du programme."
-    },
-    {
-      "id": "cm1-sh-dif-plus-049",
-      "type": "qcm",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "À quoi correspond « Vercingétorix » ?",
-      "illustration": "🛡️",
-      "choices": [
-        "chef gaulois à Alésia (-52)",
-        "cathédrales hautes et lumineuses",
-        "vainqueur à Marignan (1515)",
-        "ministre des Finances de Louis XIV"
-      ],
-      "answerIndex": 0,
-      "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Vercingétorix : chef gaulois à Alésia (-52)."
-    },
-    {
       "id": "cm1-sh-dif-plus-050",
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « aqueduc romain » ?",
+      "question": "Trouve le mot ou le nom : « aqueduc romain ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Pont du Gard"
+        "Pont du Gard",
+        "le Pont du Gard",
+        "la Pont du Gard",
+        "les Pont du Gard"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Po... ».",
-      "explanation": "Il s'agit de Pont du Gard (aqueduc romain)."
-    },
-    {
-      "id": "cm1-sh-dif-plus-051",
-      "type": "matching",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Associe chaque repère de sciences ou d'histoire-géo (difficile, série 17).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "Énergie fossile",
-          "right": "pétrole, charbon, gaz"
-        },
-        {
-          "id": "p2",
-          "left": "Vercingétorix",
-          "right": "chef gaulois à Alésia (-52)"
-        },
-        {
-          "id": "p3",
-          "left": "Charlemagne",
-          "right": "empereur sacré en l'an 800"
-        },
-        {
-          "id": "p4",
-          "left": "Saint Louis",
-          "right": "roi célèbre pour sa justice"
-        }
-      ],
-      "hint": "Vérifie chaque définition avant d'associer.",
-      "explanation": "Révision structurée des repères du programme."
-    },
-    {
-      "id": "cm1-sh-dif-plus-052",
-      "type": "qcm",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "À quoi correspond « Jules César » ?",
-      "illustration": "🏛️",
-      "choices": [
-        "peintre de La Joconde",
-        "architecte des fortifications",
-        "général romain conquérant de la Gaule",
-        "mouvement intellectuel de la Renaissance"
-      ],
-      "answerIndex": 2,
-      "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Jules César : général romain conquérant de la Gaule."
-    },
-    {
-      "id": "cm1-sh-dif-plus-053",
-      "type": "fill_blank",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « églises aux murs épais » ?",
-      "promptBefore": "Réponse : ",
-      "promptAfter": "",
-      "acceptedAnswers": [
-        "Art roman"
-      ],
-      "caseSensitive": false,
-      "hint": "Indice : cela commence par « Ar... ».",
-      "explanation": "Il s'agit de Art roman (églises aux murs épais)."
-    },
-    {
-      "id": "cm1-sh-dif-plus-054",
-      "type": "matching",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Associe chaque repère de sciences ou d'histoire-géo (difficile, série 18).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "Jules César",
-          "right": "général romain conquérant de la Gaule"
-        },
-        {
-          "id": "p2",
-          "left": "Hugues Capet",
-          "right": "premier roi capétien (987)"
-        },
-        {
-          "id": "p3",
-          "left": "Jeanne d'Arc",
-          "right": "libère Orléans en 1429"
-        },
-        {
-          "id": "p4",
-          "left": "François Ier",
-          "right": "vainqueur à Marignan (1515)"
-        }
-      ],
-      "hint": "Vérifie chaque définition avant d'associer.",
-      "explanation": "Révision structurée des repères du programme."
-    },
-    {
-      "id": "cm1-sh-dif-plus-055",
-      "type": "qcm",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "À quoi correspond « Clovis » ?",
-      "illustration": "👑",
-      "choices": [
-        "premier roi franc baptisé à Reims",
-        "auteur de théâtre sous Louis XIV",
-        "premier tour du monde (1519-1522)",
-        "chasseurs-cueilleurs nomades"
-      ],
-      "answerIndex": 0,
-      "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Clovis : premier roi franc baptisé à Reims."
-    },
-    {
-      "id": "cm1-sh-dif-plus-056",
-      "type": "fill_blank",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « cathédrales hautes et lumineuses » ?",
-      "promptBefore": "Réponse : ",
-      "promptAfter": "",
-      "acceptedAnswers": [
-        "Art gothique"
-      ],
-      "caseSensitive": false,
-      "hint": "Indice : cela commence par « Ar... ».",
-      "explanation": "Il s'agit de Art gothique (cathédrales hautes et lumineuses)."
-    },
-    {
-      "id": "cm1-sh-dif-plus-057",
-      "type": "matching",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Associe chaque repère de sciences ou d'histoire-géo (difficile, série 19).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "Philippe Auguste",
-          "right": "vainqueur à Bouvines (1214)"
-        },
-        {
-          "id": "p2",
-          "left": "Gutenberg",
-          "right": "invente l'imprimerie vers 1450"
-        },
-        {
-          "id": "p3",
-          "left": "Léonard de Vinci",
-          "right": "peintre de La Joconde"
-        },
-        {
-          "id": "p4",
-          "left": "Villers-Cotterêts",
-          "right": "impose le français en 1539"
-        }
-      ],
-      "hint": "Vérifie chaque définition avant d'associer.",
-      "explanation": "Révision structurée des repères du programme."
-    },
-    {
-      "id": "cm1-sh-dif-plus-058",
-      "type": "qcm",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "À quoi correspond « Charlemagne » ?",
-      "illustration": "📜",
-      "choices": [
-        "empereur sacré en l'an 800",
-        "agriculture et villages sédentaires",
-        "château symbole de Louis XIV",
-        "explore le Canada (1534)"
-      ],
-      "answerIndex": 0,
-      "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Charlemagne : empereur sacré en l'an 800."
-    },
-    {
-      "id": "cm1-sh-dif-plus-059",
-      "type": "fill_blank",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « mouvement intellectuel de la Renaissance » ?",
-      "promptBefore": "Réponse : ",
-      "promptAfter": "",
-      "acceptedAnswers": [
-        "Humanisme"
-      ],
-      "caseSensitive": false,
-      "hint": "Indice : cela commence par « Hu... ».",
-      "explanation": "Il s'agit de Humanisme (mouvement intellectuel de la Renaissance)."
-    },
-    {
-      "id": "cm1-sh-dif-plus-060",
-      "type": "matching",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Associe chaque repère de sciences ou d'histoire-géo (difficile, série 20).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "Christophe Colomb",
-          "right": "atteint l'Amérique en 1492"
-        },
-        {
-          "id": "p2",
-          "left": "Magellan",
-          "right": "premier tour du monde (1519-1522)"
-        },
-        {
-          "id": "p3",
-          "left": "Henri IV",
-          "right": "signe l'édit de Nantes en 1598"
-        },
-        {
-          "id": "p4",
-          "left": "Vauban",
-          "right": "architecte des fortifications"
-        }
-      ],
-      "hint": "Vérifie chaque définition avant d'associer.",
-      "explanation": "Révision structurée des repères du programme."
-    },
-    {
-      "id": "cm1-sh-dif-plus-061",
-      "type": "qcm",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "À quoi correspond « Hugues Capet » ?",
-      "illustration": "👑",
-      "choices": [
-        "se jette dans la Manche",
-        "premier roi capétien (987)",
-        "impose le français en 1539",
-        "château de la Renaissance"
-      ],
-      "answerIndex": 1,
-      "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Hugues Capet : premier roi capétien (987)."
-    },
-    {
-      "id": "cm1-sh-dif-plus-062",
-      "type": "fill_blank",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « chasseurs-cueilleurs nomades » ?",
-      "promptBefore": "Réponse : ",
-      "promptAfter": "",
-      "acceptedAnswers": [
-        "Paléolithique"
-      ],
-      "caseSensitive": false,
-      "hint": "Indice : cela commence par « Pa... ».",
-      "explanation": "Il s'agit de Paléolithique (chasseurs-cueilleurs nomades)."
-    },
-    {
-      "id": "cm1-sh-dif-plus-063",
-      "type": "matching",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Associe chaque repère de sciences ou d'histoire-géo (difficile, série 21).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "Jacques Cartier",
-          "right": "explore le Canada (1534)"
-        },
-        {
-          "id": "p2",
-          "left": "Louis XIV",
-          "right": "Roi-Soleil, monarchie absolue"
-        },
-        {
-          "id": "p3",
-          "left": "Molière",
-          "right": "auteur de théâtre sous Louis XIV"
-        },
-        {
-          "id": "p4",
-          "left": "Pont du Gard",
-          "right": "aqueduc romain"
-        }
-      ],
-      "hint": "Vérifie chaque définition avant d'associer.",
-      "explanation": "Révision structurée des repères du programme."
-    },
-    {
-      "id": "cm1-sh-dif-plus-064",
-      "type": "qcm",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "À quoi correspond « Philippe Auguste » ?",
-      "illustration": "⚔️",
-      "choices": [
-        "signe l'édit de Nantes en 1598",
-        "vainqueur à Bouvines (1214)",
-        "se jette dans l'Atlantique",
-        "aqueduc romain"
-      ],
-      "answerIndex": 1,
-      "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Philippe Auguste : vainqueur à Bouvines (1214)."
-    },
-    {
-      "id": "cm1-sh-dif-plus-065",
-      "type": "fill_blank",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « agriculture et villages sédentaires » ?",
-      "promptBefore": "Réponse : ",
-      "promptAfter": "",
-      "acceptedAnswers": [
-        "Néolithique"
-      ],
-      "caseSensitive": false,
-      "hint": "Indice : cela commence par « Né... ».",
-      "explanation": "Il s'agit de Néolithique (agriculture et villages sédentaires)."
-    },
-    {
-      "id": "cm1-sh-dif-plus-066",
-      "type": "matching",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Associe chaque repère de sciences ou d'histoire-géo (difficile, série 22).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "Colbert",
-          "right": "ministre des Finances de Louis XIV"
-        },
-        {
-          "id": "p2",
-          "left": "Versailles",
-          "right": "château symbole de Louis XIV"
-        },
-        {
-          "id": "p3",
-          "left": "Art roman",
-          "right": "églises aux murs épais"
-        },
-        {
-          "id": "p4",
-          "left": "Paléolithique",
-          "right": "chasseurs-cueilleurs nomades"
-        }
-      ],
-      "hint": "Vérifie chaque définition avant d'associer.",
-      "explanation": "Révision structurée des repères du programme."
+      "explanation": "Réponse : Pont du Gard (aqueduc romain)."
     },
     {
       "id": "cm1-en-fac-plus-001",
@@ -29027,7 +27351,9 @@
       "promptBefore": "En anglais : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "living room"
+        "living room",
+        "sitting room",
+        "lounge"
       ],
       "caseSensitive": false,
       "hint": "Ce mot commence par « li... ».",
@@ -29279,7 +27605,8 @@
       "promptBefore": "En anglais : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "dinner"
+        "dinner",
+        "supper"
       ],
       "caseSensitive": false,
       "hint": "Ce mot commence par « di... ».",
@@ -29657,7 +27984,8 @@
       "promptBefore": "En anglais : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "football"
+        "football",
+        "soccer"
       ],
       "caseSensitive": false,
       "hint": "Ce mot commence par « fo... ».",
@@ -30161,7 +28489,8 @@
       "promptBefore": "En anglais : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "trousers"
+        "trousers",
+        "pants"
       ],
       "caseSensitive": false,
       "hint": "Ce mot commence par « tr... ».",
@@ -30342,38 +28671,6 @@
       "explanation": "« bedroom » se traduit par « chambre »."
     },
     {
-      "id": "cm1-en-moy-plus-001",
-      "type": "qcm",
-      "subject": "anglais",
-      "difficulty": "moyen",
-      "question": "Que signifie « kitchen » en français ?",
-      "illustration": "🇬🇧",
-      "choices": [
-        "dîner",
-        "manteau",
-        "cyclisme",
-        "cuisine"
-      ],
-      "answerIndex": 3,
-      "hint": "Lis le mot anglais à voix haute pour reconnaître son sens.",
-      "explanation": "« kitchen » se traduit par « cuisine »."
-    },
-    {
-      "id": "cm1-en-moy-plus-002",
-      "type": "fill_blank",
-      "subject": "anglais",
-      "difficulty": "moyen",
-      "question": "Traduis « ensoleillé » en anglais.",
-      "promptBefore": "En anglais : ",
-      "promptAfter": "",
-      "acceptedAnswers": [
-        "sunny"
-      ],
-      "caseSensitive": false,
-      "hint": "Ce mot commence par « su... ».",
-      "explanation": "« ensoleillé » se dit « sunny » en anglais."
-    },
-    {
       "id": "cm1-en-moy-plus-003",
       "type": "matching",
       "subject": "anglais",
@@ -30403,23 +28700,6 @@
       ],
       "hint": "Associe d'abord les mots que tu connais le mieux.",
       "explanation": "Révision du vocabulaire et des structures d'anglais."
-    },
-    {
-      "id": "cm1-en-moy-plus-004",
-      "type": "qcm",
-      "subject": "anglais",
-      "difficulty": "moyen",
-      "question": "Que signifie « bedroom » en français ?",
-      "illustration": "🇬🇧",
-      "choices": [
-        "beurre",
-        "chambre",
-        "chapeau",
-        "football"
-      ],
-      "answerIndex": 1,
-      "hint": "Lis le mot anglais à voix haute pour reconnaître son sens.",
-      "explanation": "« bedroom » se traduit par « chambre »."
     },
     {
       "id": "cm1-en-moy-plus-005",
@@ -31060,7 +29340,8 @@
       "promptBefore": "En anglais : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "next to"
+        "next to",
+        "beside"
       ],
       "caseSensitive": false,
       "hint": "Ce mot commence par « ne... ».",
@@ -31130,37 +29411,6 @@
       "explanation": "« entre » se dit « between » en anglais."
     },
     {
-      "id": "cm1-en-moy-plus-039",
-      "type": "matching",
-      "subject": "anglais",
-      "difficulty": "moyen",
-      "question": "Associe chaque mot anglais à sa traduction (moyen, série 13).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "fifty",
-          "right": "50"
-        },
-        {
-          "id": "p2",
-          "left": "February",
-          "right": "février"
-        },
-        {
-          "id": "p3",
-          "left": "May",
-          "right": "mai"
-        },
-        {
-          "id": "p4",
-          "left": "August",
-          "right": "août"
-        }
-      ],
-      "hint": "Associe d'abord les mots que tu connais le mieux.",
-      "explanation": "Révision du vocabulaire et des structures d'anglais."
-    },
-    {
       "id": "cm1-en-moy-plus-040",
       "type": "qcm",
       "subject": "anglais",
@@ -31186,42 +29436,13 @@
       "promptBefore": "En anglais : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "mother"
+        "mother",
+        "mum",
+        "mom"
       ],
       "caseSensitive": false,
       "hint": "Ce mot commence par « mo... ».",
       "explanation": "« mère » se dit « mother » en anglais."
-    },
-    {
-      "id": "cm1-en-moy-plus-042",
-      "type": "matching",
-      "subject": "anglais",
-      "difficulty": "moyen",
-      "question": "Associe chaque mot anglais à sa traduction (moyen, série 14).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "March",
-          "right": "mars"
-        },
-        {
-          "id": "p2",
-          "left": "June",
-          "right": "juin"
-        },
-        {
-          "id": "p3",
-          "left": "September",
-          "right": "septembre"
-        },
-        {
-          "id": "p4",
-          "left": "December",
-          "right": "décembre"
-        }
-      ],
-      "hint": "Associe d'abord les mots que tu connais le mieux.",
-      "explanation": "Révision du vocabulaire et des structures d'anglais."
     },
     {
       "id": "cm1-en-moy-plus-043",
@@ -31249,42 +29470,12 @@
       "promptBefore": "En anglais : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "father"
+        "father",
+        "dad"
       ],
       "caseSensitive": false,
       "hint": "Ce mot commence par « fa... ».",
       "explanation": "« père » se dit « father » en anglais."
-    },
-    {
-      "id": "cm1-en-moy-plus-045",
-      "type": "matching",
-      "subject": "anglais",
-      "difficulty": "moyen",
-      "question": "Associe chaque mot anglais à sa traduction (moyen, série 15).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "July",
-          "right": "juillet"
-        },
-        {
-          "id": "p2",
-          "left": "October",
-          "right": "octobre"
-        },
-        {
-          "id": "p3",
-          "left": "spring",
-          "right": "printemps"
-        },
-        {
-          "id": "p4",
-          "left": "winter",
-          "right": "hiver"
-        }
-      ],
-      "hint": "Associe d'abord les mots que tu connais le mieux.",
-      "explanation": "Révision du vocabulaire et des structures d'anglais."
     },
     {
       "id": "cm1-en-moy-plus-046",
@@ -31319,37 +29510,6 @@
       "explanation": "« frère » se dit « brother » en anglais."
     },
     {
-      "id": "cm1-en-moy-plus-048",
-      "type": "matching",
-      "subject": "anglais",
-      "difficulty": "moyen",
-      "question": "Associe chaque mot anglais à sa traduction (moyen, série 16).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "November",
-          "right": "novembre"
-        },
-        {
-          "id": "p2",
-          "left": "summer",
-          "right": "été"
-        },
-        {
-          "id": "p3",
-          "left": "kitchen",
-          "right": "cuisine"
-        },
-        {
-          "id": "p4",
-          "left": "living room",
-          "right": "salon"
-        }
-      ],
-      "hint": "Associe d'abord les mots que tu connais le mieux.",
-      "explanation": "Révision du vocabulaire et des structures d'anglais."
-    },
-    {
       "id": "cm1-en-moy-plus-049",
       "type": "qcm",
       "subject": "anglais",
@@ -31382,37 +29542,6 @@
       "explanation": "« sœur » se dit « sister » en anglais."
     },
     {
-      "id": "cm1-en-moy-plus-051",
-      "type": "matching",
-      "subject": "anglais",
-      "difficulty": "moyen",
-      "question": "Associe chaque mot anglais à sa traduction (moyen, série 17).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "autumn",
-          "right": "automne"
-        },
-        {
-          "id": "p2",
-          "left": "bedroom",
-          "right": "chambre"
-        },
-        {
-          "id": "p3",
-          "left": "garden",
-          "right": "jardin"
-        },
-        {
-          "id": "p4",
-          "left": "dinner",
-          "right": "dîner"
-        }
-      ],
-      "hint": "Associe d'abord les mots que tu connais le mieux.",
-      "explanation": "Révision du vocabulaire et des structures d'anglais."
-    },
-    {
       "id": "cm1-en-moy-plus-052",
       "type": "qcm",
       "subject": "anglais",
@@ -31438,42 +29567,13 @@
       "promptBefore": "En anglais : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "grandmother"
+        "grandmother",
+        "grandma",
+        "granny"
       ],
       "caseSensitive": false,
       "hint": "Ce mot commence par « gr... ».",
       "explanation": "« grand-mère » se dit « grandmother » en anglais."
-    },
-    {
-      "id": "cm1-en-moy-plus-054",
-      "type": "matching",
-      "subject": "anglais",
-      "difficulty": "moyen",
-      "question": "Associe chaque mot anglais à sa traduction (moyen, série 18).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "bathroom",
-          "right": "salle de bain"
-        },
-        {
-          "id": "p2",
-          "left": "breakfast",
-          "right": "petit-déjeuner"
-        },
-        {
-          "id": "p3",
-          "left": "butter",
-          "right": "beurre"
-        },
-        {
-          "id": "p4",
-          "left": "swimming",
-          "right": "natation"
-        }
-      ],
-      "hint": "Associe d'abord les mots que tu connais le mieux.",
-      "explanation": "Révision du vocabulaire et des structures d'anglais."
     },
     {
       "id": "cm1-en-moy-plus-055",
@@ -31508,37 +29608,6 @@
       "explanation": "« oncle » se dit « uncle » en anglais."
     },
     {
-      "id": "cm1-en-moy-plus-057",
-      "type": "matching",
-      "subject": "anglais",
-      "difficulty": "moyen",
-      "question": "Associe chaque mot anglais à sa traduction (moyen, série 19).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "lunch",
-          "right": "déjeuner"
-        },
-        {
-          "id": "p2",
-          "left": "jam",
-          "right": "confiture"
-        },
-        {
-          "id": "p3",
-          "left": "cycling",
-          "right": "cyclisme"
-        },
-        {
-          "id": "p4",
-          "left": "singing",
-          "right": "chant"
-        }
-      ],
-      "hint": "Associe d'abord les mots que tu connais le mieux.",
-      "explanation": "Révision du vocabulaire et des structures d'anglais."
-    },
-    {
       "id": "cm1-en-moy-plus-058",
       "type": "qcm",
       "subject": "anglais",
@@ -31564,42 +29633,12 @@
       "promptBefore": "En anglais : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "happy"
+        "happy",
+        "glad"
       ],
       "caseSensitive": false,
       "hint": "Ce mot commence par « ha... ».",
       "explanation": "« heureux » se dit « happy » en anglais."
-    },
-    {
-      "id": "cm1-en-moy-plus-060",
-      "type": "matching",
-      "subject": "anglais",
-      "difficulty": "moyen",
-      "question": "Associe chaque mot anglais à sa traduction (moyen, série 20).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "chicken",
-          "right": "poulet"
-        },
-        {
-          "id": "p2",
-          "left": "football",
-          "right": "football"
-        },
-        {
-          "id": "p3",
-          "left": "reading",
-          "right": "lecture"
-        },
-        {
-          "id": "p4",
-          "left": "shoes",
-          "right": "chaussures"
-        }
-      ],
-      "hint": "Associe d'abord les mots que tu connais le mieux.",
-      "explanation": "Révision du vocabulaire et des structures d'anglais."
     },
     {
       "id": "cm1-en-moy-plus-061",
@@ -31634,37 +29673,6 @@
       "explanation": "« triste » se dit « sad » en anglais."
     },
     {
-      "id": "cm1-en-moy-plus-063",
-      "type": "matching",
-      "subject": "anglais",
-      "difficulty": "moyen",
-      "question": "Associe chaque mot anglais à sa traduction (moyen, série 21).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "dancing",
-          "right": "danse"
-        },
-        {
-          "id": "p2",
-          "left": "coat",
-          "right": "manteau"
-        },
-        {
-          "id": "p3",
-          "left": "dress",
-          "right": "robe"
-        },
-        {
-          "id": "p4",
-          "left": "sunny",
-          "right": "ensoleillé"
-        }
-      ],
-      "hint": "Associe d'abord les mots que tu connais le mieux.",
-      "explanation": "Révision du vocabulaire et des structures d'anglais."
-    },
-    {
       "id": "cm1-en-moy-plus-064",
       "type": "qcm",
       "subject": "anglais",
@@ -31697,37 +29705,6 @@
       "explanation": "« fatigué » se dit « tired » en anglais."
     },
     {
-      "id": "cm1-en-moy-plus-066",
-      "type": "matching",
-      "subject": "anglais",
-      "difficulty": "moyen",
-      "question": "Associe chaque mot anglais à sa traduction (moyen, série 22).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "hat",
-          "right": "chapeau"
-        },
-        {
-          "id": "p2",
-          "left": "trousers",
-          "right": "pantalon"
-        },
-        {
-          "id": "p3",
-          "left": "rainy",
-          "right": "pluvieux"
-        },
-        {
-          "id": "p4",
-          "left": "snowy",
-          "right": "neigeux"
-        }
-      ],
-      "hint": "Associe d'abord les mots que tu connais le mieux.",
-      "explanation": "Révision du vocabulaire et des structures d'anglais."
-    },
-    {
       "id": "cm1-en-moy-plus-067",
       "type": "qcm",
       "subject": "anglais",
@@ -31743,38 +29720,6 @@
       "answerIndex": 3,
       "hint": "Lis le mot anglais à voix haute pour reconnaître son sens.",
       "explanation": "« socks » se traduit par « chaussettes »."
-    },
-    {
-      "id": "cm1-en-dif-plus-001",
-      "type": "qcm",
-      "subject": "anglais",
-      "difficulty": "difficile",
-      "question": "Que signifie « trousers » en français ?",
-      "illustration": "🇬🇧",
-      "choices": [
-        "derrière",
-        "pantalon",
-        "froid",
-        "frère"
-      ],
-      "answerIndex": 1,
-      "hint": "Lis le mot anglais à voix haute pour reconnaître son sens.",
-      "explanation": "« trousers » se traduit par « pantalon »."
-    },
-    {
-      "id": "cm1-en-dif-plus-002",
-      "type": "fill_blank",
-      "subject": "anglais",
-      "difficulty": "difficile",
-      "question": "Traduis « triste » en anglais.",
-      "promptBefore": "En anglais : ",
-      "promptAfter": "",
-      "acceptedAnswers": [
-        "sad"
-      ],
-      "caseSensitive": false,
-      "hint": "Ce mot commence par « sa... ».",
-      "explanation": "« triste » se dit « sad » en anglais."
     },
     {
       "id": "cm1-en-dif-plus-003",
@@ -31806,38 +29751,6 @@
       ],
       "hint": "Associe d'abord les mots que tu connais le mieux.",
       "explanation": "Révision du vocabulaire et des structures d'anglais."
-    },
-    {
-      "id": "cm1-en-dif-plus-004",
-      "type": "qcm",
-      "subject": "anglais",
-      "difficulty": "difficile",
-      "question": "Que signifie « socks » en français ?",
-      "illustration": "🇬🇧",
-      "choices": [
-        "à côté de",
-        "chaud",
-        "sœur",
-        "chaussettes"
-      ],
-      "answerIndex": 3,
-      "hint": "Lis le mot anglais à voix haute pour reconnaître son sens.",
-      "explanation": "« socks » se traduit par « chaussettes »."
-    },
-    {
-      "id": "cm1-en-dif-plus-005",
-      "type": "fill_blank",
-      "subject": "anglais",
-      "difficulty": "difficile",
-      "question": "Traduis « fatigué » en anglais.",
-      "promptBefore": "En anglais : ",
-      "promptAfter": "",
-      "acceptedAnswers": [
-        "tired"
-      ],
-      "caseSensitive": false,
-      "hint": "Ce mot commence par « ti... ».",
-      "explanation": "« fatigué » se dit « tired » en anglais."
     },
     {
       "id": "cm1-en-dif-plus-006",
@@ -32085,7 +29998,8 @@
       "promptBefore": "En anglais : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "twenty-five"
+        "twenty-five",
+        "twenty five"
       ],
       "caseSensitive": false,
       "hint": "Ce mot commence par « tw... ».",
@@ -32533,37 +30447,6 @@
       "explanation": "« mars » se dit « March » en anglais."
     },
     {
-      "id": "cm1-en-dif-plus-039",
-      "type": "matching",
-      "subject": "anglais",
-      "difficulty": "difficile",
-      "question": "Associe chaque mot anglais à sa traduction (difficile, série 13).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "living room",
-          "right": "salon"
-        },
-        {
-          "id": "p2",
-          "left": "lunch",
-          "right": "déjeuner"
-        },
-        {
-          "id": "p3",
-          "left": "jam",
-          "right": "confiture"
-        },
-        {
-          "id": "p4",
-          "left": "cycling",
-          "right": "cyclisme"
-        }
-      ],
-      "hint": "Associe d'abord les mots que tu connais le mieux.",
-      "explanation": "Révision du vocabulaire et des structures d'anglais."
-    },
-    {
       "id": "cm1-en-dif-plus-040",
       "type": "qcm",
       "subject": "anglais",
@@ -32594,37 +30477,6 @@
       "caseSensitive": false,
       "hint": "Ce mot commence par « Ap... ».",
       "explanation": "« avril » se dit « April » en anglais."
-    },
-    {
-      "id": "cm1-en-dif-plus-042",
-      "type": "matching",
-      "subject": "anglais",
-      "difficulty": "difficile",
-      "question": "Associe chaque mot anglais à sa traduction (difficile, série 14).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "dinner",
-          "right": "dîner"
-        },
-        {
-          "id": "p2",
-          "left": "chicken",
-          "right": "poulet"
-        },
-        {
-          "id": "p3",
-          "left": "football",
-          "right": "football"
-        },
-        {
-          "id": "p4",
-          "left": "reading",
-          "right": "lecture"
-        }
-      ],
-      "hint": "Associe d'abord les mots que tu connais le mieux.",
-      "explanation": "Révision du vocabulaire et des structures d'anglais."
     },
     {
       "id": "cm1-en-dif-plus-043",
@@ -32659,37 +30511,6 @@
       "explanation": "« mai » se dit « May » en anglais."
     },
     {
-      "id": "cm1-en-dif-plus-045",
-      "type": "matching",
-      "subject": "anglais",
-      "difficulty": "difficile",
-      "question": "Associe chaque mot anglais à sa traduction (difficile, série 15).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "swimming",
-          "right": "natation"
-        },
-        {
-          "id": "p2",
-          "left": "dancing",
-          "right": "danse"
-        },
-        {
-          "id": "p3",
-          "left": "coat",
-          "right": "manteau"
-        },
-        {
-          "id": "p4",
-          "left": "dress",
-          "right": "robe"
-        }
-      ],
-      "hint": "Associe d'abord les mots que tu connais le mieux.",
-      "explanation": "Révision du vocabulaire et des structures d'anglais."
-    },
-    {
       "id": "cm1-en-dif-plus-046",
       "type": "qcm",
       "subject": "anglais",
@@ -32720,37 +30541,6 @@
       "caseSensitive": false,
       "hint": "Ce mot commence par « Ju... ».",
       "explanation": "« juin » se dit « June » en anglais."
-    },
-    {
-      "id": "cm1-en-dif-plus-048",
-      "type": "matching",
-      "subject": "anglais",
-      "difficulty": "difficile",
-      "question": "Associe chaque mot anglais à sa traduction (difficile, série 16).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "singing",
-          "right": "chant"
-        },
-        {
-          "id": "p2",
-          "left": "hat",
-          "right": "chapeau"
-        },
-        {
-          "id": "p3",
-          "left": "trousers",
-          "right": "pantalon"
-        },
-        {
-          "id": "p4",
-          "left": "rainy",
-          "right": "pluvieux"
-        }
-      ],
-      "hint": "Associe d'abord les mots que tu connais le mieux.",
-      "explanation": "Révision du vocabulaire et des structures d'anglais."
     },
     {
       "id": "cm1-en-dif-plus-049",
@@ -32785,37 +30575,6 @@
       "explanation": "« juillet » se dit « July » en anglais."
     },
     {
-      "id": "cm1-en-dif-plus-051",
-      "type": "matching",
-      "subject": "anglais",
-      "difficulty": "difficile",
-      "question": "Associe chaque mot anglais à sa traduction (difficile, série 17).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "shoes",
-          "right": "chaussures"
-        },
-        {
-          "id": "p2",
-          "left": "socks",
-          "right": "chaussettes"
-        },
-        {
-          "id": "p3",
-          "left": "windy",
-          "right": "venteux"
-        },
-        {
-          "id": "p4",
-          "left": "cold",
-          "right": "froid"
-        }
-      ],
-      "hint": "Associe d'abord les mots que tu connais le mieux.",
-      "explanation": "Révision du vocabulaire et des structures d'anglais."
-    },
-    {
       "id": "cm1-en-dif-plus-052",
       "type": "qcm",
       "subject": "anglais",
@@ -32846,37 +30605,6 @@
       "caseSensitive": false,
       "hint": "Ce mot commence par « Au... ».",
       "explanation": "« août » se dit « August » en anglais."
-    },
-    {
-      "id": "cm1-en-dif-plus-054",
-      "type": "matching",
-      "subject": "anglais",
-      "difficulty": "difficile",
-      "question": "Associe chaque mot anglais à sa traduction (difficile, série 18).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "sunny",
-          "right": "ensoleillé"
-        },
-        {
-          "id": "p2",
-          "left": "cloudy",
-          "right": "nuageux"
-        },
-        {
-          "id": "p3",
-          "left": "hot",
-          "right": "chaud"
-        },
-        {
-          "id": "p4",
-          "left": "under",
-          "right": "sous"
-        }
-      ],
-      "hint": "Associe d'abord les mots que tu connais le mieux.",
-      "explanation": "Révision du vocabulaire et des structures d'anglais."
     },
     {
       "id": "cm1-en-dif-plus-055",
@@ -32911,37 +30639,6 @@
       "explanation": "« septembre » se dit « September » en anglais."
     },
     {
-      "id": "cm1-en-dif-plus-057",
-      "type": "matching",
-      "subject": "anglais",
-      "difficulty": "difficile",
-      "question": "Associe chaque mot anglais à sa traduction (difficile, série 19).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "snowy",
-          "right": "neigeux"
-        },
-        {
-          "id": "p2",
-          "left": "in",
-          "right": "dans"
-        },
-        {
-          "id": "p3",
-          "left": "behind",
-          "right": "derrière"
-        },
-        {
-          "id": "p4",
-          "left": "mother",
-          "right": "mère"
-        }
-      ],
-      "hint": "Associe d'abord les mots que tu connais le mieux.",
-      "explanation": "Révision du vocabulaire et des structures d'anglais."
-    },
-    {
       "id": "cm1-en-dif-plus-058",
       "type": "qcm",
       "subject": "anglais",
@@ -32972,37 +30669,6 @@
       "caseSensitive": false,
       "hint": "Ce mot commence par « Oc... ».",
       "explanation": "« octobre » se dit « October » en anglais."
-    },
-    {
-      "id": "cm1-en-dif-plus-060",
-      "type": "matching",
-      "subject": "anglais",
-      "difficulty": "difficile",
-      "question": "Associe chaque mot anglais à sa traduction (difficile, série 20).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "on",
-          "right": "sur"
-        },
-        {
-          "id": "p2",
-          "left": "next to",
-          "right": "à côté de"
-        },
-        {
-          "id": "p3",
-          "left": "father",
-          "right": "père"
-        },
-        {
-          "id": "p4",
-          "left": "grandmother",
-          "right": "grand-mère"
-        }
-      ],
-      "hint": "Associe d'abord les mots que tu connais le mieux.",
-      "explanation": "Révision du vocabulaire et des structures d'anglais."
     },
     {
       "id": "cm1-en-dif-plus-061",
@@ -33037,37 +30703,6 @@
       "explanation": "« novembre » se dit « November » en anglais."
     },
     {
-      "id": "cm1-en-dif-plus-063",
-      "type": "matching",
-      "subject": "anglais",
-      "difficulty": "difficile",
-      "question": "Associe chaque mot anglais à sa traduction (difficile, série 21).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "between",
-          "right": "entre"
-        },
-        {
-          "id": "p2",
-          "left": "brother",
-          "right": "frère"
-        },
-        {
-          "id": "p3",
-          "left": "uncle",
-          "right": "oncle"
-        },
-        {
-          "id": "p4",
-          "left": "tired",
-          "right": "fatigué"
-        }
-      ],
-      "hint": "Associe d'abord les mots que tu connais le mieux.",
-      "explanation": "Révision du vocabulaire et des structures d'anglais."
-    },
-    {
       "id": "cm1-en-dif-plus-064",
       "type": "qcm",
       "subject": "anglais",
@@ -33098,37 +30733,6 @@
       "caseSensitive": false,
       "hint": "Ce mot commence par « De... ».",
       "explanation": "« décembre » se dit « December » en anglais."
-    },
-    {
-      "id": "cm1-en-dif-plus-066",
-      "type": "matching",
-      "subject": "anglais",
-      "difficulty": "difficile",
-      "question": "Associe chaque mot anglais à sa traduction (difficile, série 22).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "sister",
-          "right": "sœur"
-        },
-        {
-          "id": "p2",
-          "left": "happy",
-          "right": "heureux"
-        },
-        {
-          "id": "p3",
-          "left": "hungry",
-          "right": "affamé"
-        },
-        {
-          "id": "p4",
-          "left": "twenty-five",
-          "right": "25"
-        }
-      ],
-      "hint": "Associe d'abord les mots que tu connais le mieux.",
-      "explanation": "Révision du vocabulaire et des structures d'anglais."
     },
     {
       "id": "cm1-ma-fac-prob01",

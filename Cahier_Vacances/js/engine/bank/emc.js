@@ -112,7 +112,7 @@ Qu’est-ce que la séparation des pouvoirs ?|faire, appliquer et juger les lois
 Quel pouvoir vote les lois ?|le pouvoir législatif|le pouvoir exécutif|le pouvoir judiciaire|le pouvoir d’achat
 Quel pouvoir applique les lois ?|le pouvoir exécutif|le pouvoir législatif|le pouvoir judiciaire|aucun
 Quel texte est au sommet des règles en France ?|la Constitution|le règlement de l’école|un arrêté municipal|une affiche
-En quelle année date la Constitution actuelle ?|1958|1789|1875|2002
+De quelle année date la Constitution actuelle ?|1958|1789|1875|2002
 Qu’est-ce qu’une démocratie ?|le peuple choisit ses représentants|un roi décide seul|l’armée gouverne sans élection|personne ne vote
 Pourquoi le vote est-il secret ?|pour que chacun choisisse librement|pour aller plus vite|pour tricher|pour économiser le papier
 Qu’est-ce qu’un référendum ?|un vote des citoyens sur une question|un concours de dessin|une réunion secrète|un impôt
@@ -163,7 +163,7 @@ La présomption d’innocence signifie…|on est innocent tant qu’on n’est p
 Un accusé a-t-il droit à un avocat ?|oui|non|seulement s’il est riche|seulement le week-end
 Quel texte fixe les infractions et les peines ?|le code pénal|le code de la route seul|le code postal|le code secret
 En France, la peine de mort a été abolie en…|1981|1789|1905|2010
-Qui a défendu cette abolition comme ministre de la Justice ?|Robert Badinter|Jules Ferry|Victor Schœlcher|Jean Monnet
+Quel ministre de la Justice a défendu l’abolition de la peine de mort en 1981 ?|Robert Badinter|Jules Ferry|Victor Schœlcher|Jean Monnet
 La liberté de la presse permet…|de publier des informations dans le respect de la loi|de diffamer|d’inventer des faits sans limite|de censurer tout journal
 Qu’est-ce que la publicité cherche souvent à faire ?|donner envie d’acheter|enseigner la géométrie|voter la loi|rendre la justice
 Comment protéger ses comptes en ligne ?|avec des mots de passe différents et secrets|un seul mot de passe partagé|son prénom|en le notant sur un mur public
@@ -186,7 +186,7 @@ Qu’est-ce que la censure ?|empêcher la diffusion d’informations ou d’œuv
 Le cyberharcèlement peut-il être puni ?|oui, c’est un délit|non, ce n’est qu’en ligne|seulement entre adultes|seulement à l’école
 Le droit à l’image signifie…|on peut s’opposer à la diffusion de son image|toute photo est libre|seuls les acteurs sont protégés|on doit publier ses photos
 Quel est le rôle d’un syndicat ?|défendre les intérêts des travailleurs|fixer la météo|juger les procès|gérer les bibliothèques
-Qu’est-ce que la journée de mobilisation, appelée avant « journée défense et citoyenneté » ?|une journée obligatoire pour les jeunes Français|un jeu télévisé|une fête de village|un examen de conduite
+Quand on dit que le vote est secret, cela veut dire que…|personne ne peut t’obliger à dire ton choix|seuls les adultes sont comptés|le résultat n’est jamais annoncé|on vote la nuit
 Que veut dire « état de droit » ?|même l’État doit respecter la loi|le chef fait ce qu’il veut|il n’y a pas de juges|la loi change selon les personnes
 Qu’est-ce que l’engagement citoyen ?|agir pour la collectivité|ne penser qu’à soi|refuser toute règle|rester indifférent`
 ];

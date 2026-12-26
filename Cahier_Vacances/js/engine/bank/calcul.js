@@ -25,12 +25,12 @@ function maths(L, n, int) {
       : [`Quel est le périmètre d’un rectangle de ${a % 90 + 5} cm sur ${u} cm (réponse en cm) ?`, 2 * (a % 90 + 5 + u), `2 × (${a % 90 + 5} + ${u}) = ${2 * (a % 90 + 5 + u)}.`]),
     () => (g === 2 && d > 0
       ? [`Un sachet contient ${u * 4} bonbons. ${who} en mange ${d === 1 ? 'un quart' : 'les trois quarts'}. Combien en reste-t-il ?`, d === 1 ? u * 3 : u, `Un quart de ${u * 4}, c’est ${u}.`]
-      : [`${who} paie un jouet de ${u + t} € avec un billet de ${Math.ceil((u + t + 1) / 10) * 10} €. Combien d’euros lui rend-on ?`, Math.ceil((u + t + 1) / 10) * 10 - (u + t), `On calcule la différence : ${Math.ceil((u + t + 1) / 10) * 10} − ${u + t}.`]),
+      : [`${who} paie un jouet de ${u + t} € avec un billet de ${Math.ceil((u + t + 1) / 10) * 10} €. Combien d’euros lui rend-on ?`, Math.ceil((u + t + 1) / 10) * 10 - (u + t), `On calcule la différence : ${Math.ceil((u + t + 1) / 10) * 10} − ${u + t} = ${Math.ceil((u + t + 1) / 10) * 10 - (u + t)}.`]),
     () => (g === 0
       ? [`Quel est le double de ${a} ?`, a * 2, `${a} + ${a} = ${a * 2}.`]
-      : [`Combien de minutes y a-t-il dans ${1 + t % 4} h ${u * 2} min ?`, (1 + t % 4) * 60 + u * 2, `1 h = 60 min, donc ${(1 + t % 4) * 60} + ${u * 2}.`]),
+      : [`Combien de minutes y a-t-il dans ${1 + t % 4} h ${u * 2} min ?`, (1 + t % 4) * 60 + u * 2, `1 h = 60 min, donc ${(1 + t % 4) * 60} + ${u * 2} = ${(1 + t % 4) * 60 + u * 2}.`]),
     () => (d === 0
-      ? [`Combien de centimètres y a-t-il dans ${t} mètres et ${u} centimètres ?`, t * 100 + u, `1 m = 100 cm, donc ${t * 100} + ${u}.`]
+      ? [`Combien de centimètres y a-t-il dans ${t} mètres et ${u} centimètres ?`, t * 100 + u, `1 m = 100 cm, donc ${t * 100} + ${u} = ${t * 100 + u}.`]
       : [`${who} achète ${t} cahiers à ${u} € et un stylo à ${d + 1} €. Combien paie-t-on en euros ?`, t * u + d + 1, `${t} × ${u} + ${d + 1} = ${t * u + d + 1}.`])
   ];
   return kinds[n % kinds.length]();

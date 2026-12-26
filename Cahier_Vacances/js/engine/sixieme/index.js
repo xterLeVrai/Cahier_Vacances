@@ -1,6 +1,7 @@
 /** 6e en version bêta : ses propres cahiers, sans reprendre les exercices du CM2. */
 import { MATHS, GEOMETRY } from './maths.js';
 import { BANK } from './bank.js';
+import { plusExercises } from '../bank/plus/index.js';
 
 const SUBJECTS = [
   { id: 'francais', name: 'Français', icon: '📚' },
@@ -102,5 +103,5 @@ export function buildSixieme() {
         : BANK[subject.id][difficulty].trim().split('\n').map((line) => fromLine(line, subject.icon));
     return list.map((exo, i) => ({ id: `6e-${subject.id}-${difficulty}-${i + 1}`, subject: subject.id, difficulty, ...exo }));
   }));
-  return { grade: '6e', label: '6e (bêta)', description: 'Version d’essai', subjects: SUBJECTS.map((s) => ({ ...s })), exercises };
+  return { grade: '6e', label: '6e (bêta)', description: 'Version d’essai', subjects: SUBJECTS.map((s) => ({ ...s })), exercises: [...exercises, ...plusExercises('6e')] };
 }

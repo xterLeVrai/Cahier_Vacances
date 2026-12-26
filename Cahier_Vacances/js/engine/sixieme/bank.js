@@ -90,7 +90,7 @@ Dans la légende, qui est le Minotaure ?|un monstre à tête de taureau|un cheva
 T|Classe selon le type de phrase.|Déclaratives:Il neige,Je pars ce soir|Interrogatives:Où vas-tu ?,Est-ce prêt ?|Impératives:Ferme la porte,Écoute-moi
 O|Range ces étapes d’un récit.|situation initiale,élément déclencheur,péripéties,dénouement,situation finale`,
     difficile: `
-Choisis : « La foule des curieux … sur la place. »|se presse|se pressent|se presses|se pressant|Le noyau du sujet est « la foule », au singulier.
+Choisis : « Toute la foule … sur la place. »|se presse|se pressent|se presses|se pressant|Le noyau du sujet est « la foule », au singulier.
 Choisis : « Les lettres qu’elle a … »|écrites|écrit|écrits|écrite|Accord avec « que », mis pour les lettres, placé avant.
 Quelle phrase contient une proposition relative ?|Le héros qui revient est épuisé.|Le héros revient et il dort.|Quand il revient, il dort.|Il revient épuisé.|La relative commence par « qui » et complète un nom.
 Que signifie la racine « bio » dans « biologie » ?|la vie|la terre|le temps|le livre|Bio vient du grec et désigne la vie.

@@ -4,6 +4,7 @@ import { NEW_SUBJECTS } from './newSubjects.js';
 import { generateQuestions } from './dynamicQuestions.js';
 import { bankExercises } from './bank/index.js';
 import { dataExercises } from './bank/donnees.js';
+import { plusExercises } from './bank/plus/index.js';
 import { applyProgramme } from './programme.js';
 import { splitHistoryGeo, HG_SUBJECT } from './histoireGeo.js';
 import { splitGeometry, geometryExercises, GEO_SUBJECT } from './geometry.js';
@@ -49,6 +50,8 @@ export async function loadGradeData(grade) {
   }
   data.exercises.push(...bankExercises(grade), ...dataExercises(grade));
   data.exercises = [...splitGeometry(splitHistoryGeo(applyProgramme(data.exercises, grade))), ...geometryExercises(grade)].filter((exo) => !tooEasy(exo, grade));
+  // Banque complémentaire : la matière y est déjà indiquée, aucun tri n’est nécessaire
+  data.exercises.push(...plusExercises(grade));
   data.subjects.splice(data.subjects.findIndex((s) => s.id === 'maths') + 1, 0, GEO_SUBJECT);
   const sciences = data.subjects.findIndex((s) => s.id === 'sciences_hg');
   data.subjects[sciences] = { ...data.subjects[sciences], name: 'Sciences', icon: '🔬' };
