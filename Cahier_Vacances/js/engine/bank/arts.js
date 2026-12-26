@@ -92,7 +92,7 @@ Comment appelle-t-on les nuances d’une seule couleur ?|un camaïeu|un arc-en-c
 Comment appelle-t-on l’opposition entre clair et sombre ?|le contraste|la symétrie|le camaïeu|le format
 Quel format est plus large que haut ?|le format paysage|le format portrait|le format carré|le format rond
 Qui a peint « La Jeune Fille à la perle » ?|Vermeer|Rubens|Rembrandt|Velázquez
-Qui a peint « La Grande Vague de Kanagawa » ?|Hokusai|Hiroshige uniquement|Monet|Kandinsky
+Qui a peint « La Grande Vague de Kanagawa » ?|Hokusai|Vermeer|Monet|Kandinsky
 La « Grande Vague » est une…|estampe japonaise|statue grecque|fresque romaine|photographie
 Qui a peint « Le Cri » ?|Edvard Munch|Gustav Klimt|Egon Schiele|Paul Cézanne
 Qui a peint « Les Glaneuses » ?|Jean-François Millet|Gustave Courbet|Camille Corot|Honoré Daumier

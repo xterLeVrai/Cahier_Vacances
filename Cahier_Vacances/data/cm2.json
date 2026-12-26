@@ -224,7 +224,7 @@
       "illustration": "🏫",
       "choices": [
         "Sujet",
-        "COD (Complément d'Objet Direct)",
+        "COD",
         "COI",
         "Complément circonstanciel"
       ],
@@ -2909,23 +2909,6 @@
       "explanation": "Ces équivalences entre fractions usuelles et nombres décimaux sont très utiles en calcul."
     },
     {
-      "id": "cm2-maths-moyen-ext-04",
-      "type": "qcm",
-      "subject": "maths",
-      "difficulty": "moyen",
-      "question": "Quel est le périmètre d'un rectangle de longueur 8 cm et de largeur 5 cm ?",
-      "illustration": "📏",
-      "choices": [
-        "13 cm",
-        "26 cm",
-        "40 cm",
-        "20 cm"
-      ],
-      "answerIndex": 1,
-      "hint": "Le périmètre d'un rectangle vaut 2 × (longueur + largeur).",
-      "explanation": "2 × (8 + 5) = 2 × 13 = 26 cm."
-    },
-    {
       "id": "cm2-maths-moyen-ext-05",
       "type": "fill_blank",
       "subject": "maths",
@@ -3288,23 +3271,6 @@
       ],
       "hint": "Prends ton temps pour vérifier chaque table de multiplication.",
       "explanation": "Bien connaître ses tables permet de calculer vite et juste."
-    },
-    {
-      "id": "cm2-maths-moyen-ext-22",
-      "type": "qcm",
-      "subject": "maths",
-      "difficulty": "moyen",
-      "question": "Un film commence à 14 h 35 et dure 1 h 40. À quelle heure se termine-t-il ?",
-      "illustration": "🎬",
-      "choices": [
-        "15 h 75",
-        "16 h 15",
-        "16 h 05",
-        "15 h 55"
-      ],
-      "answerIndex": 1,
-      "hint": "Ajoute d'abord 1 heure, puis ajoute 40 minutes en passant par l'heure pile.",
-      "explanation": "14 h 35 + 1 h = 15 h 35 ; puis 15 h 35 + 25 min = 16 h 00 ; + 15 min = 16 h 15."
     },
     {
       "id": "cm2-maths-moyen-ext-23",
@@ -5124,7 +5090,7 @@
         },
         {
           "id": "p3",
-          "left": "camarade/compagnon",
+          "left": "se restaurer (manger)",
           "right": "soutenu"
         },
         {
@@ -8293,7 +8259,7 @@
       "type": "qcm",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quelle est la capitale de l'Union européenne (siège de la Commission) ?",
+      "question": "Dans quelle ville siège la Commission européenne ?",
       "illustration": "🇪🇺",
       "choices": [
         "Paris",
@@ -8436,8 +8402,8 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Comment s'appelle l'école gratuite, laïque et obligatoire instaurée en 1881-1882 par Jules ... ?",
-      "promptBefore": "Les lois scolaires de 1881-1882 portent le nom de Jules ",
+      "question": "Quel ministre a fait voter les lois de 1881-1882 sur l’école gratuite, laïque et obligatoire ?",
+      "promptBefore": "C’est Jules",
       "promptAfter": ".",
       "acceptedAnswers": [
         "Ferry"
@@ -8728,23 +8694,6 @@
       ],
       "hint": "Relie dates, mécanismes scientifiques et repères géographiques.",
       "explanation": "Ces associations consolident les acquis du cycle 3."
-    },
-    {
-      "id": "cm2-sh-moy-gen-04",
-      "type": "qcm",
-      "subject": "sciences_hg",
-      "difficulty": "moyen",
-      "question": "En quelle année les femmes ont-elles obtenu le droit de vote en France ?",
-      "illustration": "🗳️",
-      "choices": [
-        "1789",
-        "1848",
-        "1944",
-        "1968"
-      ],
-      "answerIndex": 2,
-      "hint": "Juste avant la fin de la Seconde Guerre mondiale.",
-      "explanation": "Les femmes françaises ont obtenu le droit de vote en 1944 (premier vote en 1945)."
     },
     {
       "id": "cm2-sh-moy-gen-05",
@@ -9131,7 +9080,7 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quelle est la plus grande région ou mer : l'océan le plus vaste du monde ?",
+      "question": "Quel est l’océan le plus vaste du monde ?",
       "promptBefore": "Le plus vaste océan du monde est l'océan ",
       "promptAfter": ".",
       "acceptedAnswers": [
@@ -9259,8 +9208,8 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel est le nom de la loi de 1905 qui sépare les Églises et l'État en France ?",
-      "promptBefore": "La loi de 1905 garantit la ",
+      "question": "La loi de 1905 sépare les Églises et l’État. Quel principe met-elle en place ?",
+      "promptBefore": "Ce principe s’appelle la",
       "promptAfter": ".",
       "acceptedAnswers": [
         "laïcité",
@@ -9793,7 +9742,7 @@
         {
           "id": "p2",
           "left": "Pollinisation",
-          "right": "transport du pollen"
+          "right": "transport du pollen d'une fleur à une autre"
         },
         {
           "id": "p3",
@@ -9851,7 +9800,7 @@
         {
           "id": "p1",
           "left": "Éclipse de Soleil",
-          "right": "Lune entre Soleil et Terre"
+          "right": "la Lune passe entre le Soleil et la Terre"
         },
         {
           "id": "p2",
@@ -14625,653 +14574,6 @@
       "explanation": "Conjugaison de « obéir » à l'imparfait."
     },
     {
-      "id": "cm2-fr-moy-plus-037",
-      "type": "qcm",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Conjugue « finir » au futur simple avec « je ».",
-      "illustration": "📘",
-      "choices": [
-        "finirons",
-        "finiras",
-        "finirai",
-        "finira"
-      ],
-      "answerIndex": 2,
-      "hint": "Infinitif + terminaisons du futur.",
-      "explanation": "Au futur simple : je finirai."
-    },
-    {
-      "id": "cm2-fr-moy-plus-038",
-      "type": "fill_blank",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Conjugue « finir » au plus-que-parfait avec « nous ».",
-      "promptBefore": "Avant son arrivée, nous ",
-      "promptAfter": ".",
-      "acceptedAnswers": [
-        "avions fini"
-      ],
-      "caseSensitive": false,
-      "hint": "Plus-que-parfait = auxiliaire à l'imparfait + participe passé.",
-      "explanation": "nous avions fini."
-    },
-    {
-      "id": "cm2-fr-moy-plus-039",
-      "type": "matching",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Associe chaque pronom au verbe « finir » au présent (série 13).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "je",
-          "right": "finis"
-        },
-        {
-          "id": "p2",
-          "left": "il",
-          "right": "finit"
-        },
-        {
-          "id": "p3",
-          "left": "nous",
-          "right": "finissons"
-        },
-        {
-          "id": "p4",
-          "left": "ils",
-          "right": "finissent"
-        }
-      ],
-      "hint": "Repère les terminaisons du 2e groupe.",
-      "explanation": "Conjugaison de « finir » au présent."
-    },
-    {
-      "id": "cm2-fr-moy-plus-040",
-      "type": "qcm",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Conjugue « choisir » au futur simple avec « tu ».",
-      "illustration": "📘",
-      "choices": [
-        "choisira",
-        "choisirai",
-        "choisirons",
-        "choisiras"
-      ],
-      "answerIndex": 3,
-      "hint": "Infinitif + terminaisons du futur.",
-      "explanation": "Au futur simple : tu choisiras."
-    },
-    {
-      "id": "cm2-fr-moy-plus-041",
-      "type": "fill_blank",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Conjugue « choisir » au plus-que-parfait avec « vous ».",
-      "promptBefore": "Avant son arrivée, vous ",
-      "promptAfter": ".",
-      "acceptedAnswers": [
-        "aviez choisi"
-      ],
-      "caseSensitive": false,
-      "hint": "Plus-que-parfait = auxiliaire à l'imparfait + participe passé.",
-      "explanation": "vous aviez choisi."
-    },
-    {
-      "id": "cm2-fr-moy-plus-042",
-      "type": "matching",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Associe chaque pronom au verbe « choisir » à l'imparfait (série 14).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "je",
-          "right": "choisissais"
-        },
-        {
-          "id": "p2",
-          "left": "il",
-          "right": "choisissait"
-        },
-        {
-          "id": "p3",
-          "left": "nous",
-          "right": "choisissions"
-        },
-        {
-          "id": "p4",
-          "left": "ils",
-          "right": "choisissaient"
-        }
-      ],
-      "hint": "Repère les terminaisons du 2e groupe.",
-      "explanation": "Conjugaison de « choisir » à l'imparfait."
-    },
-    {
-      "id": "cm2-fr-moy-plus-043",
-      "type": "qcm",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Conjugue « grandir » au futur simple avec « il ».",
-      "illustration": "📘",
-      "choices": [
-        "grandirai",
-        "grandirons",
-        "grandira",
-        "grandiras"
-      ],
-      "answerIndex": 2,
-      "hint": "Infinitif + terminaisons du futur.",
-      "explanation": "Au futur simple : il grandira."
-    },
-    {
-      "id": "cm2-fr-moy-plus-044",
-      "type": "fill_blank",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Conjugue « grandir » au plus-que-parfait avec « ils ».",
-      "promptBefore": "Avant son arrivée, ils ",
-      "promptAfter": ".",
-      "acceptedAnswers": [
-        "avaient grandi"
-      ],
-      "caseSensitive": false,
-      "hint": "Plus-que-parfait = auxiliaire à l'imparfait + participe passé.",
-      "explanation": "ils avaient grandi."
-    },
-    {
-      "id": "cm2-fr-moy-plus-045",
-      "type": "matching",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Associe chaque pronom au verbe « grandir » au présent (série 15).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "je",
-          "right": "grandis"
-        },
-        {
-          "id": "p2",
-          "left": "il",
-          "right": "grandit"
-        },
-        {
-          "id": "p3",
-          "left": "nous",
-          "right": "grandissons"
-        },
-        {
-          "id": "p4",
-          "left": "ils",
-          "right": "grandissent"
-        }
-      ],
-      "hint": "Repère les terminaisons du 2e groupe.",
-      "explanation": "Conjugaison de « grandir » au présent."
-    },
-    {
-      "id": "cm2-fr-moy-plus-046",
-      "type": "qcm",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Conjugue « réussir » au futur simple avec « nous ».",
-      "illustration": "📘",
-      "choices": [
-        "réussirai",
-        "réussiras",
-        "réussirons",
-        "réussira"
-      ],
-      "answerIndex": 2,
-      "hint": "Infinitif + terminaisons du futur.",
-      "explanation": "Au futur simple : nous réussirons."
-    },
-    {
-      "id": "cm2-fr-moy-plus-047",
-      "type": "fill_blank",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Conjugue « réussir » au plus-que-parfait avec « je ».",
-      "promptBefore": "Avant son arrivée, j'",
-      "promptAfter": ".",
-      "acceptedAnswers": [
-        "avais réussi"
-      ],
-      "caseSensitive": false,
-      "hint": "Plus-que-parfait = auxiliaire à l'imparfait + participe passé.",
-      "explanation": "j'avais réussi."
-    },
-    {
-      "id": "cm2-fr-moy-plus-048",
-      "type": "matching",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Associe chaque pronom au verbe « réussir » à l'imparfait (série 16).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "je",
-          "right": "réussissais"
-        },
-        {
-          "id": "p2",
-          "left": "il",
-          "right": "réussissait"
-        },
-        {
-          "id": "p3",
-          "left": "nous",
-          "right": "réussissions"
-        },
-        {
-          "id": "p4",
-          "left": "ils",
-          "right": "réussissaient"
-        }
-      ],
-      "hint": "Repère les terminaisons du 2e groupe.",
-      "explanation": "Conjugaison de « réussir » à l'imparfait."
-    },
-    {
-      "id": "cm2-fr-moy-plus-049",
-      "type": "qcm",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Conjugue « bondir » au futur simple avec « vous ».",
-      "illustration": "📘",
-      "choices": [
-        "bondira",
-        "bondirez",
-        "bondiras",
-        "bondirai"
-      ],
-      "answerIndex": 1,
-      "hint": "Infinitif + terminaisons du futur.",
-      "explanation": "Au futur simple : vous bondirez."
-    },
-    {
-      "id": "cm2-fr-moy-plus-050",
-      "type": "fill_blank",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Conjugue « bondir » au plus-que-parfait avec « tu ».",
-      "promptBefore": "Avant son arrivée, tu ",
-      "promptAfter": ".",
-      "acceptedAnswers": [
-        "avais bondi"
-      ],
-      "caseSensitive": false,
-      "hint": "Plus-que-parfait = auxiliaire à l'imparfait + participe passé.",
-      "explanation": "tu avais bondi."
-    },
-    {
-      "id": "cm2-fr-moy-plus-051",
-      "type": "matching",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Associe chaque pronom au verbe « bondir » au présent (série 17).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "je",
-          "right": "bondis"
-        },
-        {
-          "id": "p2",
-          "left": "il",
-          "right": "bondit"
-        },
-        {
-          "id": "p3",
-          "left": "nous",
-          "right": "bondissons"
-        },
-        {
-          "id": "p4",
-          "left": "ils",
-          "right": "bondissent"
-        }
-      ],
-      "hint": "Repère les terminaisons du 2e groupe.",
-      "explanation": "Conjugaison de « bondir » au présent."
-    },
-    {
-      "id": "cm2-fr-moy-plus-052",
-      "type": "qcm",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Conjugue « applaudir » au futur simple avec « ils ».",
-      "illustration": "📘",
-      "choices": [
-        "applaudiras",
-        "applaudira",
-        "applaudiront",
-        "applaudirai"
-      ],
-      "answerIndex": 2,
-      "hint": "Infinitif + terminaisons du futur.",
-      "explanation": "Au futur simple : ils applaudiront."
-    },
-    {
-      "id": "cm2-fr-moy-plus-053",
-      "type": "fill_blank",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Conjugue « applaudir » au plus-que-parfait avec « il ».",
-      "promptBefore": "Avant son arrivée, il ",
-      "promptAfter": ".",
-      "acceptedAnswers": [
-        "avait applaudi"
-      ],
-      "caseSensitive": false,
-      "hint": "Plus-que-parfait = auxiliaire à l'imparfait + participe passé.",
-      "explanation": "il avait applaudi."
-    },
-    {
-      "id": "cm2-fr-moy-plus-054",
-      "type": "matching",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Associe chaque pronom au verbe « applaudir » à l'imparfait (série 18).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "j’",
-          "right": "applaudissais"
-        },
-        {
-          "id": "p2",
-          "left": "il",
-          "right": "applaudissait"
-        },
-        {
-          "id": "p3",
-          "left": "nous",
-          "right": "applaudissions"
-        },
-        {
-          "id": "p4",
-          "left": "ils",
-          "right": "applaudissaient"
-        }
-      ],
-      "hint": "Repère les terminaisons du 2e groupe.",
-      "explanation": "Conjugaison de « applaudir » à l'imparfait."
-    },
-    {
-      "id": "cm2-fr-moy-plus-055",
-      "type": "qcm",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Conjugue « rougir » au futur simple avec « je ».",
-      "illustration": "📘",
-      "choices": [
-        "rougiras",
-        "rougira",
-        "rougirons",
-        "rougirai"
-      ],
-      "answerIndex": 3,
-      "hint": "Infinitif + terminaisons du futur.",
-      "explanation": "Au futur simple : je rougirai."
-    },
-    {
-      "id": "cm2-fr-moy-plus-056",
-      "type": "fill_blank",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Conjugue « rougir » au plus-que-parfait avec « nous ».",
-      "promptBefore": "Avant son arrivée, nous ",
-      "promptAfter": ".",
-      "acceptedAnswers": [
-        "avions rougi"
-      ],
-      "caseSensitive": false,
-      "hint": "Plus-que-parfait = auxiliaire à l'imparfait + participe passé.",
-      "explanation": "nous avions rougi."
-    },
-    {
-      "id": "cm2-fr-moy-plus-057",
-      "type": "matching",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Associe chaque pronom au verbe « rougir » au présent (série 19).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "je",
-          "right": "rougis"
-        },
-        {
-          "id": "p2",
-          "left": "il",
-          "right": "rougit"
-        },
-        {
-          "id": "p3",
-          "left": "nous",
-          "right": "rougissons"
-        },
-        {
-          "id": "p4",
-          "left": "ils",
-          "right": "rougissent"
-        }
-      ],
-      "hint": "Repère les terminaisons du 2e groupe.",
-      "explanation": "Conjugaison de « rougir » au présent."
-    },
-    {
-      "id": "cm2-fr-moy-plus-058",
-      "type": "qcm",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Conjugue « bâtir » au futur simple avec « tu ».",
-      "illustration": "📘",
-      "choices": [
-        "bâtirai",
-        "bâtirons",
-        "bâtiras",
-        "bâtira"
-      ],
-      "answerIndex": 2,
-      "hint": "Infinitif + terminaisons du futur.",
-      "explanation": "Au futur simple : tu bâtiras."
-    },
-    {
-      "id": "cm2-fr-moy-plus-059",
-      "type": "fill_blank",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Conjugue « bâtir » au plus-que-parfait avec « vous ».",
-      "promptBefore": "Avant son arrivée, vous ",
-      "promptAfter": ".",
-      "acceptedAnswers": [
-        "aviez bâti"
-      ],
-      "caseSensitive": false,
-      "hint": "Plus-que-parfait = auxiliaire à l'imparfait + participe passé.",
-      "explanation": "vous aviez bâti."
-    },
-    {
-      "id": "cm2-fr-moy-plus-060",
-      "type": "matching",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Associe chaque pronom au verbe « bâtir » à l'imparfait (série 20).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "je",
-          "right": "bâtissais"
-        },
-        {
-          "id": "p2",
-          "left": "il",
-          "right": "bâtissait"
-        },
-        {
-          "id": "p3",
-          "left": "nous",
-          "right": "bâtissions"
-        },
-        {
-          "id": "p4",
-          "left": "ils",
-          "right": "bâtissaient"
-        }
-      ],
-      "hint": "Repère les terminaisons du 2e groupe.",
-      "explanation": "Conjugaison de « bâtir » à l'imparfait."
-    },
-    {
-      "id": "cm2-fr-moy-plus-061",
-      "type": "qcm",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Conjugue « nourrir » au futur simple avec « il ».",
-      "illustration": "📘",
-      "choices": [
-        "nourrirai",
-        "nourrira",
-        "nourrirons",
-        "nourriras"
-      ],
-      "answerIndex": 1,
-      "hint": "Infinitif + terminaisons du futur.",
-      "explanation": "Au futur simple : il nourrira."
-    },
-    {
-      "id": "cm2-fr-moy-plus-062",
-      "type": "fill_blank",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Conjugue « nourrir » au plus-que-parfait avec « ils ».",
-      "promptBefore": "Avant son arrivée, ils ",
-      "promptAfter": ".",
-      "acceptedAnswers": [
-        "avaient nourri"
-      ],
-      "caseSensitive": false,
-      "hint": "Plus-que-parfait = auxiliaire à l'imparfait + participe passé.",
-      "explanation": "ils avaient nourri."
-    },
-    {
-      "id": "cm2-fr-moy-plus-063",
-      "type": "matching",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Associe chaque pronom au verbe « nourrir » au présent (série 21).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "je",
-          "right": "nourris"
-        },
-        {
-          "id": "p2",
-          "left": "il",
-          "right": "nourrit"
-        },
-        {
-          "id": "p3",
-          "left": "nous",
-          "right": "nourrissons"
-        },
-        {
-          "id": "p4",
-          "left": "ils",
-          "right": "nourrissent"
-        }
-      ],
-      "hint": "Repère les terminaisons du 2e groupe.",
-      "explanation": "Conjugaison de « nourrir » au présent."
-    },
-    {
-      "id": "cm2-fr-moy-plus-064",
-      "type": "qcm",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Conjugue « remplir » au futur simple avec « nous ».",
-      "illustration": "📘",
-      "choices": [
-        "rempliras",
-        "remplira",
-        "remplirai",
-        "remplirons"
-      ],
-      "answerIndex": 3,
-      "hint": "Infinitif + terminaisons du futur.",
-      "explanation": "Au futur simple : nous remplirons."
-    },
-    {
-      "id": "cm2-fr-moy-plus-065",
-      "type": "fill_blank",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Conjugue « remplir » au plus-que-parfait avec « je ».",
-      "promptBefore": "Avant son arrivée, j'",
-      "promptAfter": ".",
-      "acceptedAnswers": [
-        "avais rempli"
-      ],
-      "caseSensitive": false,
-      "hint": "Plus-que-parfait = auxiliaire à l'imparfait + participe passé.",
-      "explanation": "j'avais rempli."
-    },
-    {
-      "id": "cm2-fr-moy-plus-066",
-      "type": "matching",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Associe chaque pronom au verbe « remplir » à l'imparfait (série 22).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "je",
-          "right": "remplissais"
-        },
-        {
-          "id": "p2",
-          "left": "il",
-          "right": "remplissait"
-        },
-        {
-          "id": "p3",
-          "left": "nous",
-          "right": "remplissions"
-        },
-        {
-          "id": "p4",
-          "left": "ils",
-          "right": "remplissaient"
-        }
-      ],
-      "hint": "Repère les terminaisons du 2e groupe.",
-      "explanation": "Conjugaison de « remplir » à l'imparfait."
-    },
-    {
-      "id": "cm2-fr-moy-plus-067",
-      "type": "qcm",
-      "subject": "francais",
-      "difficulty": "moyen",
-      "question": "Conjugue « guérir » au futur simple avec « vous ».",
-      "illustration": "📘",
-      "choices": [
-        "guérirai",
-        "guérira",
-        "guérirez",
-        "guériras"
-      ],
-      "answerIndex": 2,
-      "hint": "Infinitif + terminaisons du futur.",
-      "explanation": "Au futur simple : vous guérirez."
-    },
-    {
       "id": "cm2-fr-dif-plus-001",
       "type": "qcm",
       "subject": "francais",
@@ -16116,7 +15418,8 @@
       "promptBefore": "Réponse : je ",
       "promptAfter": ".",
       "acceptedAnswers": [
-        "suis allé"
+        "suis allé",
+        "suis allée"
       ],
       "caseSensitive": false,
       "hint": "Attention au radical irrégulier de « aller ».",
@@ -16305,7 +15608,8 @@
       "promptBefore": "Réponse : je ",
       "promptAfter": ".",
       "acceptedAnswers": [
-        "suis venu"
+        "suis venu",
+        "suis venue"
       ],
       "caseSensitive": false,
       "hint": "Attention au radical irrégulier de « venir ».",
@@ -17162,23 +16466,6 @@
       "explanation": "Produits de la table de 9."
     },
     {
-      "id": "cm2-ma-fac-plus-025",
-      "type": "qcm",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Quel est le produit de 14 × 1000 ?",
-      "illustration": "✖️",
-      "choices": [
-        "140000",
-        "1400",
-        "15000",
-        "14000"
-      ],
-      "answerIndex": 3,
-      "hint": "Ajoute autant de zéros qu'il y en a dans 1000.",
-      "explanation": "14 × 1000 = 14000."
-    },
-    {
       "id": "cm2-ma-fac-plus-026",
       "type": "fill_blank",
       "subject": "maths",
@@ -17192,54 +16479,6 @@
       "caseSensitive": false,
       "hint": "Divise le nombre par 2.",
       "explanation": "84 ÷ 2 = 42."
-    },
-    {
-      "id": "cm2-ma-fac-plus-027",
-      "type": "matching",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Associe chaque multiplication de la table de 2 (série 9).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "2 × 2",
-          "right": "4"
-        },
-        {
-          "id": "p2",
-          "left": "2 × 6",
-          "right": "12"
-        },
-        {
-          "id": "p3",
-          "left": "2 × 10",
-          "right": "20"
-        },
-        {
-          "id": "p4",
-          "left": "2 × 5",
-          "right": "10"
-        }
-      ],
-      "hint": "Révise la table de 2.",
-      "explanation": "Produits de la table de 2."
-    },
-    {
-      "id": "cm2-ma-fac-plus-028",
-      "type": "qcm",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Quel est le produit de 18 × 10 ?",
-      "illustration": "✖️",
-      "choices": [
-        "1800",
-        "190",
-        "180",
-        "18"
-      ],
-      "answerIndex": 2,
-      "hint": "Ajoute autant de zéros qu'il y en a dans 10.",
-      "explanation": "18 × 10 = 180."
     },
     {
       "id": "cm2-ma-fac-plus-029",
@@ -17257,54 +16496,6 @@
       "explanation": "92 ÷ 2 = 46."
     },
     {
-      "id": "cm2-ma-fac-plus-030",
-      "type": "matching",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Associe chaque multiplication de la table de 3 (série 10).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "3 × 3",
-          "right": "9"
-        },
-        {
-          "id": "p2",
-          "left": "3 × 7",
-          "right": "21"
-        },
-        {
-          "id": "p3",
-          "left": "3 × 10",
-          "right": "30"
-        },
-        {
-          "id": "p4",
-          "left": "3 × 5",
-          "right": "15"
-        }
-      ],
-      "hint": "Révise la table de 3.",
-      "explanation": "Produits de la table de 3."
-    },
-    {
-      "id": "cm2-ma-fac-plus-031",
-      "type": "qcm",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Quel est le produit de 22 × 100 ?",
-      "illustration": "✖️",
-      "choices": [
-        "220",
-        "2200",
-        "22000",
-        "2300"
-      ],
-      "answerIndex": 1,
-      "hint": "Ajoute autant de zéros qu'il y en a dans 100.",
-      "explanation": "22 × 100 = 2200."
-    },
-    {
       "id": "cm2-ma-fac-plus-032",
       "type": "fill_blank",
       "subject": "maths",
@@ -17318,54 +16509,6 @@
       "caseSensitive": false,
       "hint": "Divise le nombre par 2.",
       "explanation": "100 ÷ 2 = 50."
-    },
-    {
-      "id": "cm2-ma-fac-plus-033",
-      "type": "matching",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Associe chaque multiplication de la table de 4 (série 11).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "4 × 4",
-          "right": "16"
-        },
-        {
-          "id": "p2",
-          "left": "4 × 8",
-          "right": "32"
-        },
-        {
-          "id": "p3",
-          "left": "4 × 10",
-          "right": "40"
-        },
-        {
-          "id": "p4",
-          "left": "4 × 5",
-          "right": "20"
-        }
-      ],
-      "hint": "Révise la table de 4.",
-      "explanation": "Produits de la table de 4."
-    },
-    {
-      "id": "cm2-ma-fac-plus-034",
-      "type": "qcm",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Quel est le produit de 26 × 1000 ?",
-      "illustration": "✖️",
-      "choices": [
-        "26000",
-        "260000",
-        "27000",
-        "2600"
-      ],
-      "answerIndex": 0,
-      "hint": "Ajoute autant de zéros qu'il y en a dans 1000.",
-      "explanation": "26 × 1000 = 26000."
     },
     {
       "id": "cm2-ma-fac-plus-035",
@@ -17383,54 +16526,6 @@
       "explanation": "108 ÷ 2 = 54."
     },
     {
-      "id": "cm2-ma-fac-plus-036",
-      "type": "matching",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Associe chaque multiplication de la table de 5 (série 12).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "5 × 2",
-          "right": "10"
-        },
-        {
-          "id": "p2",
-          "left": "5 × 3",
-          "right": "15"
-        },
-        {
-          "id": "p3",
-          "left": "5 × 5",
-          "right": "25"
-        },
-        {
-          "id": "p4",
-          "left": "5 × 10",
-          "right": "50"
-        }
-      ],
-      "hint": "Révise la table de 5.",
-      "explanation": "Produits de la table de 5."
-    },
-    {
-      "id": "cm2-ma-fac-plus-037",
-      "type": "qcm",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Quel est le produit de 30 × 10 ?",
-      "illustration": "✖️",
-      "choices": [
-        "310",
-        "3000",
-        "30",
-        "300"
-      ],
-      "answerIndex": 3,
-      "hint": "Ajoute autant de zéros qu'il y en a dans 10.",
-      "explanation": "30 × 10 = 300."
-    },
-    {
       "id": "cm2-ma-fac-plus-038",
       "type": "fill_blank",
       "subject": "maths",
@@ -17446,54 +16541,6 @@
       "explanation": "116 ÷ 2 = 58."
     },
     {
-      "id": "cm2-ma-fac-plus-039",
-      "type": "matching",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Associe chaque multiplication de la table de 6 (série 13).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "6 × 2",
-          "right": "12"
-        },
-        {
-          "id": "p2",
-          "left": "6 × 6",
-          "right": "36"
-        },
-        {
-          "id": "p3",
-          "left": "6 × 10",
-          "right": "60"
-        },
-        {
-          "id": "p4",
-          "left": "6 × 5",
-          "right": "30"
-        }
-      ],
-      "hint": "Révise la table de 6.",
-      "explanation": "Produits de la table de 6."
-    },
-    {
-      "id": "cm2-ma-fac-plus-040",
-      "type": "qcm",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Quel est le produit de 34 × 100 ?",
-      "illustration": "✖️",
-      "choices": [
-        "3400",
-        "340",
-        "34000",
-        "3500"
-      ],
-      "answerIndex": 0,
-      "hint": "Ajoute autant de zéros qu'il y en a dans 100.",
-      "explanation": "34 × 100 = 3400."
-    },
-    {
       "id": "cm2-ma-fac-plus-041",
       "type": "fill_blank",
       "subject": "maths",
@@ -17507,37 +16554,6 @@
       "caseSensitive": false,
       "hint": "Divise le nombre par 2.",
       "explanation": "124 ÷ 2 = 62."
-    },
-    {
-      "id": "cm2-ma-fac-plus-042",
-      "type": "matching",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Associe chaque multiplication de la table de 7 (série 14).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "7 × 3",
-          "right": "21"
-        },
-        {
-          "id": "p2",
-          "left": "7 × 7",
-          "right": "49"
-        },
-        {
-          "id": "p3",
-          "left": "7 × 10",
-          "right": "70"
-        },
-        {
-          "id": "p4",
-          "left": "7 × 5",
-          "right": "35"
-        }
-      ],
-      "hint": "Révise la table de 7.",
-      "explanation": "Produits de la table de 7."
     },
     {
       "id": "cm2-ma-fac-plus-043",
@@ -17572,37 +16588,6 @@
       "explanation": "132 ÷ 2 = 66."
     },
     {
-      "id": "cm2-ma-fac-plus-045",
-      "type": "matching",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Associe chaque multiplication de la table de 8 (série 15).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "8 × 4",
-          "right": "32"
-        },
-        {
-          "id": "p2",
-          "left": "8 × 8",
-          "right": "64"
-        },
-        {
-          "id": "p3",
-          "left": "8 × 10",
-          "right": "80"
-        },
-        {
-          "id": "p4",
-          "left": "8 × 5",
-          "right": "40"
-        }
-      ],
-      "hint": "Révise la table de 8.",
-      "explanation": "Produits de la table de 8."
-    },
-    {
       "id": "cm2-ma-fac-plus-046",
       "type": "qcm",
       "subject": "maths",
@@ -17635,54 +16620,6 @@
       "explanation": "140 ÷ 2 = 70."
     },
     {
-      "id": "cm2-ma-fac-plus-048",
-      "type": "matching",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Associe chaque multiplication de la table de 9 (série 16).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "9 × 2",
-          "right": "18"
-        },
-        {
-          "id": "p2",
-          "left": "9 × 3",
-          "right": "27"
-        },
-        {
-          "id": "p3",
-          "left": "9 × 5",
-          "right": "45"
-        },
-        {
-          "id": "p4",
-          "left": "9 × 10",
-          "right": "90"
-        }
-      ],
-      "hint": "Révise la table de 9.",
-      "explanation": "Produits de la table de 9."
-    },
-    {
-      "id": "cm2-ma-fac-plus-049",
-      "type": "qcm",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Quel est le produit de 22 × 100 ?",
-      "illustration": "✖️",
-      "choices": [
-        "220",
-        "2200",
-        "22000",
-        "2300"
-      ],
-      "answerIndex": 1,
-      "hint": "Ajoute autant de zéros qu'il y en a dans 100.",
-      "explanation": "22 × 100 = 2200."
-    },
-    {
       "id": "cm2-ma-fac-plus-050",
       "type": "fill_blank",
       "subject": "maths",
@@ -17696,54 +16633,6 @@
       "caseSensitive": false,
       "hint": "Divise le nombre par 2.",
       "explanation": "148 ÷ 2 = 74."
-    },
-    {
-      "id": "cm2-ma-fac-plus-051",
-      "type": "matching",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Associe chaque multiplication de la table de 2 (série 17).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "2 × 2",
-          "right": "4"
-        },
-        {
-          "id": "p2",
-          "left": "2 × 6",
-          "right": "12"
-        },
-        {
-          "id": "p3",
-          "left": "2 × 10",
-          "right": "20"
-        },
-        {
-          "id": "p4",
-          "left": "2 × 5",
-          "right": "10"
-        }
-      ],
-      "hint": "Révise la table de 2.",
-      "explanation": "Produits de la table de 2."
-    },
-    {
-      "id": "cm2-ma-fac-plus-052",
-      "type": "qcm",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Quel est le produit de 26 × 1000 ?",
-      "illustration": "✖️",
-      "choices": [
-        "2600",
-        "27000",
-        "260000",
-        "26000"
-      ],
-      "answerIndex": 3,
-      "hint": "Ajoute autant de zéros qu'il y en a dans 1000.",
-      "explanation": "26 × 1000 = 26000."
     },
     {
       "id": "cm2-ma-fac-plus-053",
@@ -17761,54 +16650,6 @@
       "explanation": "156 ÷ 2 = 78."
     },
     {
-      "id": "cm2-ma-fac-plus-054",
-      "type": "matching",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Associe chaque multiplication de la table de 3 (série 18).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "3 × 3",
-          "right": "9"
-        },
-        {
-          "id": "p2",
-          "left": "3 × 7",
-          "right": "21"
-        },
-        {
-          "id": "p3",
-          "left": "3 × 10",
-          "right": "30"
-        },
-        {
-          "id": "p4",
-          "left": "3 × 5",
-          "right": "15"
-        }
-      ],
-      "hint": "Révise la table de 3.",
-      "explanation": "Produits de la table de 3."
-    },
-    {
-      "id": "cm2-ma-fac-plus-055",
-      "type": "qcm",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Quel est le produit de 30 × 10 ?",
-      "illustration": "✖️",
-      "choices": [
-        "30",
-        "3000",
-        "300",
-        "310"
-      ],
-      "answerIndex": 2,
-      "hint": "Ajoute autant de zéros qu'il y en a dans 10.",
-      "explanation": "30 × 10 = 300."
-    },
-    {
       "id": "cm2-ma-fac-plus-056",
       "type": "fill_blank",
       "subject": "maths",
@@ -17822,54 +16663,6 @@
       "caseSensitive": false,
       "hint": "Divise le nombre par 2.",
       "explanation": "164 ÷ 2 = 82."
-    },
-    {
-      "id": "cm2-ma-fac-plus-057",
-      "type": "matching",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Associe chaque multiplication de la table de 4 (série 19).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "4 × 4",
-          "right": "16"
-        },
-        {
-          "id": "p2",
-          "left": "4 × 8",
-          "right": "32"
-        },
-        {
-          "id": "p3",
-          "left": "4 × 10",
-          "right": "40"
-        },
-        {
-          "id": "p4",
-          "left": "4 × 5",
-          "right": "20"
-        }
-      ],
-      "hint": "Révise la table de 4.",
-      "explanation": "Produits de la table de 4."
-    },
-    {
-      "id": "cm2-ma-fac-plus-058",
-      "type": "qcm",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Quel est le produit de 34 × 100 ?",
-      "illustration": "✖️",
-      "choices": [
-        "3500",
-        "340",
-        "34000",
-        "3400"
-      ],
-      "answerIndex": 3,
-      "hint": "Ajoute autant de zéros qu'il y en a dans 100.",
-      "explanation": "34 × 100 = 3400."
     },
     {
       "id": "cm2-ma-fac-plus-059",
@@ -17887,54 +16680,6 @@
       "explanation": "172 ÷ 2 = 86."
     },
     {
-      "id": "cm2-ma-fac-plus-060",
-      "type": "matching",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Associe chaque multiplication de la table de 5 (série 20).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "5 × 2",
-          "right": "10"
-        },
-        {
-          "id": "p2",
-          "left": "5 × 3",
-          "right": "15"
-        },
-        {
-          "id": "p3",
-          "left": "5 × 5",
-          "right": "25"
-        },
-        {
-          "id": "p4",
-          "left": "5 × 10",
-          "right": "50"
-        }
-      ],
-      "hint": "Révise la table de 5.",
-      "explanation": "Produits de la table de 5."
-    },
-    {
-      "id": "cm2-ma-fac-plus-061",
-      "type": "qcm",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Quel est le produit de 38 × 1000 ?",
-      "illustration": "✖️",
-      "choices": [
-        "38000",
-        "3800",
-        "380000",
-        "39000"
-      ],
-      "answerIndex": 0,
-      "hint": "Ajoute autant de zéros qu'il y en a dans 1000.",
-      "explanation": "38 × 1000 = 38000."
-    },
-    {
       "id": "cm2-ma-fac-plus-062",
       "type": "fill_blank",
       "subject": "maths",
@@ -17950,54 +16695,6 @@
       "explanation": "180 ÷ 2 = 90."
     },
     {
-      "id": "cm2-ma-fac-plus-063",
-      "type": "matching",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Associe chaque multiplication de la table de 6 (série 21).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "6 × 2",
-          "right": "12"
-        },
-        {
-          "id": "p2",
-          "left": "6 × 6",
-          "right": "36"
-        },
-        {
-          "id": "p3",
-          "left": "6 × 10",
-          "right": "60"
-        },
-        {
-          "id": "p4",
-          "left": "6 × 5",
-          "right": "30"
-        }
-      ],
-      "hint": "Révise la table de 6.",
-      "explanation": "Produits de la table de 6."
-    },
-    {
-      "id": "cm2-ma-fac-plus-064",
-      "type": "qcm",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Quel est le produit de 42 × 10 ?",
-      "illustration": "✖️",
-      "choices": [
-        "420",
-        "430",
-        "4200",
-        "42"
-      ],
-      "answerIndex": 0,
-      "hint": "Ajoute autant de zéros qu'il y en a dans 10.",
-      "explanation": "42 × 10 = 420."
-    },
-    {
       "id": "cm2-ma-fac-plus-065",
       "type": "fill_blank",
       "subject": "maths",
@@ -18011,37 +16708,6 @@
       "caseSensitive": false,
       "hint": "Divise le nombre par 2.",
       "explanation": "188 ÷ 2 = 94."
-    },
-    {
-      "id": "cm2-ma-fac-plus-066",
-      "type": "matching",
-      "subject": "maths",
-      "difficulty": "facile",
-      "question": "Associe chaque multiplication de la table de 7 (série 22).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "7 × 3",
-          "right": "21"
-        },
-        {
-          "id": "p2",
-          "left": "7 × 7",
-          "right": "49"
-        },
-        {
-          "id": "p3",
-          "left": "7 × 10",
-          "right": "70"
-        },
-        {
-          "id": "p4",
-          "left": "7 × 5",
-          "right": "35"
-        }
-      ],
-      "hint": "Révise la table de 7.",
-      "explanation": "Produits de la table de 7."
     },
     {
       "id": "cm2-ma-fac-plus-067",
@@ -20746,23 +19412,6 @@
       "explanation": "Quotients exacts de la table de 5."
     },
     {
-      "id": "cm2-ma-dif-plus-061",
-      "type": "qcm",
-      "subject": "maths",
-      "difficulty": "difficile",
-      "question": "Si 4 cahiers coûtent 16 €, combien coûtent 6 cahiers ?",
-      "illustration": "🛒",
-      "choices": [
-        "22 €",
-        "28 €",
-        "24 €",
-        "20 €"
-      ],
-      "answerIndex": 2,
-      "hint": "Calcule d'abord le prix d'un seul cahier.",
-      "explanation": "1 cahier = 4 €, donc 6 cahiers = 24 €."
-    },
-    {
       "id": "cm2-ma-dif-plus-062",
       "type": "fill_blank",
       "subject": "maths",
@@ -20876,32 +19525,47 @@
       "type": "qcm",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "À quoi correspond « 1789 » ?",
+      "question": "Que rappelle la date « 1789 » ?",
       "illustration": "🇫🇷",
       "choices": [
-        "siège de la Commission européenne",
-        "traité de Maastricht (UE)",
-        "prise de la Bastille et DDHC",
-        "appel du général de Gaulle"
+        "proclamation de la Ire République",
+        "bataille de Verdun",
+        "prise de la Bastille et Déclaration des droits de l'homme",
+        "création de la Sécurité sociale"
       ],
       "answerIndex": 2,
       "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "1789 : prise de la Bastille et DDHC."
+      "explanation": "1789 : prise de la Bastille et Déclaration des droits de l'homme."
     },
     {
       "id": "cm2-sh-fac-plus-002",
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « un des pères de l'Europe » ?",
+      "question": "Trouve le mot ou le nom : « un des pères de l'Europe ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Robert Schuman"
+        "Robert Schuman",
+        "le Robert Schuman",
+        "la Robert Schuman",
+        "les Robert Schuman",
+        "Schuman",
+        "le Schuman",
+        "la Schuman",
+        "les Schuman",
+        "Jean Monnet",
+        "le Jean Monnet",
+        "la Jean Monnet",
+        "les Jean Monnet",
+        "Monnet",
+        "le Monnet",
+        "la Monnet",
+        "les Monnet"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Ro... ».",
-      "explanation": "Il s'agit de Robert Schuman (un des pères de l'Europe)."
+      "explanation": "Réponse : Robert Schuman (un des pères de l'Europe)."
     },
     {
       "id": "cm2-sh-fac-plus-003",
@@ -20939,13 +19603,13 @@
       "type": "qcm",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "À quoi correspond « 1792 » ?",
+      "question": "Que rappelle la date « 1792 » ?",
       "illustration": "🇫🇷",
       "choices": [
-        "siège du Parlement européen",
+        "Napoléon sacré empereur",
         "proclamation de la Ire République",
-        "débarquement en Normandie",
-        "mise en circulation de l'euro"
+        "traité de Versailles",
+        "traité de Rome (CEE)"
       ],
       "answerIndex": 1,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -20956,15 +19620,18 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « siège de la Commission européenne » ?",
+      "question": "Trouve le mot ou le nom : « siège de la Commission européenne ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Bruxelles"
+        "Bruxelles",
+        "le Bruxelles",
+        "la Bruxelles",
+        "les Bruxelles"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Br... ».",
-      "explanation": "Il s'agit de Bruxelles (siège de la Commission européenne)."
+      "explanation": "Réponse : Bruxelles (siège de la Commission européenne)."
     },
     {
       "id": "cm2-sh-fac-plus-006",
@@ -21002,13 +19669,13 @@
       "type": "qcm",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "À quoi correspond « 1804 » ?",
+      "question": "Que rappelle la date « 1804 » ?",
       "illustration": "🦅",
       "choices": [
-        "droit de vote des femmes en France",
+        "abolition définitive de l'esclavage",
         "Napoléon sacré empereur",
-        "membres de l'Union européenne",
-        "unifie la Résistance"
+        "Seconde Guerre mondiale",
+        "Constitution de la Ve République"
       ],
       "answerIndex": 1,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -21019,15 +19686,18 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « siège du Parlement européen » ?",
+      "question": "Trouve le mot ou le nom : « siège du Parlement européen ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Strasbourg"
+        "Strasbourg",
+        "le Strasbourg",
+        "la Strasbourg",
+        "les Strasbourg"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « St... ».",
-      "explanation": "Il s'agit de Strasbourg (siège du Parlement européen)."
+      "explanation": "Réponse : Strasbourg (siège du Parlement européen)."
     },
     {
       "id": "cm2-sh-fac-plus-009",
@@ -21065,13 +19735,13 @@
       "type": "qcm",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "À quoi correspond « 1848 » ?",
+      "question": "Que rappelle la date « 1848 » ?",
       "illustration": "⛓️",
       "choices": [
-        "deux prix Nobel (radioactivité)",
+        "lois de Jules Ferry sur l’école",
         "abolition définitive de l'esclavage",
-        "libre circulation en Europe",
-        "création de la Sécurité sociale"
+        "appel du général de Gaulle",
+        "chute du mur de Berlin"
       ],
       "answerIndex": 1,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -21082,15 +19752,18 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « membres de l'Union européenne » ?",
+      "question": "Trouve la mesure ou le nombre : « nombre d'États membres de l'Union européenne en 2026 ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "27 États"
+        "27 États",
+        "27 Etats",
+        "27",
+        "27 pays"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « 27... ».",
-      "explanation": "Il s'agit de 27 États (membres de l'Union européenne)."
+      "explanation": "Réponse : 27 États (nombre d'États membres de l'Union européenne en 2026)."
     },
     {
       "id": "cm2-sh-fac-plus-012",
@@ -21128,32 +19801,40 @@
       "type": "qcm",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "À quoi correspond « 1881-1882 » ?",
+      "question": "Que rappelle la date « 1881-1882 » ?",
       "illustration": "🏫",
       "choices": [
-        "lois Jules Ferry (école obligatoire)",
-        "traité de Rome (CEE)",
-        "hymne national français",
-        "vaccin contre la rage"
+        "lois de Jules Ferry sur l’école",
+        "loi de séparation des Églises et de l'État",
+        "débarquement en Normandie",
+        "traité de Maastricht (UE)"
       ],
       "answerIndex": 0,
       "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "1881-1882 : lois Jules Ferry (école obligatoire)."
+      "explanation": "1881-1882 : lois de Jules Ferry sur l’école."
     },
     {
       "id": "cm2-sh-fac-plus-014",
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « libre circulation en Europe » ?",
+      "question": "Trouve le mot ou le nom : « zone de libre circulation en Europe ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Espace Schengen"
+        "Espace Schengen",
+        "le Espace Schengen",
+        "la Espace Schengen",
+        "les Espace Schengen",
+        "l'Espace Schengen",
+        "Schengen",
+        "le Schengen",
+        "la Schengen",
+        "les Schengen"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Es... ».",
-      "explanation": "Il s'agit de Espace Schengen (libre circulation en Europe)."
+      "explanation": "Réponse : Espace Schengen (zone de libre circulation en Europe)."
     },
     {
       "id": "cm2-sh-fac-plus-015",
@@ -21170,7 +19851,7 @@
         {
           "id": "p2",
           "left": "Victor Schœlcher",
-          "right": "combat contre l'esclavage"
+          "right": "fait abolir l'esclavage en 1848"
         },
         {
           "id": "p3",
@@ -21191,32 +19872,35 @@
       "type": "qcm",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "À quoi correspond « 1905 » ?",
+      "question": "Que rappelle la date « 1905 » ?",
       "illustration": "⚖️",
       "choices": [
-        "Constitution de la Ve République",
-        "combat contre l'esclavage",
-        "chambre des députés",
-        "loi de séparation Églises-État"
+        "Première Guerre mondiale",
+        "droit de vote des femmes en France",
+        "mise en circulation de l'euro",
+        "loi de séparation des Églises et de l'État"
       ],
       "answerIndex": 3,
       "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "1905 : loi de séparation Églises-État."
+      "explanation": "1905 : loi de séparation des Églises et de l'État."
     },
     {
       "id": "cm2-sh-fac-plus-017",
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « hymne national français » ?",
+      "question": "Trouve le mot ou le nom : « hymne national français ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Marseillaise"
+        "Marseillaise",
+        "le Marseillaise",
+        "la Marseillaise",
+        "les Marseillaise"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Ma... ».",
-      "explanation": "Il s'agit de Marseillaise (hymne national français)."
+      "explanation": "Réponse : Marseillaise (hymne national français)."
     },
     {
       "id": "cm2-sh-fac-plus-018",
@@ -21233,7 +19917,7 @@
         {
           "id": "p2",
           "left": "27 États",
-          "right": "membres de l'Union européenne"
+          "right": "nombre d'États membres de l'Union européenne en 2026"
         },
         {
           "id": "p3",
@@ -21254,12 +19938,12 @@
       "type": "qcm",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "À quoi correspond « 1914-1918 » ?",
+      "question": "Que rappelle la date « 1914-1918 » ?",
       "illustration": "🕊️",
       "choices": [
-        "un des pères de l'Europe",
-        "chute du mur de Berlin",
-        "chambre des sénateurs",
+        "traité de Versailles",
+        "création de la Sécurité sociale",
+        "mise en circulation de l'euro",
         "Première Guerre mondiale"
       ],
       "answerIndex": 3,
@@ -21271,15 +19955,34 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « chambre des députés » ?",
+      "question": "Trouve le mot ou le nom : « chambre des députés ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Assemblée nationale"
+        "Assemblée nationale",
+        "le Assemblée nationale",
+        "la Assemblée nationale",
+        "les Assemblée nationale",
+        "l'Assemblée nationale",
+        "Assemblee nationale",
+        "le Assemblee nationale",
+        "la Assemblee nationale",
+        "les Assemblee nationale",
+        "l'Assemblee nationale",
+        "Assemblée",
+        "le Assemblée",
+        "la Assemblée",
+        "les Assemblée",
+        "l'Assemblée",
+        "Assemblee",
+        "le Assemblee",
+        "la Assemblee",
+        "les Assemblee",
+        "l'Assemblee"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « As... ».",
-      "explanation": "Il s'agit de Assemblée nationale (chambre des députés)."
+      "explanation": "Réponse : Assemblée nationale (chambre des députés)."
     },
     {
       "id": "cm2-sh-fac-plus-021",
@@ -21291,7 +19994,7 @@
         {
           "id": "p1",
           "left": "Espace Schengen",
-          "right": "libre circulation en Europe"
+          "right": "zone de libre circulation en Europe"
         },
         {
           "id": "p2",
@@ -21317,13 +20020,13 @@
       "type": "qcm",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "À quoi correspond « 1916 » ?",
+      "question": "Que rappelle la date « 1916 » ?",
       "illustration": "⚔️",
       "choices": [
         "bataille de Verdun",
-        "dirige la commune avec le maire",
-        "traité de Maastricht (UE)",
-        "siège de la Commission européenne"
+        "traité de Versailles",
+        "création de la Sécurité sociale",
+        "mise en circulation de l'euro"
       ],
       "answerIndex": 0,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -21334,15 +20037,22 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « chambre des sénateurs » ?",
+      "question": "Trouve le mot ou le nom : « chambre des sénateurs ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Sénat"
+        "Sénat",
+        "le Sénat",
+        "la Sénat",
+        "les Sénat",
+        "Senat",
+        "le Senat",
+        "la Senat",
+        "les Senat"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Sé... ».",
-      "explanation": "Il s'agit de Sénat (chambre des sénateurs)."
+      "explanation": "Réponse : Sénat (chambre des sénateurs)."
     },
     {
       "id": "cm2-sh-fac-plus-024",
@@ -21354,7 +20064,7 @@
         {
           "id": "p1",
           "left": "Conseil municipal",
-          "right": "dirige la commune avec le maire"
+          "right": "assemblée élue qui gère la commune avec le maire"
         },
         {
           "id": "p2",
@@ -21369,7 +20079,7 @@
         {
           "id": "p4",
           "left": "Photosynthèse",
-          "right": "production végétale grâce à la lumière"
+          "right": "fabrication de matière par les plantes grâce à la lumière"
         }
       ],
       "hint": "Vérifie chaque définition avant d'associer.",
@@ -21380,13 +20090,13 @@
       "type": "qcm",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "À quoi correspond « 1919 » ?",
+      "question": "Que rappelle la date « 1919 » ?",
       "illustration": "📜",
       "choices": [
-        "siège du Parlement européen",
-        "mise en circulation de l'euro",
+        "Seconde Guerre mondiale",
+        "Constitution de la Ve République",
         "traité de Versailles",
-        "planète la plus proche du Soleil"
+        "Napoléon sacré empereur"
       ],
       "answerIndex": 2,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -21397,15 +20107,18 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « dirige la commune avec le maire » ?",
+      "question": "Trouve le mot ou le nom : « assemblée élue qui gère la commune avec le maire ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Conseil municipal"
+        "Conseil municipal",
+        "le Conseil municipal",
+        "la Conseil municipal",
+        "les Conseil municipal"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Co... ».",
-      "explanation": "Il s'agit de Conseil municipal (dirige la commune avec le maire)."
+      "explanation": "Réponse : Conseil municipal (assemblée élue qui gère la commune avec le maire)."
     },
     {
       "id": "cm2-sh-fac-plus-027",
@@ -21427,7 +20140,7 @@
         {
           "id": "p3",
           "left": "Pollinisation",
-          "right": "transport du pollen"
+          "right": "transport du pollen d'une fleur à une autre"
         },
         {
           "id": "p4",
@@ -21443,12 +20156,12 @@
       "type": "qcm",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "À quoi correspond « 1939-1945 » ?",
+      "question": "Que rappelle la date « 1939-1945 » ?",
       "illustration": "🕊️",
       "choices": [
-        "2e planète du Système solaire",
-        "membres de l'Union européenne",
-        "unifie la Résistance",
+        "traité de Rome (CEE)",
+        "mise en circulation de l'euro",
+        "abolition définitive de l'esclavage",
         "Seconde Guerre mondiale"
       ],
       "answerIndex": 3,
@@ -21460,15 +20173,18 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « planète la plus proche du Soleil » ?",
+      "question": "Trouve le mot ou le nom : « planète la plus proche du Soleil ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Mercure"
+        "Mercure",
+        "le Mercure",
+        "la Mercure",
+        "les Mercure"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Me... ».",
-      "explanation": "Il s'agit de Mercure (planète la plus proche du Soleil)."
+      "explanation": "Réponse : Mercure (planète la plus proche du Soleil)."
     },
     {
       "id": "cm2-sh-fac-plus-030",
@@ -21485,12 +20201,12 @@
         {
           "id": "p2",
           "left": "Écosystème",
-          "right": "milieu + êtres vivants"
+          "right": "un milieu et les êtres vivants qui y vivent"
         },
         {
           "id": "p3",
           "left": "Dioxyde de carbone",
-          "right": "gaz expiré et gaz à effet de serre"
+          "right": "gaz rejeté quand on expire, qui participe à l'effet de serre"
         },
         {
           "id": "p4",
@@ -21506,13 +20222,13 @@
       "type": "qcm",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "À quoi correspond « 18 juin 1940 » ?",
+      "question": "Que rappelle la date « 18 juin 1940 » ?",
       "illustration": "📻",
       "choices": [
-        "deux prix Nobel (radioactivité)",
+        "débarquement en Normandie",
         "appel du général de Gaulle",
-        "3e planète du Système solaire",
-        "libre circulation en Europe"
+        "chute du mur de Berlin",
+        "Napoléon sacré empereur"
       ],
       "answerIndex": 1,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -21523,15 +20239,22 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « 2e planète du Système solaire » ?",
+      "question": "Trouve le mot ou le nom : « 2e planète du Système solaire ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Vénus"
+        "Vénus",
+        "le Vénus",
+        "la Vénus",
+        "les Vénus",
+        "Venus",
+        "le Venus",
+        "la Venus",
+        "les Venus"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Vé... ».",
-      "explanation": "Il s'agit de Vénus (2e planète du Système solaire)."
+      "explanation": "Réponse : Vénus (2e planète du Système solaire)."
     },
     {
       "id": "cm2-sh-fac-plus-033",
@@ -21548,7 +20271,7 @@
         {
           "id": "p2",
           "left": "Mélange homogène",
-          "right": "aspect uniforme (eau + sel)"
+          "right": "mélange dont on ne distingue pas les constituants (eau et sel)"
         },
         {
           "id": "p3",
@@ -21558,7 +20281,7 @@
         {
           "id": "p4",
           "left": "Éclipse de Soleil",
-          "right": "Lune entre Soleil et Terre"
+          "right": "la Lune passe entre le Soleil et la Terre"
         }
       ],
       "hint": "Vérifie chaque définition avant d'associer.",
@@ -21569,13 +20292,13 @@
       "type": "qcm",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "À quoi correspond « 6 juin 1944 » ?",
+      "question": "Que rappelle la date « 6 juin 1944 » ?",
       "illustration": "⚓",
       "choices": [
-        "planète rouge",
-        "hymne national français",
+        "création de la Sécurité sociale",
+        "mise en circulation de l'euro",
         "débarquement en Normandie",
-        "vaccin contre la rage"
+        "lois de Jules Ferry sur l’école"
       ],
       "answerIndex": 2,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -21586,15 +20309,18 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « 3e planète du Système solaire » ?",
+      "question": "Trouve le mot ou le nom : « 3e planète du Système solaire ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Terre"
+        "Terre",
+        "le Terre",
+        "la Terre",
+        "les Terre"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Te... ».",
-      "explanation": "Il s'agit de Terre (3e planète du Système solaire)."
+      "explanation": "Réponse : Terre (3e planète du Système solaire)."
     },
     {
       "id": "cm2-sh-fac-plus-036",
@@ -21606,7 +20332,7 @@
         {
           "id": "p1",
           "left": "Mélange hétérogène",
-          "right": "constituants visibles (eau + huile)"
+          "right": "mélange dont on voit les constituants (eau et huile)"
         },
         {
           "id": "p2",
@@ -21616,7 +20342,7 @@
         {
           "id": "p3",
           "left": "Marées",
-          "right": "dues à l'attraction lunaire"
+          "right": "montées et descentes de la mer dues surtout à l'attraction de la Lune"
         },
         {
           "id": "p4",
@@ -21632,13 +20358,13 @@
       "type": "qcm",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "À quoi correspond « 1944 » ?",
+      "question": "Que rappelle la date « 1944 » ?",
       "illustration": "🗳️",
       "choices": [
         "droit de vote des femmes en France",
-        "chambre des députés",
-        "plus grande planète",
-        "combat contre l'esclavage"
+        "création de la Sécurité sociale",
+        "mise en circulation de l'euro",
+        "lois de Jules Ferry sur l’école"
       ],
       "answerIndex": 0,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -21649,15 +20375,18 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « planète rouge » ?",
+      "question": "Trouve le mot ou le nom : « planète rouge ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Mars"
+        "Mars",
+        "le Mars",
+        "la Mars",
+        "les Mars"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Ma... ».",
-      "explanation": "Il s'agit de Mars (planète rouge)."
+      "explanation": "Réponse : Mars (planète rouge)."
     },
     {
       "id": "cm2-sh-fac-plus-039",
@@ -21695,12 +20424,12 @@
       "type": "qcm",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "À quoi correspond « 1945 » ?",
+      "question": "Que rappelle la date « 1945 » ?",
       "illustration": "🩺",
       "choices": [
-        "un des pères de l'Europe",
-        "planète aux grands anneaux",
-        "chambre des sénateurs",
+        "traité de Rome (CEE)",
+        "prise de la Bastille et Déclaration des droits de l'homme",
+        "loi de séparation des Églises et de l'État",
         "création de la Sécurité sociale"
       ],
       "answerIndex": 3,
@@ -21712,15 +20441,18 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « plus grande planète » ?",
+      "question": "Trouve le mot ou le nom : « plus grande planète ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Jupiter"
+        "Jupiter",
+        "le Jupiter",
+        "la Jupiter",
+        "les Jupiter"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Ju... ».",
-      "explanation": "Il s'agit de Jupiter (plus grande planète)."
+      "explanation": "Réponse : Jupiter (plus grande planète)."
     },
     {
       "id": "cm2-sh-fac-plus-042",
@@ -21737,7 +20469,7 @@
         {
           "id": "p2",
           "left": "1789",
-          "right": "prise de la Bastille et DDHC"
+          "right": "prise de la Bastille et Déclaration des droits de l'homme"
         },
         {
           "id": "p3",
@@ -21758,12 +20490,12 @@
       "type": "qcm",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "À quoi correspond « 1957 » ?",
+      "question": "Que rappelle la date « 1957 » ?",
       "illustration": "🇪🇺",
       "choices": [
-        "siège de la Commission européenne",
-        "7e planète du Système solaire",
-        "dirige la commune avec le maire",
+        "Constitution de la Ve République",
+        "Napoléon sacré empereur",
+        "traité de Versailles",
         "traité de Rome (CEE)"
       ],
       "answerIndex": 3,
@@ -21775,15 +20507,18 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « planète aux grands anneaux » ?",
+      "question": "Trouve le mot ou le nom : « planète aux grands anneaux ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Saturne"
+        "Saturne",
+        "le Saturne",
+        "la Saturne",
+        "les Saturne"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Sa... ».",
-      "explanation": "Il s'agit de Saturne (planète aux grands anneaux)."
+      "explanation": "Réponse : Saturne (planète aux grands anneaux)."
     },
     {
       "id": "cm2-sh-fac-plus-045",
@@ -21800,7 +20535,7 @@
         {
           "id": "p2",
           "left": "1881-1882",
-          "right": "lois Jules Ferry (école obligatoire)"
+          "right": "lois de Jules Ferry sur l’école"
         },
         {
           "id": "p3",
@@ -21821,13 +20556,13 @@
       "type": "qcm",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "À quoi correspond « 1958 » ?",
+      "question": "Que rappelle la date « 1958 » ?",
       "illustration": "🏛️",
       "choices": [
         "Constitution de la Ve République",
-        "siège du Parlement européen",
-        "8e planète du Système solaire",
-        "planète la plus proche du Soleil"
+        "chute du mur de Berlin",
+        "abolition définitive de l'esclavage",
+        "Seconde Guerre mondiale"
       ],
       "answerIndex": 0,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -21838,15 +20573,19 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « 7e planète du Système solaire » ?",
+      "question": "Trouve le mot ou le nom : « 7e planète du Système solaire ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Uranus"
+        "Uranus",
+        "le Uranus",
+        "la Uranus",
+        "les Uranus",
+        "l'Uranus"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Ur... ».",
-      "explanation": "Il s'agit de Uranus (7e planète du Système solaire)."
+      "explanation": "Réponse : Uranus (7e planète du Système solaire)."
     },
     {
       "id": "cm2-sh-fac-plus-048",
@@ -21858,7 +20597,7 @@
         {
           "id": "p1",
           "left": "1905",
-          "right": "loi de séparation Églises-État"
+          "right": "loi de séparation des Églises et de l'État"
         },
         {
           "id": "p2",
@@ -21884,13 +20623,13 @@
       "type": "qcm",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "À quoi correspond « 1989 » ?",
+      "question": "Que rappelle la date « 1989 » ?",
       "illustration": "🧱",
       "choices": [
-        "2e planète du Système solaire",
-        "production végétale grâce à la lumière",
+        "traité de Maastricht (UE)",
+        "lois de Jules Ferry sur l’école",
         "chute du mur de Berlin",
-        "membres de l'Union européenne"
+        "appel du général de Gaulle"
       ],
       "answerIndex": 2,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -21901,15 +20640,18 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « 8e planète du Système solaire » ?",
+      "question": "Trouve le mot ou le nom : « 8e planète du Système solaire ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Neptune"
+        "Neptune",
+        "le Neptune",
+        "la Neptune",
+        "les Neptune"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Ne... ».",
-      "explanation": "Il s'agit de Neptune (8e planète du Système solaire)."
+      "explanation": "Réponse : Neptune (8e planète du Système solaire)."
     },
     {
       "id": "cm2-sh-fac-plus-051",
@@ -21947,13 +20689,13 @@
       "type": "qcm",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "À quoi correspond « 1992 » ?",
+      "question": "Que rappelle la date « 1992 » ?",
       "illustration": "🇪🇺",
       "choices": [
-        "3e planète du Système solaire",
-        "transport du pollen",
+        "mise en circulation de l'euro",
+        "loi de séparation des Églises et de l'État",
         "traité de Maastricht (UE)",
-        "libre circulation en Europe"
+        "débarquement en Normandie"
       ],
       "answerIndex": 2,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -21964,15 +20706,22 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « production végétale grâce à la lumière » ?",
+      "question": "Trouve le mot ou le nom : « fabrication de matière par les plantes grâce à la lumière ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Photosynthèse"
+        "Photosynthèse",
+        "le Photosynthèse",
+        "la Photosynthèse",
+        "les Photosynthèse",
+        "Photosynthese",
+        "le Photosynthese",
+        "la Photosynthese",
+        "les Photosynthese"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Ph... ».",
-      "explanation": "Il s'agit de Photosynthèse (production végétale grâce à la lumière)."
+      "explanation": "Réponse : Photosynthèse (fabrication de matière par les plantes grâce à la lumière)."
     },
     {
       "id": "cm2-sh-fac-plus-054",
@@ -21999,7 +20748,7 @@
         {
           "id": "p4",
           "left": "Victor Schœlcher",
-          "right": "combat contre l'esclavage"
+          "right": "fait abolir l'esclavage en 1848"
         }
       ],
       "hint": "Vérifie chaque définition avant d'associer.",
@@ -22010,13 +20759,13 @@
       "type": "qcm",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "À quoi correspond « 2002 » ?",
+      "question": "Que rappelle la date « 2002 » ?",
       "illustration": "💶",
       "choices": [
-        "planète rouge",
-        "milieu + êtres vivants",
+        "prise de la Bastille et Déclaration des droits de l'homme",
+        "Première Guerre mondiale",
         "mise en circulation de l'euro",
-        "hymne national français"
+        "droit de vote des femmes en France"
       ],
       "answerIndex": 2,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -22027,15 +20776,18 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « transport du pollen » ?",
+      "question": "Trouve le mot ou le nom : « transport du pollen d'une fleur à une autre ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Pollinisation"
+        "Pollinisation",
+        "le Pollinisation",
+        "la Pollinisation",
+        "les Pollinisation"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Po... ».",
-      "explanation": "Il s'agit de Pollinisation (transport du pollen)."
+      "explanation": "Réponse : Pollinisation (transport du pollen d'une fleur à une autre)."
     },
     {
       "id": "cm2-sh-fac-plus-057",
@@ -22062,7 +20814,7 @@
         {
           "id": "p4",
           "left": "27 États",
-          "right": "membres de l'Union européenne"
+          "right": "nombre d'États membres de l'Union européenne en 2026"
         }
       ],
       "hint": "Vérifie chaque définition avant d'associer.",
@@ -22077,9 +20829,9 @@
       "illustration": "🇫🇷",
       "choices": [
         "unifie la Résistance",
-        "chambre des députés",
-        "plus grande planète",
-        "78 % de l'air sec"
+        "deux prix Nobel (radioactivité)",
+        "vaccin contre la rage",
+        "fait abolir l'esclavage en 1848"
       ],
       "answerIndex": 0,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -22090,15 +20842,24 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « milieu + êtres vivants » ?",
+      "question": "Trouve le mot ou le nom : « un milieu et les êtres vivants qui y vivent ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Écosystème"
+        "Écosystème",
+        "le Écosystème",
+        "la Écosystème",
+        "les Écosystème",
+        "l'Écosystème",
+        "Ecosysteme",
+        "le Ecosysteme",
+        "la Ecosysteme",
+        "les Ecosysteme",
+        "l'Ecosysteme"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Éc... ».",
-      "explanation": "Il s'agit de Écosystème (milieu + êtres vivants)."
+      "explanation": "Réponse : Écosystème (un milieu et les êtres vivants qui y vivent)."
     },
     {
       "id": "cm2-sh-fac-plus-060",
@@ -22120,7 +20881,7 @@
         {
           "id": "p3",
           "left": "Espace Schengen",
-          "right": "libre circulation en Europe"
+          "right": "zone de libre circulation en Europe"
         },
         {
           "id": "p4",
@@ -22139,9 +20900,9 @@
       "question": "À quoi correspond « Marie Curie » ?",
       "illustration": "🔬",
       "choices": [
-        "21 % de l'air sec",
-        "planète aux grands anneaux",
-        "chambre des sénateurs",
+        "vaccin contre la rage",
+        "fait abolir l'esclavage en 1848",
+        "un des pères de l'Europe",
         "deux prix Nobel (radioactivité)"
       ],
       "answerIndex": 3,
@@ -22153,15 +20914,23 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « 78 % de l'air sec » ?",
+      "question": "Trouve le mot ou le nom : « 78 % de l'air sec ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Diazote"
+        "Diazote",
+        "le Diazote",
+        "la Diazote",
+        "les Diazote",
+        "azote",
+        "le azote",
+        "la azote",
+        "les azote",
+        "l'azote"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Di... ».",
-      "explanation": "Il s'agit de Diazote (78 % de l'air sec)."
+      "explanation": "Réponse : Diazote (78 % de l'air sec)."
     },
     {
       "id": "cm2-sh-fac-plus-063",
@@ -22183,7 +20952,7 @@
         {
           "id": "p3",
           "left": "Conseil municipal",
-          "right": "dirige la commune avec le maire"
+          "right": "assemblée élue qui gère la commune avec le maire"
         },
         {
           "id": "p4",
@@ -22202,10 +20971,10 @@
       "question": "À quoi correspond « Louis Pasteur » ?",
       "illustration": "💉",
       "choices": [
-        "gaz expiré et gaz à effet de serre",
-        "dirige la commune avec le maire",
+        "fait abolir l'esclavage en 1848",
+        "un des pères de l'Europe",
         "vaccin contre la rage",
-        "7e planète du Système solaire"
+        "unifie la Résistance"
       ],
       "answerIndex": 2,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -22216,15 +20985,33 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "facile",
-      "question": "Quel terme ou quelle date correspond à : « 21 % de l'air sec » ?",
+      "question": "Trouve le mot ou le nom : « 21 % de l'air sec ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Dioxygène"
+        "Dioxygène",
+        "le Dioxygène",
+        "la Dioxygène",
+        "les Dioxygène",
+        "Dioxygene",
+        "le Dioxygene",
+        "la Dioxygene",
+        "les Dioxygene",
+        "oxygène",
+        "le oxygène",
+        "la oxygène",
+        "les oxygène",
+        "l'oxygène",
+        "oxygene",
+        "le oxygene",
+        "la oxygene",
+        "les oxygene",
+        "l'oxygene",
+        "O2"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Di... ».",
-      "explanation": "Il s'agit de Dioxygène (21 % de l'air sec)."
+      "explanation": "Réponse : Dioxygène (21 % de l'air sec)."
     },
     {
       "id": "cm2-sh-fac-plus-066",
@@ -22265,46 +21052,14 @@
       "question": "À quoi correspond « Victor Schœlcher » ?",
       "illustration": "⛓️",
       "choices": [
-        "combat contre l'esclavage",
-        "8e planète du Système solaire",
-        "planète la plus proche du Soleil",
-        "aspect uniforme (eau + sel)"
+        "fait abolir l'esclavage en 1848",
+        "un des pères de l'Europe",
+        "unifie la Résistance",
+        "deux prix Nobel (radioactivité)"
       ],
       "answerIndex": 0,
       "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Victor Schœlcher : combat contre l'esclavage."
-    },
-    {
-      "id": "cm2-sh-moy-plus-001",
-      "type": "qcm",
-      "subject": "sciences_hg",
-      "difficulty": "moyen",
-      "question": "À quoi correspond « Jean Moulin » ?",
-      "illustration": "🇫🇷",
-      "choices": [
-        "78 % de l'air sec",
-        "plus grande planète",
-        "chambre des députés",
-        "unifie la Résistance"
-      ],
-      "answerIndex": 3,
-      "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Jean Moulin : unifie la Résistance."
-    },
-    {
-      "id": "cm2-sh-moy-plus-002",
-      "type": "fill_blank",
-      "subject": "sciences_hg",
-      "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « milieu + êtres vivants » ?",
-      "promptBefore": "Réponse : ",
-      "promptAfter": "",
-      "acceptedAnswers": [
-        "Écosystème"
-      ],
-      "caseSensitive": false,
-      "hint": "Indice : cela commence par « Éc... ».",
-      "explanation": "Il s'agit de Écosystème (milieu + êtres vivants)."
+      "explanation": "Victor Schœlcher : fait abolir l'esclavage en 1848."
     },
     {
       "id": "cm2-sh-moy-plus-003",
@@ -22316,7 +21071,7 @@
         {
           "id": "p1",
           "left": "Victor Schœlcher",
-          "right": "combat contre l'esclavage"
+          "right": "fait abolir l'esclavage en 1848"
         },
         {
           "id": "p2",
@@ -22331,43 +21086,11 @@
         {
           "id": "p4",
           "left": "Conseil municipal",
-          "right": "dirige la commune avec le maire"
+          "right": "assemblée élue qui gère la commune avec le maire"
         }
       ],
       "hint": "Vérifie chaque définition avant d'associer.",
       "explanation": "Révision structurée des repères du programme."
-    },
-    {
-      "id": "cm2-sh-moy-plus-004",
-      "type": "qcm",
-      "subject": "sciences_hg",
-      "difficulty": "moyen",
-      "question": "À quoi correspond « Marie Curie » ?",
-      "illustration": "🔬",
-      "choices": [
-        "21 % de l'air sec",
-        "chambre des sénateurs",
-        "planète aux grands anneaux",
-        "deux prix Nobel (radioactivité)"
-      ],
-      "answerIndex": 3,
-      "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Marie Curie : deux prix Nobel (radioactivité)."
-    },
-    {
-      "id": "cm2-sh-moy-plus-005",
-      "type": "fill_blank",
-      "subject": "sciences_hg",
-      "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « 78 % de l'air sec » ?",
-      "promptBefore": "Réponse : ",
-      "promptAfter": "",
-      "acceptedAnswers": [
-        "Diazote"
-      ],
-      "caseSensitive": false,
-      "hint": "Indice : cela commence par « Di... ».",
-      "explanation": "Il s'agit de Diazote (78 % de l'air sec)."
     },
     {
       "id": "cm2-sh-moy-plus-006",
@@ -22379,7 +21102,7 @@
         {
           "id": "p1",
           "left": "27 États",
-          "right": "membres de l'Union européenne"
+          "right": "nombre d'États membres de l'Union européenne en 2026"
         },
         {
           "id": "p2",
@@ -22399,38 +21122,6 @@
       ],
       "hint": "Vérifie chaque définition avant d'associer.",
       "explanation": "Révision structurée des repères du programme."
-    },
-    {
-      "id": "cm2-sh-moy-plus-007",
-      "type": "qcm",
-      "subject": "sciences_hg",
-      "difficulty": "moyen",
-      "question": "À quoi correspond « Louis Pasteur » ?",
-      "illustration": "💉",
-      "choices": [
-        "vaccin contre la rage",
-        "gaz expiré et gaz à effet de serre",
-        "dirige la commune avec le maire",
-        "7e planète du Système solaire"
-      ],
-      "answerIndex": 0,
-      "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Louis Pasteur : vaccin contre la rage."
-    },
-    {
-      "id": "cm2-sh-moy-plus-008",
-      "type": "fill_blank",
-      "subject": "sciences_hg",
-      "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « 21 % de l'air sec » ?",
-      "promptBefore": "Réponse : ",
-      "promptAfter": "",
-      "acceptedAnswers": [
-        "Dioxygène"
-      ],
-      "caseSensitive": false,
-      "hint": "Indice : cela commence par « Di... ».",
-      "explanation": "Il s'agit de Dioxygène (21 % de l'air sec)."
     },
     {
       "id": "cm2-sh-moy-plus-009",
@@ -22464,36 +21155,27 @@
       "explanation": "Révision structurée des repères du programme."
     },
     {
-      "id": "cm2-sh-moy-plus-010",
-      "type": "qcm",
-      "subject": "sciences_hg",
-      "difficulty": "moyen",
-      "question": "À quoi correspond « Victor Schœlcher » ?",
-      "illustration": "⛓️",
-      "choices": [
-        "planète la plus proche du Soleil",
-        "combat contre l'esclavage",
-        "8e planète du Système solaire",
-        "aspect uniforme (eau + sel)"
-      ],
-      "answerIndex": 1,
-      "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Victor Schœlcher : combat contre l'esclavage."
-    },
-    {
       "id": "cm2-sh-moy-plus-011",
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « gaz expiré et gaz à effet de serre » ?",
+      "question": "Trouve le mot ou le nom : « gaz rejeté quand on expire, qui participe à l'effet de serre ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Dioxyde de carbone"
+        "Dioxyde de carbone",
+        "le Dioxyde de carbone",
+        "la Dioxyde de carbone",
+        "les Dioxyde de carbone",
+        "CO2",
+        "gaz carbonique",
+        "le gaz carbonique",
+        "la gaz carbonique",
+        "les gaz carbonique"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Di... ».",
-      "explanation": "Il s'agit de Dioxyde de carbone (gaz expiré et gaz à effet de serre)."
+      "explanation": "Réponse : Dioxyde de carbone (gaz rejeté quand on expire, qui participe à l'effet de serre)."
     },
     {
       "id": "cm2-sh-moy-plus-012",
@@ -22515,7 +21197,7 @@
         {
           "id": "p3",
           "left": "Photosynthèse",
-          "right": "production végétale grâce à la lumière"
+          "right": "fabrication de matière par les plantes grâce à la lumière"
         },
         {
           "id": "p4",
@@ -22534,10 +21216,10 @@
       "question": "À quoi correspond « Robert Schuman » ?",
       "illustration": "🇪🇺",
       "choices": [
-        "constituants visibles (eau + huile)",
-        "2e planète du Système solaire",
+        "unifie la Résistance",
+        "deux prix Nobel (radioactivité)",
         "un des pères de l'Europe",
-        "production végétale grâce à la lumière"
+        "vaccin contre la rage"
       ],
       "answerIndex": 2,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -22548,15 +21230,32 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « aspect uniforme (eau + sel) » ?",
+      "question": "Trouve le mot ou le nom : « mélange dont on ne distingue pas les constituants (eau et sel) ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Mélange homogène"
+        "Mélange homogène",
+        "le Mélange homogène",
+        "la Mélange homogène",
+        "les Mélange homogène",
+        "Melange homogene",
+        "le Melange homogene",
+        "la Melange homogene",
+        "les Melange homogene",
+        "homogène",
+        "le homogène",
+        "la homogène",
+        "les homogène",
+        "l'homogène",
+        "homogene",
+        "le homogene",
+        "la homogene",
+        "les homogene",
+        "l'homogene"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Mé... ».",
-      "explanation": "Il s'agit de Mélange homogène (aspect uniforme (eau + sel))."
+      "explanation": "Réponse : Mélange homogène (mélange dont on ne distingue pas les constituants (eau et sel))."
     },
     {
       "id": "cm2-sh-moy-plus-015",
@@ -22573,7 +21272,7 @@
         {
           "id": "p2",
           "left": "Pollinisation",
-          "right": "transport du pollen"
+          "right": "transport du pollen d'une fleur à une autre"
         },
         {
           "id": "p3",
@@ -22583,7 +21282,7 @@
         {
           "id": "p4",
           "left": "Mélange hétérogène",
-          "right": "constituants visibles (eau + huile)"
+          "right": "mélange dont on voit les constituants (eau et huile)"
         }
       ],
       "hint": "Vérifie chaque définition avant d'associer.",
@@ -22597,10 +21296,10 @@
       "question": "À quoi correspond « Bruxelles » ?",
       "illustration": "🇪🇺",
       "choices": [
-        "sépare solide et liquide",
+        "zone de libre circulation en Europe",
         "siège de la Commission européenne",
-        "3e planète du Système solaire",
-        "transport du pollen"
+        "hymne national français",
+        "chambre des députés"
       ],
       "answerIndex": 1,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -22611,15 +21310,32 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « constituants visibles (eau + huile) » ?",
+      "question": "Trouve le mot ou le nom : « mélange dont on voit les constituants (eau et huile) ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Mélange hétérogène"
+        "Mélange hétérogène",
+        "le Mélange hétérogène",
+        "la Mélange hétérogène",
+        "les Mélange hétérogène",
+        "Melange heterogene",
+        "le Melange heterogene",
+        "la Melange heterogene",
+        "les Melange heterogene",
+        "hétérogène",
+        "le hétérogène",
+        "la hétérogène",
+        "les hétérogène",
+        "l'hétérogène",
+        "heterogene",
+        "le heterogene",
+        "la heterogene",
+        "les heterogene",
+        "l'heterogene"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Mé... ».",
-      "explanation": "Il s'agit de Mélange hétérogène (constituants visibles (eau + huile))."
+      "explanation": "Réponse : Mélange hétérogène (mélange dont on voit les constituants (eau et huile))."
     },
     {
       "id": "cm2-sh-moy-plus-018",
@@ -22631,12 +21347,12 @@
         {
           "id": "p1",
           "left": "Écosystème",
-          "right": "milieu + êtres vivants"
+          "right": "un milieu et les êtres vivants qui y vivent"
         },
         {
           "id": "p2",
           "left": "Dioxyde de carbone",
-          "right": "gaz expiré et gaz à effet de serre"
+          "right": "gaz rejeté quand on expire, qui participe à l'effet de serre"
         },
         {
           "id": "p3",
@@ -22660,10 +21376,10 @@
       "question": "À quoi correspond « Strasbourg » ?",
       "illustration": "🇪🇺",
       "choices": [
-        "planète rouge",
+        "zone de libre circulation en Europe",
         "siège du Parlement européen",
-        "milieu + êtres vivants",
-        "partie liquide du sang"
+        "hymne national français",
+        "chambre des députés"
       ],
       "answerIndex": 1,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -22674,15 +21390,18 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « sépare solide et liquide » ?",
+      "question": "Trouve le mot ou le nom : « sépare solide et liquide ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Filtration"
+        "Filtration",
+        "le Filtration",
+        "la Filtration",
+        "les Filtration"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Fi... ».",
-      "explanation": "Il s'agit de Filtration (sépare solide et liquide)."
+      "explanation": "Réponse : Filtration (sépare solide et liquide)."
     },
     {
       "id": "cm2-sh-moy-plus-021",
@@ -22694,7 +21413,7 @@
         {
           "id": "p1",
           "left": "Mélange homogène",
-          "right": "aspect uniforme (eau + sel)"
+          "right": "mélange dont on ne distingue pas les constituants (eau et sel)"
         },
         {
           "id": "p2",
@@ -22704,7 +21423,7 @@
         {
           "id": "p3",
           "left": "Éclipse de Soleil",
-          "right": "Lune entre Soleil et Terre"
+          "right": "la Lune passe entre le Soleil et la Terre"
         },
         {
           "id": "p4",
@@ -22723,29 +21442,32 @@
       "question": "À quoi correspond « 27 États » ?",
       "illustration": "🇪🇺",
       "choices": [
-        "transportent le dioxygène",
-        "plus grande planète",
-        "membres de l'Union européenne",
-        "78 % de l'air sec"
+        "nombre d'États qui utilisent l'euro",
+        "nombre de régions en France",
+        "nombre d'États membres de l'Union européenne en 2026",
+        "nombre de pays dans le monde"
       ],
       "answerIndex": 2,
       "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "27 États : membres de l'Union européenne."
+      "explanation": "27 États : nombre d'États membres de l'Union européenne en 2026."
     },
     {
       "id": "cm2-sh-moy-plus-023",
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « partie liquide du sang » ?",
+      "question": "Trouve le mot ou le nom : « partie liquide du sang ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Plasma"
+        "Plasma",
+        "le Plasma",
+        "la Plasma",
+        "les Plasma"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Pl... ».",
-      "explanation": "Il s'agit de Plasma (partie liquide du sang)."
+      "explanation": "Réponse : Plasma (partie liquide du sang)."
     },
     {
       "id": "cm2-sh-moy-plus-024",
@@ -22762,7 +21484,7 @@
         {
           "id": "p2",
           "left": "Marées",
-          "right": "dues à l'attraction lunaire"
+          "right": "montées et descentes de la mer dues surtout à l'attraction de la Lune"
         },
         {
           "id": "p3",
@@ -22786,29 +21508,36 @@
       "question": "À quoi correspond « Espace Schengen » ?",
       "illustration": "🛂",
       "choices": [
-        "planète aux grands anneaux",
-        "21 % de l'air sec",
-        "libre circulation en Europe",
-        "défendent contre les microbes"
+        "hymne national français",
+        "chambre des sénateurs",
+        "zone de libre circulation en Europe",
+        "siège de la Commission européenne"
       ],
       "answerIndex": 2,
       "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Espace Schengen : libre circulation en Europe."
+      "explanation": "Espace Schengen : zone de libre circulation en Europe."
     },
     {
       "id": "cm2-sh-moy-plus-026",
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « transportent le dioxygène » ?",
+      "question": "Trouve le mot ou le nom : « transportent le dioxygène ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Globules rouges"
+        "Globules rouges",
+        "le Globules rouges",
+        "la Globules rouges",
+        "les Globules rouges",
+        "globule rouge",
+        "le globule rouge",
+        "la globule rouge",
+        "les globule rouge"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Gl... ».",
-      "explanation": "Il s'agit de Globules rouges (transportent le dioxygène)."
+      "explanation": "Réponse : Globules rouges (transportent le dioxygène)."
     },
     {
       "id": "cm2-sh-moy-plus-027",
@@ -22835,7 +21564,7 @@
         {
           "id": "p4",
           "left": "1905",
-          "right": "loi de séparation Églises-État"
+          "right": "loi de séparation des Églises et de l'État"
         }
       ],
       "hint": "Vérifie chaque définition avant d'associer.",
@@ -22850,9 +21579,9 @@
       "illustration": "🎵",
       "choices": [
         "hymne national français",
-        "Lune entre Soleil et Terre",
-        "7e planète du Système solaire",
-        "gaz expiré et gaz à effet de serre"
+        "chambre des députés",
+        "assemblée élue qui gère la commune avec le maire",
+        "siège du Parlement européen"
       ],
       "answerIndex": 0,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -22863,15 +21592,22 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « défendent contre les microbes » ?",
+      "question": "Trouve le mot ou le nom : « défendent contre les microbes ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Globules blancs"
+        "Globules blancs",
+        "le Globules blancs",
+        "la Globules blancs",
+        "les Globules blancs",
+        "globule blanc",
+        "le globule blanc",
+        "la globule blanc",
+        "les globule blanc"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Gl... ».",
-      "explanation": "Il s'agit de Globules blancs (défendent contre les microbes)."
+      "explanation": "Réponse : Globules blancs (défendent contre les microbes)."
     },
     {
       "id": "cm2-sh-moy-plus-030",
@@ -22883,7 +21619,7 @@
         {
           "id": "p1",
           "left": "1789",
-          "right": "prise de la Bastille et DDHC"
+          "right": "prise de la Bastille et Déclaration des droits de l'homme"
         },
         {
           "id": "p2",
@@ -22912,9 +21648,9 @@
       "question": "À quoi correspond « Assemblée nationale » ?",
       "illustration": "🏛️",
       "choices": [
-        "dues à l'attraction lunaire",
-        "aspect uniforme (eau + sel)",
-        "8e planète du Système solaire",
+        "chambre des sénateurs",
+        "siège de la Commission européenne",
+        "zone de libre circulation en Europe",
         "chambre des députés"
       ],
       "answerIndex": 3,
@@ -22926,15 +21662,44 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « Lune entre Soleil et Terre » ?",
+      "question": "Trouve le mot ou le nom : « la Lune passe entre le Soleil et la Terre ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Éclipse de Soleil"
+        "Éclipse de Soleil",
+        "le Éclipse de Soleil",
+        "la Éclipse de Soleil",
+        "les Éclipse de Soleil",
+        "l'Éclipse de Soleil",
+        "Eclipse de Soleil",
+        "le Eclipse de Soleil",
+        "la Eclipse de Soleil",
+        "les Eclipse de Soleil",
+        "l'Eclipse de Soleil",
+        "éclipse",
+        "le éclipse",
+        "la éclipse",
+        "les éclipse",
+        "l'éclipse",
+        "eclipse",
+        "le eclipse",
+        "la eclipse",
+        "les eclipse",
+        "l'eclipse",
+        "éclipse solaire",
+        "le éclipse solaire",
+        "la éclipse solaire",
+        "les éclipse solaire",
+        "l'éclipse solaire",
+        "eclipse solaire",
+        "le eclipse solaire",
+        "la eclipse solaire",
+        "les eclipse solaire",
+        "l'eclipse solaire"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Éc... ».",
-      "explanation": "Il s'agit de Éclipse de Soleil (Lune entre Soleil et Terre)."
+      "explanation": "Réponse : Éclipse de Soleil (la Lune passe entre le Soleil et la Terre)."
     },
     {
       "id": "cm2-sh-moy-plus-033",
@@ -22946,7 +21711,7 @@
         {
           "id": "p1",
           "left": "1881-1882",
-          "right": "lois Jules Ferry (école obligatoire)"
+          "right": "lois de Jules Ferry sur l’école"
         },
         {
           "id": "p2",
@@ -22976,9 +21741,9 @@
       "illustration": "🏛️",
       "choices": [
         "chambre des sénateurs",
-        "constituants visibles (eau + huile)",
-        "train à grande vitesse",
-        "production végétale grâce à la lumière"
+        "assemblée élue qui gère la commune avec le maire",
+        "siège du Parlement européen",
+        "hymne national français"
       ],
       "answerIndex": 0,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -22989,15 +21754,30 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « dues à l'attraction lunaire » ?",
+      "question": "Trouve le mot ou le nom : « montées et descentes de la mer dues surtout à l'attraction de la Lune ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Marées"
+        "Marées",
+        "le Marées",
+        "la Marées",
+        "les Marées",
+        "Marees",
+        "le Marees",
+        "la Marees",
+        "les Marees",
+        "marée",
+        "le marée",
+        "la marée",
+        "les marée",
+        "maree",
+        "le maree",
+        "la maree",
+        "les maree"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Ma... ».",
-      "explanation": "Il s'agit de Marées (dues à l'attraction lunaire)."
+      "explanation": "Réponse : Marées (montées et descentes de la mer dues surtout à l'attraction de la Lune)."
     },
     {
       "id": "cm2-sh-moy-plus-036",
@@ -23038,29 +21818,32 @@
       "question": "À quoi correspond « Conseil municipal » ?",
       "illustration": "🏛️",
       "choices": [
-        "départ des campagnes vers les villes",
-        "transport du pollen",
-        "sépare solide et liquide",
-        "dirige la commune avec le maire"
+        "siège de la Commission européenne",
+        "zone de libre circulation en Europe",
+        "chambre des députés",
+        "assemblée élue qui gère la commune avec le maire"
       ],
       "answerIndex": 3,
       "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Conseil municipal : dirige la commune avec le maire."
+      "explanation": "Conseil municipal : assemblée élue qui gère la commune avec le maire."
     },
     {
       "id": "cm2-sh-moy-plus-038",
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « train à grande vitesse » ?",
+      "question": "Trouve le sigle de trois lettres : « train à grande vitesse ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "TGV"
+        "TGV",
+        "le TGV",
+        "la TGV",
+        "les TGV"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « TG... ».",
-      "explanation": "Il s'agit de TGV (train à grande vitesse)."
+      "explanation": "Réponse : TGV (train à grande vitesse)."
     },
     {
       "id": "cm2-sh-moy-plus-039",
@@ -23101,10 +21884,10 @@
       "question": "À quoi correspond « Mercure » ?",
       "illustration": "🪐",
       "choices": [
-        "très grande ville rayonnante",
-        "partie liquide du sang",
+        "2e planète du Système solaire",
+        "planète rouge",
         "planète la plus proche du Soleil",
-        "milieu + êtres vivants"
+        "planète aux grands anneaux"
       ],
       "answerIndex": 2,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -23115,15 +21898,24 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « départ des campagnes vers les villes » ?",
+      "question": "Trouve le mot ou le nom : « départ des campagnes vers les villes ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Exode rural"
+        "Exode rural",
+        "le Exode rural",
+        "la Exode rural",
+        "les Exode rural",
+        "l'Exode rural",
+        "exode",
+        "le exode",
+        "la exode",
+        "les exode",
+        "l'exode"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Ex... ».",
-      "explanation": "Il s'agit de Exode rural (départ des campagnes vers les villes)."
+      "explanation": "Réponse : Exode rural (départ des campagnes vers les villes)."
     },
     {
       "id": "cm2-sh-moy-plus-042",
@@ -23145,7 +21937,7 @@
         {
           "id": "p3",
           "left": "Victor Schœlcher",
-          "right": "combat contre l'esclavage"
+          "right": "fait abolir l'esclavage en 1848"
         },
         {
           "id": "p4",
@@ -23164,10 +21956,10 @@
       "question": "À quoi correspond « Vénus » ?",
       "illustration": "🪐",
       "choices": [
-        "78 % de l'air sec",
+        "3e planète du Système solaire",
         "2e planète du Système solaire",
-        "transportent le dioxygène",
-        "départements et régions d'outre-mer"
+        "plus grande planète",
+        "7e planète du Système solaire"
       ],
       "answerIndex": 1,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -23178,15 +21970,22 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « très grande ville rayonnante » ?",
+      "question": "Trouve le mot ou le nom : « très grande ville rayonnante ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Métropole"
+        "Métropole",
+        "le Métropole",
+        "la Métropole",
+        "les Métropole",
+        "Metropole",
+        "le Metropole",
+        "la Metropole",
+        "les Metropole"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Mé... ».",
-      "explanation": "Il s'agit de Métropole (très grande ville rayonnante)."
+      "explanation": "Réponse : Métropole (très grande ville rayonnante)."
     },
     {
       "id": "cm2-sh-moy-plus-045",
@@ -23208,7 +22007,7 @@
         {
           "id": "p3",
           "left": "27 États",
-          "right": "membres de l'Union européenne"
+          "right": "nombre d'États membres de l'Union européenne en 2026"
         },
         {
           "id": "p4",
@@ -23227,10 +22026,10 @@
       "question": "À quoi correspond « Terre » ?",
       "illustration": "🌍",
       "choices": [
-        "21 % de l'air sec",
-        "prise de la Bastille et DDHC",
+        "planète rouge",
+        "planète aux grands anneaux",
         "3e planète du Système solaire",
-        "défendent contre les microbes"
+        "8e planète du Système solaire"
       ],
       "answerIndex": 2,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -23241,15 +22040,26 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « départements et régions d'outre-mer » ?",
+      "question": "Trouve le sigle de quatre lettres : « départements et régions d’outre-mer ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "DROM"
+        "DROM",
+        "le DROM",
+        "la DROM",
+        "les DROM",
+        "DOM",
+        "le DOM",
+        "la DOM",
+        "les DOM",
+        "DROM-COM",
+        "le DROM-COM",
+        "la DROM-COM",
+        "les DROM-COM"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « DR... ».",
-      "explanation": "Il s'agit de DROM (départements et régions d'outre-mer)."
+      "explanation": "Réponse : DROM (départements et régions d'outre-mer)."
     },
     {
       "id": "cm2-sh-moy-plus-048",
@@ -23266,7 +22076,7 @@
         {
           "id": "p2",
           "left": "Espace Schengen",
-          "right": "libre circulation en Europe"
+          "right": "zone de libre circulation en Europe"
         },
         {
           "id": "p3",
@@ -23291,9 +22101,9 @@
       "illustration": "🪐",
       "choices": [
         "planète rouge",
-        "Lune entre Soleil et Terre",
-        "gaz expiré et gaz à effet de serre",
-        "proclamation de la Ire République"
+        "plus grande planète",
+        "7e planète du Système solaire",
+        "planète la plus proche du Soleil"
       ],
       "answerIndex": 0,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -23304,7 +22114,7 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « prise de la Bastille et DDHC » ?",
+      "question": "Trouve la date : « prise de la Bastille et Déclaration des droits de l'homme ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
@@ -23312,7 +22122,7 @@
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « 17... ».",
-      "explanation": "Il s'agit de 1789 (prise de la Bastille et DDHC)."
+      "explanation": "Réponse : 1789 (prise de la Bastille et Déclaration des droits de l'homme)."
     },
     {
       "id": "cm2-sh-moy-plus-051",
@@ -23329,7 +22139,7 @@
         {
           "id": "p2",
           "left": "Conseil municipal",
-          "right": "dirige la commune avec le maire"
+          "right": "assemblée élue qui gère la commune avec le maire"
         },
         {
           "id": "p3",
@@ -23354,9 +22164,9 @@
       "illustration": "🪐",
       "choices": [
         "plus grande planète",
-        "dues à l'attraction lunaire",
-        "aspect uniforme (eau + sel)",
-        "Napoléon sacré empereur"
+        "7e planète du Système solaire",
+        "planète la plus proche du Soleil",
+        "3e planète du Système solaire"
       ],
       "answerIndex": 0,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -23367,7 +22177,7 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « proclamation de la Ire République » ?",
+      "question": "Trouve la date : « proclamation de la Ire République ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
@@ -23375,7 +22185,7 @@
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « 17... ».",
-      "explanation": "Il s'agit de 1792 (proclamation de la Ire République)."
+      "explanation": "Réponse : 1792 (proclamation de la Ire République)."
     },
     {
       "id": "cm2-sh-moy-plus-054",
@@ -23402,7 +22212,7 @@
         {
           "id": "p4",
           "left": "Pollinisation",
-          "right": "transport du pollen"
+          "right": "transport du pollen d'une fleur à une autre"
         }
       ],
       "hint": "Vérifie chaque définition avant d'associer.",
@@ -23417,9 +22227,9 @@
       "illustration": "🪐",
       "choices": [
         "planète aux grands anneaux",
-        "abolition définitive de l'esclavage",
-        "train à grande vitesse",
-        "constituants visibles (eau + huile)"
+        "planète la plus proche du Soleil",
+        "2e planète du Système solaire",
+        "3e planète du Système solaire"
       ],
       "answerIndex": 0,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -23430,7 +22240,7 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « Napoléon sacré empereur » ?",
+      "question": "Trouve la date : « Napoléon sacré empereur ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
@@ -23438,7 +22248,7 @@
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « 18... ».",
-      "explanation": "Il s'agit de 1804 (Napoléon sacré empereur)."
+      "explanation": "Réponse : 1804 (Napoléon sacré empereur)."
     },
     {
       "id": "cm2-sh-moy-plus-057",
@@ -23460,12 +22270,12 @@
         {
           "id": "p3",
           "left": "Écosystème",
-          "right": "milieu + êtres vivants"
+          "right": "un milieu et les êtres vivants qui y vivent"
         },
         {
           "id": "p4",
           "left": "Dioxyde de carbone",
-          "right": "gaz expiré et gaz à effet de serre"
+          "right": "gaz rejeté quand on expire, qui participe à l'effet de serre"
         }
       ],
       "hint": "Vérifie chaque définition avant d'associer.",
@@ -23479,9 +22289,9 @@
       "question": "À quoi correspond « Uranus » ?",
       "illustration": "🪐",
       "choices": [
-        "sépare solide et liquide",
-        "lois Jules Ferry (école obligatoire)",
-        "départ des campagnes vers les villes",
+        "8e planète du Système solaire",
+        "2e planète du Système solaire",
+        "planète rouge",
         "7e planète du Système solaire"
       ],
       "answerIndex": 3,
@@ -23493,7 +22303,7 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « abolition définitive de l'esclavage » ?",
+      "question": "Trouve la date : « abolition définitive de l'esclavage ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
@@ -23501,7 +22311,7 @@
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « 18... ».",
-      "explanation": "Il s'agit de 1848 (abolition définitive de l'esclavage)."
+      "explanation": "Réponse : 1848 (abolition définitive de l'esclavage)."
     },
     {
       "id": "cm2-sh-moy-plus-060",
@@ -23513,7 +22323,7 @@
         {
           "id": "p1",
           "left": "Photosynthèse",
-          "right": "production végétale grâce à la lumière"
+          "right": "fabrication de matière par les plantes grâce à la lumière"
         },
         {
           "id": "p2",
@@ -23523,7 +22333,7 @@
         {
           "id": "p3",
           "left": "Mélange homogène",
-          "right": "aspect uniforme (eau + sel)"
+          "right": "mélange dont on ne distingue pas les constituants (eau et sel)"
         },
         {
           "id": "p4",
@@ -23543,9 +22353,9 @@
       "illustration": "🪐",
       "choices": [
         "8e planète du Système solaire",
-        "partie liquide du sang",
-        "loi de séparation Églises-État",
-        "très grande ville rayonnante"
+        "planète la plus proche du Soleil",
+        "3e planète du Système solaire",
+        "plus grande planète"
       ],
       "answerIndex": 0,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -23556,15 +22366,18 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « lois Jules Ferry (école obligatoire) » ?",
+      "question": "Trouve la date : « lois de Jules Ferry sur l’école ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "1881-1882"
+        "1881-1882",
+        "1881",
+        "1882",
+        "1881 et 1882"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « 18... ».",
-      "explanation": "Il s'agit de 1881-1882 (lois Jules Ferry (école obligatoire))."
+      "explanation": "Réponse : 1881-1882 (lois de Jules Ferry sur l’école)."
     },
     {
       "id": "cm2-sh-moy-plus-063",
@@ -23581,7 +22394,7 @@
         {
           "id": "p2",
           "left": "Mélange hétérogène",
-          "right": "constituants visibles (eau + huile)"
+          "right": "mélange dont on voit les constituants (eau et huile)"
         },
         {
           "id": "p3",
@@ -23591,7 +22404,7 @@
         {
           "id": "p4",
           "left": "Marées",
-          "right": "dues à l'attraction lunaire"
+          "right": "montées et descentes de la mer dues surtout à l'attraction de la Lune"
         }
       ],
       "hint": "Vérifie chaque définition avant d'associer.",
@@ -23605,21 +22418,21 @@
       "question": "À quoi correspond « Photosynthèse » ?",
       "illustration": "🌿",
       "choices": [
-        "Première Guerre mondiale",
-        "transportent le dioxygène",
-        "départements et régions d'outre-mer",
-        "production végétale grâce à la lumière"
+        "transport du pollen d'une fleur à une autre",
+        "un milieu et les êtres vivants qui y vivent",
+        "la Lune passe entre le Soleil et la Terre",
+        "fabrication de matière par les plantes grâce à la lumière"
       ],
       "answerIndex": 3,
       "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Photosynthèse : production végétale grâce à la lumière."
+      "explanation": "Photosynthèse : fabrication de matière par les plantes grâce à la lumière."
     },
     {
       "id": "cm2-sh-moy-plus-065",
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Quel terme ou quelle date correspond à : « loi de séparation Églises-État » ?",
+      "question": "Trouve la date : « loi de séparation des Églises et de l'État ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
@@ -23627,7 +22440,7 @@
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « 19... ».",
-      "explanation": "Il s'agit de 1905 (loi de séparation Églises-État)."
+      "explanation": "Réponse : 1905 (loi de séparation des Églises et de l'État)."
     },
     {
       "id": "cm2-sh-moy-plus-066",
@@ -23668,46 +22481,14 @@
       "question": "À quoi correspond « Pollinisation » ?",
       "illustration": "🐝",
       "choices": [
-        "prise de la Bastille et DDHC",
-        "défendent contre les microbes",
-        "bataille de Verdun",
-        "transport du pollen"
+        "un milieu et les êtres vivants qui y vivent",
+        "la Lune passe entre le Soleil et la Terre",
+        "montées et descentes de la mer dues surtout à l'attraction de la Lune",
+        "transport du pollen d'une fleur à une autre"
       ],
       "answerIndex": 3,
       "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Pollinisation : transport du pollen."
-    },
-    {
-      "id": "cm2-sh-dif-plus-001",
-      "type": "qcm",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "À quoi correspond « Uranus » ?",
-      "illustration": "🪐",
-      "choices": [
-        "lois Jules Ferry (école obligatoire)",
-        "départ des campagnes vers les villes",
-        "sépare solide et liquide",
-        "7e planète du Système solaire"
-      ],
-      "answerIndex": 3,
-      "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Uranus : 7e planète du Système solaire."
-    },
-    {
-      "id": "cm2-sh-dif-plus-002",
-      "type": "fill_blank",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « Napoléon sacré empereur » ?",
-      "promptBefore": "Réponse : ",
-      "promptAfter": "",
-      "acceptedAnswers": [
-        "1804"
-      ],
-      "caseSensitive": false,
-      "hint": "Indice : cela commence par « 18... ».",
-      "explanation": "Il s'agit de 1804 (Napoléon sacré empereur)."
+      "explanation": "Pollinisation : transport du pollen d'une fleur à une autre."
     },
     {
       "id": "cm2-sh-dif-plus-003",
@@ -23719,7 +22500,7 @@
         {
           "id": "p1",
           "left": "Pollinisation",
-          "right": "transport du pollen"
+          "right": "transport du pollen d'une fleur à une autre"
         },
         {
           "id": "p2",
@@ -23729,7 +22510,7 @@
         {
           "id": "p3",
           "left": "Mélange hétérogène",
-          "right": "constituants visibles (eau + huile)"
+          "right": "mélange dont on voit les constituants (eau et huile)"
         },
         {
           "id": "p4",
@@ -23741,38 +22522,6 @@
       "explanation": "Révision structurée des repères du programme."
     },
     {
-      "id": "cm2-sh-dif-plus-004",
-      "type": "qcm",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "À quoi correspond « Neptune » ?",
-      "illustration": "🪐",
-      "choices": [
-        "partie liquide du sang",
-        "très grande ville rayonnante",
-        "8e planète du Système solaire",
-        "loi de séparation Églises-État"
-      ],
-      "answerIndex": 2,
-      "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Neptune : 8e planète du Système solaire."
-    },
-    {
-      "id": "cm2-sh-dif-plus-005",
-      "type": "fill_blank",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « abolition définitive de l'esclavage » ?",
-      "promptBefore": "Réponse : ",
-      "promptAfter": "",
-      "acceptedAnswers": [
-        "1848"
-      ],
-      "caseSensitive": false,
-      "hint": "Indice : cela commence par « 18... ».",
-      "explanation": "Il s'agit de 1848 (abolition définitive de l'esclavage)."
-    },
-    {
       "id": "cm2-sh-dif-plus-006",
       "type": "matching",
       "subject": "sciences_hg",
@@ -23782,7 +22531,7 @@
         {
           "id": "p1",
           "left": "Dioxyde de carbone",
-          "right": "gaz expiré et gaz à effet de serre"
+          "right": "gaz rejeté quand on expire, qui participe à l'effet de serre"
         },
         {
           "id": "p2",
@@ -23804,38 +22553,6 @@
       "explanation": "Révision structurée des repères du programme."
     },
     {
-      "id": "cm2-sh-dif-plus-007",
-      "type": "qcm",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "À quoi correspond « Photosynthèse » ?",
-      "illustration": "🌿",
-      "choices": [
-        "Première Guerre mondiale",
-        "transportent le dioxygène",
-        "production végétale grâce à la lumière",
-        "départements et régions d'outre-mer"
-      ],
-      "answerIndex": 2,
-      "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Photosynthèse : production végétale grâce à la lumière."
-    },
-    {
-      "id": "cm2-sh-dif-plus-008",
-      "type": "fill_blank",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « lois Jules Ferry (école obligatoire) » ?",
-      "promptBefore": "Réponse : ",
-      "promptAfter": "",
-      "acceptedAnswers": [
-        "1881-1882"
-      ],
-      "caseSensitive": false,
-      "hint": "Indice : cela commence par « 18... ».",
-      "explanation": "Il s'agit de 1881-1882 (lois Jules Ferry (école obligatoire))."
-    },
-    {
       "id": "cm2-sh-dif-plus-009",
       "type": "matching",
       "subject": "sciences_hg",
@@ -23850,7 +22567,7 @@
         {
           "id": "p2",
           "left": "Éclipse de Soleil",
-          "right": "Lune entre Soleil et Terre"
+          "right": "la Lune passe entre le Soleil et la Terre"
         },
         {
           "id": "p3",
@@ -23860,43 +22577,11 @@
         {
           "id": "p4",
           "left": "1789",
-          "right": "prise de la Bastille et DDHC"
+          "right": "prise de la Bastille et Déclaration des droits de l'homme"
         }
       ],
       "hint": "Vérifie chaque définition avant d'associer.",
       "explanation": "Révision structurée des repères du programme."
-    },
-    {
-      "id": "cm2-sh-dif-plus-010",
-      "type": "qcm",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "À quoi correspond « Pollinisation » ?",
-      "illustration": "🐝",
-      "choices": [
-        "transport du pollen",
-        "défendent contre les microbes",
-        "bataille de Verdun",
-        "prise de la Bastille et DDHC"
-      ],
-      "answerIndex": 0,
-      "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Pollinisation : transport du pollen."
-    },
-    {
-      "id": "cm2-sh-dif-plus-011",
-      "type": "fill_blank",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « loi de séparation Églises-État » ?",
-      "promptBefore": "Réponse : ",
-      "promptAfter": "",
-      "acceptedAnswers": [
-        "1905"
-      ],
-      "caseSensitive": false,
-      "hint": "Indice : cela commence par « 19... ».",
-      "explanation": "Il s'agit de 1905 (loi de séparation Églises-État)."
     },
     {
       "id": "cm2-sh-dif-plus-012",
@@ -23908,7 +22593,7 @@
         {
           "id": "p1",
           "left": "Marées",
-          "right": "dues à l'attraction lunaire"
+          "right": "montées et descentes de la mer dues surtout à l'attraction de la Lune"
         },
         {
           "id": "p2",
@@ -23923,7 +22608,7 @@
         {
           "id": "p4",
           "left": "1881-1882",
-          "right": "lois Jules Ferry (école obligatoire)"
+          "right": "lois de Jules Ferry sur l’école"
         }
       ],
       "hint": "Vérifie chaque définition avant d'associer.",
@@ -23937,29 +22622,35 @@
       "question": "À quoi correspond « Écosystème » ?",
       "illustration": "🌍",
       "choices": [
-        "Lune entre Soleil et Terre",
-        "traité de Versailles",
-        "proclamation de la Ire République",
-        "milieu + êtres vivants"
+        "la Lune passe entre le Soleil et la Terre",
+        "montées et descentes de la mer dues surtout à l'attraction de la Lune",
+        "fabrication de matière par les plantes grâce à la lumière",
+        "un milieu et les êtres vivants qui y vivent"
       ],
       "answerIndex": 3,
       "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Écosystème : milieu + êtres vivants."
+      "explanation": "Écosystème : un milieu et les êtres vivants qui y vivent."
     },
     {
       "id": "cm2-sh-dif-plus-014",
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « Première Guerre mondiale » ?",
+      "question": "Trouve la date : « Première Guerre mondiale ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "1914-1918"
+        "1914-1918",
+        "14-18",
+        "1914 à 1918",
+        "1914 a 1918",
+        "de 1914 à 1918",
+        "de 1914 a 1918",
+        "1914 - 1918"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « 19... ».",
-      "explanation": "Il s'agit de 1914-1918 (Première Guerre mondiale)."
+      "explanation": "Réponse : 1914-1918 (Première Guerre mondiale)."
     },
     {
       "id": "cm2-sh-dif-plus-015",
@@ -23981,7 +22672,7 @@
         {
           "id": "p3",
           "left": "1905",
-          "right": "loi de séparation Églises-État"
+          "right": "loi de séparation des Églises et de l'État"
         },
         {
           "id": "p4",
@@ -24001,9 +22692,9 @@
       "illustration": "💨",
       "choices": [
         "78 % de l'air sec",
-        "Napoléon sacré empereur",
-        "dues à l'attraction lunaire",
-        "Seconde Guerre mondiale"
+        "21 % de l'air sec",
+        "gaz rejeté quand on expire, qui participe à l'effet de serre",
+        "gaz utilisé pour la cuisson"
       ],
       "answerIndex": 0,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -24014,7 +22705,7 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « bataille de Verdun » ?",
+      "question": "Trouve la date : « bataille de Verdun ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
@@ -24022,38 +22713,7 @@
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « 19... ».",
-      "explanation": "Il s'agit de 1916 (bataille de Verdun)."
-    },
-    {
-      "id": "cm2-sh-dif-plus-018",
-      "type": "matching",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Associe chaque repère de sciences ou d'histoire-géo (difficile, série 6).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "1848",
-          "right": "abolition définitive de l'esclavage"
-        },
-        {
-          "id": "p2",
-          "left": "1914-1918",
-          "right": "Première Guerre mondiale"
-        },
-        {
-          "id": "p3",
-          "left": "1939-1945",
-          "right": "Seconde Guerre mondiale"
-        },
-        {
-          "id": "p4",
-          "left": "1944",
-          "right": "droit de vote des femmes en France"
-        }
-      ],
-      "hint": "Vérifie chaque définition avant d'associer.",
-      "explanation": "Révision structurée des repères du programme."
+      "explanation": "Réponse : 1916 (bataille de Verdun)."
     },
     {
       "id": "cm2-sh-dif-plus-019",
@@ -24063,10 +22723,10 @@
       "question": "À quoi correspond « Dioxygène » ?",
       "illustration": "🫁",
       "choices": [
-        "train à grande vitesse",
+        "78 % de l'air sec",
         "21 % de l'air sec",
-        "abolition définitive de l'esclavage",
-        "appel du général de Gaulle"
+        "gaz rejeté quand on expire, qui participe à l'effet de serre",
+        "gaz utilisé pour la cuisson"
       ],
       "answerIndex": 1,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -24077,7 +22737,7 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « traité de Versailles » ?",
+      "question": "Trouve la date : « traité de Versailles ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
@@ -24085,38 +22745,7 @@
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « 19... ».",
-      "explanation": "Il s'agit de 1919 (traité de Versailles)."
-    },
-    {
-      "id": "cm2-sh-dif-plus-021",
-      "type": "matching",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Associe chaque repère de sciences ou d'histoire-géo (difficile, série 7).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "1916",
-          "right": "bataille de Verdun"
-        },
-        {
-          "id": "p2",
-          "left": "18 juin 1940",
-          "right": "appel du général de Gaulle"
-        },
-        {
-          "id": "p3",
-          "left": "1945",
-          "right": "création de la Sécurité sociale"
-        },
-        {
-          "id": "p4",
-          "left": "1989",
-          "right": "chute du mur de Berlin"
-        }
-      ],
-      "hint": "Vérifie chaque définition avant d'associer.",
-      "explanation": "Révision structurée des repères du programme."
+      "explanation": "Réponse : 1919 (traité de Versailles)."
     },
     {
       "id": "cm2-sh-dif-plus-022",
@@ -24126,60 +22755,35 @@
       "question": "À quoi correspond « Dioxyde de carbone » ?",
       "illustration": "🌡️",
       "choices": [
-        "lois Jules Ferry (école obligatoire)",
-        "départ des campagnes vers les villes",
-        "gaz expiré et gaz à effet de serre",
-        "débarquement en Normandie"
+        "78 % de l'air sec",
+        "21 % de l'air sec",
+        "gaz rejeté quand on expire, qui participe à l'effet de serre",
+        "gaz utilisé pour la cuisson"
       ],
       "answerIndex": 2,
       "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Dioxyde de carbone : gaz expiré et gaz à effet de serre."
+      "explanation": "Dioxyde de carbone : gaz rejeté quand on expire, qui participe à l'effet de serre."
     },
     {
       "id": "cm2-sh-dif-plus-023",
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « Seconde Guerre mondiale » ?",
+      "question": "Trouve la date : « Seconde Guerre mondiale ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "1939-1945"
+        "1939-1945",
+        "39-45",
+        "1939 à 1945",
+        "1939 a 1945",
+        "de 1939 à 1945",
+        "de 1939 a 1945",
+        "1939 - 1945"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « 19... ».",
-      "explanation": "Il s'agit de 1939-1945 (Seconde Guerre mondiale)."
-    },
-    {
-      "id": "cm2-sh-dif-plus-024",
-      "type": "matching",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Associe chaque repère de sciences ou d'histoire-géo (difficile, série 8).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "6 juin 1944",
-          "right": "débarquement en Normandie"
-        },
-        {
-          "id": "p2",
-          "left": "1957",
-          "right": "traité de Rome (CEE)"
-        },
-        {
-          "id": "p3",
-          "left": "1992",
-          "right": "traité de Maastricht (UE)"
-        },
-        {
-          "id": "p4",
-          "left": "Marie Curie",
-          "right": "deux prix Nobel (radioactivité)"
-        }
-      ],
-      "hint": "Vérifie chaque définition avant d'associer.",
-      "explanation": "Révision structurée des repères du programme."
+      "explanation": "Réponse : 1939-1945 (Seconde Guerre mondiale)."
     },
     {
       "id": "cm2-sh-dif-plus-025",
@@ -24189,60 +22793,31 @@
       "question": "À quoi correspond « Mélange homogène » ?",
       "illustration": "🧪",
       "choices": [
-        "aspect uniforme (eau + sel)",
-        "loi de séparation Églises-État",
-        "très grande ville rayonnante",
-        "droit de vote des femmes en France"
+        "mélange dont on ne distingue pas les constituants (eau et sel)",
+        "mélange dont on voit les constituants (eau et huile)",
+        "technique pour séparer un solide et un liquide",
+        "passage de l'état liquide à l'état solide"
       ],
       "answerIndex": 0,
       "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Mélange homogène : aspect uniforme (eau + sel)."
+      "explanation": "Mélange homogène : mélange dont on ne distingue pas les constituants (eau et sel)."
     },
     {
       "id": "cm2-sh-dif-plus-026",
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « appel du général de Gaulle » ?",
+      "question": "Trouve la date : « appel du général de Gaulle ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "18 juin 1940"
+        "18 juin 1940",
+        "1940",
+        "le 18 juin 1940"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « 18... ».",
-      "explanation": "Il s'agit de 18 juin 1940 (appel du général de Gaulle)."
-    },
-    {
-      "id": "cm2-sh-dif-plus-027",
-      "type": "matching",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Associe chaque repère de sciences ou d'histoire-géo (difficile, série 9).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "1958",
-          "right": "Constitution de la Ve République"
-        },
-        {
-          "id": "p2",
-          "left": "2002",
-          "right": "mise en circulation de l'euro"
-        },
-        {
-          "id": "p3",
-          "left": "Louis Pasteur",
-          "right": "vaccin contre la rage"
-        },
-        {
-          "id": "p4",
-          "left": "Bruxelles",
-          "right": "siège de la Commission européenne"
-        }
-      ],
-      "hint": "Vérifie chaque définition avant d'associer.",
-      "explanation": "Révision structurée des repères du programme."
+      "explanation": "Réponse : 18 juin 1940 (appel du général de Gaulle)."
     },
     {
       "id": "cm2-sh-dif-plus-028",
@@ -24252,60 +22827,31 @@
       "question": "À quoi correspond « Mélange hétérogène » ?",
       "illustration": "🧪",
       "choices": [
-        "départements et régions d'outre-mer",
-        "Première Guerre mondiale",
-        "création de la Sécurité sociale",
-        "constituants visibles (eau + huile)"
+        "mélange dont on ne distingue pas les constituants (eau et sel)",
+        "technique pour séparer un solide et un liquide",
+        "passage de l'état liquide à l'état solide",
+        "mélange dont on voit les constituants (eau et huile)"
       ],
       "answerIndex": 3,
       "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Mélange hétérogène : constituants visibles (eau + huile)."
+      "explanation": "Mélange hétérogène : mélange dont on voit les constituants (eau et huile)."
     },
     {
       "id": "cm2-sh-dif-plus-029",
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « débarquement en Normandie » ?",
+      "question": "Trouve la date : « débarquement en Normandie ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "6 juin 1944"
+        "6 juin 1944",
+        "1944",
+        "le 6 juin 1944"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « 6 ... ».",
-      "explanation": "Il s'agit de 6 juin 1944 (débarquement en Normandie)."
-    },
-    {
-      "id": "cm2-sh-dif-plus-030",
-      "type": "matching",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Associe chaque repère de sciences ou d'histoire-géo (difficile, série 10).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "Jean Moulin",
-          "right": "unifie la Résistance"
-        },
-        {
-          "id": "p2",
-          "left": "Victor Schœlcher",
-          "right": "combat contre l'esclavage"
-        },
-        {
-          "id": "p3",
-          "left": "Strasbourg",
-          "right": "siège du Parlement européen"
-        },
-        {
-          "id": "p4",
-          "left": "Marseillaise",
-          "right": "hymne national français"
-        }
-      ],
-      "hint": "Vérifie chaque définition avant d'associer.",
-      "explanation": "Révision structurée des repères du programme."
+      "explanation": "Réponse : 6 juin 1944 (débarquement en Normandie)."
     },
     {
       "id": "cm2-sh-dif-plus-031",
@@ -24315,9 +22861,9 @@
       "question": "À quoi correspond « Filtration » ?",
       "illustration": "🔬",
       "choices": [
-        "bataille de Verdun",
-        "prise de la Bastille et DDHC",
-        "traité de Rome (CEE)",
+        "mélange dont on ne distingue pas les constituants (eau et sel)",
+        "passage de l'état liquide à l'état solide",
+        "passage de l'état liquide à l'état gazeux",
         "sépare solide et liquide"
       ],
       "answerIndex": 3,
@@ -24329,7 +22875,7 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « droit de vote des femmes en France » ?",
+      "question": "Trouve la date : « droit de vote des femmes en France ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
@@ -24337,38 +22883,7 @@
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « 19... ».",
-      "explanation": "Il s'agit de 1944 (droit de vote des femmes en France)."
-    },
-    {
-      "id": "cm2-sh-dif-plus-033",
-      "type": "matching",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Associe chaque repère de sciences ou d'histoire-géo (difficile, série 11).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "Robert Schuman",
-          "right": "un des pères de l'Europe"
-        },
-        {
-          "id": "p2",
-          "left": "27 États",
-          "right": "membres de l'Union européenne"
-        },
-        {
-          "id": "p3",
-          "left": "Assemblée nationale",
-          "right": "chambre des députés"
-        },
-        {
-          "id": "p4",
-          "left": "Mercure",
-          "right": "planète la plus proche du Soleil"
-        }
-      ],
-      "hint": "Vérifie chaque définition avant d'associer.",
-      "explanation": "Révision structurée des repères du programme."
+      "explanation": "Réponse : 1944 (droit de vote des femmes en France)."
     },
     {
       "id": "cm2-sh-dif-plus-034",
@@ -24378,10 +22893,10 @@
       "question": "À quoi correspond « Plasma » ?",
       "illustration": "🩸",
       "choices": [
-        "Constitution de la Ve République",
-        "proclamation de la Ire République",
+        "transportent le dioxygène",
+        "défendent contre les microbes",
         "partie liquide du sang",
-        "traité de Versailles"
+        "arrêtent les saignements"
       ],
       "answerIndex": 2,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -24392,7 +22907,7 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « création de la Sécurité sociale » ?",
+      "question": "Trouve la date : « création de la Sécurité sociale ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
@@ -24400,38 +22915,7 @@
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « 19... ».",
-      "explanation": "Il s'agit de 1945 (création de la Sécurité sociale)."
-    },
-    {
-      "id": "cm2-sh-dif-plus-036",
-      "type": "matching",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Associe chaque repère de sciences ou d'histoire-géo (difficile, série 12).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "Espace Schengen",
-          "right": "libre circulation en Europe"
-        },
-        {
-          "id": "p2",
-          "left": "Sénat",
-          "right": "chambre des sénateurs"
-        },
-        {
-          "id": "p3",
-          "left": "Vénus",
-          "right": "2e planète du Système solaire"
-        },
-        {
-          "id": "p4",
-          "left": "Jupiter",
-          "right": "plus grande planète"
-        }
-      ],
-      "hint": "Vérifie chaque définition avant d'associer.",
-      "explanation": "Révision structurée des repères du programme."
+      "explanation": "Réponse : 1945 (création de la Sécurité sociale)."
     },
     {
       "id": "cm2-sh-dif-plus-037",
@@ -24441,9 +22925,9 @@
       "question": "À quoi correspond « Globules rouges » ?",
       "illustration": "🩸",
       "choices": [
-        "Seconde Guerre mondiale",
-        "Napoléon sacré empereur",
-        "chute du mur de Berlin",
+        "partie liquide du sang",
+        "défendent contre les microbes",
+        "arrêtent les saignements",
         "transportent le dioxygène"
       ],
       "answerIndex": 3,
@@ -24455,7 +22939,7 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « traité de Rome (CEE) » ?",
+      "question": "Trouve la date : « traité de Rome (CEE) ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
@@ -24463,38 +22947,7 @@
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « 19... ».",
-      "explanation": "Il s'agit de 1957 (traité de Rome (CEE))."
-    },
-    {
-      "id": "cm2-sh-dif-plus-039",
-      "type": "matching",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Associe chaque repère de sciences ou d'histoire-géo (difficile, série 13).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "Conseil municipal",
-          "right": "dirige la commune avec le maire"
-        },
-        {
-          "id": "p2",
-          "left": "Terre",
-          "right": "3e planète du Système solaire"
-        },
-        {
-          "id": "p3",
-          "left": "Saturne",
-          "right": "planète aux grands anneaux"
-        },
-        {
-          "id": "p4",
-          "left": "Photosynthèse",
-          "right": "production végétale grâce à la lumière"
-        }
-      ],
-      "hint": "Vérifie chaque définition avant d'associer.",
-      "explanation": "Révision structurée des repères du programme."
+      "explanation": "Réponse : 1957 (traité de Rome (CEE))."
     },
     {
       "id": "cm2-sh-dif-plus-040",
@@ -24505,9 +22958,9 @@
       "illustration": "🛡️",
       "choices": [
         "défendent contre les microbes",
-        "abolition définitive de l'esclavage",
-        "appel du général de Gaulle",
-        "traité de Maastricht (UE)"
+        "partie liquide du sang",
+        "transportent le dioxygène",
+        "arrêtent les saignements"
       ],
       "answerIndex": 0,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -24518,7 +22971,7 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « Constitution de la Ve République » ?",
+      "question": "Trouve la date : « Constitution de la Ve République ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
@@ -24526,38 +22979,7 @@
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « 19... ».",
-      "explanation": "Il s'agit de 1958 (Constitution de la Ve République)."
-    },
-    {
-      "id": "cm2-sh-dif-plus-042",
-      "type": "matching",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Associe chaque repère de sciences ou d'histoire-géo (difficile, série 14).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "Mars",
-          "right": "planète rouge"
-        },
-        {
-          "id": "p2",
-          "left": "Uranus",
-          "right": "7e planète du Système solaire"
-        },
-        {
-          "id": "p3",
-          "left": "Pollinisation",
-          "right": "transport du pollen"
-        },
-        {
-          "id": "p4",
-          "left": "Dioxygène",
-          "right": "21 % de l'air sec"
-        }
-      ],
-      "hint": "Vérifie chaque définition avant d'associer.",
-      "explanation": "Révision structurée des repères du programme."
+      "explanation": "Réponse : 1958 (Constitution de la Ve République)."
     },
     {
       "id": "cm2-sh-dif-plus-043",
@@ -24567,21 +22989,21 @@
       "question": "À quoi correspond « Éclipse de Soleil » ?",
       "illustration": "🌑",
       "choices": [
-        "mise en circulation de l'euro",
-        "débarquement en Normandie",
-        "lois Jules Ferry (école obligatoire)",
-        "Lune entre Soleil et Terre"
+        "montées et descentes de la mer dues surtout à l'attraction de la Lune",
+        "fabrication de matière par les plantes grâce à la lumière",
+        "transport du pollen d'une fleur à une autre",
+        "la Lune passe entre le Soleil et la Terre"
       ],
       "answerIndex": 3,
       "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Éclipse de Soleil : Lune entre Soleil et Terre."
+      "explanation": "Éclipse de Soleil : la Lune passe entre le Soleil et la Terre."
     },
     {
       "id": "cm2-sh-dif-plus-044",
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « chute du mur de Berlin » ?",
+      "question": "Trouve la date : « chute du mur de Berlin ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
@@ -24589,38 +23011,7 @@
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « 19... ».",
-      "explanation": "Il s'agit de 1989 (chute du mur de Berlin)."
-    },
-    {
-      "id": "cm2-sh-dif-plus-045",
-      "type": "matching",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Associe chaque repère de sciences ou d'histoire-géo (difficile, série 15).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "Neptune",
-          "right": "8e planète du Système solaire"
-        },
-        {
-          "id": "p2",
-          "left": "Écosystème",
-          "right": "milieu + êtres vivants"
-        },
-        {
-          "id": "p3",
-          "left": "Dioxyde de carbone",
-          "right": "gaz expiré et gaz à effet de serre"
-        },
-        {
-          "id": "p4",
-          "left": "Filtration",
-          "right": "sépare solide et liquide"
-        }
-      ],
-      "hint": "Vérifie chaque définition avant d'associer.",
-      "explanation": "Révision structurée des repères du programme."
+      "explanation": "Réponse : 1989 (chute du mur de Berlin)."
     },
     {
       "id": "cm2-sh-dif-plus-046",
@@ -24630,21 +23021,21 @@
       "question": "À quoi correspond « Marées » ?",
       "illustration": "🌊",
       "choices": [
-        "dues à l'attraction lunaire",
-        "loi de séparation Églises-État",
-        "droit de vote des femmes en France",
-        "unifie la Résistance"
+        "montées et descentes de la mer dues surtout à l'attraction de la Lune",
+        "fabrication de matière par les plantes grâce à la lumière",
+        "transport du pollen d'une fleur à une autre",
+        "un milieu et les êtres vivants qui y vivent"
       ],
       "answerIndex": 0,
       "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "Marées : dues à l'attraction lunaire."
+      "explanation": "Marées : montées et descentes de la mer dues surtout à l'attraction de la Lune."
     },
     {
       "id": "cm2-sh-dif-plus-047",
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « traité de Maastricht (UE) » ?",
+      "question": "Trouve la date : « traité de Maastricht (UE) ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
@@ -24652,38 +23043,7 @@
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « 19... ».",
-      "explanation": "Il s'agit de 1992 (traité de Maastricht (UE))."
-    },
-    {
-      "id": "cm2-sh-dif-plus-048",
-      "type": "matching",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Associe chaque repère de sciences ou d'histoire-géo (difficile, série 16).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "Diazote",
-          "right": "78 % de l'air sec"
-        },
-        {
-          "id": "p2",
-          "left": "Mélange homogène",
-          "right": "aspect uniforme (eau + sel)"
-        },
-        {
-          "id": "p3",
-          "left": "Plasma",
-          "right": "partie liquide du sang"
-        },
-        {
-          "id": "p4",
-          "left": "Éclipse de Soleil",
-          "right": "Lune entre Soleil et Terre"
-        }
-      ],
-      "hint": "Vérifie chaque définition avant d'associer.",
-      "explanation": "Révision structurée des repères du programme."
+      "explanation": "Réponse : 1992 (traité de Maastricht (UE))."
     },
     {
       "id": "cm2-sh-dif-plus-049",
@@ -24693,10 +23053,10 @@
       "question": "À quoi correspond « TGV » ?",
       "illustration": "🚄",
       "choices": [
-        "Première Guerre mondiale",
+        "départ des campagnes vers les villes",
         "train à grande vitesse",
-        "création de la Sécurité sociale",
-        "deux prix Nobel (radioactivité)"
+        "très grande ville rayonnante",
+        "départements et régions d'outre-mer"
       ],
       "answerIndex": 1,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -24707,7 +23067,7 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « mise en circulation de l'euro » ?",
+      "question": "Trouve la date : « mise en circulation de l'euro ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
@@ -24715,38 +23075,7 @@
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « 20... ».",
-      "explanation": "Il s'agit de 2002 (mise en circulation de l'euro)."
-    },
-    {
-      "id": "cm2-sh-dif-plus-051",
-      "type": "matching",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Associe chaque repère de sciences ou d'histoire-géo (difficile, série 17).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "Mélange hétérogène",
-          "right": "constituants visibles (eau + huile)"
-        },
-        {
-          "id": "p2",
-          "left": "Globules rouges",
-          "right": "transportent le dioxygène"
-        },
-        {
-          "id": "p3",
-          "left": "Marées",
-          "right": "dues à l'attraction lunaire"
-        },
-        {
-          "id": "p4",
-          "left": "Métropole",
-          "right": "très grande ville rayonnante"
-        }
-      ],
-      "hint": "Vérifie chaque définition avant d'associer.",
-      "explanation": "Révision structurée des repères du programme."
+      "explanation": "Réponse : 2002 (mise en circulation de l'euro)."
     },
     {
       "id": "cm2-sh-dif-plus-052",
@@ -24757,9 +23086,9 @@
       "illustration": "🏙️",
       "choices": [
         "départ des campagnes vers les villes",
-        "bataille de Verdun",
-        "traité de Rome (CEE)",
-        "vaccin contre la rage"
+        "très grande ville rayonnante",
+        "départements et régions d'outre-mer",
+        "train à grande vitesse"
       ],
       "answerIndex": 0,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -24770,46 +23099,22 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « unifie la Résistance » ?",
+      "question": "Trouve le mot ou le nom : « unifie la Résistance ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Jean Moulin"
+        "Jean Moulin",
+        "le Jean Moulin",
+        "la Jean Moulin",
+        "les Jean Moulin",
+        "Moulin",
+        "le Moulin",
+        "la Moulin",
+        "les Moulin"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Je... ».",
-      "explanation": "Il s'agit de Jean Moulin (unifie la Résistance)."
-    },
-    {
-      "id": "cm2-sh-dif-plus-054",
-      "type": "matching",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Associe chaque repère de sciences ou d'histoire-géo (difficile, série 18).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "Globules blancs",
-          "right": "défendent contre les microbes"
-        },
-        {
-          "id": "p2",
-          "left": "TGV",
-          "right": "train à grande vitesse"
-        },
-        {
-          "id": "p3",
-          "left": "DROM",
-          "right": "départements et régions d'outre-mer"
-        },
-        {
-          "id": "p4",
-          "left": "1804",
-          "right": "Napoléon sacré empereur"
-        }
-      ],
-      "hint": "Vérifie chaque définition avant d'associer.",
-      "explanation": "Révision structurée des repères du programme."
+      "explanation": "Réponse : Jean Moulin (unifie la Résistance)."
     },
     {
       "id": "cm2-sh-dif-plus-055",
@@ -24820,9 +23125,9 @@
       "illustration": "🏙️",
       "choices": [
         "très grande ville rayonnante",
-        "combat contre l'esclavage",
-        "traité de Versailles",
-        "Constitution de la Ve République"
+        "départements et régions d'outre-mer",
+        "train à grande vitesse",
+        "départ des campagnes vers les villes"
       ],
       "answerIndex": 0,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -24833,46 +23138,22 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « deux prix Nobel (radioactivité) » ?",
+      "question": "Trouve le mot ou le nom : « deux prix Nobel (radioactivité) ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Marie Curie"
+        "Marie Curie",
+        "le Marie Curie",
+        "la Marie Curie",
+        "les Marie Curie",
+        "Curie",
+        "le Curie",
+        "la Curie",
+        "les Curie"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Ma... ».",
-      "explanation": "Il s'agit de Marie Curie (deux prix Nobel (radioactivité))."
-    },
-    {
-      "id": "cm2-sh-dif-plus-057",
-      "type": "matching",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Associe chaque repère de sciences ou d'histoire-géo (difficile, série 19).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "Exode rural",
-          "right": "départ des campagnes vers les villes"
-        },
-        {
-          "id": "p2",
-          "left": "1789",
-          "right": "prise de la Bastille et DDHC"
-        },
-        {
-          "id": "p3",
-          "left": "1848",
-          "right": "abolition définitive de l'esclavage"
-        },
-        {
-          "id": "p4",
-          "left": "1914-1918",
-          "right": "Première Guerre mondiale"
-        }
-      ],
-      "hint": "Vérifie chaque définition avant d'associer.",
-      "explanation": "Révision structurée des repères du programme."
+      "explanation": "Réponse : Marie Curie (deux prix Nobel (radioactivité))."
     },
     {
       "id": "cm2-sh-dif-plus-058",
@@ -24883,9 +23164,9 @@
       "illustration": "🏝️",
       "choices": [
         "départements et régions d'outre-mer",
-        "un des pères de l'Europe",
-        "Seconde Guerre mondiale",
-        "chute du mur de Berlin"
+        "train à grande vitesse",
+        "départ des campagnes vers les villes",
+        "très grande ville rayonnante"
       ],
       "answerIndex": 0,
       "hint": "Relie ce repère à la leçon correspondante.",
@@ -24896,172 +23177,52 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « vaccin contre la rage » ?",
+      "question": "Trouve le mot ou le nom : « vaccin contre la rage ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Louis Pasteur"
+        "Louis Pasteur",
+        "le Louis Pasteur",
+        "la Louis Pasteur",
+        "les Louis Pasteur",
+        "Pasteur",
+        "le Pasteur",
+        "la Pasteur",
+        "les Pasteur"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Lo... ».",
-      "explanation": "Il s'agit de Louis Pasteur (vaccin contre la rage)."
-    },
-    {
-      "id": "cm2-sh-dif-plus-060",
-      "type": "matching",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Associe chaque repère de sciences ou d'histoire-géo (difficile, série 20).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "1792",
-          "right": "proclamation de la Ire République"
-        },
-        {
-          "id": "p2",
-          "left": "1881-1882",
-          "right": "lois Jules Ferry (école obligatoire)"
-        },
-        {
-          "id": "p3",
-          "left": "1916",
-          "right": "bataille de Verdun"
-        },
-        {
-          "id": "p4",
-          "left": "18 juin 1940",
-          "right": "appel du général de Gaulle"
-        }
-      ],
-      "hint": "Vérifie chaque définition avant d'associer.",
-      "explanation": "Révision structurée des repères du programme."
-    },
-    {
-      "id": "cm2-sh-dif-plus-061",
-      "type": "qcm",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "À quoi correspond « 1789 » ?",
-      "illustration": "🇫🇷",
-      "choices": [
-        "siège de la Commission européenne",
-        "appel du général de Gaulle",
-        "traité de Maastricht (UE)",
-        "prise de la Bastille et DDHC"
-      ],
-      "answerIndex": 3,
-      "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "1789 : prise de la Bastille et DDHC."
+      "explanation": "Réponse : Louis Pasteur (vaccin contre la rage)."
     },
     {
       "id": "cm2-sh-dif-plus-062",
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « combat contre l'esclavage » ?",
+      "question": "Trouve le mot ou le nom : « fait abolir l'esclavage en 1848 ».",
       "promptBefore": "Réponse : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "Victor Schœlcher"
+        "Victor Schœlcher",
+        "le Victor Schœlcher",
+        "la Victor Schœlcher",
+        "les Victor Schœlcher",
+        "Victor Schoelcher",
+        "le Victor Schoelcher",
+        "la Victor Schoelcher",
+        "les Victor Schoelcher",
+        "Schœlcher",
+        "le Schœlcher",
+        "la Schœlcher",
+        "les Schœlcher",
+        "Schoelcher",
+        "le Schoelcher",
+        "la Schoelcher",
+        "les Schoelcher"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Vi... ».",
-      "explanation": "Il s'agit de Victor Schœlcher (combat contre l'esclavage)."
-    },
-    {
-      "id": "cm2-sh-dif-plus-063",
-      "type": "matching",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Associe chaque repère de sciences ou d'histoire-géo (difficile, série 21).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "1905",
-          "right": "loi de séparation Églises-État"
-        },
-        {
-          "id": "p2",
-          "left": "1919",
-          "right": "traité de Versailles"
-        },
-        {
-          "id": "p3",
-          "left": "6 juin 1944",
-          "right": "débarquement en Normandie"
-        },
-        {
-          "id": "p4",
-          "left": "1957",
-          "right": "traité de Rome (CEE)"
-        }
-      ],
-      "hint": "Vérifie chaque définition avant d'associer.",
-      "explanation": "Révision structurée des repères du programme."
-    },
-    {
-      "id": "cm2-sh-dif-plus-064",
-      "type": "qcm",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "À quoi correspond « 1792 » ?",
-      "illustration": "🇫🇷",
-      "choices": [
-        "siège du Parlement européen",
-        "proclamation de la Ire République",
-        "débarquement en Normandie",
-        "mise en circulation de l'euro"
-      ],
-      "answerIndex": 1,
-      "hint": "Relie ce repère à la leçon correspondante.",
-      "explanation": "1792 : proclamation de la Ire République."
-    },
-    {
-      "id": "cm2-sh-dif-plus-065",
-      "type": "fill_blank",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Quel terme ou quelle date correspond à : « un des pères de l'Europe » ?",
-      "promptBefore": "Réponse : ",
-      "promptAfter": "",
-      "acceptedAnswers": [
-        "Robert Schuman"
-      ],
-      "caseSensitive": false,
-      "hint": "Indice : cela commence par « Ro... ».",
-      "explanation": "Il s'agit de Robert Schuman (un des pères de l'Europe)."
-    },
-    {
-      "id": "cm2-sh-dif-plus-066",
-      "type": "matching",
-      "subject": "sciences_hg",
-      "difficulty": "difficile",
-      "question": "Associe chaque repère de sciences ou d'histoire-géo (difficile, série 22).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "1939-1945",
-          "right": "Seconde Guerre mondiale"
-        },
-        {
-          "id": "p2",
-          "left": "1944",
-          "right": "droit de vote des femmes en France"
-        },
-        {
-          "id": "p3",
-          "left": "1958",
-          "right": "Constitution de la Ve République"
-        },
-        {
-          "id": "p4",
-          "left": "2002",
-          "right": "mise en circulation de l'euro"
-        }
-      ],
-      "hint": "Vérifie chaque définition avant d'associer.",
-      "explanation": "Révision structurée des repères du programme."
+      "explanation": "Réponse : Victor Schœlcher (fait abolir l'esclavage en 1848)."
     },
     {
       "id": "cm2-en-fac-plus-001",
@@ -25215,7 +23376,9 @@
       "promptBefore": "En anglais : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "station"
+        "station",
+        "train station",
+        "railway station"
       ],
       "caseSensitive": false,
       "hint": "Ce mot commence par « st... ».",
@@ -25467,7 +23630,9 @@
       "promptBefore": "En anglais : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "go straight on"
+        "go straight on",
+        "go straight ahead",
+        "go straight"
       ],
       "caseSensitive": false,
       "hint": "Ce mot commence par « go... ».",
@@ -25656,7 +23821,8 @@
       "promptBefore": "En anglais : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "have a shower"
+        "have a shower",
+        "take a shower"
       ],
       "caseSensitive": false,
       "hint": "Ce mot commence par « ha... ».",
@@ -25845,7 +24011,8 @@
       "promptBefore": "En anglais : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "do homework"
+        "do homework",
+        "do my homework"
       ],
       "caseSensitive": false,
       "hint": "Ce mot commence par « do... ».",
@@ -26167,37 +24334,6 @@
       "explanation": "« prétérit de play » se dit « played » en anglais."
     },
     {
-      "id": "cm2-en-fac-plus-054",
-      "type": "matching",
-      "subject": "anglais",
-      "difficulty": "facile",
-      "question": "Associe chaque mot anglais à sa traduction (facile, série 18).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "one hundred",
-          "right": "100"
-        },
-        {
-          "id": "p2",
-          "left": "third",
-          "right": "3e"
-        },
-        {
-          "id": "p3",
-          "left": "often",
-          "right": "souvent"
-        },
-        {
-          "id": "p4",
-          "left": "yesterday",
-          "right": "hier"
-        }
-      ],
-      "hint": "Associe d'abord les mots que tu connais le mieux.",
-      "explanation": "Révision du vocabulaire et des structures d'anglais."
-    },
-    {
       "id": "cm2-en-fac-plus-055",
       "type": "qcm",
       "subject": "anglais",
@@ -26228,37 +24364,6 @@
       "caseSensitive": false,
       "hint": "Ce mot commence par « fi... ».",
       "explanation": "« prétérit de finish » se dit « finished » en anglais."
-    },
-    {
-      "id": "cm2-en-fac-plus-057",
-      "type": "matching",
-      "subject": "anglais",
-      "difficulty": "facile",
-      "question": "Associe chaque mot anglais à sa traduction (facile, série 19).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "fourth",
-          "right": "4e"
-        },
-        {
-          "id": "p2",
-          "left": "sometimes",
-          "right": "parfois"
-        },
-        {
-          "id": "p3",
-          "left": "today",
-          "right": "aujourd'hui"
-        },
-        {
-          "id": "p4",
-          "left": "doctor",
-          "right": "médecin"
-        }
-      ],
-      "hint": "Associe d'abord les mots que tu connais le mieux.",
-      "explanation": "Révision du vocabulaire et des structures d'anglais."
     },
     {
       "id": "cm2-en-fac-plus-058",
@@ -26293,37 +24398,6 @@
       "explanation": "« plus grand » se dit « bigger » en anglais."
     },
     {
-      "id": "cm2-en-fac-plus-060",
-      "type": "matching",
-      "subject": "anglais",
-      "difficulty": "facile",
-      "question": "Associe chaque mot anglais à sa traduction (facile, série 20).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "never",
-          "right": "jamais"
-        },
-        {
-          "id": "p2",
-          "left": "tomorrow",
-          "right": "demain"
-        },
-        {
-          "id": "p3",
-          "left": "baker",
-          "right": "boulanger"
-        },
-        {
-          "id": "p4",
-          "left": "nurse",
-          "right": "infirmier"
-        }
-      ],
-      "hint": "Associe d'abord les mots que tu connais le mieux.",
-      "explanation": "Révision du vocabulaire et des structures d'anglais."
-    },
-    {
       "id": "cm2-en-fac-plus-061",
       "type": "qcm",
       "subject": "anglais",
@@ -26354,37 +24428,6 @@
       "caseSensitive": false,
       "hint": "Ce mot commence par « sm... ».",
       "explanation": "« plus petit » se dit « smaller » en anglais."
-    },
-    {
-      "id": "cm2-en-fac-plus-063",
-      "type": "matching",
-      "subject": "anglais",
-      "difficulty": "facile",
-      "question": "Associe chaque mot anglais à sa traduction (facile, série 21).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "teacher",
-          "right": "professeur"
-        },
-        {
-          "id": "p2",
-          "left": "firefighter",
-          "right": "pompier"
-        },
-        {
-          "id": "p3",
-          "left": "library",
-          "right": "bibliothèque"
-        },
-        {
-          "id": "p4",
-          "left": "hospital",
-          "right": "hôpital"
-        }
-      ],
-      "hint": "Associe d'abord les mots que tu connais le mieux.",
-      "explanation": "Révision du vocabulaire et des structures d'anglais."
     },
     {
       "id": "cm2-en-fac-plus-064",
@@ -26419,37 +24462,6 @@
       "explanation": "« plus rapide » se dit « faster » en anglais."
     },
     {
-      "id": "cm2-en-fac-plus-066",
-      "type": "matching",
-      "subject": "anglais",
-      "difficulty": "facile",
-      "question": "Associe chaque mot anglais à sa traduction (facile, série 22).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "driver",
-          "right": "chauffeur"
-        },
-        {
-          "id": "p2",
-          "left": "bookshop",
-          "right": "librairie"
-        },
-        {
-          "id": "p3",
-          "left": "station",
-          "right": "gare"
-        },
-        {
-          "id": "p4",
-          "left": "turn right",
-          "right": "tourne à droite"
-        }
-      ],
-      "hint": "Associe d'abord les mots que tu connais le mieux.",
-      "explanation": "Révision du vocabulaire et des structures d'anglais."
-    },
-    {
       "id": "cm2-en-fac-plus-067",
       "type": "qcm",
       "subject": "anglais",
@@ -26465,38 +24477,6 @@
       "answerIndex": 3,
       "hint": "Lis le mot anglais à voix haute pour reconnaître son sens.",
       "explanation": "« bookshop » se traduit par « librairie »."
-    },
-    {
-      "id": "cm2-en-moy-plus-001",
-      "type": "qcm",
-      "subject": "anglais",
-      "difficulty": "moyen",
-      "question": "Que signifie « library » en français ?",
-      "illustration": "🇬🇧",
-      "choices": [
-        "bibliothèque",
-        "tourne à droite",
-        "s'habiller",
-        "prétérit de be (sing.)"
-      ],
-      "answerIndex": 0,
-      "hint": "Lis le mot anglais à voix haute pour reconnaître son sens.",
-      "explanation": "« library » se traduit par « bibliothèque »."
-    },
-    {
-      "id": "cm2-en-moy-plus-002",
-      "type": "fill_blank",
-      "subject": "anglais",
-      "difficulty": "moyen",
-      "question": "Traduis « plus rapide » en anglais.",
-      "promptBefore": "En anglais : ",
-      "promptAfter": "",
-      "acceptedAnswers": [
-        "faster"
-      ],
-      "caseSensitive": false,
-      "hint": "Ce mot commence par « fa... ».",
-      "explanation": "« plus rapide » se dit « faster » en anglais."
     },
     {
       "id": "cm2-en-moy-plus-003",
@@ -26528,23 +24508,6 @@
       ],
       "hint": "Associe d'abord les mots que tu connais le mieux.",
       "explanation": "Révision du vocabulaire et des structures d'anglais."
-    },
-    {
-      "id": "cm2-en-moy-plus-004",
-      "type": "qcm",
-      "subject": "anglais",
-      "difficulty": "moyen",
-      "question": "Que signifie « bookshop » en français ?",
-      "illustration": "🇬🇧",
-      "choices": [
-        "librairie",
-        "aller au lit",
-        "prétérit de be (plur.)",
-        "va tout droit"
-      ],
-      "answerIndex": 0,
-      "hint": "Lis le mot anglais à voix haute pour reconnaître son sens.",
-      "explanation": "« bookshop » se traduit par « librairie »."
     },
     {
       "id": "cm2-en-moy-plus-005",
@@ -27570,37 +25533,6 @@
       "explanation": "« pluriel de foot » se dit « feet » en anglais."
     },
     {
-      "id": "cm2-en-moy-plus-054",
-      "type": "matching",
-      "subject": "anglais",
-      "difficulty": "moyen",
-      "question": "Associe chaque mot anglais à sa traduction (moyen, série 18).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "hospital",
-          "right": "hôpital"
-        },
-        {
-          "id": "p2",
-          "left": "turn left",
-          "right": "tourne à gauche"
-        },
-        {
-          "id": "p3",
-          "left": "opposite",
-          "right": "en face de"
-        },
-        {
-          "id": "p4",
-          "left": "get dressed",
-          "right": "s'habiller"
-        }
-      ],
-      "hint": "Associe d'abord les mots que tu connais le mieux.",
-      "explanation": "Révision du vocabulaire et des structures d'anglais."
-    },
-    {
       "id": "cm2-en-moy-plus-055",
       "type": "qcm",
       "subject": "anglais",
@@ -27631,37 +25563,6 @@
       "caseSensitive": false,
       "hint": "Ce mot commence par « mi... ».",
       "explanation": "« pluriel de mouse » se dit « mice » en anglais."
-    },
-    {
-      "id": "cm2-en-moy-plus-057",
-      "type": "matching",
-      "subject": "anglais",
-      "difficulty": "moyen",
-      "question": "Associe chaque mot anglais à sa traduction (moyen, série 19).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "turn right",
-          "right": "tourne à droite"
-        },
-        {
-          "id": "p2",
-          "left": "get up",
-          "right": "se lever"
-        },
-        {
-          "id": "p3",
-          "left": "go to bed",
-          "right": "aller au lit"
-        },
-        {
-          "id": "p4",
-          "left": "had",
-          "right": "avait (prétérit de have)"
-        }
-      ],
-      "hint": "Associe d'abord les mots que tu connais le mieux.",
-      "explanation": "Révision du vocabulaire et des structures d'anglais."
     },
     {
       "id": "cm2-en-moy-plus-058",
@@ -27696,37 +25597,6 @@
       "explanation": "« passionnant » se dit « exciting » en anglais."
     },
     {
-      "id": "cm2-en-moy-plus-060",
-      "type": "matching",
-      "subject": "anglais",
-      "difficulty": "moyen",
-      "question": "Associe chaque mot anglais à sa traduction (moyen, série 20).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "have a shower",
-          "right": "prendre une douche"
-        },
-        {
-          "id": "p2",
-          "left": "do homework",
-          "right": "faire ses devoirs"
-        },
-        {
-          "id": "p3",
-          "left": "was",
-          "right": "prétérit de be (sing.)"
-        },
-        {
-          "id": "p4",
-          "left": "finished",
-          "right": "a fini (prétérit de finish)"
-        }
-      ],
-      "hint": "Associe d'abord les mots que tu connais le mieux.",
-      "explanation": "Révision du vocabulaire et des structures d'anglais."
-    },
-    {
       "id": "cm2-en-moy-plus-061",
       "type": "qcm",
       "subject": "anglais",
@@ -27757,37 +25627,6 @@
       "caseSensitive": false,
       "hint": "Ce mot commence par « bo... ».",
       "explanation": "« ennuyeux » se dit « boring » en anglais."
-    },
-    {
-      "id": "cm2-en-moy-plus-063",
-      "type": "matching",
-      "subject": "anglais",
-      "difficulty": "moyen",
-      "question": "Associe chaque mot anglais à sa traduction (moyen, série 21).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "went",
-          "right": "allait (prétérit de go)"
-        },
-        {
-          "id": "p2",
-          "left": "were",
-          "right": "prétérit de be (plur.)"
-        },
-        {
-          "id": "p3",
-          "left": "bigger",
-          "right": "plus grand"
-        },
-        {
-          "id": "p4",
-          "left": "taller",
-          "right": "plus grand (taille)"
-        }
-      ],
-      "hint": "Associe d'abord les mots que tu connais le mieux.",
-      "explanation": "Révision du vocabulaire et des structures d'anglais."
     },
     {
       "id": "cm2-en-moy-plus-064",
@@ -27822,37 +25661,6 @@
       "explanation": "« drôle » se dit « funny » en anglais."
     },
     {
-      "id": "cm2-en-moy-plus-066",
-      "type": "matching",
-      "subject": "anglais",
-      "difficulty": "moyen",
-      "question": "Associe chaque mot anglais à sa traduction (moyen, série 22).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "played",
-          "right": "jouait (prétérit de play)"
-        },
-        {
-          "id": "p2",
-          "left": "smaller",
-          "right": "plus petit"
-        },
-        {
-          "id": "p3",
-          "left": "shorter",
-          "right": "plus court"
-        },
-        {
-          "id": "p4",
-          "left": "where",
-          "right": "où"
-        }
-      ],
-      "hint": "Associe d'abord les mots que tu connais le mieux.",
-      "explanation": "Révision du vocabulaire et des structures d'anglais."
-    },
-    {
       "id": "cm2-en-moy-plus-067",
       "type": "qcm",
       "subject": "anglais",
@@ -27868,38 +25676,6 @@
       "answerIndex": 0,
       "hint": "Lis le mot anglais à voix haute pour reconnaître son sens.",
       "explanation": "« smaller » se traduit par « plus petit »."
-    },
-    {
-      "id": "cm2-en-dif-plus-001",
-      "type": "qcm",
-      "subject": "anglais",
-      "difficulty": "difficile",
-      "question": "Que signifie « bigger » en français ?",
-      "illustration": "🇬🇧",
-      "choices": [
-        "combien (prix)",
-        "où",
-        "les enfants (pluriel de child)",
-        "plus grand"
-      ],
-      "answerIndex": 3,
-      "hint": "Lis le mot anglais à voix haute pour reconnaître son sens.",
-      "explanation": "« bigger » se traduit par « plus grand »."
-    },
-    {
-      "id": "cm2-en-dif-plus-002",
-      "type": "fill_blank",
-      "subject": "anglais",
-      "difficulty": "difficile",
-      "question": "Traduis « ennuyeux » en anglais.",
-      "promptBefore": "En anglais : ",
-      "promptAfter": "",
-      "acceptedAnswers": [
-        "boring"
-      ],
-      "caseSensitive": false,
-      "hint": "Ce mot commence par « bo... ».",
-      "explanation": "« ennuyeux » se dit « boring » en anglais."
     },
     {
       "id": "cm2-en-dif-plus-003",
@@ -27931,38 +25707,6 @@
       ],
       "hint": "Associe d'abord les mots que tu connais le mieux.",
       "explanation": "Révision du vocabulaire et des structures d'anglais."
-    },
-    {
-      "id": "cm2-en-dif-plus-004",
-      "type": "qcm",
-      "subject": "anglais",
-      "difficulty": "difficile",
-      "question": "Que signifie « smaller » en français ?",
-      "illustration": "🇬🇧",
-      "choices": [
-        "plus petit",
-        "notre / nos",
-        "les dents (pluriel de tooth)",
-        "quand"
-      ],
-      "answerIndex": 0,
-      "hint": "Lis le mot anglais à voix haute pour reconnaître son sens.",
-      "explanation": "« smaller » se traduit par « plus petit »."
-    },
-    {
-      "id": "cm2-en-dif-plus-005",
-      "type": "fill_blank",
-      "subject": "anglais",
-      "difficulty": "difficile",
-      "question": "Traduis « drôle » en anglais.",
-      "promptBefore": "En anglais : ",
-      "promptAfter": "",
-      "acceptedAnswers": [
-        "funny"
-      ],
-      "caseSensitive": false,
-      "hint": "Ce mot commence par « fu... ».",
-      "explanation": "« drôle » se dit « funny » en anglais."
     },
     {
       "id": "cm2-en-dif-plus-006",
@@ -28021,7 +25765,8 @@
       "promptBefore": "En anglais : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "scary"
+        "scary",
+        "frightening"
       ],
       "caseSensitive": false,
       "hint": "Ce mot commence par « sc... ».",
@@ -28336,7 +26081,8 @@
       "promptBefore": "En anglais : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "one hundred"
+        "one hundred",
+        "a hundred"
       ],
       "caseSensitive": false,
       "hint": "Ce mot commence par « on... ».",
@@ -28399,7 +26145,8 @@
       "promptBefore": "En anglais : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "first"
+        "first",
+        "1st"
       ],
       "caseSensitive": false,
       "hint": "Ce mot commence par « fi... ».",
@@ -28462,7 +26209,8 @@
       "promptBefore": "En anglais : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "second"
+        "second",
+        "2nd"
       ],
       "caseSensitive": false,
       "hint": "Ce mot commence par « se... ».",
@@ -28525,7 +26273,8 @@
       "promptBefore": "En anglais : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "third"
+        "third",
+        "3rd"
       ],
       "caseSensitive": false,
       "hint": "Ce mot commence par « th... ».",
@@ -28588,7 +26337,8 @@
       "promptBefore": "En anglais : ",
       "promptAfter": "",
       "acceptedAnswers": [
-        "fourth"
+        "fourth",
+        "4th"
       ],
       "caseSensitive": false,
       "hint": "Ce mot commence par « fo... ».",
@@ -28973,37 +26723,6 @@
       "explanation": "« aujourd'hui » se dit « today » en anglais."
     },
     {
-      "id": "cm2-en-dif-plus-054",
-      "type": "matching",
-      "subject": "anglais",
-      "difficulty": "difficile",
-      "question": "Associe chaque mot anglais à sa traduction (difficile, série 18).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "taller",
-          "right": "plus grand (taille)"
-        },
-        {
-          "id": "p2",
-          "left": "what",
-          "right": "quoi / quel"
-        },
-        {
-          "id": "p3",
-          "left": "why",
-          "right": "pourquoi"
-        },
-        {
-          "id": "p4",
-          "left": "how much",
-          "right": "combien (prix)"
-        }
-      ],
-      "hint": "Associe d'abord les mots que tu connais le mieux.",
-      "explanation": "Révision du vocabulaire et des structures d'anglais."
-    },
-    {
       "id": "cm2-en-dif-plus-055",
       "type": "qcm",
       "subject": "anglais",
@@ -29034,37 +26753,6 @@
       "caseSensitive": false,
       "hint": "Ce mot commence par « to... ».",
       "explanation": "« demain » se dit « tomorrow » en anglais."
-    },
-    {
-      "id": "cm2-en-dif-plus-057",
-      "type": "matching",
-      "subject": "anglais",
-      "difficulty": "difficile",
-      "question": "Associe chaque mot anglais à sa traduction (difficile, série 19).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "where",
-          "right": "où"
-        },
-        {
-          "id": "p2",
-          "left": "how",
-          "right": "comment"
-        },
-        {
-          "id": "p3",
-          "left": "our",
-          "right": "notre / nos"
-        },
-        {
-          "id": "p4",
-          "left": "her",
-          "right": "son / sa (à elle)"
-        }
-      ],
-      "hint": "Associe d'abord les mots que tu connais le mieux.",
-      "explanation": "Révision du vocabulaire et des structures d'anglais."
     },
     {
       "id": "cm2-en-dif-plus-058",
@@ -29099,37 +26787,6 @@
       "explanation": "« professeur » se dit « teacher » en anglais."
     },
     {
-      "id": "cm2-en-dif-plus-060",
-      "type": "matching",
-      "subject": "anglais",
-      "difficulty": "difficile",
-      "question": "Associe chaque mot anglais à sa traduction (difficile, série 20).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "how many",
-          "right": "combien (nombre)"
-        },
-        {
-          "id": "p2",
-          "left": "their",
-          "right": "leur / leurs"
-        },
-        {
-          "id": "p3",
-          "left": "children",
-          "right": "les enfants (pluriel de child)"
-        },
-        {
-          "id": "p4",
-          "left": "mice",
-          "right": "les souris (pluriel de mouse)"
-        }
-      ],
-      "hint": "Associe d'abord les mots que tu connais le mieux.",
-      "explanation": "Révision du vocabulaire et des structures d'anglais."
-    },
-    {
       "id": "cm2-en-dif-plus-061",
       "type": "qcm",
       "subject": "anglais",
@@ -29162,37 +26819,6 @@
       "explanation": "« médecin » se dit « doctor » en anglais."
     },
     {
-      "id": "cm2-en-dif-plus-063",
-      "type": "matching",
-      "subject": "anglais",
-      "difficulty": "difficile",
-      "question": "Associe chaque mot anglais à sa traduction (difficile, série 21).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "his",
-          "right": "son / sa (à lui)"
-        },
-        {
-          "id": "p2",
-          "left": "teeth",
-          "right": "les dents (pluriel de tooth)"
-        },
-        {
-          "id": "p3",
-          "left": "exciting",
-          "right": "passionnant"
-        },
-        {
-          "id": "p4",
-          "left": "scary",
-          "right": "effrayant"
-        }
-      ],
-      "hint": "Associe d'abord les mots que tu connais le mieux.",
-      "explanation": "Révision du vocabulaire et des structures d'anglais."
-    },
-    {
       "id": "cm2-en-dif-plus-064",
       "type": "qcm",
       "subject": "anglais",
@@ -29223,37 +26849,6 @@
       "caseSensitive": false,
       "hint": "Ce mot commence par « ba... ».",
       "explanation": "« boulanger » se dit « baker » en anglais."
-    },
-    {
-      "id": "cm2-en-dif-plus-066",
-      "type": "matching",
-      "subject": "anglais",
-      "difficulty": "difficile",
-      "question": "Associe chaque mot anglais à sa traduction (difficile, série 22).",
-      "pairs": [
-        {
-          "id": "p1",
-          "left": "feet",
-          "right": "les pieds (pluriel de foot)"
-        },
-        {
-          "id": "p2",
-          "left": "boring",
-          "right": "ennuyeux"
-        },
-        {
-          "id": "p3",
-          "left": "because",
-          "right": "parce que"
-        },
-        {
-          "id": "p4",
-          "left": "ninety",
-          "right": "90"
-        }
-      ],
-      "hint": "Associe d'abord les mots que tu connais le mieux.",
-      "explanation": "Révision du vocabulaire et des structures d'anglais."
     },
     {
       "id": "cm2-ma-fac-prob01",

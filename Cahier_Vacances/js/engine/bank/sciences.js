@@ -11,7 +11,7 @@ Où vit un poisson ?|dans l’eau|sous la terre|dans les arbres|dans le désert 
 Quelle est la capitale de la France ?|Paris|Lyon|Marseille|Lille
 De quelle couleur est la mer sur une carte ?|bleue|verte|marron|rouge
 Comment s’appelle une représentation de la Terre en boule ?|un globe|une carte|un plan|un atlas
-Quelle saison vient après l’hiver ?|le printemps|l’automne|l’été|l’hiver encore
+Quelle saison vient après l’hiver ?|le printemps|l’automne|l’été|la saison des pluies
 Combien y a-t-il de jours dans une semaine ?|7|5|6|10
 Quel astre nous éclaire le jour ?|le Soleil|la Lune|une comète|Mars
 Que mange une chenille ?|des feuilles|des cailloux|du métal|des poissons

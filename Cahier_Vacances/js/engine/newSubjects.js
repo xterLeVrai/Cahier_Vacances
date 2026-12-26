@@ -178,7 +178,7 @@ const MUSIC = [
   },
   facts([
     'Combien y a-t-il de notes dans la gamme : do, ré, mi… ?;7;Do, ré, mi, fa, sol, la, si.;5;6;8|Quelle note vient après « do » ?;ré;Do puis ré.;mi;si;fa|Qui dirige un orchestre ?;le chef d’orchestre;Il donne le tempo et les nuances.;le metteur en scène;le soliste;l’accordeur',
-    'Quelle note vient après « sol » ?;la;Fa, sol, la, si.;fa;si;mi|Que veut dire jouer « forte » ?;jouer fort;Forte : fort ; piano : doucement.;jouer doucement;jouer vite;s’arrêter',
+    'Quelle note vient après « sol » ?;la;Fa, sol, la, si.;fa;si;mi|Que veut dire jouer « forte » ?;jouer fort;« Forte » veut dire fort, « piano » veut dire doucement.;jouer doucement;jouer vite;s’arrêter',
     'Comment appelle-t-on la vitesse d’un morceau ?;le tempo;Il peut être lent ou rapide.;la nuance;le timbre;la portée|Sur combien de lignes écrit-on la musique (la portée) ?;5;La portée a 5 lignes.;4;6;7',
     'Qui a composé « Les Quatre Saisons » ?;Vivaldi;Antonio Vivaldi, compositeur italien.;Mozart;Beethoven;Debussy|Quel compositeur célèbre est devenu sourd ?;Beethoven;Il a continué à composer.;Mozart;Bach;Chopin',
     'Comment appelle-t-on la couleur sonore propre à un instrument ?;le timbre;Le timbre distingue un violon d’une flûte.;le tempo;la mesure;la clé|Qui a composé « La Flûte enchantée » ?;Mozart;Un opéra de Mozart.;Vivaldi;Ravel;Berlioz'
@@ -210,7 +210,7 @@ const HEALTH = [
   () => sorting('Range chaque aliment dans sa famille.', [['Fruits et légumes', '🥕', 'pomme carotte poireau kiwi courgette fraise'], ['Féculents', '🍞', 'pain riz pâtes semoule pomme_de_terre'], ['Produits laitiers', '🧀', 'lait yaourt munster fromage_blanc emmental']], 2, 'Une assiette variée mélange les familles.', '🍽️'),
   () => sorting('Bon pour la santé, ou à limiter ?', [['À faire souvent', '👍', 'boire_de_l’eau bouger bien_dormir manger_des_légumes se_laver_les_mains jouer_dehors'], ['À limiter', '✋', 'sodas bonbons chips écrans_tard_le_soir rester_assis_des_heures']], 3, 'Ce n’est pas interdit : c’est la quantité qui compte.', '⚖️'),
   () => {
-    const [q, items] = pick([['Se laver les mains', ['Mouiller les mains', 'Mettre du savon', 'Frotter partout', 'Rincer', 'Sécher']], ['En cas d’accident', ['Protéger', 'Alerter les secours', 'Secourir selon ses moyens']], ['Avant et après le sport', ['Boire un peu d’eau', 'S’échauffer', 'Faire son activité', 'S’étirer doucement']]]);
+    const [q, items] = pick([['Se laver les mains', ['Mouiller les mains', 'Mettre du savon', 'Frotter partout', 'Rincer', 'Sécher']], ['En cas d’accident', ['Protéger', 'Alerter les secours', 'Secourir selon ses moyens']], ['Avant et après le sport', ['S’échauffer', 'Faire son activité', 'S’étirer doucement']]]);
     return ordering(`${q} : remets les gestes dans l’ordre.`, items, '🧼');
   },
   facts([
@@ -230,7 +230,7 @@ const NATURE = [
     return qcm(`Comment s’appelle le petit de ${mother} ?`, baby, BABIES.map((b) => b[1]), `Le petit de ${mother} est ${baby}.`, 'Pense à la ferme.', '🐣', { key: baby });
   },
   (L) => matching('Associe chaque maman à son petit.', sample(BABIES.slice(0, [6, 8, 9, 11, 11][L]), L < 2 ? 3 : 4), 'Bravo aux fermiers.', '🐄'),
-  () => sorting('Que mange chaque animal ?', [['Herbivore', '🌿', 'vache lapin mouton cheval chèvre'], ['Carnivore', '🍖', 'renard lynx aigle loup chouette'], ['Omnivore', '🍽️', 'poule cochon sanglier ours']], 2, 'Le renard mange aussi des fruits, mais il est classé parmi les carnivores.', '🐾'),
+  () => sorting('Que mange chaque animal ?', [['Herbivore', '🌿', 'vache lapin mouton cheval chèvre'], ['Carnivore', '🍖', 'lynx aigle loup chouette lion'], ['Omnivore', '🍽️', 'poule cochon sanglier ours']], 2, 'Un omnivore mange à la fois des végétaux et des animaux.', '🐾'),
   () => sorting('Au potager : quelle saison de récolte ?', [['Été', '☀️', 'tomate courgette concombre haricot_vert aubergine'], ['Hiver', '❄️', 'poireau chou_de_Bruxelles mâche chou_frisé']], 3, 'Chaque légume a sa saison.', '🥬'),
   () => ordering(...pick([['De la graine à la pomme : remets dans l’ordre.', ['Le pépin germe', 'L’arbre grandit', 'Le pommier fleurit', 'Les abeilles pollinisent', 'La pomme mûrit'], '🍎'], ['La vie d’une poule : remets dans l’ordre.', ['La poule pond un œuf', 'Elle couve l’œuf', 'Le poussin casse la coquille', 'Le poussin grandit', 'La poulette pond à son tour'], '🐔'], ['Les saisons à partir du printemps.', ['Printemps', 'Été', 'Automne', 'Hiver'], '🍂']])),
   facts([
