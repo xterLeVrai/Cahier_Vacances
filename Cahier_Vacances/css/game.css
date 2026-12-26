@@ -2021,3 +2021,8 @@
 .puzzle-stock button { min-width: 52px; background: #fff4df; border-color: #935a36; }
 .mode-summary { width: min(100%, 640px); margin: 0 auto; display: grid; gap: 12px; text-align: center; overflow-wrap: anywhere; }
 .mode-summary ul { padding-left: 8px; }
+
+/* Les intrus : mots entiers ; pas de cadre sur le titre du bilan quand il reçoit le focus */
+.puzzle-row > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.puzzle-row > div > button { flex: 1 1 auto; min-width: min-content; overflow-wrap: normal; word-break: normal; }
+.mode-summary h2:focus { outline: none !important; box-shadow: none !important; }
