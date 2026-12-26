@@ -63,7 +63,7 @@ export async function renderLevelsScreen(container, params, navigate) {
     <div class="notebook-levels" style="${notebookThemeStyle(subjectId)}">
       <div class="notebook-levels-nav">
         <button type="button" class="btn-ghost" id="btn-back-hub">← Retour aux matières (${escapeHtml(gradeData.label)})</button>
-        <button type="button" class="btn-secondary btn-sm" id="btn-go-levels">Choisir mon niveau ↓</button>
+        ${lessonsFor(grade, subjectId).length ? '<button type="button" class="btn-secondary btn-sm" id="btn-go-lessons">📖 Voir les leçons ↓</button>' : ''}
       </div>
 
       <section class="notebook-levels-cover">
@@ -80,10 +80,6 @@ export async function renderLevelsScreen(container, params, navigate) {
           </div>
         </div>
       </section>
-
-      ${subjectId === 'anglais' ? '<button type="button" class="btn-teal imagier-open" id="btn-imagier">🔊 Imagier parlant : écoute les mots en anglais</button>' : ''}
-
-      ${lessonsHtml(grade, subjectId)}
 
       <div class="notebook-level-list">
         ${DIFFICULTIES.map((diff, index) => {
@@ -135,14 +131,18 @@ export async function renderLevelsScreen(container, params, navigate) {
           `;
         }).join('')}
       </div>
+
+      ${subjectId === 'anglais' ? '<button type="button" class="btn-teal imagier-open" id="btn-imagier">🔊 Imagier parlant : écoute les mots en anglais</button>' : ''}
+
+      ${lessonsHtml(grade, subjectId)}
     </div>
   `;
 
   bindLessons(container, grade, navigate);
-  container.querySelector('#btn-go-levels').addEventListener('click', () => {
-    const list = container.querySelector('.notebook-level-list');
-    list.querySelector('[data-difficulty]:not(:disabled)')?.focus({ preventScroll: true });
-    list.scrollIntoView({ block: 'start' });
+  container.querySelector('#btn-go-lessons')?.addEventListener('click', () => {
+    const lessons = container.querySelector('.lessons');
+    lessons.querySelector('summary')?.focus({ preventScroll: true });
+    lessons.scrollIntoView({ block: 'start' });
   });
   container.querySelector('#btn-back-hub').addEventListener('click', () =>
     navigate('hub', { grade })

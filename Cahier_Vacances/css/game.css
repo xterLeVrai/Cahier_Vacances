@@ -2026,3 +2026,6 @@
 .puzzle-row > div { display: flex; flex-wrap: wrap; gap: 8px; }
 .puzzle-row > div > button { flex: 1 1 auto; min-width: min-content; overflow-wrap: normal; word-break: normal; }
 .mode-summary h2:focus { outline: none !important; box-shadow: none !important; }
+
+/* Niveaux avant les leçons */
+.notebook-level-list { margin-bottom: 18px; }
