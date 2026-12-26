@@ -214,3 +214,22 @@
 .flag-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
 .flag-choices .disc-choice { padding: 8px; }
 .flag-inline { display: inline-block; width: 48px; vertical-align: middle; margin-right: 8px; }
+
+/* Modes de jeu : une seule ligne sur grand écran, sans case vide sur les petits */
+.mode-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.mode-row .mode-card { flex: 1 1 190px; display: grid; grid-template-columns: auto 1fr; align-content: start; align-items: center; column-gap: 8px; row-gap: 6px; padding: 14px; }
+.mode-row .mode-card small { grid-column: 1 / -1; line-height: 1.35; }
+.mode-row .mode-icon { font-size: 1.6rem; }
+@media (max-width: 560px) {
+  .mode-row { gap: 8px; }
+  .mode-row .mode-card { flex-basis: 140px; padding: 10px; column-gap: 6px; }
+  .mode-row .mode-card strong { font-size: .9rem; line-height: 1.2; }
+}.discover-title { width: fit-content; }
+.discover-row { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+@media (min-width: 1000px) { .discover-row { grid-template-columns: repeat(6, 1fr); } }
+@media (max-width: 560px) { .discover-row { grid-template-columns: 1fr 1fr; gap: 8px; } }
+.discover-row .discover-card { display: grid; grid-template-columns: auto 1fr; align-content: start; align-items: center; text-align: left; column-gap: 8px; row-gap: 6px; padding: 12px; }
+.discover-row .discover-card span { font-size: 1.6rem; }
+.discover-row .discover-card strong { line-height: 1.2; font-size: .95rem; }
+.discover-row .discover-card small { grid-column: 1 / -1; line-height: 1.35; }
+.discover-row .discover-card:last-child:nth-child(odd) { grid-column: auto; }

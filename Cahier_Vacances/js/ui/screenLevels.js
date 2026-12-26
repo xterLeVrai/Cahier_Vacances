@@ -11,6 +11,7 @@ import { getLevelBonusLabel } from '../engine/levelEngine.js';
 import { getSpendablePoints } from '../engine/shopEngine.js';
 import { notebookRings, notebookThemeStyle, escapeHtml } from './notebookDecor.js';
 import { openImagier } from './english.js';
+import { lessonItem, bindLessonAudio } from './lessonView.js';
 
 const CLOCK_WORDS = { '00': 'heures', 15: 'heures et quart', 30: 'heures et demie' };
 
@@ -32,29 +33,17 @@ function lessonsHtml(grade, subjectId) {
   if (!lessons.length) return '';
   return `<section class="card lessons" aria-labelledby="lessons-title">
     <h2 id="lessons-title">📖 Les leçons</h2>
-    <p class="lessons-note">Lis la leçon, puis entraîne-toi.</p>
-    ${lessons.map((l) => `<details class="lesson">
-      <summary>${escapeHtml(l.title)}</summary>
-      <ul>${l.points.map((p) => `<li>${escapeHtml(p)}</li>`).join('')}</ul>
-      ${l.clocks.length ? `<div class="lesson-clocks">${l.clocks.map(clockHtml).join('')}</div><p class="lessons-note">Petite aiguille en rouge, grande aiguille en bleu.</p>` : ''}
-      ${l.clocks.length ? '<button type="button" class="btn-primary btn-sm lesson-practice">🖐️ Je m’entraîne avec l’horloge</button>' : ''}
-      <p class="lesson-example"><strong>Exemple :</strong> ${escapeHtml(l.example)}</p>
-      ${subjectId !== 'anglais' && window.speechSynthesis ? '<button type="button" class="btn-ghost btn-sm lesson-read">🔊 Écouter</button>' : ''}
-    </details>`).join('')}
+    <p class="lessons-note">${lessons.length} leçons : lis-en une, réponds à la petite question, puis entraîne-toi.</p>
+    ${lessons.map((l) => lessonItem(l, {
+      listen: subjectId !== 'anglais',
+      extra: l.clocks.length ? `<div class="lesson-clocks">${l.clocks.map(clockHtml).join('')}</div><p class="lessons-note">Petite aiguille en rouge, grande aiguille en bleu.</p><button type="button" class="btn-primary btn-sm lesson-practice">🖐️ Je m’entraîne avec l’horloge</button>` : ''
+    })).join('')}
   </section>`;
 }
 
 function bindLessons(container, grade, navigate) {
   container.querySelectorAll('.lesson-practice').forEach((btn) => btn.addEventListener('click', () => navigate('game', { grade, mode: 'atelier', kind: 'clock' })));
-  container.querySelectorAll('.lesson-read').forEach((btn) => btn.addEventListener('click', () => {
-    const lesson = btn.closest('.lesson');
-    const text = [...lesson.querySelectorAll('summary, li, p')].map((el) => el.textContent).join('. ');
-    window.speechSynthesis.cancel();
-    const speech = new SpeechSynthesisUtterance(text);
-    speech.lang = 'fr-FR';
-    speech.rate = 0.95;
-    window.speechSynthesis.speak(speech);
-  }));
+  bindLessonAudio(container);
 }
 
 export async function renderLevelsScreen(container, params, navigate) {

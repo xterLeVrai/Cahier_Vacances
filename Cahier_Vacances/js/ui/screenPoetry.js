@@ -1,3 +1,5 @@
+import { atelierLessons } from '../engine/lessons.js';
+import { lessonItem, bindLessonAudio } from './lessonView.js';
 // Coin poésie : lire, écouter, apprendre par cœur, jouer avec les vers et les rimes.
 import { POEM_TEXTS } from '../engine/poemTexts.js';
 import { shell, quiz, ordering, shuffle, rand, reward, say } from './discoverKit.js';
@@ -185,6 +187,7 @@ export function renderPoetryScreen(container, params, navigate) {
         }
       },
       { label: '✍️ Fabrique ton poème', render: workshopTab },
+      { label: '📖 Leçons', render: (b) => { b.innerHTML = `<div class="lessons">${atelierLessons('poesie').map((l) => lessonItem(l)).join('')}</div>`; bindLessonAudio(b); } },
       { label: '🔤 Les mots de la poésie', render: (b) => quiz(b, WORDS_QUIZ) }
     ]
   });

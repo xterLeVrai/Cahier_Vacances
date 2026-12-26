@@ -1,3 +1,5 @@
+import { atelierLessons } from '../engine/lessons.js';
+import { lessonItem, bindLessonAudio } from './lessonView.js';
 // Trois ateliers d'expériences : informatique, robotique, physique.
 import { shell, quiz, ordering, sorting, shuffle, rand, reward, say } from './discoverKit.js';
 import { sfx } from './soundManager.js';
@@ -376,10 +378,17 @@ const PHYSICS_QUIZ = [
   ['Pour mesurer une masse, on utilise…', 'une balance', ['un thermomètre', 'une règle'], 'La masse se mesure en grammes ou en kilogrammes.']
 ];
 
+/** Onglet des leçons de l’atelier. */
+function lessonsTab(body, atelier) {
+  body.innerHTML = `<div class="lessons">${atelierLessons(atelier).map((l) => lessonItem(l)).join('')}</div>`;
+  bindLessonAudio(body);
+}
+
 const LABS = {
   geo: GEO_LAB,
   info: {
     icon: '💻', title: 'L’atelier informatique', tabs: [
+      { label: '📖 Leçons', render: (b) => lessonsTab(b, 'info') },
       { label: '💡 Le binaire', render: binaryTab },
       { label: '🕵️ Message secret', render: secretTab },
       { label: '📊 Trier', render: bubbleTab },
@@ -389,6 +398,7 @@ const LABS = {
   },
   robot: {
     icon: '🤖', title: 'L’atelier robotique', tabs: [
+      { label: '📖 Leçons', render: (b) => lessonsTab(b, 'robot') },
       { label: '🎮 Programmer le robot', render: (b) => robotTab(b) },
       { label: '🔌 Capteur ou action ?', render: (b) => sorting(b, { prompt: 'Cette pièce sert au robot à…', bins: ['Percevoir (capteur)', 'Agir (actionneur)'], items: PIECES }) },
       { label: '🔁 Le bon ordre', render: (b) => ordering(b, { prompt: 'Le robot arrose une plante. Remets ses étapes dans l’ordre.', items: ['Mesurer l’humidité de la terre', 'Vérifier : la terre est-elle sèche ?', 'Ouvrir l’eau', 'Attendre quelques secondes', 'Fermer l’eau'], done: 'Bravo : percevoir, décider, agir.' }) },
@@ -397,6 +407,7 @@ const LABS = {
   },
   physique: {
     icon: '🔬', title: 'Le labo de physique', tabs: [
+      { label: '📖 Leçons', render: (b) => lessonsTab(b, 'physique') },
       { label: '🔋 Circuit', render: circuitTab },
       { label: '🛟 Flotte ou coule', render: floatTab },
       { label: '⚖️ Balançoire', render: leverTab },

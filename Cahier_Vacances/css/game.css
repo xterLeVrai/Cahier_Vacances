@@ -1936,3 +1936,9 @@
 .lesson-clocks { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin: 10px 0; }
 .lesson-clock { margin: 0; width: 120px; text-align: center; font-weight: 700; }
 .lesson-clock svg { width: 100%; height: auto; }
+.lesson { --lesson-line: var(--subject-color, #6366f1); border-top-color: var(--lesson-line); }
+.lesson-example { background: var(--subject-soft, #eef2ff); }
+.lesson-tip { background: #fef3c7; color: #23304a; border-radius: 10px; padding: 8px 12px; margin: 0 0 8px; }
+.lesson-check { margin: 0 0 8px; border: 2px dashed var(--lesson-line); border-radius: 10px; padding: 6px 12px; }
+.lesson .lesson-check summary { font-weight: 700; }
+.lesson-check p { margin: 6px 0 4px; font-weight: 700; }
