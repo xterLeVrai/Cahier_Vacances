@@ -233,3 +233,16 @@
 .discover-row .discover-card strong { line-height: 1.2; font-size: .95rem; }
 .discover-row .discover-card small { grid-column: 1 / -1; line-height: 1.35; }
 .discover-row .discover-card:last-child:nth-child(odd) { grid-column: auto; }.geo-levels button[aria-pressed="true"] { font-weight: 800; outline: 3px solid var(--primary, #6366f1); }
+
+/* Défi expert et sa révision côte à côte */
+.expert-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; }
+.expert-row > * { flex: 1 1 280px; margin: 0; }
+.expert-row .mode-card { display: grid; grid-template-columns: auto 1fr; align-content: center; align-items: center; column-gap: 8px; row-gap: 6px; padding: 14px; }
+.expert-row .mode-card small { grid-column: 1 / -1; }
+.expert-row .mode-icon { font-size: 1.6rem; }
+.expert-row .expert-review { padding: 14px; align-content: center; }
+.expert-row .expert-review[open] { flex-basis: 100%; }
+
+/* Cahiers resserrés : les six visibles d'un coup */
+.subject-grid { gap: 12px; }
+.subject-grid .subject-book-card { padding-top: 14px; padding-bottom: 12px; gap: 8px; min-height: 0; }

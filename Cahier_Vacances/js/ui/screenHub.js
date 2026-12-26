@@ -54,31 +54,6 @@ export async function renderHubScreen(container, params, navigate) {
       </div>
     </section>
 
-    <section class="mode-row" aria-label="Modes de jeu">
-      ${MODES.map((m) => `
-        <button type="button" class="card card-interactive mode-card" data-mode="${m.id}" ${m.id === 'seance' && sessionDone(grade) ? 'disabled' : ''}>
-          <span class="mode-icon" aria-hidden="true">${m.icon}</span>
-          <strong>${m.name}</strong>
-          <small>${m.id === 'seance' && sessionDone(grade) ? '✓ Terminée pour aujourd’hui. À demain.' : m.desc}</small>
-        </button>`).join('')}
-    </section>
-
-    <details class="card lessons expert-review">
-      <summary>📖 Réviser pour le Défi expert</summary>
-      <p class="lessons-note">Des leçons courtes, rédigées avec une IA et pas encore relues par un enseignant.</p>
-      ${gradeData.subjects.map((subj) => {
-        const list = expertLessonsFor(grade, subj.id);
-        return list.length ? `<div style="${notebookThemeStyle(subj.id)}"><h3 class="expert-title">${subj.icon} ${escapeHtml(subj.name)}</h3>${list.map((l) => lessonItem(l, { listen: subj.id !== 'anglais' })).join('')}</div>` : '';
-      }).join('')}
-    </details>
-
-    <h2 class="discover-title">Découvrir et expérimenter</h2>
-    <section class="discover-row">
-      ${[['maps', '', '🗺️', 'Cartes et planètes', 'Tous les continents, drapeaux, système solaire'], ['poetry', '', '🪶', 'Poésie', 'Lire, écouter, apprendre, rimer'], ['lab', 'geo', '📐', 'Géométrie', 'Figures, angles, symétrie, solides'], ['lab', 'info', '💻', 'Informatique', 'Binaire, codes secrets, tri'], ['lab', 'robot', '🤖', 'Robotique', 'Programme ton robot'], ['lab', 'physique', '🔬', 'Physique', 'Circuits, eau, ombres']]
-        .map(([screen, lab, icon, name, desc]) => `<button type="button" class="card card-interactive discover-card" data-screen="${screen}" data-lab="${lab}"><span aria-hidden="true">${icon}</span><strong>${name}</strong><small>${desc}</small></button>`)
-        .join('')}
-    </section>
-
     <div class="subject-grid">
       ${gradeData.subjects
         .map((subj) => {
@@ -133,6 +108,41 @@ export async function renderHubScreen(container, params, navigate) {
         })
         .join('')}
     </div>
+
+    <section class="mode-row" aria-label="Modes de jeu">
+      ${MODES.filter((m) => m.id !== 'expert').map((m) => `
+        <button type="button" class="card card-interactive mode-card" data-mode="${m.id}" ${m.id === 'seance' && sessionDone(grade) ? 'disabled' : ''}>
+          <span class="mode-icon" aria-hidden="true">${m.icon}</span>
+          <strong>${m.name}</strong>
+          <small>${m.id === 'seance' && sessionDone(grade) ? '✓ Terminée pour aujourd’hui. À demain.' : m.desc}</small>
+        </button>`).join('')}
+    </section>
+
+    <div class="expert-row">
+      ${MODES.filter((m) => m.id === 'expert').map((m) => `
+        <button type="button" class="card card-interactive mode-card" data-mode="${m.id}" ${m.id === 'seance' && sessionDone(grade) ? 'disabled' : ''}>
+          <span class="mode-icon" aria-hidden="true">${m.icon}</span>
+          <strong>${m.name}</strong>
+          <small>${m.id === 'seance' && sessionDone(grade) ? '✓ Terminée pour aujourd’hui. À demain.' : m.desc}</small>
+        </button>`).join('')}
+    <details class="card lessons expert-review">
+      <summary>📖 Réviser pour le Défi expert</summary>
+      <p class="lessons-note">Des leçons courtes, rédigées avec une IA et pas encore relues par un enseignant.</p>
+      ${gradeData.subjects.map((subj) => {
+        const list = expertLessonsFor(grade, subj.id);
+        return list.length ? `<div style="${notebookThemeStyle(subj.id)}"><h3 class="expert-title">${subj.icon} ${escapeHtml(subj.name)}</h3>${list.map((l) => lessonItem(l, { listen: subj.id !== 'anglais' })).join('')}</div>` : '';
+      }).join('')}
+    </details>
+
+    </div>
+
+    <h2 class="discover-title">Découvrir et expérimenter</h2>
+    <section class="discover-row">
+      ${[['maps', '', '🗺️', 'Cartes et planètes', 'Tous les continents, drapeaux, système solaire'], ['poetry', '', '🪶', 'Poésie', 'Lire, écouter, apprendre, rimer'], ['lab', 'geo', '📐', 'Géométrie', 'Figures, angles, symétrie, solides'], ['lab', 'info', '💻', 'Informatique', 'Binaire, codes secrets, tri'], ['lab', 'robot', '🤖', 'Robotique', 'Programme ton robot'], ['lab', 'physique', '🔬', 'Physique', 'Circuits, eau, ombres']]
+        .map(([screen, lab, icon, name, desc]) => `<button type="button" class="card card-interactive discover-card" data-screen="${screen}" data-lab="${lab}"><span aria-hidden="true">${icon}</span><strong>${name}</strong><small>${desc}</small></button>`)
+        .join('')}
+    </section>
+
   `;
 
   container.querySelector('#btn-back-home').addEventListener('click', () => navigate('home'));
