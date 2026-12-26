@@ -1,7 +1,8 @@
-// Cartes à toucher (France, Europe, monde) et système solaire animé.
+// Cartes à toucher (France, continents, monde), drapeaux et système solaire animé.
 import { MAPS } from '../engine/mapData.js';
 import { shell, quiz, ordering, shuffle, reward, say } from './discoverKit.js';
 import { sfx } from './soundManager.js';
+import { flagsTab, flagImg } from './flags.js';
 import { isCalm } from './accessState.js';
 import { escapeHtml } from './notebookDecor.js';
 
@@ -33,7 +34,7 @@ function mapTab(body, map) {
       <div class="map-scroll"><svg class="map" style="width:${zoom * 100}%" viewBox="0 0 ${map.w} ${map.h}" role="group" aria-label="Carte : ${map.name}">
         <rect width="${map.w}" height="${map.h}" class="map-sea"/>
         ${map.base ? `<path d="${map.base}" class="map-base"/>` : ''}
-        ${land.items.map((it, i) => `<path d="${it.d}" class="map-land map-c${i % 6}" ${layer === land ? `data-item="${i}"` : ''}/>`).join('')}
+        ${land.items.map((it, i) => `<path d="${it.d}" class="map-land map-c${it.c ?? i % 6}" ${layer === land ? `data-item="${i}"` : ''}/>`).join('')}
         ${layer !== land && layer.kind === 'area' ? layer.items.map((it, i) => `<path d="${it.d}" class="map-area" data-item="${i}"/>`).join('') : ''}
         ${layer.kind === 'line' ? layer.items.map((it, i) => `<path d="${it.d}" class="map-river" data-item="${i}"/>`).join('') : ''}
         ${layer.kind === 'point' ? layer.items.map((it, i) => `<circle cx="${it.x}" cy="${it.y}" r="${dot}" class="map-point" data-item="${i}"/>`).join('') : ''}
@@ -72,6 +73,11 @@ function mapTab(body, map) {
     highlight(i);
     sfx('pick');
     say(body.querySelector('.disc-feedback'), `${layer.items[i].name}. ${layer.items[i].fact}`);
+    addFlag(layer.items[i]);
+  };
+
+  const addFlag = (item) => {
+    if (item.code) body.querySelector('.disc-feedback').insertAdjacentHTML('afterbegin', flagImg(item.code, 'Drapeau', 'flag flag-inline'));
   };
 
   const ask = () => {
@@ -106,6 +112,7 @@ function mapTab(body, map) {
       highlight(wanted, 'is-good');
       reward(shape(wanted));
       say(feedback, `Bravo. ${layer.items[wanted].fact}`, true);
+      addFlag(layer.items[wanted]);
     } else {
       shape(i)?.classList.add('is-bad');
       highlight(wanted, 'is-good');
@@ -231,6 +238,7 @@ export function renderMapsScreen(container, params, navigate) {
     onBack: () => navigate('hub', { grade: params.grade }),
     tabs: [
       ...Object.values(MAPS).map((map) => ({ label: `${map.icon} ${map.name}`, render: (body) => mapTab(body, map) })),
+      { label: '🚩 Les drapeaux', render: flagsTab },
       { label: '🪐 Le système solaire', render: solarTab },
       { label: '🔢 Les planètes dans l’ordre', render: (body) => ordering(body, { prompt: 'Touche les planètes, de la plus proche du Soleil à la plus éloignée.', items: PLANETS.map((p) => p[0]), done: 'Bravo, tu connais le système solaire.' }) },
       { label: '❓ Quiz de l’espace', render: (body) => quiz(body, SPACE_QUIZ) }

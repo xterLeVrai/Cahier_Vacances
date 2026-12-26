@@ -8,3 +8,4 @@
 - Notes d'instruments : FluidR3_GM (Frank Wen), CC BY 3.0 (voir `Cahier_Vacances/assets/sounds/CREDITS.md`).
 
 Contenu produit avec l'aide d'une IA : voir `Cahier_Vacances/demarche.html`.
+- Drapeaux : Flagpedia / flagcdn.com (domaine public).
