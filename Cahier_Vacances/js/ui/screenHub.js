@@ -40,6 +40,8 @@ export async function renderHubScreen(container, params, navigate) {
           </div>
         </div>
         <span class="pill pill-points">🪙 ${spendablePoints} pts disponibles</span>
+        <span class="pill pill-gold" title="Étoiles gagnées">⭐ ${state.stars || 0}</span>
+        ${state.parentUnlockedAll ? '<span class="pill pill-test">🧪 Mode Test</span>' : ''}
         <div class="hub-hero-actions">
           <button type="button" class="btn-primary btn-sm" id="btn-open-garden">🌻 Mon jardin</button>
           <button type="button" class="btn-secondary btn-sm" id="btn-open-quests">
@@ -52,6 +54,13 @@ export async function renderHubScreen(container, params, navigate) {
           </button>
         </div>
       </div>
+    </section>
+
+    <h2 class="discover-title">Découvrir et expérimenter</h2>
+    <section class="discover-row">
+      ${[['maps', '', '🗺️', 'Cartes et planètes', 'Tous les continents, drapeaux, système solaire'], ['poetry', '', '🪶', 'Poésie', 'Lire, écouter, apprendre, rimer'], ['lab', 'geo', '📐', 'Géométrie', 'Figures, angles, symétrie, solides'], ['lab', 'info', '💻', 'Informatique', 'Binaire, codes secrets, tri'], ['lab', 'robot', '🤖', 'Robotique', 'Programme ton robot'], ['lab', 'physique', '🔬', 'Physique', 'Circuits, eau, ombres']]
+        .map(([screen, lab, icon, name, desc]) => `<button type="button" class="card card-interactive discover-card" data-screen="${screen}" data-lab="${lab}"><span aria-hidden="true">${icon}</span><strong>${name}</strong><small>${desc}</small></button>`)
+        .join('')}
     </section>
 
     <div class="subject-grid">
@@ -135,14 +144,6 @@ export async function renderHubScreen(container, params, navigate) {
     </details>
 
     </div>
-
-    <h2 class="discover-title">Découvrir et expérimenter</h2>
-    <section class="discover-row">
-      ${[['maps', '', '🗺️', 'Cartes et planètes', 'Tous les continents, drapeaux, système solaire'], ['poetry', '', '🪶', 'Poésie', 'Lire, écouter, apprendre, rimer'], ['lab', 'geo', '📐', 'Géométrie', 'Figures, angles, symétrie, solides'], ['lab', 'info', '💻', 'Informatique', 'Binaire, codes secrets, tri'], ['lab', 'robot', '🤖', 'Robotique', 'Programme ton robot'], ['lab', 'physique', '🔬', 'Physique', 'Circuits, eau, ombres']]
-        .map(([screen, lab, icon, name, desc]) => `<button type="button" class="card card-interactive discover-card" data-screen="${screen}" data-lab="${lab}"><span aria-hidden="true">${icon}</span><strong>${name}</strong><small>${desc}</small></button>`)
-        .join('')}
-    </section>
-
   `;
 
   container.querySelector('#btn-back-home').addEventListener('click', () => navigate('home'));

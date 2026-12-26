@@ -59,7 +59,7 @@ export function renderHomeScreen(container, navigate) {
           <h1 class="home-title">Cap sur la Rentrée !</h1>
           <p class="home-lead">
             Bonjour <strong>${escapeHtml(state.playerName)}</strong> ! Ouvre les cahiers de ta classe
-            <strong>${gradeLabel}</strong>, résous les défis et gagne des points pour faire monter ton niveau !
+            <strong>${gradeLabel}</strong>, résous les défis et gagne des points pour faire monter ton niveau&nbsp;!
           </p>
 
           <div class="hero-stats">

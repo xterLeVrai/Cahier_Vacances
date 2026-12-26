@@ -35,7 +35,8 @@ export function showToast(message) {
 }
 
 function renderHeader() {
-  if (currentRoute.screen === 'home') {
+  // Sur la page de la classe, la carte de tête affiche déjà ces informations
+  if (currentRoute.screen === 'home' || currentRoute.screen === 'hub') {
     headerEl.classList.add('hidden');
     return;
   }
