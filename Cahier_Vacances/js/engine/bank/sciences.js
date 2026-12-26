@@ -75,7 +75,7 @@ Quels sont les trois états de l’eau ?|solide, liquide, gazeux|chaud, froid, t
 Comment appelle-t-on l’eau à l’état gazeux ?|la vapeur d’eau|la glace|la neige|la rosée
 Quel organe commande le corps ?|le cerveau|le cœur|l’estomac|le foie
 Où commence la digestion ?|dans la bouche|dans l’estomac|dans l’intestin|dans le foie
-Qu’est-ce qu’une énergie renouvelable ?|l’énergie solaire|le charbon|le pétrole|le gaz naturel
+Laquelle de ces énergies est renouvelable ?|l’énergie solaire|le charbon|le pétrole|le gaz naturel
 Quelle ville est préfecture des Vosges ?|Épinal|Nancy|Metz|Colmar
 Quel est le nom d’une ville avec sa banlieue ?|une agglomération|un hameau|un canton|une forêt
 Comment appelle-t-on la campagne et ses villages ?|l’espace rural|l’espace urbain|le littoral|la banlieue
@@ -118,7 +118,7 @@ Quelle ligne imaginaire partage la Terre en deux hémisphères nord et sud ?|l�
 Quel méridien sert d’origine aux longitudes ?|Greenwich|Paris aujourd’hui|Rome|l’équateur
 Quel fleuve sert de frontière entre la France et l’Allemagne ?|le Rhin|le Rhône|la Meuse|la Moselle
 Quelle rivière arrose Remiremont ?|la Moselle|la Meurthe|la Saône|la Marne
-Comment appelle-t-on les muscles qui font plier le bras devant ?|le biceps|le triceps|le mollet|l’abdominal
+Comment s’appelle le muscle, à l’avant du bras, qui permet de le plier ?|le biceps|le triceps|le mollet|l’abdominal
 Comment s’appelle l’endroit où deux os se rencontrent ?|une articulation|un tendon|un nerf|une artère
 Qu’est-ce qui relie un muscle à un os ?|un tendon|un nerf|une veine|un cartilage
 Que forme un mélange d’eau et de sel bien dissous ?|une solution|un solide|un gaz|une roche

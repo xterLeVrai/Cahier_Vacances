@@ -176,7 +176,7 @@ Qui vérifie que les lois respectent la Constitution ?|le Conseil constitutionne
 Qui contrôle l’usage de l’argent public ?|la Cour des comptes|le Sénat des enfants|la Croix-Rouge|la préfecture de police
 Que veut dire « amender » un projet de loi ?|le modifier|le supprimer de la mémoire|le payer|l’imprimer
 Quels citoyens élisent le Parlement européen ?|ceux des États de l’Union européenne|uniquement les Français|tous les habitants du monde|les seuls ministres
-Où le Parlement européen siège-t-il en session à Strasbourg ?|en France|en Belgique|en Allemagne|en Suisse
+Dans quelle ville française le Parlement européen tient-il ses sessions ?|Strasbourg|Paris|Lyon|Lille
 Qu’est-ce que la Commission européenne fait surtout ?|elle propose des textes et veille à leur application|elle élit les maires|elle juge les vols|elle gère les écoles
 Qu’est-ce que la nationalité ?|le lien juridique d’une personne avec un État|son adresse|sa langue préférée|sa taille
 Qu’est-ce qu’un réfugié ?|une personne qui a fui une persécution ou un danger grave|un touriste|un élève nouveau|un bénévole
@@ -186,7 +186,7 @@ Qu’est-ce que la censure ?|empêcher la diffusion d’informations ou d’œuv
 Le cyberharcèlement peut-il être puni ?|oui, c’est un délit|non, ce n’est qu’en ligne|seulement entre adultes|seulement à l’école
 Le droit à l’image signifie…|on peut s’opposer à la diffusion de son image|toute photo est libre|seuls les acteurs sont protégés|on doit publier ses photos
 Quel est le rôle d’un syndicat ?|défendre les intérêts des travailleurs|fixer la météo|juger les procès|gérer les bibliothèques
-Qu’est-ce que la journée défense et citoyenneté ?|une journée obligatoire pour les jeunes Français|un jeu télévisé|une fête de village|un examen de conduite
+Qu’est-ce que la journée de mobilisation, appelée avant « journée défense et citoyenneté » ?|une journée obligatoire pour les jeunes Français|un jeu télévisé|une fête de village|un examen de conduite
 Que veut dire « état de droit » ?|même l’État doit respecter la loi|le chef fait ce qu’il veut|il n’y a pas de juges|la loi change selon les personnes
 Qu’est-ce que l’engagement citoyen ?|agir pour la collectivité|ne penser qu’à soi|refuser toute règle|rester indifférent`
 ];

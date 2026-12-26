@@ -163,7 +163,7 @@ Quel est un effet du sommeil ?|il aide la mémoire et la croissance|il efface le
 Le tabac est dangereux surtout pour…|les poumons et le cœur|les cheveux seulement|les ongles seulement|rien
 L’alcool est-il permis à la vente aux mineurs en France ?|non|oui|oui avec un mot|seulement le soir
 Quel geste fait-on après avoir protégé et avant de secourir ?|alerter|partir|photographier|manger
-Que dire au téléphone aux secours avant de raccrocher ?|attendre qu’on me dise de raccrocher|raccrocher tout de suite|chanter|ne rien dire sur le lieu
+Au téléphone avec les secours, quand peux-tu raccrocher ?|quand on me dit de le faire|dès que j’ai dit mon prénom|quand j’en ai envie|avant de dire où je suis
 Quelle manœuvre utilise-t-on pour un étouffement total après des claques dans le dos ?|les compressions abdominales|le massage des pieds|un verre d’eau|la sieste
 Que signifie DAE ?|défibrillateur automatisé externe|dossier administratif élève|douleur après effort|diplôme d’arbitre européen
 À quoi sert un défibrillateur ?|à aider un cœur en arrêt cardiaque|à soigner une entorse|à mesurer la fièvre|à désinfecter

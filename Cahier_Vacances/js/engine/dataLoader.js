@@ -8,9 +8,13 @@ import { applyProgramme } from './programme.js';
 import { splitHistoryGeo, HG_SUBJECT } from './histoireGeo.js';
 import { splitGeometry, geometryExercises, GEO_SUBJECT } from './geometry.js';
 
+import { tooEasy } from './geometryAdvanced.js';
+
+import { buildSixieme } from './sixieme/index.js';
+
 const gradeCache = new Map();
 
-export const GRADES = ['ce2', 'cm1', 'cm2'];
+export const GRADES = ['ce2', 'cm1', 'cm2', '6e'];
 
 /**
  * Charge les données d'une classe depuis /data/<grade>.json avec mise en cache.
@@ -21,6 +25,11 @@ export async function loadGradeData(grade) {
   }
   if (gradeCache.has(grade)) {
     return gradeCache.get(grade);
+  }
+  if (grade === '6e') {
+    const sixieme = buildSixieme();
+    gradeCache.set(grade, sixieme);
+    return sixieme;
   }
   const response = await fetch(`./data/${grade}.json`, { cache: 'no-cache' });
   if (!response.ok) {
@@ -37,7 +46,7 @@ export async function loadGradeData(grade) {
     }
   }
   data.exercises.push(...bankExercises(grade), ...dataExercises(grade));
-  data.exercises = [...splitGeometry(splitHistoryGeo(applyProgramme(data.exercises, grade))), ...geometryExercises(grade)];
+  data.exercises = [...splitGeometry(splitHistoryGeo(applyProgramme(data.exercises, grade))), ...geometryExercises(grade)].filter((exo) => !tooEasy(exo, grade));
   data.subjects.splice(data.subjects.findIndex((s) => s.id === 'maths') + 1, 0, GEO_SUBJECT);
   const sciences = data.subjects.findIndex((s) => s.id === 'sciences_hg');
   data.subjects[sciences] = { ...data.subjects[sciences], name: 'Sciences', icon: '🔬' };

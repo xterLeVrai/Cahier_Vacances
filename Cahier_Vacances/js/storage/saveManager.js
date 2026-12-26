@@ -3,7 +3,8 @@ const STORAGE_KEY = 'cap_rentree_save_v1';
 const DEFAULT_PROGRESS = () => ({
   ce2: {},
   cm1: {},
-  cm2: {}
+  cm2: {},
+  '6e': {}
 });
 
 const DEFAULT_STATS = () => ({
@@ -17,7 +18,8 @@ const DEFAULT_MASCOT = () => ({
   byGrade: {
     ce2: 'owl',
     cm1: 'chameleon',
-    cm2: 'fox'
+    cm2: 'fox',
+    '6e': 'wolf'
   },
   equipped: {
     hat: 'none',

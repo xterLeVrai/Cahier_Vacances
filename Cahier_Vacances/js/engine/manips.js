@@ -64,8 +64,8 @@ export function geoboard(L) {
     const area = int(5, 14);
     return { type: 'geoboard', size, area, perimeter: 0, key: `a${area}`, illustration: '🟩', question: `Colorie une figure de ${area} carreaux, tous collés par un côté.`, hint: 'Compte les carreaux un par un. Ils doivent se toucher par un côté.', explanation: `Toute figure d’un seul morceau faite de ${area} carreaux convient.` };
   }
-  let w = int(2, 6);
-  const h = int(2, 5);
+  let w = L >= 3 ? int(3, 7) : int(2, 6);
+  const h = L >= 3 ? int(3, 6) : int(2, 5);
   if (L === 1 && w === h) w = w === 6 ? 5 : w + 1;
   const area = w * h;
   const perimeter = 2 * (w + h);

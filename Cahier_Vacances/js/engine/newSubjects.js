@@ -82,7 +82,7 @@ const LOGIC = [
   (L) => {
     const names = sample(['Léa', 'Tom', 'Inès', 'Hugo', 'Zoé', 'Adam', 'Lina', 'Noé'], L < 2 ? 3 : 4);
     const [adj, most, least] = pick([['grand(e)', 'la plus grande taille', 'la plus petite taille'], ['rapide', 'gagne la course', 'arrive en dernier'], ['âgé(e)', 'est la personne la plus âgée', 'est la personne la plus jeune']]);
-    const clues = shuffle(names.slice(1).map((n, i) => `${names[i]} est plus ${adj.replace('(e)', ['Léa', 'Inès', 'Zoé', 'Lina'].includes(names[i]) ? 'e' : '')} que ${n}.`));
+    const clues = shuffle(names.slice(1).map((n, i) => `${names[i]} est plus ${adj.replace('(e)', ['Léa', 'Inès', 'Zoé', 'Lina'].includes(names[i]) ? 'e' : '')} ${/^[AEIOUÉ]/.test(n) ? 'qu’' : 'que '}${n}.`));
     const last = Math.random() < 0.5;
     const q = adj === 'grand(e)' ? `Qui a ${last ? least : most} ?` : `Qui ${last ? least : most} ?`;
     return qcm(`${clues.join(' ')} ${q}`, last ? names.at(-1) : names[0], names, `Dans l’ordre : ${names.join(' > ')}.`, 'Range les prénoms sur un brouillon.', '🕵️', { key: names.join() + last });

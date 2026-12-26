@@ -87,7 +87,7 @@ export function renderQuestsScreen(container, params = {}, navigate, refreshHead
                 ? '← Retour à l’accueil'
                 : params.from === 'trophies'
                   ? '← Retour au vestiaire'
-                  : `← Retour aux matières (${grade.toUpperCase()})`
+                  : `← Retour aux matières (${grade.toUpperCase().replace('6E', '6e')})`
             }
           </button>
           <div class="quests-topbar-actions">

@@ -36,6 +36,9 @@ function maths(L, n, int) {
   return kinds[n % kinds.length]();
 }
 
+// « que Emma » s'écrit « qu’Emma »
+const que = (name) => (/^[AEÉIHO]/.test(name) ? `qu’${name}` : `que ${name}`);
+
 function logique(L, n, int) {
   const step = int(2, [3, 4, 6, 7, 9, 12, 15, 25, 40][L]);
   const start = int(1, [10, 20, 30, 50, 80, 100, 200, 300, 500][L]);
@@ -53,10 +56,10 @@ function logique(L, n, int) {
       return [`Complète la suite qui descend : ${s.join(', ')}, …`, start + 2 * step, `On enlève ${step} à chaque fois.`];
     },
     () => {
-      const [verb, who] = [['court plus vite que', 'court le moins vite'], ['saute plus haut que', 'saute le moins haut'], ['a plus de billes que', 'a le moins de billes'], ['lit plus de livres que', 'lit le moins de livres']][int(0, 3)];
-      return [`${p} ${verb} ${q}. ${q} ${verb} ${r}. Qui ${who} ?`, r, `${p} passe avant ${q}, qui passe avant ${r}.`, [p, q]];
+      const [verb, who] = [['court plus vite', 'court le moins vite'], ['saute plus haut', 'saute le moins haut'], ['a plus de billes', 'a le moins de billes'], ['lit plus de livres', 'lit le moins de livres']][int(0, 3)];
+      return [`${p} ${verb} ${que(q)}. ${q} ${verb} ${que(r)}. Qui ${who} ?`, r, `${p} passe avant ${q}, qui passe avant ${r}.`, [p, q]];
     },
-    () => [`${p} a ${age} ans. ${q} a ${x} ans de plus. ${r} a 1 an de moins que ${q}. Quel âge a ${r} ?`, age + x - 1, `${q} a ${age + x} ans.`],
+    () => [`${p} a ${age} ans. ${q} a ${x} ans de plus. ${r} a 1 an de moins ${que(q)}. Quel âge a ${r} ?`, age + x - 1, `${q} a ${age + x} ans.`],
     () => [`Je pense à un nombre, je le multiplie par 2 puis j’ajoute ${x}. J’obtiens ${2 * start + x}. Quel est ce nombre ?`, start, `On enlève ${x}, puis on partage en deux.`],
     () => {
       const s = L < 3 ? [start, start + 1, start + 3, start + 6] : [x, x * 2, x * 4, x * 8];

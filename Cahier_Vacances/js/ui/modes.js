@@ -4,13 +4,15 @@
 import { loadSave } from '../storage/saveManager.js';
 import { generateGames } from '../engine/generators.js';
 import { applyProgramme } from '../engine/programme.js';
+import { expertExercises } from '../engine/bank/experts.js';
 
 export const MODES = [
   { id: 'seance', icon: '🌞', name: 'Ma séance du jour', desc: '8 questions choisies pour toi, puis c’est fini pour aujourd’hui.' },
   { id: 'atelier', icon: '🖐️', name: 'L’atelier à manipuler', desc: 'Horloge, balance, abaque, verre doseur, pizza, monnaie, géoplan…' },
   { id: 'revoir', icon: '🔁', name: 'Je revois mes erreurs', desc: 'Les notions ratées reviennent jusqu’à ce qu’elles soient sues.' },
   { id: 'melange', icon: '🎲', name: 'Le défi mélangé', desc: '8 questions de matières différentes, pour bien choisir sa méthode.' },
-  { id: 'sprint', icon: '⚡', name: 'Calcul mental', desc: '10 calculs de tête. Essaie de battre ton propre record.' }
+  { id: 'sprint', icon: '⚡', name: 'Calcul mental', desc: '10 calculs de tête. Essaie de battre ton propre record.' },
+  { id: 'expert', icon: '🚀', name: 'Défi expert', desc: '8 questions un peu plus dures, pour aller plus loin. Les étoiles ne changent pas.' }
 ];
 
 const DIGITS = /\d+/g;
@@ -42,7 +44,7 @@ function toReview(gradeData, grade) {
   const mistakes = (loadSave().stats?.mistakes || []).filter((m) => m.grade === grade);
   const found = [];
   for (const m of mistakes) {
-    let same = gradeData.exercises.filter((e) => mistakeKey(e) === m.key);
+    let same = [...gradeData.exercises, ...expertExercises(grade)].filter((e) => mistakeKey(e) === m.key);
     // Les calculs mentaux sont fabriqués à la demande : on en retrouve un de la même forme
     for (let i = 0; !same.length && i < 30 && m.question.startsWith('Calcule de tête'); i++) {
       same = sprint(grade).filter((e) => mistakeKey(e) === m.key);
@@ -124,6 +126,15 @@ function calculation(grade) {
       () => { const a = rand(2, 9) * 100; const b = rand(11, 89); return [`${a} − ${b}`, a - b]; },
       () => { const a = rand(3, 40); return [`le triple de ${a}`, a * 3]; }
     ],
+    '6e': [
+      table,
+      () => { const a = rand(11, 99) / 10; const b = rand(2, 9); return [`${String(a).replace('.', ',')} × ${b}`, Math.round(a * b * 10) / 10]; },
+      () => { const p = [10, 20, 25, 50][rand(0, 3)]; const n = rand(2, 12) * 20; return [`${p} % de ${n}`, (n * p) / 100]; },
+      () => { const a = rand(2, 9); const b = rand(2, 9); const c = rand(20, 90); return [`${c + a * b} − ${a} × ${b}`, c]; },
+      () => { const d = rand(3, 9); const q = rand(3, 12); return [`les deux tiers de ${3 * q * d}`, 2 * q * d]; },
+      () => { const a = rand(100, 999); return [`${a} ÷ 100`, a / 100]; },
+      () => { const a = rand(20, 89); const b = rand(20, 80); return [`180 − ${a} − ${b}`, 180 - a - b]; }
+    ],
     cm2: [
       table,
       () => { const a = rand(11, 99) / 10; const k = [10, 100][rand(0, 1)]; return [`${String(a).replace('.', ',')} × ${k}`, Math.round(a * k)]; },
@@ -160,6 +171,7 @@ function sprint(grade) {
 export function buildMode(mode, gradeData, grade, kind) {
   if (mode === 'sprint') return sprint(grade);
   if (mode === 'atelier') return workshop(grade, kind);
+  if (mode === 'expert') return shuffle(expertExercises(grade)).slice(0, 8).map(mix);
   const build = { revoir: toReview, seance: session }[mode] || mixed;
   return build(gradeData, grade).map(mix);
 }

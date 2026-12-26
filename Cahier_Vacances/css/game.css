@@ -1942,3 +1942,5 @@
 .lesson-check { margin: 0 0 8px; border: 2px dashed var(--lesson-line); border-radius: 10px; padding: 6px 12px; }
 .lesson .lesson-check summary { font-weight: 700; }
 .lesson-check p { margin: 6px 0 4px; font-weight: 700; }
+.lesson-figure { margin: 8px 0; text-align: center; }
+.lesson-figure svg { width: 100%; height: auto; background: #fff; border-radius: 10px; }

@@ -2330,7 +2330,7 @@
       "illustration": "🏔️",
       "choices": [
         "Sujet",
-        "Complément d'objet direct (COD)",
+        "Complément d'objet direct",
         "Complément d'objet indirect (COI)",
         "Complément circonstanciel de lieu"
       ],
@@ -2882,7 +2882,7 @@
       "type": "matching",
       "subject": "maths",
       "difficulty": "moyen",
-      "question": "Associe chaque fraction décimale à son écriture décimale.",
+      "question": "Associe chaque fraction à son écriture décimale.",
       "pairs": [
         {
           "id": "p1",
@@ -7173,7 +7173,7 @@
       "id": "cm2-ma-dif-gen-02",
       "type": "fill_blank",
       "subject": "maths",
-      "difficulty": "difficile",
+      "difficulty": "facile",
       "question": "Si 1 livre coûte 3 €, combien coûtent 5 livres identiques ?",
       "promptBefore": "5 livres coûtent ",
       "promptAfter": " €.",
@@ -8814,7 +8814,7 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Comment appelle-t-on les tranchées célèbres de la bataille de 1916 ?",
+      "question": "Comment s’appelle la grande bataille de 1916, en Lorraine, célèbre pour ses tranchées ?",
       "promptBefore": "La grande bataille de 1916 en Lorraine est la bataille de ",
       "promptAfter": ".",
       "acceptedAnswers": [
@@ -9375,13 +9375,13 @@
       "illustration": "🌙",
       "choices": [
         "24 heures",
-        "Environ 28 jours",
+        "Environ 27 jours",
         "365 jours",
         "7 jours"
       ],
       "answerIndex": 1,
       "hint": "Cela correspond à peu près à un mois.",
-      "explanation": "La Lune fait le tour de la Terre en environ 28 à 29 jours (lunaison)."
+      "explanation": "La Lune fait le tour de la Terre en environ 27 jours. Le cycle de ses phases dure environ 29 jours et demi."
     },
     {
       "id": "cm2-sh-moy-gen-35",
@@ -12821,7 +12821,7 @@
       "pairs": [
         {
           "id": "p1",
-          "left": "je",
+          "left": "j’",
           "right": "écouterai"
         },
         {
@@ -12947,7 +12947,7 @@
       "pairs": [
         {
           "id": "p1",
-          "left": "je",
+          "left": "j’",
           "right": "aimerai"
         },
         {
@@ -13118,14 +13118,14 @@
       "subject": "francais",
       "difficulty": "facile",
       "question": "Écris « arriver » à l'imparfait avec « je ».",
-      "promptBefore": "Autrefois, je ",
+      "promptBefore": "Autrefois, j’",
       "promptAfter": ".",
       "acceptedAnswers": [
         "arrivais"
       ],
       "caseSensitive": false,
       "hint": "Terminaisons de l'imparfait.",
-      "explanation": "je arrivais."
+      "explanation": "j’arrivais."
     },
     {
       "id": "cm2-fr-fac-plus-033",
@@ -13136,7 +13136,7 @@
       "pairs": [
         {
           "id": "p1",
-          "left": "je",
+          "left": "j’",
           "right": "arriverai"
         },
         {
@@ -13625,11 +13625,11 @@
       "promptBefore": "Autrefois, il ",
       "promptAfter": ".",
       "acceptedAnswers": [
-        "voyagait"
+        "voyageait"
       ],
       "caseSensitive": false,
       "hint": "Terminaisons de l'imparfait.",
-      "explanation": "il voyagait."
+      "explanation": "il voyageait."
     },
     {
       "id": "cm2-fr-fac-plus-057",
@@ -13703,7 +13703,7 @@
       "pairs": [
         {
           "id": "p1",
-          "left": "je",
+          "left": "j’",
           "right": "observerai"
         },
         {
@@ -13829,7 +13829,7 @@
       "pairs": [
         {
           "id": "p1",
-          "left": "je",
+          "left": "j’",
           "right": "inviterai"
         },
         {
@@ -14224,7 +14224,7 @@
       "pairs": [
         {
           "id": "p1",
-          "left": "je",
+          "left": "j’",
           "right": "applaudissais"
         },
         {
@@ -14602,7 +14602,7 @@
       "pairs": [
         {
           "id": "p1",
-          "left": "je",
+          "left": "j’",
           "right": "obéissais"
         },
         {
@@ -14980,7 +14980,7 @@
       "pairs": [
         {
           "id": "p1",
-          "left": "je",
+          "left": "j’",
           "right": "applaudissais"
         },
         {
@@ -15357,7 +15357,7 @@
       "subject": "francais",
       "difficulty": "difficile",
       "question": "Conjugue « avoir » au passé simple à la 1re personne du singulier.",
-      "promptBefore": "Réponse : je ",
+      "promptBefore": "Réponse : j’",
       "promptAfter": ".",
       "acceptedAnswers": [
         "eus"
@@ -19489,7 +19489,7 @@
       "id": "cm2-ma-dif-plus-001",
       "type": "qcm",
       "subject": "maths",
-      "difficulty": "difficile",
+      "difficulty": "facile",
       "question": "Si 2 cahiers coûtent 4 €, combien coûtent 4 cahiers ?",
       "illustration": "🛒",
       "choices": [
@@ -20056,7 +20056,7 @@
       "id": "cm2-ma-dif-plus-028",
       "type": "qcm",
       "subject": "maths",
-      "difficulty": "difficile",
+      "difficulty": "facile",
       "question": "Si 2 cahiers coûtent 4 €, combien coûtent 8 cahiers ?",
       "illustration": "🛒",
       "choices": [
@@ -20623,7 +20623,7 @@
       "id": "cm2-ma-dif-plus-055",
       "type": "qcm",
       "subject": "maths",
-      "difficulty": "difficile",
+      "difficulty": "facile",
       "question": "Si 2 cahiers coûtent 4 €, combien coûtent 7 cahiers ?",
       "illustration": "🛒",
       "choices": [
@@ -25498,7 +25498,7 @@
         {
           "id": "p4",
           "left": "went",
-          "right": "prétérit de go"
+          "right": "allait (prétérit de go)"
         }
       ],
       "hint": "Associe d'abord les mots que tu connais le mieux.",
@@ -25556,12 +25556,12 @@
         {
           "id": "p3",
           "left": "had",
-          "right": "prétérit de have"
+          "right": "avait (prétérit de have)"
         },
         {
           "id": "p4",
           "left": "played",
-          "right": "prétérit de play"
+          "right": "jouait (prétérit de play)"
         }
       ],
       "hint": "Associe d'abord les mots que tu connais le mieux.",
@@ -25619,7 +25619,7 @@
         {
           "id": "p3",
           "left": "finished",
-          "right": "prétérit de finish"
+          "right": "a fini (prétérit de finish)"
         },
         {
           "id": "p4",
@@ -25876,7 +25876,7 @@
         {
           "id": "p4",
           "left": "teeth",
-          "right": "pluriel de tooth"
+          "right": "les dents (pluriel de tooth)"
         }
       ],
       "hint": "Associe d'abord les mots que tu connais le mieux.",
@@ -25934,7 +25934,7 @@
         {
           "id": "p3",
           "left": "feet",
-          "right": "pluriel de foot"
+          "right": "les pieds (pluriel de foot)"
         },
         {
           "id": "p4",
@@ -25987,12 +25987,12 @@
         {
           "id": "p1",
           "left": "children",
-          "right": "pluriel de child"
+          "right": "les enfants (pluriel de child)"
         },
         {
           "id": "p2",
           "left": "mice",
-          "right": "pluriel de mouse"
+          "right": "les souris (pluriel de mouse)"
         },
         {
           "id": "p3",
@@ -26268,7 +26268,7 @@
       "question": "Que signifie « driver » en français ?",
       "illustration": "🇬🇧",
       "choices": [
-        "prétérit de go",
+        "allait (prétérit de go)",
         "se lever",
         "aéroport",
         "chauffeur"
@@ -26331,7 +26331,7 @@
       "question": "Que signifie « nurse » en français ?",
       "illustration": "🇬🇧",
       "choices": [
-        "prétérit de have",
+        "avait (prétérit de have)",
         "tourne à gauche",
         "infirmier",
         "prendre une douche"
@@ -26586,7 +26586,7 @@
         {
           "id": "p4",
           "left": "had",
-          "right": "prétérit de have"
+          "right": "avait (prétérit de have)"
         }
       ],
       "hint": "Associe d'abord les mots que tu connais le mieux.",
@@ -26603,7 +26603,7 @@
         "boulangerie",
         "en face de",
         "faire ses devoirs",
-        "prétérit de play"
+        "jouait (prétérit de play)"
       ],
       "answerIndex": 0,
       "hint": "Lis le mot anglais à voix haute pour reconnaître son sens.",
@@ -26649,7 +26649,7 @@
         {
           "id": "p4",
           "left": "finished",
-          "right": "prétérit de finish"
+          "right": "a fini (prétérit de finish)"
         }
       ],
       "hint": "Associe d'abord les mots que tu connais le mieux.",
@@ -26663,10 +26663,10 @@
       "question": "Que signifie « hospital » en français ?",
       "illustration": "🇬🇧",
       "choices": [
-        "prétérit de go",
+        "allait (prétérit de go)",
         "se lever",
         "hôpital",
-        "prétérit de finish"
+        "a fini (prétérit de finish)"
       ],
       "answerIndex": 2,
       "hint": "Lis le mot anglais à voix haute pour reconnaître son sens.",
@@ -26697,7 +26697,7 @@
         {
           "id": "p1",
           "left": "went",
-          "right": "prétérit de go"
+          "right": "allait (prétérit de go)"
         },
         {
           "id": "p2",
@@ -26727,7 +26727,7 @@
       "illustration": "🇬🇧",
       "choices": [
         "prendre une douche",
-        "prétérit de have",
+        "avait (prétérit de have)",
         "gare",
         "plus grand"
       ],
@@ -26760,7 +26760,7 @@
         {
           "id": "p1",
           "left": "played",
-          "right": "prétérit de play"
+          "right": "jouait (prétérit de play)"
         },
         {
           "id": "p2",
@@ -26915,7 +26915,7 @@
       "question": "Que signifie « turn right » en français ?",
       "illustration": "🇬🇧",
       "choices": [
-        "prétérit de play",
+        "jouait (prétérit de play)",
         "tourne à droite",
         "faire ses devoirs",
         "plus grand (taille)"
@@ -26964,7 +26964,7 @@
         {
           "id": "p4",
           "left": "feet",
-          "right": "pluriel de foot"
+          "right": "les pieds (pluriel de foot)"
         }
       ],
       "hint": "Associe d'abord les mots que tu connais le mieux.",
@@ -26978,10 +26978,10 @@
       "question": "Que signifie « go straight on » en français ?",
       "illustration": "🇬🇧",
       "choices": [
-        "prétérit de finish",
+        "a fini (prétérit de finish)",
         "plus court",
         "va tout droit",
-        "prétérit de go"
+        "allait (prétérit de go)"
       ],
       "answerIndex": 2,
       "hint": "Lis le mot anglais à voix haute pour reconnaître son sens.",
@@ -27017,12 +27017,12 @@
         {
           "id": "p2",
           "left": "children",
-          "right": "pluriel de child"
+          "right": "les enfants (pluriel de child)"
         },
         {
           "id": "p3",
           "left": "mice",
-          "right": "pluriel de mouse"
+          "right": "les souris (pluriel de mouse)"
         },
         {
           "id": "p4",
@@ -27043,7 +27043,7 @@
       "choices": [
         "qui",
         "en face de",
-        "prétérit de have",
+        "avait (prétérit de have)",
         "plus grand"
       ],
       "answerIndex": 1,
@@ -27075,7 +27075,7 @@
         {
           "id": "p1",
           "left": "teeth",
-          "right": "pluriel de tooth"
+          "right": "les dents (pluriel de tooth)"
         },
         {
           "id": "p2",
@@ -27233,7 +27233,7 @@
         "plus grand (taille)",
         "s'habiller",
         "quand",
-        "prétérit de play"
+        "jouait (prétérit de play)"
       ],
       "answerIndex": 1,
       "hint": "Lis le mot anglais à voix haute pour reconnaître son sens.",
@@ -27295,7 +27295,7 @@
       "choices": [
         "plus court",
         "pourquoi",
-        "prétérit de finish",
+        "a fini (prétérit de finish)",
         "aller au lit"
       ],
       "answerIndex": 3,
@@ -27420,7 +27420,7 @@
       "illustration": "🇬🇧",
       "choices": [
         "combien (nombre)",
-        "prétérit de go",
+        "allait (prétérit de go)",
         "quoi / quel",
         "plus petit"
       ],
@@ -27482,7 +27482,7 @@
       "question": "Que signifie « had » en français ?",
       "illustration": "🇬🇧",
       "choices": [
-        "prétérit de have",
+        "avait (prétérit de have)",
         "plus rapide",
         "combien (prix)",
         "où"
@@ -27657,7 +27657,7 @@
         {
           "id": "p4",
           "left": "had",
-          "right": "prétérit de have"
+          "right": "avait (prétérit de have)"
         }
       ],
       "hint": "Associe d'abord les mots que tu connais le mieux.",
@@ -27673,7 +27673,7 @@
       "choices": [
         "comment",
         "qui",
-        "prétérit de play",
+        "jouait (prétérit de play)",
         "son / sa (à lui)"
       ],
       "answerIndex": 2,
@@ -27720,7 +27720,7 @@
         {
           "id": "p4",
           "left": "finished",
-          "right": "prétérit de finish"
+          "right": "a fini (prétérit de finish)"
         }
       ],
       "hint": "Associe d'abord les mots que tu connais le mieux.",
@@ -27737,7 +27737,7 @@
         "combien (nombre)",
         "quoi / quel",
         "son / sa (à elle)",
-        "prétérit de finish"
+        "a fini (prétérit de finish)"
       ],
       "answerIndex": 3,
       "hint": "Lis le mot anglais à voix haute pour reconnaître son sens.",
@@ -27768,7 +27768,7 @@
         {
           "id": "p1",
           "left": "went",
-          "right": "prétérit de go"
+          "right": "allait (prétérit de go)"
         },
         {
           "id": "p2",
@@ -27798,7 +27798,7 @@
       "illustration": "🇬🇧",
       "choices": [
         "combien (prix)",
-        "pluriel de child",
+        "les enfants (pluriel de child)",
         "plus grand",
         "où"
       ],
@@ -27831,7 +27831,7 @@
         {
           "id": "p1",
           "left": "played",
-          "right": "prétérit de play"
+          "right": "jouait (prétérit de play)"
         },
         {
           "id": "p2",
@@ -27862,7 +27862,7 @@
       "choices": [
         "plus petit",
         "notre / nos",
-        "pluriel de tooth",
+        "les dents (pluriel de tooth)",
         "quand"
       ],
       "answerIndex": 0,
@@ -27879,7 +27879,7 @@
       "choices": [
         "combien (prix)",
         "où",
-        "pluriel de child",
+        "les enfants (pluriel de child)",
         "plus grand"
       ],
       "answerIndex": 3,
@@ -27942,7 +27942,7 @@
       "choices": [
         "plus petit",
         "notre / nos",
-        "pluriel de tooth",
+        "les dents (pluriel de tooth)",
         "quand"
       ],
       "answerIndex": 0,
@@ -28005,7 +28005,7 @@
       "choices": [
         "leur / leurs",
         "plus rapide",
-        "pluriel de foot",
+        "les pieds (pluriel de foot)",
         "pourquoi"
       ],
       "answerIndex": 1,
@@ -28047,12 +28047,12 @@
         {
           "id": "p3",
           "left": "children",
-          "right": "pluriel de child"
+          "right": "les enfants (pluriel de child)"
         },
         {
           "id": "p4",
           "left": "mice",
-          "right": "pluriel de mouse"
+          "right": "les souris (pluriel de mouse)"
         }
       ],
       "hint": "Associe d'abord les mots que tu connais le mieux.",
@@ -28068,7 +28068,7 @@
       "choices": [
         "son / sa (à lui)",
         "plus grand (taille)",
-        "pluriel de mouse",
+        "les souris (pluriel de mouse)",
         "comment"
       ],
       "answerIndex": 1,
@@ -28105,7 +28105,7 @@
         {
           "id": "p2",
           "left": "teeth",
-          "right": "pluriel de tooth"
+          "right": "les dents (pluriel de tooth)"
         },
         {
           "id": "p3",
@@ -28163,7 +28163,7 @@
         {
           "id": "p1",
           "left": "feet",
-          "right": "pluriel de foot"
+          "right": "les pieds (pluriel de foot)"
         },
         {
           "id": "p2",
@@ -28194,7 +28194,7 @@
       "choices": [
         "qui",
         "ennuyeux",
-        "pluriel de child",
+        "les enfants (pluriel de child)",
         "combien (prix)"
       ],
       "answerIndex": 0,
@@ -28258,7 +28258,7 @@
         "quoi / quel",
         "notre / nos",
         "drôle",
-        "pluriel de tooth"
+        "les dents (pluriel de tooth)"
       ],
       "answerIndex": 0,
       "hint": "Lis le mot anglais à voix haute pour reconnaître son sens.",
@@ -28318,7 +28318,7 @@
       "question": "Que signifie « where » en français ?",
       "illustration": "🇬🇧",
       "choices": [
-        "pluriel de foot",
+        "les pieds (pluriel de foot)",
         "leur / leurs",
         "où",
         "effrayant"
@@ -28384,7 +28384,7 @@
         "son / sa (à lui)",
         "parce que",
         "quand",
-        "pluriel de mouse"
+        "les souris (pluriel de mouse)"
       ],
       "answerIndex": 2,
       "hint": "Lis le mot anglais à voix haute pour reconnaître son sens.",
@@ -28508,7 +28508,7 @@
       "illustration": "🇬🇧",
       "choices": [
         "ennuyeux",
-        "pluriel de child",
+        "les enfants (pluriel de child)",
         "comment",
         "80"
       ],
@@ -28572,7 +28572,7 @@
       "choices": [
         "combien (nombre)",
         "drôle",
-        "pluriel de tooth",
+        "les dents (pluriel de tooth)",
         "90"
       ],
       "answerIndex": 0,
@@ -28635,7 +28635,7 @@
       "choices": [
         "100",
         "combien (prix)",
-        "pluriel de foot",
+        "les pieds (pluriel de foot)",
         "effrayant"
       ],
       "answerIndex": 1,
@@ -28699,7 +28699,7 @@
         "parce que",
         "1er",
         "notre / nos",
-        "pluriel de mouse"
+        "les souris (pluriel de mouse)"
       ],
       "answerIndex": 2,
       "hint": "Lis le mot anglais à voix haute pour reconnaître son sens.",
@@ -28798,7 +28798,7 @@
         {
           "id": "p2",
           "left": "went",
-          "right": "prétérit de go"
+          "right": "allait (prétérit de go)"
         },
         {
           "id": "p3",
@@ -28856,12 +28856,12 @@
         {
           "id": "p1",
           "left": "had",
-          "right": "prétérit de have"
+          "right": "avait (prétérit de have)"
         },
         {
           "id": "p2",
           "left": "played",
-          "right": "prétérit de play"
+          "right": "jouait (prétérit de play)"
         },
         {
           "id": "p3",
@@ -28919,7 +28919,7 @@
         {
           "id": "p1",
           "left": "finished",
-          "right": "prétérit de finish"
+          "right": "a fini (prétérit de finish)"
         },
         {
           "id": "p2",
@@ -28950,7 +28950,7 @@
       "choices": [
         "toujours",
         "100",
-        "pluriel de child",
+        "les enfants (pluriel de child)",
         "effrayant"
       ],
       "answerIndex": 2,
@@ -29013,7 +29013,7 @@
       "choices": [
         "parce que",
         "souvent",
-        "pluriel de tooth",
+        "les dents (pluriel de tooth)",
         "1er"
       ],
       "answerIndex": 2,
@@ -29075,7 +29075,7 @@
       "illustration": "🇬🇧",
       "choices": [
         "70",
-        "pluriel de foot",
+        "les pieds (pluriel de foot)",
         "parfois",
         "2e"
       ],
@@ -29118,12 +29118,12 @@
         {
           "id": "p3",
           "left": "children",
-          "right": "pluriel de child"
+          "right": "les enfants (pluriel de child)"
         },
         {
           "id": "p4",
           "left": "mice",
-          "right": "pluriel de mouse"
+          "right": "les souris (pluriel de mouse)"
         }
       ],
       "hint": "Associe d'abord les mots que tu connais le mieux.",
@@ -29139,7 +29139,7 @@
       "choices": [
         "80",
         "3e",
-        "pluriel de mouse",
+        "les souris (pluriel de mouse)",
         "jamais"
       ],
       "answerIndex": 2,
@@ -29176,7 +29176,7 @@
         {
           "id": "p2",
           "left": "teeth",
-          "right": "pluriel de tooth"
+          "right": "les dents (pluriel de tooth)"
         },
         {
           "id": "p3",
@@ -29234,7 +29234,7 @@
         {
           "id": "p1",
           "left": "feet",
-          "right": "pluriel de foot"
+          "right": "les pieds (pluriel de foot)"
         },
         {
           "id": "p2",

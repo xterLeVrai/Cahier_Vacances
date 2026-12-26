@@ -48,7 +48,7 @@ function renderHeader() {
       <span class="header-logo">${renderMascotSvg(state.mascot.equipped, 46, species)}</span>
       <div class="header-brand-text">
         <strong>Cap sur la Rentrée !</strong>
-        <small>${escapeHtml(state.playerName)} • ${activeGrade.toUpperCase()}</small>
+        <small>${escapeHtml(state.playerName)} • ${activeGrade.toUpperCase().replace('6E', '6e')}</small>
       </div>
     </div>
     <div class="header-stats">

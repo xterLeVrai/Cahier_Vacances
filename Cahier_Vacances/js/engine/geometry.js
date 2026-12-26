@@ -1,4 +1,6 @@
 // La géométrie a son propre cahier : on la sépare des nombres et calculs, et on la complète.
+import { PLAN } from './geometryAdvanced.js';
+
 export const GEO_SUBJECT = { id: 'geometrie', name: 'Géométrie', icon: '📐' };
 
 const GEO = /triangle|carré(?!ment)|rectangle|cercle|losange|polygone|quadrilatère|pentagone|hexagone|(?<!\p{L})angles?(?!\p{L})|parallèle|perpendiculaire|symétri|(?<!\p{L})solide|(?<!\p{L})cube|pavé|pyramide|cylindre|(?<!\p{L})cône|sphère|arête|périmètre|(?<!\p{L})aire(?!\p{L})|diamètre|(?<!\p{L})segment|géométri|équerre|compas|quelle figure/iu;
@@ -77,7 +79,7 @@ export function geometryExercises(grade, count = 40) {
   const g = ['ce2', 'cm1', 'cm2'].indexOf(grade);
   return ['facile', 'moyen', 'difficile'].flatMap((difficulty, d) => {
     const L = g + d;
-    const list = makers(L);
+    const list = PLAN[g][d] || makers(L);
     const seen = new Set();
     const out = [];
     for (let i = 0; out.length < count && i < count * 30; i++) {

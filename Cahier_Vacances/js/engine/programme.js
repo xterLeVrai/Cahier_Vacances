@@ -27,6 +27,8 @@ function visibleText(exo) {
 }
 
 export function fitsGrade(exo, grade) {
+  // La 6e a ses propres exercices : aucun filtre du primaire
+  if (grade === '6e') return true;
   const text = visibleText(exo);
   const numeric = exo.subject === 'maths' || exo.subject === 'logique';
   if (AFTER_CM.test(text)) return false;
@@ -66,7 +68,10 @@ function tidy(exo) {
   const copy = { ...exo };
   if (copy.question) {
     copy.question = spellOut(copy.question)
-      .replace(/\s*\(série \d+\)/i, '')
+      // Aucune mention de niveau ou de série dans la consigne montrée à l'élève
+      .replace(/\s*\((?:(?:niveau\s+)?(?:CM[12]\s+)?(?:facile|moyen|difficile)(?:,\s*série \d+)?|série \d+)\)/i, '')
+      .replace(/^(Associe .*?)\s+(?:du programme de|approfondie de|intermédiaire de|de) CM[12]/, '$1')
+      .replace(/^(Associe .*?)\s+CM[12](?=\s*(?:[.(]|$))/, '$1')
       .replace(/^Associe chaque règle d.orthographe, grammaire ou lexique CM[12]/i, 'Associe chaque exemple à ce qu’il illustre');
   }
   if (copy.choices) copy.choices = copy.choices.map((c) => (typeof c === 'string' ? spellOut(c) : c));

@@ -33,7 +33,7 @@ export function renderTrophiesScreen(container, params, navigate, refreshHeader)
         <div class="trophies-topbar">
           <button type="button" class="btn-ghost" id="btn-back-hub">← Retour aux matières</button>
           <div class="trophies-title">
-            <span class="pill pill-gold">🏆 ${escapeHtml(state.playerName)} • ${grade.toUpperCase()}</span>
+            <span class="pill pill-gold">🏆 ${escapeHtml(state.playerName)} • ${grade.toUpperCase().replace('6E', '6e')}</span>
             <h1>Mes trophées & Vestiaire</h1>
             <button type="button" class="btn-teal btn-sm" id="btn-open-shop">🛍 Boutique</button>
           </div>
@@ -82,7 +82,7 @@ export function renderTrophiesScreen(container, params, navigate, refreshHeader)
           <div class="trophies-column">
             <section class="card trophies-card">
               <div class="trophies-card-head">
-                <h2>🐾 Mascotte du ${grade.toUpperCase()}</h2>
+                <h2>🐾 Mascotte du ${grade.toUpperCase().replace('6E', '6e')}</h2>
                 <span class="pill">${MASCOT_SPECIES.length} compagnons</span>
               </div>
               <div class="accessory-grid">

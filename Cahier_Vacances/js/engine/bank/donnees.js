@@ -39,7 +39,7 @@ function tables(grade, d) {
     const top = ['Qu’est-ce qui arrive en tête ?', best, survey.items.filter((x) => x !== best), `Le plus grand nombre est ${max}.`];
     const sum = [`Quel est le total de « ${survey.items[i]} » et « ${survey.items[j]} » ?`, values[i] + values[j], near(values[i] + values[j]), `${values[i]} + ${values[j]} = ${values[i] + values[j]}.`];
     const gap = ['Quel est l’écart entre le plus grand et le plus petit nombre ?', max - min, near(max - min), `${max} − ${min} = ${max - min}.`];
-    const all = [`Combien y a-t-il de ${survey.unit} en tout ?`, total, near(total), `${values.join(' + ')} = ${total}.`];
+    const all = [`Combien y a-t-il ${/^[aeiouéè]/i.test(survey.unit) ? 'd’' : 'de '}${survey.unit} en tout ?`, total, near(total), `${values.join(' + ')} = ${total}.`];
     const chosen = [[read, top], [sum, gap], [gap, all]][d];
     return chosen.map(([q, good, wrong, why]) => [`${table} ${q}`, good, wrong.slice(0, 3), why]);
   });

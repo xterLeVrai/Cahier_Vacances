@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cap-rentree-v31';
+const CACHE_NAME = 'cap-rentree-v34';
 
 const ASSETS_TO_CACHE = [
   './',
@@ -20,13 +20,20 @@ const ASSETS_TO_CACHE = [
   './js/ui/modalBackup.js',
   './js/engine/programme.js',
   './js/engine/bank/donnees.js',
+  './js/engine/bank/experts.js',
   './js/ui/modes.js',
   './js/engine/lessons.js',
+  './js/engine/lessons/sixieme.js',
+  './js/engine/sixieme/index.js',
+  './js/engine/sixieme/maths.js',
+  './js/engine/sixieme/bank.js',
+  './js/engine/geometryAdvanced.js',
   './js/engine/lessons/ce2.js',
   './js/engine/lessons/cm1.js',
   './js/engine/lessons/cm2.js',
   './js/engine/lessons/ateliers.js',
   './js/ui/lessonView.js',
+  './js/ui/lessonFigures.js',
   './js/engine/histoireGeo.js',
   './css/explore.css',
   './js/engine/manips.js',

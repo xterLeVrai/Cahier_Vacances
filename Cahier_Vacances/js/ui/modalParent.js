@@ -94,6 +94,7 @@ export function openParentModal(onStateChanged, showToast) {
             <button type="button" class="btn-secondary btn-sm" data-reset-grade="ce2">RAZ CE2</button>
             <button type="button" class="btn-secondary btn-sm" data-reset-grade="cm1">RAZ CM1</button>
             <button type="button" class="btn-secondary btn-sm" data-reset-grade="cm2">RAZ CM2</button>
+            <button type="button" class="btn-secondary btn-sm" data-reset-grade="6e">RAZ 6e</button>
           </div>
         </div>
 
@@ -117,9 +118,9 @@ export function openParentModal(onStateChanged, showToast) {
     modalRoot.querySelectorAll('[data-reset-grade]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const g = btn.dataset.resetGrade;
-        if (confirm(`Réinitialiser toute la progression en ${g.toUpperCase()} ?`)) {
+        if (confirm(`Réinitialiser toute la progression en ${g.toUpperCase().replace('6E', '6e')} ?`)) {
           resetGradeProgress(g);
-          showToast(`Progression ${g.toUpperCase()} réinitialisée.`);
+          showToast(`Progression ${g.toUpperCase().replace('6E', '6e')} réinitialisée.`);
           onStateChanged();
         }
       });

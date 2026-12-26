@@ -4,7 +4,7 @@ import { SPECIES_ART, HAT_ART, GLASSES_ART, NECK_ART, BACK_ART, BG_ART } from '.
 export const MASCOT_SPECIES = SPECIES;
 
 export function getMascotForGrade(state, grade) {
-  const defaults = { ce2: 'owl', cm1: 'chameleon', cm2: 'fox' };
+  const defaults = { ce2: 'owl', cm1: 'chameleon', cm2: 'fox', '6e': 'wolf' };
   const targetGrade = grade || state?.activeGrade || 'cm2';
   return state?.mascot?.byGrade?.[targetGrade] || defaults[targetGrade] || 'fox';
 }

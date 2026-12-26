@@ -176,7 +176,7 @@ function wordBubbles(L, subject) {
   const groups = GROUPS[subject];
   if (!groups) return null;
   const n = pick([L, Math.max(0, L - 1), Math.min(4, L + 1)]);
-  const [question, good, bad] = groups[n];
+  const [question, good, bad] = subject === 'geometrie' && L >= 2 ? pick(GEO_HARD) : groups[n];
   const clean = (s) => s.replace(/\(.*?\)/, '').replace(/-/g, ' ').replace('chauve souris', 'chauve-souris');
   const goods = shuffle(good.split(' ')).slice(0, 3).map(clean);
   const bads = shuffle(bad.split(' ')).slice(0, 4).map(clean);
@@ -223,7 +223,7 @@ const WORDS = {
 
 function letters(L, subject) {
   if (!WORDS[subject]) return null;
-  const [word, clue] = pick(WORDS[subject][L].split('|')).split(':');
+  const [word, clue] = pick((subject === 'geometrie' && L >= 2 ? GEO_WORDS[L - 2] : WORDS[subject][L]).split('|')).split(':');
   const question = subject === 'anglais' ? `Écris en anglais : « ${clue} ».` : `Trouve le mot mystère : ${clue.toLowerCase()}.`;
   return { type: 'letters', word, key: word, illustration: '🕵️', question, hint: `Le mot commence par la lettre ${word[0]} et compte ${word.length} lettres.`, explanation: `Le mot était ${word}.` };
 }
@@ -281,6 +281,19 @@ Object.assign(WORDS, Object.fromEntries(Object.entries({
   nature: ['POULE:Elle pond des œufs', 'GRAINE:On la sème', 'ARROSOIR:Il donne à boire aux plantes', 'COMPOST:Les épluchures le deviennent', 'BIODIVERSITE:La variété du vivant']
 }).map(([k, list]) => [k, list])));
 
+// Géométrie du CM : vocabulaire plus précis
+const GEO_HARD = [
+  ['Attrape les figures dont les diagonales sont toujours perpendiculaires.', 'carré losange', 'rectangle parallélogramme trapèze'],
+  ['Attrape les figures dont les diagonales ont toujours la même longueur.', 'carré rectangle', 'losange parallélogramme'],
+  ['Attrape les solides qui ont une face courbe.', 'cylindre cône boule', 'cube pavé pyramide prisme'],
+  ['Attrape les mots du cercle.', 'centre rayon diamètre corde arc', 'arête sommet diagonale face']
+];
+const GEO_WORDS = [
+  'DIAGONALE:Elle relie deux sommets non voisins|DIAMETRE:Il vaut deux rayons',
+  'PERPENDICULAIRE:Qui se coupe à angle droit|EQUILATERAL:Triangle à trois côtés égaux',
+  'PARALLELOGRAMME:Ses côtés opposés sont parallèles|ISOCELE:Triangle avec deux côtés égaux'
+];
+
 const MAKERS = {
   logique: [programGame, lightsGame, programGame, wordBubbles, letters],
   musique: [pianoGame, wordBubbles, letters],
@@ -297,8 +310,10 @@ const MAKERS = {
 };
 
 export function generateGames(grade, subject, difficulty) {
-  const L = ['ce2', 'cm1', 'cm2'].indexOf(grade) + ['facile', 'moyen', 'difficile'].indexOf(difficulty);
-  const makers = MAKERS[subject] || [];
+  // En 6e : seuls les jeux de maths et de géométrie, au niveau le plus élevé
+  const sixieme = grade === '6e';
+  const L = sixieme ? 4 : ['ce2', 'cm1', 'cm2'].indexOf(grade) + ['facile', 'moyen', 'difficile'].indexOf(difficulty);
+  const makers = sixieme && subject !== 'maths' && subject !== 'geometrie' ? [] : MAKERS[subject] || [];
   const out = [];
   const seen = new Set();
   const each = subject === 'maths' ? 2 : 5;

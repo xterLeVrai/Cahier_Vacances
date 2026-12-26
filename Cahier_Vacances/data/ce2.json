@@ -4527,11 +4527,11 @@
         {
           "id": "p4",
           "left": "marcher",
-          "right": "avancer"
+          "right": "se déplacer à pied"
         }
       ],
       "hint": "Deux synonymes ont un sens très proche.",
-      "explanation": "Les synonymes permettent d'enrichir son vocabulaire."
+      "explanation": "Les bonnes paires : parler → discuter ; regarder → observer ; manger → dévorer ; marcher → se déplacer à pied."
     },
     {
       "id": "ce2-fr-fac-gen-13",
@@ -4701,7 +4701,7 @@
         {
           "id": "p1",
           "left": "école",
-          "right": "classe"
+          "right": "établissement scolaire"
         },
         {
           "id": "p2",
@@ -4720,7 +4720,7 @@
         }
       ],
       "hint": "Deux synonymes ont un sens très proche.",
-      "explanation": "Les synonymes permettent d'enrichir son vocabulaire."
+      "explanation": "Les bonnes paires : école → établissement scolaire ; professeur → enseignant ; élève → écolier ; livre → ouvrage."
     },
     {
       "id": "ce2-fr-fac-gen-22",
@@ -4774,7 +4774,7 @@
         {
           "id": "p3",
           "left": "montagne",
-          "right": "sommet"
+          "right": "mont"
         },
         {
           "id": "p4",
@@ -4783,7 +4783,7 @@
         }
       ],
       "hint": "Deux synonymes ont un sens très proche.",
-      "explanation": "Les synonymes permettent d'enrichir son vocabulaire."
+      "explanation": "Les bonnes paires : forêt → bois ; mer → océan ; montagne → mont ; chemin → sentier."
     },
     {
       "id": "ce2-fr-fac-gen-25",
@@ -4827,7 +4827,7 @@
         {
           "id": "p1",
           "left": "rire",
-          "right": "s'amuser"
+          "right": "rigoler"
         },
         {
           "id": "p2",
@@ -4846,7 +4846,7 @@
         }
       ],
       "hint": "Deux synonymes ont un sens très proche.",
-      "explanation": "Les synonymes permettent d'enrichir son vocabulaire."
+      "explanation": "Les bonnes paires : rire → rigoler ; pleurer → sangloter ; crier → hurler ; chuchoter → murmurer."
     },
     {
       "id": "ce2-fr-fac-gen-28",
@@ -5020,7 +5020,7 @@
         },
         {
           "id": "p2",
-          "left": "nuit",
+          "left": "noir",
           "right": "obscurité"
         },
         {
@@ -5035,7 +5035,7 @@
         }
       ],
       "hint": "Deux synonymes ont un sens très proche.",
-      "explanation": "Les synonymes permettent d'enrichir son vocabulaire."
+      "explanation": "Les bonnes paires : jour → journée ; noir → obscurité ; matin → aube ; soir → crépuscule."
     },
     {
       "id": "ce2-fr-moy-gen-01",
@@ -5690,7 +5690,7 @@
       "subject": "francais",
       "difficulty": "moyen",
       "question": "Conjugue « aimer » au présent avec « je ».",
-      "promptBefore": "Aujourd'hui, je ",
+      "promptBefore": "Aujourd'hui, j’",
       "promptAfter": ".",
       "acceptedAnswers": [
         "aime"
@@ -6068,7 +6068,7 @@
       "subject": "francais",
       "difficulty": "difficile",
       "question": "Conjugue « être » à l'imparfait avec « je ».",
-      "promptBefore": "Autrefois, je ",
+      "promptBefore": "Autrefois, j’",
       "promptAfter": ".",
       "acceptedAnswers": [
         "étais"
@@ -10957,7 +10957,7 @@
         {
           "id": "p2",
           "left": "Pollen",
-          "right": "transporte par les abeilles"
+          "right": "transporté par les abeilles"
         },
         {
           "id": "p3",
@@ -11505,7 +11505,7 @@
       "promptBefore": "",
       "promptAfter": "! How are you?",
       "acceptedAnswers": [
-        "hello",
+        "Hello",
         "hi"
       ],
       "caseSensitive": false,
@@ -13728,7 +13728,7 @@
       "pairs": [
         {
           "id": "p1",
-          "left": "je",
+          "left": "j’",
           "right": "écoute"
         },
         {
@@ -13854,7 +13854,7 @@
       "pairs": [
         {
           "id": "p1",
-          "left": "je",
+          "left": "j’",
           "right": "aime"
         },
         {
@@ -14025,14 +14025,14 @@
       "subject": "francais",
       "difficulty": "facile",
       "question": "Écris « arriver » au présent avec « je ».",
-      "promptBefore": "Aujourd'hui, je ",
+      "promptBefore": "Aujourd'hui, j’",
       "promptAfter": ".",
       "acceptedAnswers": [
         "arrive"
       ],
       "caseSensitive": false,
       "hint": "1er groupe au présent.",
-      "explanation": "je arrive."
+      "explanation": "j’arrive."
     },
     {
       "id": "ce2-fr-fac-plus-033",
@@ -14043,7 +14043,7 @@
       "pairs": [
         {
           "id": "p1",
-          "left": "je",
+          "left": "j’",
           "right": "arrive"
         },
         {
@@ -14610,7 +14610,7 @@
       "pairs": [
         {
           "id": "p1",
-          "left": "je",
+          "left": "j’",
           "right": "observe"
         },
         {
@@ -14736,7 +14736,7 @@
       "pairs": [
         {
           "id": "p1",
-          "left": "je",
+          "left": "j’",
           "right": "invite"
         },
         {
@@ -15131,7 +15131,7 @@
       "pairs": [
         {
           "id": "p1",
-          "left": "je",
+          "left": "j’",
           "right": "applaudissais"
         },
         {
@@ -15509,7 +15509,7 @@
       "pairs": [
         {
           "id": "p1",
-          "left": "je",
+          "left": "j’",
           "right": "obéissais"
         },
         {
@@ -15887,7 +15887,7 @@
       "pairs": [
         {
           "id": "p1",
-          "left": "je",
+          "left": "j’",
           "right": "applaudissais"
         },
         {
@@ -20374,7 +20374,7 @@
       "id": "ce2-ma-dif-plus-001",
       "type": "qcm",
       "subject": "maths",
-      "difficulty": "difficile",
+      "difficulty": "moyen",
       "question": "Calcule : 12 × 3.",
       "illustration": "🧮",
       "choices": [

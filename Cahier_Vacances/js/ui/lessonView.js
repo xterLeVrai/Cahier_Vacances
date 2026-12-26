@@ -1,10 +1,12 @@
 /** Affichage des leçons, commun aux cahiers et aux ateliers. */
 import { escapeHtml } from './notebookDecor.js';
+import { FIGURES } from './lessonFigures.js';
 
 export function lessonItem(l, { extra = '', listen = true } = {}) {
   return `<details class="lesson">
       <summary>${escapeHtml(l.title)}</summary>
       <ul>${l.points.map((p) => `<li>${escapeHtml(p)}</li>`).join('')}</ul>
+      ${FIGURES[l.title] || ''}
       ${extra}
       <p class="lesson-example"><strong>Exemple :</strong> ${escapeHtml(l.example)}</p>
       <p class="lesson-tip"><strong>💡 Astuce :</strong> ${escapeHtml(l.tip)}</p>

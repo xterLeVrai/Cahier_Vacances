@@ -39,7 +39,7 @@ export function renderReport(root, { back, close }, studentId) {
           </div>`).join('')}</div>
         <h4>Erreurs fréquentes</h4>
         ${mistakes.length
-    ? `<ul class="report-errors">${mistakes.map((m) => `<li>${m.count > 1 ? `<strong>${m.count} fois</strong> · ` : ''}${esc(m.question)}<small>${esc(SUBJECTS[m.subjectId] || m.subjectId)} (${esc(m.grade.toUpperCase())}) — ${esc(m.explanation)}</small></li>`).join('')}</ul>`
+    ? `<ul class="report-errors">${mistakes.map((m) => `<li>${m.count > 1 ? `<strong>${m.count} fois</strong> · ` : ''}${esc(m.question)}<small>${esc(SUBJECTS[m.subjectId] || m.subjectId)} (${esc(m.grade.toUpperCase().replace('6E', '6e'))}) — ${esc(m.explanation)}</small></li>`).join('')}</ul>`
     : '<p>Aucune erreur en attente.</p>'}
       ` : '<p>Aucune réponse enregistrée pour le moment. Le bilan se remplit à partir de maintenant, au fil des exercices.</p>'}
       ${rows.length && untouched.length ? `<p><small>Pas encore essayé : ${untouched.map((s) => esc(SUBJECTS[s])).join(', ')}.</small></p>` : ''}

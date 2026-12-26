@@ -394,7 +394,7 @@
       "promptBefore": "",
       "promptAfter": "va au parc cet après-midi.",
       "acceptedAnswers": [
-        "on"
+        "On"
       ],
       "caseSensitive": false,
       "hint": "Ce mot est le sujet du verbe « va ».",
@@ -1255,7 +1255,7 @@
         "Complément d'objet indirect (COI)",
         "Attribut du sujet",
         "Sujet",
-        "Complément d'objet direct (COD)"
+        "Complément d'objet direct"
       ],
       "answerIndex": 0,
       "hint": "Le verbe téléphoner est suivi de la préposition « à ».",
@@ -1519,7 +1519,7 @@
       "promptBefore": "",
       "promptAfter": "attention à la marche !",
       "acceptedAnswers": [
-        "faites"
+        "Faites"
       ],
       "caseSensitive": false,
       "hint": "Le verbe faire à l'impératif avec « vous » se termine par -ites.",
@@ -1534,7 +1534,7 @@
       "promptBefore": "",
       "promptAfter": "ce travail avant de sortir !",
       "acceptedAnswers": [
-        "finissons"
+        "Finissons"
       ],
       "caseSensitive": false,
       "hint": "Avec « nous », l'impératif du verbe finir est « finissons ».",
@@ -1580,7 +1580,7 @@
       "promptBefore": "",
       "promptAfter": "sont belles, ces fleurs !",
       "acceptedAnswers": [
-        "qu'elles",
+        "Qu'elles",
         "qu’elles"
       ],
       "caseSensitive": false,
@@ -1596,7 +1596,7 @@
       "promptBefore": "",
       "promptAfter": "est ta matière préférée ?",
       "acceptedAnswers": [
-        "quelle"
+        "Quelle"
       ],
       "caseSensitive": false,
       "hint": "Le nom « matière » est féminin singulier.",
@@ -6972,7 +6972,7 @@
       "promptBefore": "",
       "promptAfter": "you like some tea?",
       "acceptedAnswers": [
-        "would"
+        "Would"
       ],
       "caseSensitive": false,
       "hint": "On utilise « Would you like...? » pour proposer quelque chose.",
@@ -7032,7 +7032,7 @@
       "promptBefore": "",
       "promptAfter": "is the weather like in London?",
       "acceptedAnswers": [
-        "what"
+        "What"
       ],
       "caseSensitive": false,
       "hint": "« What is the weather like? » permet de demander le temps qu'il fait.",
@@ -11648,7 +11648,7 @@
         {
           "id": "p3",
           "left": "100/100",
-          "right": "1,0 (centièmes)"
+          "right": "1,0"
         },
         {
           "id": "p4",
@@ -11711,7 +11711,7 @@
         {
           "id": "p3",
           "left": "110/100",
-          "right": "1,1 (centièmes)"
+          "right": "1,1"
         },
         {
           "id": "p4",
@@ -11774,7 +11774,7 @@
         {
           "id": "p3",
           "left": "120/100",
-          "right": "1,2 (centièmes)"
+          "right": "1,2"
         },
         {
           "id": "p4",
@@ -12755,7 +12755,7 @@
       "type": "fill_blank",
       "subject": "sciences_hg",
       "difficulty": "moyen",
-      "question": "Comment s'appelle la salle où vivaient les moines pour recopier les livres au Moyen Âge ?",
+      "question": "Comment s’appelle la salle où travaillaient les moines qui recopiaient les livres au Moyen Âge ?",
       "promptBefore": "Les moines copistes travaillaient dans un ",
       "promptAfter": ".",
       "acceptedAnswers": [
@@ -16695,7 +16695,7 @@
       "pairs": [
         {
           "id": "p1",
-          "left": "je",
+          "left": "j’",
           "right": "écoutais"
         },
         {
@@ -16821,7 +16821,7 @@
       "pairs": [
         {
           "id": "p1",
-          "left": "je",
+          "left": "j’",
           "right": "aimais"
         },
         {
@@ -16992,14 +16992,15 @@
       "subject": "francais",
       "difficulty": "facile",
       "question": "Conjugue « arriver » au passé composé avec « je ».",
-      "promptBefore": "Hier, j'",
+      "promptBefore": "Hier, je ",
       "promptAfter": ".",
       "acceptedAnswers": [
-        "ai arrivé"
+        "suis arrivé",
+        "suis arrivée"
       ],
       "caseSensitive": false,
-      "hint": "Auxiliaire avoir au présent + participe passé en -é.",
-      "explanation": "Hier, j'ai arrivé."
+      "hint": "« Arriver » se conjugue avec l’auxiliaire être.",
+      "explanation": "Hier, je suis arrivé (ou arrivée, pour une fille)."
     },
     {
       "id": "cm1-fr-fac-plus-033",
@@ -17010,7 +17011,7 @@
       "pairs": [
         {
           "id": "p1",
-          "left": "je",
+          "left": "j’",
           "right": "arrivais"
         },
         {
@@ -17482,13 +17483,13 @@
       "illustration": "⏳",
       "choices": [
         "voyagions",
-        "voyagait",
-        "voyagais",
+        "voyageait",
+        "voyageais",
         "voyagiez"
       ],
       "answerIndex": 2,
       "hint": "Terminaisons de l'imparfait : -ais, -ais, -ait, -ions, -iez, -aient.",
-      "explanation": "À l'imparfait : je voyagais."
+      "explanation": "À l'imparfait : je voyageais."
     },
     {
       "id": "cm1-fr-fac-plus-056",
@@ -17515,12 +17516,12 @@
         {
           "id": "p1",
           "left": "je",
-          "right": "voyagais"
+          "right": "voyageais"
         },
         {
           "id": "p2",
           "left": "il",
-          "right": "voyagait"
+          "right": "voyageait"
         },
         {
           "id": "p3",
@@ -17530,7 +17531,7 @@
         {
           "id": "p4",
           "left": "ils",
-          "right": "voyagaient"
+          "right": "voyageaient"
         }
       ],
       "hint": "Vérifie les terminaisons à l'imparfait.",
@@ -17577,7 +17578,7 @@
       "pairs": [
         {
           "id": "p1",
-          "left": "je",
+          "left": "j’",
           "right": "observais"
         },
         {
@@ -17703,7 +17704,7 @@
       "pairs": [
         {
           "id": "p1",
-          "left": "je",
+          "left": "j’",
           "right": "invitais"
         },
         {
@@ -18098,7 +18099,7 @@
       "pairs": [
         {
           "id": "p1",
-          "left": "je",
+          "left": "j’",
           "right": "applaudissais"
         },
         {
@@ -18476,7 +18477,7 @@
       "pairs": [
         {
           "id": "p1",
-          "left": "je",
+          "left": "j’",
           "right": "obéissais"
         },
         {
@@ -18854,7 +18855,7 @@
       "pairs": [
         {
           "id": "p1",
-          "left": "je",
+          "left": "j’",
           "right": "applaudissais"
         },
         {
