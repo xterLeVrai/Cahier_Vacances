@@ -28,7 +28,7 @@ export function speakExercise(exo, zone) {
   if (!zone) return;
   // Puis les consignes et les réponses proposées
   const clean = (t) => t.replace(/[\p{Extended_Pictographic}\uFE0F]/gu, ' ').replace(/\s+/g, ' ').trim();
-  zone.querySelectorAll('.exercise-instructions, .choice-text, button:not(.choice-btn):not([data-validate])').forEach((el) => {
+  zone.querySelectorAll('.exercise-instructions, .puzzle-row legend, .choice-text, button:not(.choice-btn):not([data-validate]):not(.puzzle-letters button)').forEach((el) => {
     const text = clean(el.textContent);
     if (!text) return;
     const answer = el.classList.contains('choice-text') ? `Réponse ${el.previousElementSibling?.textContent || ''} : ` : '';

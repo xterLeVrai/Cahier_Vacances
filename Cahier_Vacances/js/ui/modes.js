@@ -1,14 +1,18 @@
-// Trois modes de jeu appuyés sur des principes d'apprentissage établis :
+// Modes de jeu appuyés sur des principes d'apprentissage établis :
 // revoir ses erreurs (rappel espacé), mélanger les matières (alternance) et
 // entraîner les automatismes (calcul mental, contre son propre record).
 import { loadSave } from '../storage/saveManager.js';
 import { generateGames } from '../engine/generators.js';
 import { applyProgramme } from '../engine/programme.js';
 import { expertExercises } from '../engine/bank/experts.js';
+import { puzzleSeries } from '../engine/puzzleModes.js';
 
 export const MODES = [
   { id: 'seance', icon: '🌞', name: 'Ma séance du jour', desc: '8 questions choisies pour toi, puis c’est fini pour aujourd’hui.' },
   { id: 'atelier', icon: '🖐️', name: 'L’atelier à manipuler', desc: 'Horloge, balance, abaque, verre doseur, pizza, monnaie, géoplan…' },
+  { id: 'piste', icon: 'Aa', name: 'Mots cachés', desc: 'Devine la réponse et retrouve-la dans une grille de lettres.' },
+  { id: 'pont', icon: '+', name: 'Le pont des nombres', desc: 'Résous le calcul et assemble les planches qui donnent le bon total.' },
+  { id: 'intrus', icon: '?', name: 'Les deux intrus', desc: 'Deux étiquettes ont changé de place. Retrouve-les pour réparer le classement.' },
   { id: 'revoir', icon: '🔁', name: 'Je revois mes erreurs', desc: 'Les notions ratées reviennent après 1, 3 puis 7 jours, jusqu’à ce qu’elles soient sues.' },
   { id: 'melange', icon: '🎲', name: 'Le défi mélangé', desc: '8 questions de matières différentes, pour bien choisir sa méthode.' },
   { id: 'sprint', icon: '⚡', name: 'Calcul mental', desc: '10 calculs de tête. Essaie de battre ton propre record.' },
@@ -173,6 +177,7 @@ function sprint(grade) {
 }
 
 export function buildMode(mode, gradeData, grade, kind) {
+  if (['piste', 'pont', 'intrus'].includes(mode)) return puzzleSeries(mode, gradeData, grade, levelFor);
   if (mode === 'sprint') return sprint(grade);
   if (mode === 'atelier') return workshop(grade, kind);
   if (mode === 'expert') return shuffle(expertExercises(grade)).slice(0, 8).map(mix);

@@ -216,15 +216,23 @@
 .flag-inline { display: inline-block; width: 48px; vertical-align: middle; margin-right: 8px; }
 
 /* Modes de jeu : une seule ligne sur grand écran, sans case vide sur les petits */
-.mode-row { display: flex; flex-wrap: wrap; gap: 10px; }
-.mode-row .mode-card { flex: 1 1 190px; display: grid; grid-template-columns: auto 1fr; align-content: start; align-items: center; column-gap: 8px; row-gap: 6px; padding: 14px; }
+.mode-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0; }
+.mode-row .mode-card { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; align-items: center; column-gap: 8px; row-gap: 6px; padding: 14px; overflow-wrap: anywhere; }
 .mode-row .mode-card small { grid-column: 1 / -1; line-height: 1.35; }
 .mode-row .mode-icon { font-size: 1.6rem; }
+.mode-row :is([data-mode="pont"], [data-mode="piste"], [data-mode="intrus"]) .mode-icon {
+  display: grid; place-content: center; width: 30px; height: 30px; border-radius: 9px;
+  background: #dceeff; color: #234078; font: 700 1.1rem var(--font-display);
+}
+.mode-row [data-mode="piste"] .mode-icon { background: #ede5ff; color: #5f378b; }
+.mode-row [data-mode="intrus"] .mode-icon { background: #fee7c4; color: #88450b; }
+@media (max-width: 880px) { .mode-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) {
   .mode-row { gap: 8px; }
-  .mode-row .mode-card { flex-basis: 140px; padding: 10px; column-gap: 6px; }
+  .mode-row .mode-card { padding: 10px; column-gap: 6px; }
   .mode-row .mode-card strong { font-size: .9rem; line-height: 1.2; }
-}.discover-title { width: fit-content; }
+}
+.discover-title { width: fit-content; }
 .discover-row { grid-template-columns: repeat(3, 1fr); gap: 10px; }
 @media (min-width: 1000px) { .discover-row { grid-template-columns: repeat(6, 1fr); } }
 @media (max-width: 560px) { .discover-row { grid-template-columns: 1fr 1fr; gap: 8px; } }
@@ -232,7 +240,8 @@
 .discover-row .discover-card span { font-size: 1.6rem; }
 .discover-row .discover-card strong { line-height: 1.2; font-size: .95rem; }
 .discover-row .discover-card small { grid-column: 1 / -1; line-height: 1.35; }
-.discover-row .discover-card:last-child:nth-child(odd) { grid-column: auto; }.geo-levels button[aria-pressed="true"] { font-weight: 800; outline: 3px solid var(--primary, #6366f1); }
+.discover-row .discover-card:last-child:nth-child(odd) { grid-column: auto; }
+.geo-levels button[aria-pressed="true"] { font-weight: 800; outline: 3px solid var(--primary, #6366f1); }
 
 /* Défi expert et sa révision côte à côte */
 .expert-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; }
@@ -248,24 +257,47 @@
 .subject-grid .subject-book-card { padding-top: 14px; padding-bottom: 12px; gap: 8px; min-height: 0; }
 
 /* Page de la classe : activités à découvrir en tête, plus basses */
+.main-content:has(.hub-hero), .main-content:has(.home-hero) { gap: 14px; }
+.hub-hero { padding: 10px 16px; }
+.hub-hero-main .page-title { flex-basis: auto; font-size: clamp(1.25rem, 2.4vw, 1.65rem); }
+.hub-shortcuts { display: flex; flex-wrap: wrap; gap: 8px; flex-basis: 100%; margin-top: 4px; }
+.hub-hero ~ .discover-row { margin-bottom: 0; }
+.subject-grid, .mode-row { scroll-margin-top: 12px; }
 .hub-hero ~ .discover-title { margin: 0; font-size: 1.05rem; }
 .hub-hero ~ .discover-row .discover-card { padding: 10px 12px; }
 
 /* Carte d'accueil plus basse */
-.home-hero.home-hero-v2 { padding: 18px 20px; gap: 20px; }
-.home-hero-v2 .hero-art { flex: 0 1 180px; min-width: 160px; padding: 4px; gap: 8px; }
+.home-hero.home-hero-v2 { padding: 12px 16px; gap: 16px; }
+.home-hero-v2 .hero-art { flex: 0 1 148px; min-width: 135px; padding: 4px; gap: 6px; }
 .home-hero-v2 .hero-mascot-frame { padding: 6px; border-radius: 26px; box-shadow: 0 8px 0 rgba(221, 196, 162, .35), 0 12px 22px rgba(35, 33, 58, .12); }
-.home-hero-v2 .hero-mascot-frame svg { width: clamp(100px, 12vw, 140px); border-radius: 20px; }
-.home-hero-v2 .home-hero-text { flex-direction: row; flex-wrap: wrap; align-items: center; align-content: center; justify-content: flex-start; gap: 12px 12px; }
-.home-hero-v2 .home-title { font-size: clamp(1.6rem, 3vw, 2.1rem); }
-.home-hero-v2 .home-lead { flex-basis: 100%; max-width: none; font-size: .93rem; }
+.home-hero-v2 .hero-mascot-frame svg { width: clamp(82px, 10vw, 108px); border-radius: 20px; }
+.home-hero-v2 .home-hero-text { flex-direction: row; flex-wrap: wrap; align-items: center; align-content: center; justify-content: flex-start; gap: 8px 12px; }
+.home-hero-v2 .home-title { font-size: clamp(1.55rem, 3vw, 1.95rem); color: #a44909; }
+.home-hero-v2 .home-lead { flex: 1 1 260px; max-width: none; font-size: .93rem; overflow-wrap: anywhere; }
+.home-hero-v2 .hero-name-tag, .subject-book-progress-head strong { color: #984409; }
 .home-hero-v2 .hero-stats { flex: 1 1 420px; margin-top: 0; gap: 8px; }
 .home-hero-v2 .hero-stat { padding: 6px 10px; border-radius: 14px; }
 .home-hero-v2 .hero-stat-level { gap: 4px; }
 .home-hero-v2 .hero-stat-icon { width: 30px; height: 30px; font-size: 1.05rem; }
 .home-hero-v2 .home-quick-actions { display: flex; flex-direction: column; align-items: stretch; gap: 8px; margin: 0; }
 @media (max-width: 780px) {
-  .home-hero-v2 .hero-art { flex: 1 1 100%; min-width: 0; }
-  .home-hero-v2 .home-quick-actions { flex-direction: row; flex-wrap: wrap; }
+  .home-hero-v2 .hero-art { flex: 1 1 100%; min-width: 0; flex-direction: row; }
+  .home-hero-v2 .hero-mascot-frame svg { width: 58px; }
+  .home-hero-v2 .hero-spark { display: none; }
+  .home-hero.home-hero-v2 { gap: 8px; padding: 10px 12px; }
+  .home-hero-v2 .home-quick-actions { flex-direction: row; flex-wrap: wrap; flex-basis: 100%; }
+  .home-hero-v2 .home-quick-actions button { flex: 1 1 128px; padding: 6px 9px; }
+  .home-hero-v2 .hero-stat-number { flex-direction: row; flex-wrap: wrap; gap: 2px 6px; }
+  .home-hero-v2 .hero-stat-number strong { font-size: 1.15rem; }
+  .hub-hero { gap: 8px; padding: 10px 12px; }
+  .hub-hero .btn-sm, .hub-hero .btn-ghost { padding: 5px 9px; min-height: 42px; }
+  .hub-hero .hub-student-chip { padding: 4px 8px; gap: 5px; max-width: 100%; overflow-wrap: anywhere; }
+  .hub-hero-side { gap: 6px; }
+  .hub-hero-actions { gap: 7px; }
+  .hub-hero-actions button { flex: 1 1 88px; min-width: 0; flex-wrap: wrap; gap: 2px; }
+  .hub-hero .pill { padding: 3px 6px; font-size: .78rem; }
+  .hub-hero ~ .discover-row .discover-card { padding: 8px; column-gap: 5px; grid-template-columns: auto minmax(0, 1fr); overflow-wrap: anywhere; }
+  .discover-row .discover-card strong { font-size: .9rem; }
+  .discover-row .discover-card small { font-size: .8rem; }
 }
 @media (min-width: 781px) and (max-width: 1100px) { .home-hero-v2 .home-quick-actions { flex-direction: row; flex-basis: 100%; } }

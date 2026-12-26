@@ -25,6 +25,7 @@ import { say, learnEnglish, makeSpeakable, listenList, bindListenList } from './
 import { generateQuestions } from '../engine/dynamicQuestions.js';
 import { applyProgramme } from '../engine/programme.js';
 import { MODES, buildMode, today } from './modes.js';
+import { renderPuzzle } from './puzzleGames.js';
 
 // Après une erreur : la leçon s'ouvre sur place, sans quitter la partie
 function offerLesson(box, grade, exo) {
@@ -150,14 +151,15 @@ export async function renderGameScreen(container, params, navigate) {
     const badges = (rewards?.newBadges || []).map((b) => `<p>${b.icon} Nouveau trophée : <strong>${escapeHtml(b.name)}</strong></p>`).join('');
     stopNotes();
     container.innerHTML = `
-      <div class="card" style="max-width:640px; margin:0 auto; text-align:center;">
+      <div class="card mode-summary">
         <h2 tabindex="-1">${session ? '🌙 Tu as fini pour aujourd’hui' : `${modeInfo.icon} ${escapeHtml(modeInfo.name)}`}</h2>
         ${session ? '<p>Ta séance est terminée. Tu peux fermer le cahier et aller jouer. À demain.</p>' : ''}
         <p style="font-size:1.6rem;"><strong>${correctCount} / ${total}</strong> bonnes réponses</p>
         ${record}
         <p>+ ${gained} points</p>
         ${badges}
-        ${mistakes.length ? `<div style="text-align:left;"><h3>À retenir</h3><ul>${mistakes.map((m) => `<li>${escapeHtml(m.explanation)}</li>`).join('')}</ul></div>` : '<p>Aucune erreur, bravo.</p>'}
+        ${mistakes.length ? `<details class="summary-mistakes"><summary>Revoir mes erreurs (${mistakes.length})</summary>
+          <ul>${mistakes.map((m) => `<li><strong>${escapeHtml(m.question)}</strong><span>${escapeHtml(m.explanation)}</span></li>`).join('')}</ul></details>` : '<p>Aucune erreur, bravo.</p>'}
         <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
           ${session ? '<button type="button" class="btn-primary" id="btn-mode-garden">🌻 Voir mon jardin</button>' : '<button type="button" class="btn-primary" id="btn-mode-again">Rejouer</button>'}
           <button type="button" class="btn-secondary" id="btn-mode-back">Retour aux matières</button>
@@ -201,14 +203,14 @@ export async function renderGameScreen(container, params, navigate) {
           <div class="question-header">
             <p class="question-text" tabindex="-1">${escapeHtml(exo.question)}</p>
             ${canSpeak() ? '<button type="button" class="speak-btn" id="btn-speak" title="Lire la consigne à voix haute" aria-label="Lire la consigne à voix haute">🔈 Lire</button>' : ''}
-            ${exo.illustration ? `<div class="question-illustration" style="font-size:2.8rem;">${escapeHtml(exo.illustration)}</div>` : ''}
+            ${exo.illustration && !exo.puzzle ? `<div class="question-illustration" style="font-size:2.8rem;">${escapeHtml(exo.illustration)}</div>` : ''}
           </div>
 
           ${exo.audio ? '<button type="button" class="listen-btn" id="btn-listen">🔊 Écouter</button>' : ''}
           <div id="exercise-interactive-zone"></div>
 
           <div class="notebook-actions-row">
-            <button type="button" class="btn-secondary btn-sm" id="btn-hint">💡 Indice de ${escapeHtml(mascotFirstName)}</button>
+            <button type="button" class="btn-secondary btn-sm" id="btn-hint" aria-expanded="false" aria-controls="hint-container">💡 Indice de ${escapeHtml(mascotFirstName)}</button>
             <div id="action-zone"></div>
           </div>
 
@@ -217,7 +219,7 @@ export async function renderGameScreen(container, params, navigate) {
             <span>${escapeHtml(exo.hint)}</span>
           </div>
 
-          <div id="feedback-container" class="hidden"></div>
+          <div id="feedback-container" role="status" class="hidden"></div>
         </section>
       </div>
     `;
@@ -230,8 +232,11 @@ export async function renderGameScreen(container, params, navigate) {
     container.querySelector('#btn-speak')?.addEventListener('click', () => speakExercise(exo, container.querySelector('#exercise-interactive-zone')));
     if (usesKeyboard()) container.querySelector('.question-text').focus();
 
-    container.querySelector('#btn-hint').addEventListener('click', () => {
-      container.querySelector('#hint-container').classList.remove('hidden');
+    container.querySelector('#btn-hint').addEventListener('click', (event) => {
+      const hint = container.querySelector('#hint-container');
+      const visible = !hint.classList.toggle('hidden');
+      event.currentTarget.setAttribute('aria-expanded', String(visible));
+      if (visible) hint.scrollIntoView({ block: 'nearest' });
     });
 
     const interactiveZone = container.querySelector('#exercise-interactive-zone');
@@ -284,6 +289,9 @@ export async function renderGameScreen(container, params, navigate) {
         </button>
       `;
       if (usesKeyboard()) actionZone.querySelector('#btn-next-question').focus();
+      if (feedbackEl.getBoundingClientRect().bottom > window.innerHeight) {
+        container.querySelector('.notebook-actions-row').scrollIntoView({ block: 'center' });
+      }
       actionZone.querySelector('#btn-next-question').addEventListener('click', () => {
         if (isLast && modeInfo) {
           finishMode();
@@ -310,11 +318,14 @@ export async function renderGameScreen(container, params, navigate) {
           sfx('flip');
           currentIndex++;
           renderCurrent();
+          window.scrollTo(0, 0);
         }
       });
     };
 
-    if (exo.type === 'qcm') {
+    if (exo.puzzle) {
+      renderPuzzle({ mode, board: exo.puzzle, zone: interactiveZone, actionZone, showFeedback });
+    } else if (exo.type === 'qcm') {
       interactiveZone.innerHTML = `
         <div class="qcm-grid">
           ${exo.choices
@@ -347,7 +358,7 @@ export async function renderGameScreen(container, params, navigate) {
       interactiveZone.innerHTML = `
         <div class="fill-blank-box">
           <span>${escapeHtml(exo.promptBefore || '')}</span>
-          <input id="fill-answer-input" class="input-field fill-input" type="text" autocomplete="off" placeholder="Ta réponse..." />
+          <input id="fill-answer-input" class="input-field fill-input" type="text" autocomplete="off" aria-label="Ta réponse" placeholder="Ta réponse..." />
           <span>${escapeHtml(exo.promptAfter || '')}</span>
         </div>
       `;
@@ -407,6 +418,7 @@ export async function renderGameScreen(container, params, navigate) {
             btn.addEventListener('click', () => {
               selectedLeftId = btn.dataset.left;
               renderMatching();
+              if (usesKeyboard()) interactiveZone.querySelector('[data-right]')?.focus();
             });
           });
 
@@ -421,6 +433,10 @@ export async function renderGameScreen(container, params, navigate) {
               userPairs[selectedLeftId] = rightId;
               selectedLeftId = null;
               renderMatching();
+              if (usesKeyboard()) {
+                const next = [...interactiveZone.querySelectorAll('[data-left]')].find((el) => !userPairs[el.dataset.left]);
+                (next || actionZone.querySelector('#btn-validate-match'))?.focus();
+              }
             });
           });
         }

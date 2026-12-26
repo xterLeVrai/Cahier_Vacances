@@ -4,7 +4,7 @@ import { sfx } from './soundManager.js';
 import { reduceMotion } from './accessState.js';
 
 // Durée totale de l'ouverture (le bouton permet toujours de passer)
-const OPENING_MS = 6500;
+const OPENING_MS = 2100;
 
 /**
  * Joue l'animation d'ouverture du cahier de vacances puis appelle onComplete.
@@ -117,6 +117,7 @@ export function playNotebookOpening(options = {}, onComplete) {
 
   document.body.appendChild(overlay);
   document.body.classList.add('nb-transitioning');
+  overlay.querySelector('.nb-skip').focus({ preventScroll: true });
 
   let finished = false;
   let timers = [];
@@ -136,10 +137,15 @@ export function playNotebookOpening(options = {}, onComplete) {
       overlay.remove();
       document.body.classList.remove('nb-transitioning');
       onComplete?.();
-    }, 240);
+    }, 160);
   };
 
   const onKeyDown = (e) => {
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      overlay.querySelector('.nb-skip').focus();
+      return;
+    }
     if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
       finish();
@@ -158,14 +164,9 @@ export function playNotebookOpening(options = {}, onComplete) {
     if (sound) sfx(sound, arg);
   };
   at(20, step('is-visible', 'whoosh'));
-  at(1300, step('is-unstrapped', 'pop'));
-  at(2000, step('is-opening', 'whoosh'));
-  at(2700, step('is-flipping', 'flip'));
-  at(2950, step(null, 'flip'));
-  at(3200, step(null, 'flip'));
-  at(3600, step('is-revealing', 'star', 0));
-  at(3850, step(null, 'star', 2));
-  at(4100, step(null, 'star', 4));
-  at(4700, () => { overlay.querySelector('.nb-skip').textContent = 'Commencer ›'; });
+  at(300, step('is-unstrapped'));
+  at(520, step('is-opening'));
+  at(780, step('is-flipping', 'flip'));
+  at(1100, step('is-revealing'));
   at(OPENING_MS, finish);
 }

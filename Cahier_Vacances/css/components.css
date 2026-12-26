@@ -47,9 +47,8 @@ select:focus-visible,
 
 .btn-primary {
   background: linear-gradient(180deg, #ff9a55, var(--brand-orange));
-  color: #fff;
+  color: var(--ink);
   box-shadow: 0 4px 0 var(--brand-orange-dark), 0 8px 16px rgba(255, 138, 61, 0.22);
-  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.12);
 }
 .btn-primary:hover:not(:disabled) {
   background: linear-gradient(180deg, #ff8f44, #ff7a24);
@@ -61,12 +60,12 @@ select:focus-visible,
 }
 
 .btn-teal {
-  background: linear-gradient(180deg, #2bbbad, var(--brand-teal));
+  background: linear-gradient(180deg, #08796e, #06665e);
   color: #fff;
   box-shadow: 0 4px 0 var(--brand-teal-dark), 0 8px 16px rgba(31, 169, 155, 0.2);
 }
 .btn-teal:hover:not(:disabled) {
-  background: linear-gradient(180deg, #25b3a5, #189a8d);
+  background: linear-gradient(180deg, #066c63, #04534d);
   transform: translateY(-1px);
 }
 .btn-teal:active:not(:disabled) {

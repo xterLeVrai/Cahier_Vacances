@@ -25,9 +25,11 @@ export async function renderHubScreen(container, params, navigate) {
     <section class="hub-hero">
       <div class="hub-hero-main">
         <button type="button" class="btn-ghost" id="btn-back-home">← Changer de classe</button>
-        <span class="pill pill-gold">🎒 Cahier de ${escapeHtml(gradeData.label)}</span>
         <h1 class="page-title">Classe de ${escapeHtml(gradeData.label)}</h1>
-        <p>${escapeHtml(gradeData.description)}</p>
+        <nav class="hub-shortcuts" aria-label="Aller directement à">
+          <button type="button" class="btn-secondary btn-sm" data-jump="subject-grid">Mes cahiers ↓</button>
+          <button type="button" class="btn-secondary btn-sm" data-jump="mode-row">Modes de jeu ↓</button>
+        </nav>
       </div>
       <div class="hub-hero-side">
         <div class="hub-student-chip">
@@ -63,7 +65,7 @@ export async function renderHubScreen(container, params, navigate) {
         .join('')}
     </section>
 
-    <div class="subject-grid">
+    <div class="subject-grid" role="group" aria-label="Mes cahiers">
       ${gradeData.subjects
         .map((subj) => {
           const exoCount = getSubjectExerciseCount(gradeData, subj.id);
@@ -118,6 +120,7 @@ export async function renderHubScreen(container, params, navigate) {
         .join('')}
     </div>
 
+    <h2 class="discover-title">Modes de jeu</h2>
     <section class="mode-row" aria-label="Modes de jeu">
       ${MODES.filter((m) => m.id !== 'expert').map((m) => `
         <button type="button" class="card card-interactive mode-card" data-mode="${m.id}" ${m.id === 'seance' && sessionDone(grade) ? 'disabled' : ''}>
@@ -147,6 +150,13 @@ export async function renderHubScreen(container, params, navigate) {
   `;
 
   container.querySelector('#btn-back-home').addEventListener('click', () => navigate('home'));
+  container.querySelectorAll('[data-jump]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const section = container.querySelector(`.${button.dataset.jump}`);
+      section.querySelector('button:not(:disabled)')?.focus({ preventScroll: true });
+      section.scrollIntoView({ block: 'start' });
+    });
+  });
   container.querySelector('#btn-open-garden').addEventListener('click', () => navigate('garden', { grade }));
   container.querySelector('#btn-open-trophies').addEventListener('click', () =>
     navigate('trophies', { grade })

@@ -1,9 +1,11 @@
 /* ===== Écran de jeu compact, chemin d'aventure et décors à toucher ===== */
 body:has(.notebook-game) .app-header { display: none; }
-.notebook-game .game-topbar { padding: 6px 10px; margin-bottom: 12px; gap: 8px; }
+.notebook-game .game-topbar { padding: 6px 10px; gap: 8px; justify-content: space-between; }
 .notebook-game .notebook-sheet { padding: 22px 18px 16px 46px; background-image: repeating-linear-gradient(to bottom, transparent 0 31px, rgba(110, 150, 220, 0.13) 31px 32px); }
 .notebook-game .notebook-sheet::before { left: 30px; opacity: 0.6; }
 .notebook-game .notebook-sheet-head { margin-bottom: 8px; }
+.notebook-game .game-stage { gap: 12px; }
+.notebook-game .game-stage .question-header, .notebook-game .game-stage .notebook-sheet-head { margin-bottom: 0; }
 .notebook-game .game-tag { margin-bottom: 4px; }
 .notebook-game .question-header { flex-wrap: nowrap; align-items: center; margin-bottom: 10px; }
 .notebook-game .question-illustration { width: 64px; height: 64px; min-width: 64px; font-size: 2.1rem !important; }
@@ -33,7 +35,27 @@ body:has(.notebook-game) .app-header { display: none; }
 @keyframes wSway { from { rotate: -6deg; } to { rotate: 6deg; } }
 
 @media (max-width: 600px) {
-  .quest-track { flex-basis: 100%; }
+  .quest-track { flex-basis: 100%; order: 1; }
+  .notebook-game .question-header { gap: 8px; }
+  .notebook-game .question-text, .notebook-game .choice-text, .notebook-game .match-item { overflow-wrap: anywhere; }
+  .notebook-game .question-illustration { width: 46px; height: 46px; min-width: 46px; font-size: 1.6rem !important; }
+  .notebook-game .btn-sm, .notebook-levels-nav button { min-height: 44px; }
+  .notebook-levels-nav { gap: 5px; }
+  .notebook-levels-nav button { padding: 5px 8px; flex: 1 1 120px; }
+  .notebook-levels-cover { padding: 20px 14px 16px 22px; }
+  .notebook-levels-head .subject-icon { width: 42px; height: 42px; font-size: 1.5rem; }
+  .notebook-levels-head p { font-size: .9rem; }
+  .notebook-levels-head small { letter-spacing: .03em; }
+  .notebook-level-card { padding: 12px; gap: 10px; }
+  .notebook-level-card .level-card-side { flex-wrap: wrap; }
+  .notebook-level-card .level-card-main { min-width: 0; }
+  .notebook-level-card .pill { white-space: normal; }
+  .summary-level-head { flex-wrap: wrap; }
+  .summary-level-head > div { flex-basis: 140px; }
+  .summary-level-card, .summary-stat-box { padding: 10px 12px; }
+  .summary-grid { gap: 8px; }
+  .summary-mascot svg { width: 88px; height: auto; }
+  .summary-sheet { gap: 10px; }
   .notebook-game .notebook-sheet { padding: 20px 12px 14px 30px; }
   .notebook-game .notebook-sheet::before { left: 18px; }
 }

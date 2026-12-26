@@ -55,11 +55,9 @@ export function renderHomeScreen(container, navigate) {
         </div>
 
         <div class="home-hero-text">
-          <span class="pill pill-gold">✨ Cahier de vacances interactif</span>
           <h1 class="home-title">Cap sur la Rentrée !</h1>
           <p class="home-lead">
-            Bonjour <strong>${escapeHtml(state.playerName)}</strong> ! Ouvre les cahiers de ta classe
-            <strong>${gradeLabel}</strong>, résous les défis et gagne des points pour faire monter ton niveau&nbsp;!
+            Bonjour <strong>${escapeHtml(state.playerName)}</strong> ! Prêt à ouvrir ton cahier de vacances ?
           </p>
 
           <div class="hero-stats">
@@ -92,12 +90,10 @@ export function renderHomeScreen(container, navigate) {
             </div>
           </div>
           <div class="home-quick-actions">
+            <button type="button" class="btn-primary btn-sm" id="btn-continue-grade">Ouvrir ma classe de ${gradeLabel} →</button>
             <button type="button" class="btn-secondary btn-sm" data-open-quests>
-              🎯 Quêtes du jour
+              Quêtes et boutique
               <span class="pill pill-gold">${questSummary.completedCount}/${questSummary.totalCount}</span>
-            </button>
-            <button type="button" class="btn-teal btn-sm" data-open-quests>
-              🛍 Boutique
             </button>
           </div>
         </div>
@@ -203,7 +199,7 @@ export function renderHomeScreen(container, navigate) {
         <div class="section-heading">
           <div>
             <h2>📚 Choisis ta classe et ta mascotte</h2>
-            <p>Choisis une classe pour ouvrir les cahiers des ${SUBJECT_COUNTS.cm2} matières.</p>
+            <p>Choisis une classe pour découvrir ses matières et ses jeux.</p>
           </div>
         </div>
         <div class="grid-cards grade-grid">
@@ -261,7 +257,7 @@ export function renderHomeScreen(container, navigate) {
 
       <section class="home-tips">
         <div class="home-tip"><span>1</span><strong>Choisis ta classe</strong><small>CE2, CM1, CM2 ou 6e (bêta)</small></div>
-        <div class="home-tip"><span>2</span><strong>Ouvre un cahier</strong><small>${SUBJECT_COUNTS.cm2} matières à explorer</small></div>
+        <div class="home-tip"><span>2</span><strong>Ouvre un cahier</strong><small>Choisis la matière à explorer</small></div>
         <div class="home-tip"><span>3</span><strong>Gagne des points</strong><small>Monte de niveau et débloque des trésors</small></div>
       </section>
     `;
@@ -274,6 +270,9 @@ export function renderHomeScreen(container, navigate) {
     };
     container.querySelector('#btn-new-student').addEventListener('click', openCreate);
     container.querySelector('#btn-new-student-card').addEventListener('click', openCreate);
+    container.querySelector('#btn-continue-grade').addEventListener('click', () => {
+      navigate('hub', { grade: previewGrade });
+    });
     container.querySelectorAll('[data-open-quests]').forEach((btn) => {
       btn.addEventListener('click', () => navigate('quests', { grade: previewGrade, from: 'home' }));
     });
@@ -284,6 +283,7 @@ export function renderHomeScreen(container, navigate) {
         if (id === loadSave().activeStudentId) return;
         switchStudent(id);
         render();
+        [...container.querySelectorAll('[data-student-card]')].find((el) => el.dataset.studentCard === id)?.focus({ preventScroll: true });
       };
       card.addEventListener('click', (e) => {
         if (e.target.closest('[data-edit-student]')) return;
@@ -322,6 +322,7 @@ export function renderHomeScreen(container, navigate) {
         if (active) active.grade = btn.dataset.pickGrade;
         saveState(current);
         render();
+        container.querySelector(`[data-pick-grade="${btn.dataset.pickGrade}"].is-active`)?.focus({ preventScroll: true });
       });
     });
 

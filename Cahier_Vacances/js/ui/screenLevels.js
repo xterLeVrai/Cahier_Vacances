@@ -8,7 +8,6 @@ import {
   isDifficultyUnlocked
 } from '../engine/quizEngine.js';
 import { getLevelBonusLabel } from '../engine/levelEngine.js';
-import { getSpendablePoints } from '../engine/shopEngine.js';
 import { notebookRings, notebookThemeStyle, escapeHtml } from './notebookDecor.js';
 import { openImagier } from './english.js';
 import { lessonItem, bindLessonAudio } from './lessonView.js';
@@ -64,7 +63,7 @@ export async function renderLevelsScreen(container, params, navigate) {
     <div class="notebook-levels" style="${notebookThemeStyle(subjectId)}">
       <div class="notebook-levels-nav">
         <button type="button" class="btn-ghost" id="btn-back-hub">← Retour aux matières (${escapeHtml(gradeData.label)})</button>
-        <span class="pill">${escapeHtml(subject.icon)} ${escapeHtml(subject.name)}</span>
+        <button type="button" class="btn-secondary btn-sm" id="btn-go-levels">Choisir mon niveau ↓</button>
       </div>
 
       <section class="notebook-levels-cover">
@@ -76,14 +75,9 @@ export async function renderLevelsScreen(container, params, navigate) {
             <small>Cahier de vacances • ${escapeHtml(gradeData.label)}</small>
             <h1>${escapeHtml(subject.name)}</h1>
             <p>
-              Obtiens au moins <strong>${UNLOCK_THRESHOLD} %</strong> de bonnes réponses pour débloquer le niveau suivant
-              et gagner des points pour monter de niveau.
+              Débloque le niveau suivant avec au moins <strong>${UNLOCK_THRESHOLD} %</strong> de bonnes réponses.
             </p>
           </div>
-        </div>
-        <div class="notebook-levels-foot">
-          <span>Choisis ton niveau : 🌱 Facile • 🚀 Moyen • 🏆 Difficile</span>
-          <span>🪙 ${getSpendablePoints(state)} points disponibles</span>
         </div>
       </section>
 
@@ -131,6 +125,7 @@ export async function renderLevelsScreen(container, params, navigate) {
                   type="button"
                   class="${unlocked ? 'btn-primary' : 'btn-secondary'}"
                   data-difficulty="${diff.id}"
+                  aria-label="${unlocked ? 'Jouer' : 'Verrouillé'} : niveau ${escapeHtml(diff.label)}"
                   ${unlocked && exos.length > 0 ? '' : 'disabled'}
                 >
                   ${unlocked ? 'Jouer →' : '🔒 Verrouillé'}
@@ -144,6 +139,11 @@ export async function renderLevelsScreen(container, params, navigate) {
   `;
 
   bindLessons(container, grade, navigate);
+  container.querySelector('#btn-go-levels').addEventListener('click', () => {
+    const list = container.querySelector('.notebook-level-list');
+    list.querySelector('[data-difficulty]:not(:disabled)')?.focus({ preventScroll: true });
+    list.scrollIntoView({ block: 'start' });
+  });
   container.querySelector('#btn-back-hub').addEventListener('click', () =>
     navigate('hub', { grade })
   );
