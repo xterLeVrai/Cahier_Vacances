@@ -1,3 +1,5 @@
+import { lessonsForMistake } from '../engine/lessonMatch.js';
+import { lessonItem, bindLessonAudio } from './lessonView.js';
 import { usesKeyboard } from './access.js';
 import { loadGradeData, getExercisesFor, pickSeriesWithHistory, generateGames } from '../engine/dataLoader.js';
 import { validateExerciseAnswer } from '../engine/validators.js';
@@ -23,6 +25,28 @@ import { say, learnEnglish, makeSpeakable, listenList, bindListenList } from './
 import { generateQuestions } from '../engine/dynamicQuestions.js';
 import { applyProgramme } from '../engine/programme.js';
 import { MODES, buildMode, today } from './modes.js';
+
+// Après une erreur : la leçon s'ouvre sur place, sans quitter la partie
+function offerLesson(box, grade, exo) {
+  const { lessons, matched } = lessonsForMistake(grade, exo);
+  if (!lessons.length) return;
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'btn-secondary btn-sm lesson-open';
+  button.setAttribute('aria-expanded', 'false');
+  button.textContent = matched ? '📖 Revoir la leçon' : '📖 Voir les leçons';
+  const panel = document.createElement('div');
+  panel.className = 'lessons lesson-panel';
+  panel.hidden = true;
+  panel.innerHTML = lessons.map((l) => lessonItem(l)).join('');
+  if (matched) panel.querySelector('details').open = true;
+  bindLessonAudio(panel);
+  button.addEventListener('click', () => {
+    panel.hidden = !panel.hidden;
+    button.setAttribute('aria-expanded', String(!panel.hidden));
+  });
+  box.append(button, panel);
+}
 
 function shuffleArray(items) {
   const arr = [...items];
@@ -250,6 +274,7 @@ export async function renderGameScreen(container, params, navigate) {
         ${subjectId === 'anglais' ? listenList(exo) : ''}
       `;
       bindListenList(feedbackEl);
+      if (!isCorrect) offerLesson(feedbackEl, grade, { ...exo, subject: exo.subject || subjectId });
       feedbackEl.classList.remove('hidden');
 
       const isLast = currentIndex === exercises.length - 1;

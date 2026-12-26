@@ -11,6 +11,7 @@ import {
 } from './mascotRenderer.js';
 import { escapeHtml } from './notebookDecor.js';
 import { openStudentModal } from './studentModal.js';
+import { SUBJECT_COUNTS } from '../engine/dataLoader.js';
 
 const GRADE_CARDS = [
   { id: 'ce2', label: 'CE2', age: '8-9 ans', desc: 'Les bases du cycle 2 : lecture, calcul et découverte.', ready: true },
@@ -202,13 +203,13 @@ export function renderHomeScreen(container, navigate) {
         <div class="section-heading">
           <div>
             <h2>📚 Choisis ta classe et ta mascotte</h2>
-            <p>Choisis une classe pour ouvrir les cahiers des 12 matières.</p>
+            <p>Choisis une classe pour ouvrir les cahiers des ${SUBJECT_COUNTS.cm2} matières.</p>
           </div>
         </div>
         <div class="grid-cards grade-grid">
           ${GRADE_CARDS.map((g) => {
             const stars = countGradeStars(state, g.id);
-            const maxStars = (g.id === '6e' ? 7 : 11) * 3 * 3;
+            const maxStars = SUBJECT_COUNTS[g.id] * 3 * 3;
             const pct = Math.min(100, Math.round((stars / maxStars) * 100));
             const species = getMascotForGrade(state, g.id);
             const info = getMascotInfo(species);
@@ -249,7 +250,7 @@ export function renderHomeScreen(container, navigate) {
                 </div>
 
                 <div class="grade-card-foot">
-                  ${g.id === '6e' ? '<span class="pill pill-gold">Bêta • 7 matières</span>' : g.ready ? '<span class="pill pill-teal">Complet • 12 matières</span>' : '<span class="pill">Bientôt</span>'}
+                  ${g.id === '6e' ? `<span class="pill pill-gold">Bêta • ${SUBJECT_COUNTS['6e']} matières</span>` : g.ready ? `<span class="pill pill-teal">Complet • ${SUBJECT_COUNTS[g.id]} matières</span>` : '<span class="pill">Bientôt</span>'}
                   <span class="grade-open">Ouvrir →</span>
                 </div>
               </div>
@@ -260,7 +261,7 @@ export function renderHomeScreen(container, navigate) {
 
       <section class="home-tips">
         <div class="home-tip"><span>1</span><strong>Choisis ta classe</strong><small>CE2, CM1, CM2 ou 6e (bêta)</small></div>
-        <div class="home-tip"><span>2</span><strong>Ouvre un cahier</strong><small>12 matières à explorer</small></div>
+        <div class="home-tip"><span>2</span><strong>Ouvre un cahier</strong><small>${SUBJECT_COUNTS.cm2} matières à explorer</small></div>
         <div class="home-tip"><span>3</span><strong>Gagne des points</strong><small>Monte de niveau et débloque des trésors</small></div>
       </section>
     `;
