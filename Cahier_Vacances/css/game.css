@@ -1968,3 +1968,5 @@
 .lesson-panel { width: 100%; text-align: left; flex-basis: 100%; grid-column: 1 / -1; }
 .lesson-panel[hidden] { display: none; }
 .lesson-panel { max-height: 22rem; overflow-y: auto; }
+.expert-review > summary { cursor: pointer; font-weight: 800; min-height: 32px; }
+.expert-title { margin: 14px 0 6px; }

@@ -276,5 +276,294 @@ export const POEM_TEXTS = [
     "Il dit : « Printemps, tu peux venir ! »"
    ]
   ]
+ },
+ {
+  "id": "lionrat",
+  "title": "Le Lion et le Rat",
+  "author": "Jean de La Fontaine",
+  "source": "https://fr.wikisource.org/wiki/Fables_de_La_Fontaine_(%C3%A9d._1874)%2FLe_Lion_et_le_Rat",
+  "stanzas": [
+   [
+    "Il faut, autant qu’on peut, obliger tout le monde :",
+    "On a souvent besoin d’un plus petit que soi.",
+    "De cette vérité deux fables feront foi ;",
+    "Tant la chose en preuves abonde.",
+    "Entre les pattes d’un lion",
+    "Un rat sortit de terre assez à l’étourdie.",
+    "Le roi des animaux, en cette occasion,",
+    "Montra ce qu’il était, et lui donna la vie.",
+    "Ce bienfait ne fut pas perdu.",
+    "Quelqu’un aurait-il jamais cru",
+    "Qu’un lion d’un rat eût affaire ?",
+    "Cependant il advint qu’au sortir des forêts",
+    "Ce lion fut pris dans des rets,",
+    "Dont ses rugissements ne le purent défaire.",
+    "Sire rat accourut, et fit tant par ses dents",
+    "Qu’une maille rongée emporta tout l’ouvrage.",
+    "Patience et longueur de temps",
+    "Font plus que force ni que rage."
+   ]
+  ]
+ },
+ {
+  "id": "grenouille",
+  "title": "La Grenouille qui se veut faire aussi grosse que le Bœuf",
+  "author": "Jean de La Fontaine",
+  "source": "https://fr.wikisource.org/wiki/Fables_de_La_Fontaine_(%C3%A9d._1874)%2FLa_Grenouille_qui_se_veut_faire_aussi_grosse_que_le_B%C5%93uf",
+  "stanzas": [
+   [
+    "Une grenouille vit un bœuf",
+    "Qui lui sembla de belle taille.",
+    "Elle, qui n’était pas grosse en tout comme un œuf,",
+    "Envieuse, s’étend, et s’enfle, et se travaille",
+    "Pour égaler l’animal en grosseur ;",
+    "Disant : Regardez bien, ma sœur ;",
+    "Est-ce assez ? dites-moi ; n’y suis-je point encore ? —",
+    "Nenni. — M’y voici donc ? — Point du tout. — M’y voilà ? —",
+    "Vous n’en approchez point. La chétive pécore",
+    "S’enfla si bien qu’elle creva.",
+    "Le monde est plein de gens qui ne sont pas plus sages :",
+    "Tout bourgeois veut bâtir comme les grands seigneurs,",
+    "Tout petit prince a des ambassadeurs,",
+    "Tout marquis veut avoir des pages."
+   ]
+  ]
+ },
+ {
+  "id": "raisins",
+  "title": "Le Renard et les Raisins",
+  "author": "Jean de La Fontaine",
+  "source": "https://fr.wikisource.org/wiki/Fables_de_La_Fontaine_(%C3%A9d._1874)%2FLe_Renard_et_les_Raisins",
+  "stanzas": [
+   [
+    "Certain renard gascon, d’autres disent normand,",
+    "Mourant presque de faim, vit au haut d’une treille"
+   ],
+   [
+    "Des raisins, mûrs apparemment,",
+    "Et couverts d’une peau vermeille.",
+    "Le galant en eût fait volontiers un repas ;",
+    "Mais comme il n’y pouvait atteindre :",
+    "Ils sont trop verts, dit-il, et bons pour des goujats.",
+    "Fit-il pas mieux que de se plaindre ?"
+   ]
+  ]
+ },
+ {
+  "id": "semailles",
+  "title": "Saison des semailles. Le soir",
+  "author": "Victor Hugo",
+  "source": "https://fr.wikisource.org/wiki/Saison_des_semailles._Le_soir",
+  "stanzas": [
+   [
+    "C’est le moment crépusculaire.",
+    "J’admire, assis sous un portail,",
+    "Ce reste de jour dont s’éclaire",
+    "La dernière heure du travail."
+   ],
+   [
+    "Dans les terres, de nuit baignées,",
+    "Je contemple, ému, les haillons",
+    "D’un vieillard qui jette à poignées",
+    "La moisson future aux sillons."
+   ],
+   [
+    "Sa haute silhouette noire",
+    "Domine les profonds labours.",
+    "On sent à quel point il doit croire",
+    "À la fuite utile des jours."
+   ],
+   [
+    "Il marche dans la plaine immense,",
+    "Va, vient, lance la graine au loin,",
+    "Rouvre sa main, et recommence,",
+    "Et je médite, obscur témoin,"
+   ],
+   [
+    "Pendant que, déployant ses voiles,",
+    "L’ombre, où se mêle une rumeur,",
+    "Semble élargir jusqu’aux étoiles",
+    "Le geste auguste du semeur."
+   ]
+  ]
+ },
+ {
+  "id": "saadi",
+  "title": "Les Roses de Saadi",
+  "author": "Marceline Desbordes-Valmore",
+  "source": "https://fr.wikisource.org/wiki/Po%C3%A9sies_in%C3%A9dites_(Marceline_Desbordes-Valmore)%2FLes_Roses_de_Saadi",
+  "stanzas": [
+   [
+    "J’ai voulu, ce matin, te rapporter des roses ;",
+    "Mais j’en avais tant pris dans mes ceintures closes",
+    "Que les nœuds trop serrés n’ont pu les contenir."
+   ],
+   [
+    "Les nœuds ont éclaté. Les roses envolées",
+    "Dans le vent, à la mer s’en sont toutes allées.",
+    "Elles ont suivi l’eau pour ne plus revenir."
+   ],
+   [
+    "La vague en a paru rouge et comme enflammée :",
+    "Ce soir ma robe encore en est toute embaumée…",
+    "Respires-en sur moi l’odorant souvenir."
+   ]
+  ]
+ },
+ {
+  "id": "albatros",
+  "title": "L’Albatros",
+  "author": "Charles Baudelaire",
+  "source": "https://fr.wikisource.org/wiki/Les_Fleurs_du_mal_(1861)%2FL%E2%80%99Albatros",
+  "stanzas": [
+   [
+    "Souvent, pour s’amuser, les hommes d’équipage",
+    "Prennent des albatros, vastes oiseaux des mers,",
+    "Qui suivent, indolents compagnons de voyage,",
+    "Le navire glissant sur les gouffres amers."
+   ],
+   [
+    "À peine les ont-ils déposés sur les planches,",
+    "Que ces rois de l’azur, maladroits et honteux,",
+    "Laissent piteusement leurs grandes ailes blanches",
+    "Comme des avirons traîner à côté d’eux."
+   ],
+   [
+    "Ce voyageur ailé, comme il est gauche et veule !",
+    "Lui, naguère si beau, qu’il est comique et laid !",
+    "L’un agace son bec avec un brûle-gueule,",
+    "L’autre mime, en boitant, l’infirme qui volait !"
+   ],
+   [
+    "Le Poëte est semblable au prince des nuées",
+    "Qui hante la tempête et se rit de l’archer ;",
+    "Exilé sur le sol au milieu des huées,",
+    "Ses ailes de géant l’empêchent de marcher."
+   ]
+  ]
+ },
+ {
+  "id": "sensation",
+  "title": "Sensation",
+  "author": "Arthur Rimbaud",
+  "source": "https://fr.wikisource.org/wiki/Po%C3%A9sies_(Rimbaud)%2F%C3%A9d._Vanier%2C_1895%2FSensation",
+  "stanzas": [
+   [
+    "Par les soirs bleus d’été, j’irai dans les sentiers,",
+    "Picoté par les blés, fouler l’herbe menue :",
+    "Rêveur, j’en sentirai la fraîcheur à mes pieds.",
+    "Je laisserai le vent baigner ma tête nue !"
+   ],
+   [
+    "Je ne parlerai pas, je ne penserai rien :",
+    "Mais l’amour infini me montera dans l’âme,",
+    "Et j’irai loin, bien loin, comme un bohémien",
+    "Par la Nature, — heureux comme avec une femme."
+   ]
+  ]
+ },
+ {
+  "id": "boheme",
+  "title": "Ma Bohème",
+  "author": "Arthur Rimbaud",
+  "source": "https://fr.wikisource.org/wiki/%C5%92uvres_(Rimbaud)%2FPo%C3%A9sies%2FMa_Boh%C3%A8me",
+  "stanzas": [
+   [
+    "Je m’en allais, les poings dans mes poches crevées ;",
+    "Mon paletot aussi devenait idéal ;",
+    "J’allais sous le ciel, Muse ! et j’étais ton féal ;",
+    "Oh ! là là ! que d’amours splendides j’ai rêvées !"
+   ],
+   [
+    "Mon unique culotte avait un large trou.",
+    "— Petit-Poucet rêveur, j’égrenais dans ma course",
+    "Des rimes. Mon auberge était à la Grande-Ourse.",
+    "— Mes étoiles au ciel avaient un doux frou-frou"
+   ],
+   [
+    "Et je les écoutais, assis au bord des routes,",
+    "Ces bons soirs de septembre où je sentais des gouttes",
+    "De rosée à mon front, comme un vin de vigueur ;"
+   ],
+   [
+    "Où, rimant au milieu des ombres fantastiques.",
+    "Comme des lyres, je tirais les élastiques",
+    "De mes souliers blessés, un pied près de mon cœur !"
+   ]
+  ]
+ },
+ {
+  "id": "mirabeau",
+  "title": "Le Pont Mirabeau",
+  "author": "Guillaume Apollinaire",
+  "source": "https://fr.wikisource.org/wiki/Alcools%2FLe_Pont_Mirabeau",
+  "stanzas": [
+   [
+    "Sous le pont Mirabeau coule la Seine",
+    "Et nos amours",
+    "Faut-il qu’il m’en souvienne",
+    "La joie venait toujours après la peine"
+   ],
+   [
+    "Vienne la nuit sonne l’heure",
+    "Les jours s’en vont je demeure"
+   ],
+   [
+    "Les mains dans les mains restons face à face",
+    "Tandis que sous",
+    "Le pont de nos bras passe",
+    "Des éternels regards l’onde si lasse"
+   ],
+   [
+    "Vienne la nuit sonne l’heure",
+    "Les jours s’en vont je demeure"
+   ],
+   [
+    "L’amour s’en va comme cette eau courante",
+    "L’amour s’en va",
+    "Comme la vie est lente",
+    "Et comme l’Espérance est violente"
+   ],
+   [
+    "Vienne la nuit sonne l’heure",
+    "Les jours s’en vont je demeure"
+   ],
+   [
+    "Passent les jours et passent les semaines",
+    "Ni temps passé",
+    "Ni les amours reviennent",
+    "Sous le pont Mirabeau coule la Seine"
+   ],
+   [
+    "Vienne la nuit sonne l’heure",
+    "Les jours s’en vont je demeure"
+   ]
+  ]
+ },
+ {
+  "id": "saltimbanques",
+  "title": "Saltimbanques",
+  "author": "Guillaume Apollinaire",
+  "source": "https://fr.wikisource.org/wiki/Alcools%2FSaltimbanques",
+  "stanzas": [
+   [
+    "Dans la plaine les baladins",
+    "S’éloignent au long des jardins",
+    "Devant l’huis des auberges grises",
+    "Par les villages sans églises"
+   ],
+   [
+    "Et les enfants s’en vont devant",
+    "Les autres suivent en rêvant",
+    "Chaque arbre fruitier se résigne",
+    "Quand de très loin ils lui font signe"
+   ],
+   [
+    "Ils ont des poids ronds ou carrés",
+    "Des tambours des cerceaux dorés",
+    "L’ours et le singe animaux sages",
+    "Quêtent des sous sur leur passage"
+   ]
+  ]
  }
 ];

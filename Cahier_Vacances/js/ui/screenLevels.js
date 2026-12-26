@@ -1,4 +1,4 @@
-import { lessonsFor } from '../engine/lessons.js';
+import { lessonsFor, expertLessonsFor } from '../engine/lessons.js';
 import { loadSave } from '../storage/saveManager.js';
 import { loadGradeData, getExercisesFor } from '../engine/dataLoader.js';
 import {
@@ -28,6 +28,13 @@ function clockHtml(time) {
   </figure>`;
 }
 
+function expertHtml(grade, subjectId) {
+  const lessons = expertLessonsFor(grade, subjectId);
+  if (!lessons.length) return '';
+  return `<h3 class="expert-title">🚀 Pour le Défi expert</h3>
+    ${lessons.map((l) => lessonItem(l, { listen: subjectId !== 'anglais' })).join('')}`;
+}
+
 function lessonsHtml(grade, subjectId) {
   const lessons = lessonsFor(grade, subjectId);
   if (!lessons.length) return '';
@@ -38,6 +45,7 @@ function lessonsHtml(grade, subjectId) {
       listen: subjectId !== 'anglais',
       extra: l.clocks.length ? `<div class="lesson-clocks">${l.clocks.map(clockHtml).join('')}</div><p class="lessons-note">Petite aiguille en rouge, grande aiguille en bleu.</p><button type="button" class="btn-primary btn-sm lesson-practice">🖐️ Je m’entraîne avec l’horloge</button>` : ''
     })).join('')}
+    ${expertHtml(grade, subjectId)}
   </section>`;
 }
 

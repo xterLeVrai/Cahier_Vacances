@@ -1,6 +1,7 @@
 /** Affichage des leçons, commun aux cahiers et aux ateliers. */
 import { escapeHtml } from './notebookDecor.js';
 import { FIGURES } from './lessonFigures.js';
+import { frenchVoice } from './speech.js';
 
 export function lessonItem(l, { extra = '', listen = true } = {}) {
   return `<details class="lesson">
@@ -23,6 +24,8 @@ export function bindLessonAudio(container) {
     const speech = new SpeechSynthesisUtterance([...parts].map((el) => el.textContent.replace('💡 ', '')).join('. '));
     speech.lang = 'fr-FR';
     speech.rate = 0.95;
+    const voice = frenchVoice();
+    if (voice) speech.voice = voice;
     window.speechSynthesis.speak(speech);
   }));
 }

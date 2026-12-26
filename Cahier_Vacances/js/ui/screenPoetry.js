@@ -4,7 +4,8 @@ import { lessonItem, bindLessonAudio } from './lessonView.js';
 import { POEM_TEXTS } from '../engine/poemTexts.js';
 import { shell, quiz, ordering, shuffle, rand, reward, say } from './discoverKit.js';
 import { sfx } from './soundManager.js';
-import { canSpeak } from './speech.js';
+import { canSpeak, frenchVoice } from './speech.js';
+import { POEM_TIMES } from '../engine/poemTimes.js';
 import { escapeHtml } from './notebookDecor.js';
 
 // Pour chaque poème : un emoji, des paires de vers qui riment (rang du vers), des questions de compréhension.
@@ -40,47 +41,97 @@ const EXTRA = {
   printemps: { icon: '🌼', rhymes: [[0, 2], [1, 3], [5, 7], [8, 10], [12, 14], [13, 15], [21, 23], [25, 27], [29, 31]], quiz: [
     ['Quel mois prépare le printemps ?', 'Mars', ['Juin', 'Décembre'], '« Mars qui rit, malgré les averses ».'],
     ['Comment est représenté le mois de mars ?', 'Comme une personne qui travaille en secret', ['Comme un animal endormi', 'Comme une machine'], 'Donner des gestes humains à une chose s’appelle une personnification.'],
-    ['Quelle fleur a des « grelots d’argent » ?', 'Le muguet', ['La rose', 'La violette'], 'Ses petites clochettes blanches ressemblent à des grelots.']] }
+    ['Quelle fleur a des « grelots d’argent » ?', 'Le muguet', ['La rose', 'La violette'], 'Ses petites clochettes blanches ressemblent à des grelots.']] },
+  lionrat: { icon: '🦁', rhymes: [[0,3],[1,2],[4,6],[5,7],[8,9],[11,12],[10,13],[15,17]], quiz: [["Qui sauve le lion ?","Le rat",["Un autre lion","Un chasseur"],"Il ronge une maille du filet."],["Dans quoi le lion est-il pris ?","Dans un filet",["Dans un trou","Dans une cage"],"Les « rets » sont des filets."],["Quelle est la leçon ?","On a souvent besoin d’un plus petit que soi",["Le plus fort gagne toujours","Il faut se méfier des rats"],"C’est le deuxième vers."]] },
+  grenouille: { icon: '🐸', rhymes: [[0,2],[1,3],[4,5],[6,8],[7,9],[10,13],[11,12]], quiz: [["Que veut la grenouille ?","Devenir aussi grosse que le bœuf",["Sauter plus haut que lui","Devenir son amie"],"Elle s’enfle pour l’égaler."],["Que lui arrive-t-il ?","Elle crève",["Elle devient un bœuf","Elle s’envole"],"Elle s’est trop enflée."],["De qui la fable se moque-t-elle ?","De ceux qui veulent paraître plus grands qu’ils ne sont",["Des fermiers","Des gens timides"],"La morale est dans les quatre derniers vers."]] },
+  raisins: { icon: '🍇', rhymes: [[0,2],[1,3],[4,6],[5,7]], quiz: [["Où sont les raisins ?","En haut d’une treille",["Dans un panier","Par terre"],"Une treille est une vigne qui grimpe sur un support."],["Pourquoi le renard ne les mange-t-il pas ?","Il ne peut pas les atteindre",["Il n’a pas faim","Ils sont gâtés"],"Il meurt presque de faim."],["Pourquoi dit-il qu’ils sont trop verts ?","Pour cacher sa déception",["Parce qu’ils ne sont pas mûrs","Pour faire rire"],"Le poème dit qu’ils sont « mûrs apparemment »."]] },
+  semailles: { icon: '🌱', rhymes: [[0,2],[1,3],[4,6],[5,7],[8,10],[9,11],[12,14],[13,15],[16,18],[17,19]], quiz: [["À quel moment de la journée sommes-nous ?","Au crépuscule",["À l’aube","À midi"],"« C’est le moment crépusculaire »."],["Que fait le vieillard ?","Il sème",["Il moissonne","Il dort"],"Il lance la graine dans les sillons."],["Qu’est-ce que « la moisson future » ?","Les graines qui donneront la récolte",["Un outil","Un vêtement"],"Les graines semées deviendront la moisson."]] },
+  saadi: { icon: '🌹', rhymes: [[0,1],[2,5],[3,4],[6,7]], quiz: [["Que voulait-elle rapporter ?","Des roses",["Des coquillages","Des fruits"],"C’est le premier vers."],["Où sont parties les roses ?","À la mer",["Dans la forêt","Chez un voisin"],"Le vent les a emportées."],["Que reste-t-il le soir ?","Leur parfum sur la robe",["Une rose dans sa main","Des épines"],"« Ma robe encore en est toute embaumée »."]] },
+  albatros: { icon: '🕊️', rhymes: [[0,2],[1,3],[4,6],[5,7],[8,10],[9,11],[12,14],[13,15]], quiz: [["Qui attrape les albatros ?","Les hommes d’équipage",["Des pêcheurs sur la plage","Des enfants"],"Ils le font pour s’amuser."],["Pourquoi l’oiseau marche-t-il mal sur le bateau ?","Ses ailes sont trop grandes",["Il est trop vieux","Le sol est glacé"],"« Ses ailes de géant l’empêchent de marcher »."],["À qui l’albatros est-il comparé ?","Au poète",["Au capitaine","À l’archer"],"« Le Poëte est semblable au prince des nuées »."]] },
+  sensation: { icon: '🌾', rhymes: [[0,2],[1,3],[4,6],[5,7]], quiz: [["En quelle saison le poète se promènera-t-il ?","En été",["En hiver","En automne"],"« Par les soirs bleus d’été »."],["Que fera le vent ?","Baigner sa tête nue",["Emporter son chapeau","Casser des branches"],"Il ne porte rien sur la tête."],["Est-ce qu’il parlera en marchant ?","Non",["Oui, aux oiseaux","Oui, à un ami"],"« Je ne parlerai pas »."]] },
+  boheme: { icon: '✨', rhymes: [[0,3],[1,2],[4,7],[5,6],[8,9],[10,13],[11,12]], quiz: [["Comment sont les poches du poète ?","Trouées",["Pleines d’or","Neuves"],"« Les poings dans mes poches crevées »."],["Où est son « auberge » ?","Sous les étoiles de la Grande Ourse",["Dans un village","Chez sa mère"],"Il dort dehors, sous le ciel."],["Que sème-t-il en marchant ?","Des rimes",["Des cailloux","Des graines"],"Comme le Petit Poucet, mais avec des vers."]] },
+  mirabeau: { icon: '🌉', rhymes: [[0,3],[4,5],[6,8],[12,14],[18,20]], quiz: [["Quel fleuve coule sous le pont ?","La Seine",["La Loire","Le Rhône"],"C’est le premier vers."],["Comment appelle-t-on les deux vers qui reviennent ?","Un refrain",["Un titre","Une morale"],"« Vienne la nuit sonne l’heure » revient quatre fois."],["À quoi l’amour est-il comparé ?","À l’eau qui coule",["À un pont","À la nuit"],"« L’amour s’en va comme cette eau courante »."]] },
+  saltimbanques: { icon: '🎪', rhymes: [[0,1],[2,3],[4,5],[6,7],[8,9],[10,11]], quiz: [["Qui sont les baladins ?","Des artistes qui vont de village en village",["Des marchands","Des soldats"],"Ils font des spectacles sur les routes."],["Quels animaux les accompagnent ?","Un ours et un singe",["Un lion et un tigre","Un chien et un chat"],"« L’ours et le singe animaux sages »."],["Que manque-t-il dans ce poème ?","La ponctuation",["Les rimes","Les vers"],"Apollinaire a choisi de ne pas en mettre."]] }
 };
 
 const lines = (poem) => poem.stanzas.flat();
 const lastWord = (line) => (line.match(/[\p{L}’'-]+(?=[^\p{L}]*$)/u) || [''])[0];
 const ALL_ENDS = POEM_TEXTS.flatMap((p) => EXTRA[p.id].rhymes.map(([, b]) => lastWord(lines(p)[b]).toLowerCase()));
 
+/* Lecture enregistrée (voix de synthèse) ; la voix de l'appareil sert de secours. */
 function readTab(body, poem) {
-  let speaking = false;
+  let playing = false;
+  let audio = null;
+  let slow = false;
   body.innerHTML = `
     <p class="poem-author">${escapeHtml(poem.author)}</p>
-    <div class="map-chips">${canSpeak() ? '<button type="button" class="poem-listen">🔊 Écouter</button>' : ''}</div>
+    <div class="map-chips"><button type="button" class="poem-listen">🔊 Écouter</button><button type="button" class="poem-slow" aria-pressed="false">🐢 Plus lentement</button></div>
     <div class="poem">${poem.stanzas.map((s) => `<p>${s.map((l) => `<span>${escapeHtml(l)}</span>`).join('')}</p>`).join('')}</div>
-    <p class="poem-source">Texte du domaine public, repris de <a href="${poem.source}" target="_blank" rel="noopener">Wikisource</a>.</p>`;
+    <p class="poem-source">Texte du domaine public, repris de <a href="${poem.source}" target="_blank" rel="noopener">Wikisource</a>. La lecture est une voix de synthèse.</p>`;
   const button = body.querySelector('.poem-listen');
+  const slowButton = body.querySelector('.poem-slow');
   const spans = [...body.querySelectorAll('.poem span')];
+  let current = -1;
+  const mark = (i) => {
+    if (i === current) return;
+    current = i;
+    spans.forEach((el, k) => el.classList.toggle('is-read', k === i));
+    spans[i]?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  };
   const stop = () => {
-    speaking = false;
-    speechSynthesis.cancel();
-    spans.forEach((s) => s.classList.remove('is-read'));
+    playing = false;
+    audio?.pause();
+    audio = null;
+    window.speechSynthesis?.cancel();
+    mark(-1);
     button.textContent = '🔊 Écouter';
   };
-  button?.addEventListener('click', () => {
-    if (speaking) return stop();
-    speechSynthesis.cancel();
-    speaking = true;
-    button.textContent = '⏹️ Arrêter';
-    const voice = speechSynthesis.getVoices().find((v) => v.lang.startsWith('fr') && v.localService);
+  const withDevice = () => {
+    if (!canSpeak()) return stop();
+    const voice = frenchVoice();
     const next = (i) => {
-      spans.forEach((s, k) => s.classList.toggle('is-read', k === i));
+      mark(i);
       if (!body.isConnected || i >= spans.length) return stop();
       const u = new SpeechSynthesisUtterance(spans[i].textContent);
       u.lang = 'fr-FR';
-      u.rate = 0.85;
+      u.rate = slow ? 0.7 : 0.85;
       if (voice) u.voice = voice;
-      u.onend = () => { if (speaking && spans[i].isConnected) next(i + 1); };
-      spans[i].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      u.onend = () => { if (playing && spans[i].isConnected) next(i + 1); };
       speechSynthesis.speak(u);
     };
     next(0);
+  };
+  const withRecording = () => {
+    const player = new Audio(`./assets/sounds/poemes/${poem.id}.mp3`);
+    audio = player;
+    player.playbackRate = slow ? 0.85 : 1;
+    const times = POEM_TIMES[poem.id] || [];
+    let fallen = false;
+    const fallback = () => { if (!fallen && audio === player) { fallen = true; audio = null; withDevice(); } };
+    player.addEventListener('timeupdate', () => {
+      // On quitte la page ou l'onglet : la lecture s'arrête
+      if (!button.isConnected) return player.pause();
+      mark(times.filter((t) => t <= player.currentTime + 0.15).length - 1);
+    });
+    player.addEventListener('ended', stop);
+    player.addEventListener('error', fallback);
+    player.play().catch(fallback);
+  };
+  button.addEventListener('click', () => {
+    if (playing) return stop();
+    window.speechSynthesis?.cancel();
+    playing = true;
+    button.textContent = '⏹️ Arrêter';
+    withRecording();
   });
+  slowButton.addEventListener('click', () => {
+    slow = !slow;
+    slowButton.setAttribute('aria-pressed', String(slow));
+    if (audio) audio.playbackRate = slow ? 0.85 : 1;
+  });
+  // Un lecteur détaché continuerait de jouer : on surveille la sortie de l'écran
+  const watch = new MutationObserver(() => { if (!button.isConnected) { audio?.pause(); watch.disconnect(); } });
+  watch.observe(body.ownerDocument.body, { childList: true, subtree: true });
 }
 
 function heartTab(body, poem) {

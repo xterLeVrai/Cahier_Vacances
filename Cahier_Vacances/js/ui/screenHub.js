@@ -1,4 +1,6 @@
 import { MODES, sessionDone } from './modes.js';
+import { expertLessonsFor } from '../engine/lessons.js';
+import { lessonItem, bindLessonAudio } from './lessonView.js';
 import { loadSave } from '../storage/saveManager.js';
 import { loadGradeData, getSubjectExerciseCount } from '../engine/dataLoader.js';
 import { DIFFICULTIES, getLevelStats } from '../engine/quizEngine.js';
@@ -60,6 +62,15 @@ export async function renderHubScreen(container, params, navigate) {
           <small>${m.id === 'seance' && sessionDone(grade) ? '✓ Terminée pour aujourd’hui. À demain.' : m.desc}</small>
         </button>`).join('')}
     </section>
+
+    <details class="card lessons expert-review">
+      <summary>📖 Réviser pour le Défi expert</summary>
+      <p class="lessons-note">Des leçons courtes, rédigées avec une IA et pas encore relues par un enseignant.</p>
+      ${gradeData.subjects.map((subj) => {
+        const list = expertLessonsFor(grade, subj.id);
+        return list.length ? `<div style="${notebookThemeStyle(subj.id)}"><h3 class="expert-title">${subj.icon} ${escapeHtml(subj.name)}</h3>${list.map((l) => lessonItem(l, { listen: subj.id !== 'anglais' })).join('')}</div>` : '';
+      }).join('')}
+    </details>
 
     <h2 class="discover-title">Découvrir et expérimenter</h2>
     <section class="discover-row">
@@ -133,6 +144,7 @@ export async function renderHubScreen(container, params, navigate) {
     navigate('quests', { grade, from: 'hub' })
   );
 
+  bindLessonAudio(container.querySelector('.expert-review'));
   container.querySelectorAll('[data-mode]').forEach((btn) => {
     btn.addEventListener('click', () => navigate('game', { grade, mode: btn.dataset.mode }));
   });

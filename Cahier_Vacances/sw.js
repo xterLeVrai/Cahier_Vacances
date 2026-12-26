@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cap-rentree-v36';
+const CACHE_NAME = 'cap-rentree-v37';
 
 const ASSETS_TO_CACHE = [
   './',
@@ -23,6 +23,8 @@ const ASSETS_TO_CACHE = [
   './js/engine/bank/experts.js',
   './js/storage/sanitize.js',
   './js/engine/lessonMatch.js',
+  './js/engine/lessons/experts.js',
+  './js/engine/poemTimes.js',
   './js/ui/modes.js',
   './js/engine/lessons.js',
   './js/engine/lessons/sixieme.js',
@@ -50,6 +52,7 @@ const ASSETS_TO_CACHE = [
   './js/ui/screenPoetry.js',
   './js/ui/screenLab.js',
   './js/ui/geoLab.js',
+  './js/engine/geoShapes.js',
   './js/engine/geometry.js',
   './css/variables.css',
   './css/layout.css',
@@ -131,6 +134,7 @@ const ASSETS_TO_CACHE = [
   './js/ui/parentReport.js',
   ...['bell', 'flute', 'guitar', 'piano', 'violin'].flatMap((i) => ['C4', 'D4', 'E4', 'F4', 'G4', 'A4', 'B4', 'C5', 'D5'].map((n) => `./assets/sounds/${i}/${n}.mp3`)),
   './assets/sounds/drum/C3.mp3',
+  ...'albatros allee automne boheme ciel cigale corbeau demain grenouille lievre lionrat mirabeau printemps raisins saadi saltimbanques semailles sensation'.split(' ').map((p) => `./assets/sounds/poemes/${p}.mp3`),
   ...'animals dog cat horse cow pig sheep hen duck rabbit fish bird mouse food apple banana strawberry bread cheese egg carrot milk water cake rice ice-cream school book pen pencil ruler bag chair scissors computer colours red blue green yellow orange purple black white brown weather sun rain snow wind cloud rainbow storm body head eye ear nose mouth hand foot tooth transport bike car bus train plane boat numbers one two three four five six seven eight nine ten'
     .split(' ').map((w) => `./assets/sounds/en/${w}.mp3`)
 ];

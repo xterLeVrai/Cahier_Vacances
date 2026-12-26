@@ -1,52 +1,63 @@
 // Atelier de géométrie : figures, angles, symétrie, tour et surface, solides.
 import { quiz, shuffle, rand, reward, say } from './discoverKit.js';
 import { sfx } from './soundManager.js';
+import { SHAPES, LEVELS, shapeRound } from '../engine/geoShapes.js';
 
-const SHAPES = {
-  triangle: { many: 'les triangles', draw: () => '<polygon points="0,-34 34,28 -34,28"/>' },
-  carre: { many: 'les carrés', draw: () => '<rect x="-27" y="-27" width="54" height="54"/>' },
-  rectangle: { many: 'les rectangles (qui ne sont pas des carrés)', draw: () => '<rect x="-40" y="-20" width="80" height="40"/>' },
-  cercle: { many: 'les cercles', draw: () => '<circle r="30"/>' },
-  pentagone: { many: 'les pentagones (5 côtés)', draw: () => '<polygon points="0,-34 32,-11 20,28 -20,28 -32,-11"/>' },
-  hexagone: { many: 'les hexagones (6 côtés)', draw: () => '<polygon points="34,0 17,30 -17,30 -34,0 -17,-30 17,-30"/>' }
-};
+// Le niveau suit la classe, et l'enfant peut en changer
+let level = 1;
+export const setGeoGrade = (grade) => { level = { ce2: 0, cm1: 1, cm2: 1, '6e': 2 }[grade] ?? 1; };
+const levelChips = () => `<div class="map-chips geo-levels">${LEVELS.map((l, i) => `<button type="button" data-level="${i}" aria-pressed="${i === level}">${l.label}</button>`).join('')}</div>`;
+const bindLevels = (body, redraw) => body.querySelectorAll('[data-level]').forEach((b) => b.addEventListener('click', () => { level = Number(b.dataset.level); sfx('tick'); redraw(body); }));
+
 const COLORS = ['#ffb4a2', '#a5d8ff', '#c7f9cc', '#ffe08a', '#d9ccf5'];
+const drawShape = (id) => {
+  const { points, curve } = SHAPES[id];
+  return curve ? `<ellipse rx="${curve[0]}" ry="${curve[1]}"/>` : `<polygon points="${points.map((p) => p.map((v) => v.toFixed(1)).join(',')).join(' ')}"/>`;
+};
 
 function shapesTab(body) {
-  const names = Object.keys(SHAPES);
-  const wanted = names[rand(0, names.length - 1)];
-  const others = names.filter((n) => n !== wanted);
-  const list = shuffle([...Array(rand(3, 4)).fill(wanted), ...Array.from({ length: 8 }, (_, i) => others[i % others.length])]).slice(0, 12);
-  while (list.length < 12) list.push(others[rand(0, others.length - 1)]);
-  const total = list.filter((n) => n === wanted).length;
+  const { label, why, list, wanted } = shapeRound(level);
+  const total = wanted.filter(Boolean).length;
   let found = 0;
   body.innerHTML = `
-    <p class="disc-question">Touche tous ${SHAPES[wanted].many.replace(/^les /, 'les ')}. Ils peuvent être tournés.</p>
-    <div class="shape-grid">${list.map((n, i) => `<button type="button" data-shape="${n}" aria-label="Figure ${i + 1}"><svg viewBox="-50 -50 100 100" fill="${COLORS[i % COLORS.length]}" stroke="#23213a" stroke-width="3"><g transform="rotate(${n === 'cercle' ? 0 : rand(0, 11) * 15})">${SHAPES[n].draw()}</g></svg></button>`).join('')}</div>
-    <p class="disc-feedback" aria-live="polite">Trouvés : 0</p>
-    <button type="button" class="btn-secondary disc-again">Autres figures</button>`;
-  body.querySelectorAll('[data-shape]').forEach((b) => b.addEventListener('click', () => {
+    ${levelChips()}
+    <p class="disc-question">Touche tous ${label}. Attention, les figures sont tournées.</p>
+    <div class="shape-grid">${list.map((id, i) => `<button type="button" data-i="${i}" aria-label="Figure ${i + 1}"><svg viewBox="-50 -50 100 100" fill="${COLORS[i % COLORS.length]}" stroke="#23213a" stroke-width="2.5"><g transform="rotate(${rand(0, 23) * 15})">${drawShape(id)}</g></svg></button>`).join('')}</div>
+    <p class="disc-feedback" aria-live="polite">Trouvés : 0 sur ${total}</p>
+    <button type="button" class="btn-secondary disc-again">Autre défi</button>`;
+  const feedback = body.querySelector('.disc-feedback');
+  body.querySelectorAll('[data-i]').forEach((b) => b.addEventListener('click', () => {
     if (b.disabled) return;
-    if (b.dataset.shape !== wanted) { sfx('drop'); b.classList.add('is-bad'); setTimeout(() => b.classList.remove('is-bad'), 600); return; }
+    const i = Number(b.dataset.i);
+    if (!wanted[i]) {
+      sfx('drop');
+      b.classList.add('is-bad');
+      setTimeout(() => b.classList.remove('is-bad'), 900);
+      return say(feedback, `Non, ça, c’est ${SHAPES[list[i]].name}. ${why}`, false);
+    }
     b.disabled = true;
     b.classList.add('is-good');
     found++;
     sfx('pop');
-    say(body.querySelector('.disc-feedback'), found === total ? 'Bravo, tu les as tous trouvés.' : `Trouvés : ${found}`, found === total ? true : undefined);
+    say(feedback, found === total ? `Bravo, tu les as tous trouvés. ${why}` : `Oui, c’est ${SHAPES[list[i]].name}. Trouvés : ${found} sur ${total}`, true);
     if (found === total) reward(b, 4);
   }));
   body.querySelector('.disc-again').addEventListener('click', () => shapesTab(body));
+  bindLevels(body, shapesTab);
 }
 
 function anglesTab(body) {
   const goals = [['droit', 'aussi ouvert que le coin d’une feuille', (a) => a >= 87 && a <= 93], ['aigu', 'plus fermé que l’angle droit', (a) => a >= 10 && a <= 80], ['obtus', 'plus ouvert que l’angle droit', (a) => a >= 100 && a <= 170]];
-  const [name, hint, test] = goals[rand(0, 2)];
+  const degrees = rand(3, 33) * 5;
+  const margin = level === 1 ? 8 : 4;
+  const [name, hint, test] = level === 0 ? goals[rand(0, 2)] : [`de ${degrees}°`, `à ${margin}° près, sans rapporteur`, (a) => Math.abs(a - degrees) <= margin];
   body.innerHTML = `
+    ${levelChips()}
     <p class="disc-question">Ouvre les deux côtés pour fabriquer un angle ${name} (${hint}).</p>
     <svg class="angle-scene" viewBox="0 0 400 220" role="img" aria-label="Un angle à ouvrir">
       <path class="angle-arc"/><line x1="200" y1="190" x2="370" y2="190"/><line class="angle-ray" x1="200" y1="190"/><circle cx="200" cy="190" r="7"/>
     </svg>
-    <input type="range" min="5" max="175" step="1" value="${name === 'droit' ? 40 : 90}" aria-label="Ouverture de l’angle">
+    <input type="range" min="5" max="175" step="1" value="${name === 'droit' ? 40 : level && Math.abs(degrees - 90) < 30 ? 20 : 90}" aria-label="Ouverture de l’angle">
     <div class="map-chips"><button type="button" class="btn-primary angle-check">Vérifier</button><button type="button" class="angle-square">📏 Poser l’équerre</button><button type="button" class="angle-new">Autre angle</button></div>
     <p class="disc-feedback" aria-live="polite"></p>`;
   const input = body.querySelector('input');
@@ -69,11 +80,13 @@ function anglesTab(body) {
   });
   body.querySelector('.angle-check').addEventListener('click', (e) => {
     const a = Number(input.value);
+    if (!test(a) && level) { sfx('drop'); return say(feedback, `Ton angle mesure ${a}°. Il faut ${a < degrees ? 'l’ouvrir' : 'le fermer'} un peu.`, false); }
     if (!test(a)) { sfx('drop'); return say(feedback, a >= 87 && a <= 93 ? 'Là, c’est un angle droit.' : a < 90 ? 'Cet angle est plus petit que l’angle droit : il est aigu.' : 'Cet angle est plus grand que l’angle droit : il est obtus.', false); }
-    say(feedback, `Oui, c’est un angle ${name}.`, true);
+    say(feedback, level ? `Oui : ton angle mesure ${a}°.` : `Oui, c’est un angle ${name}.`, true);
     if (!won) { won = true; reward(e.target, 3); }
   });
   body.querySelector('.angle-new').addEventListener('click', () => anglesTab(body));
+  bindLevels(body, anglesTab);
   draw();
 }
 
@@ -115,26 +128,35 @@ function symmetryTab(body) {
 }
 
 function areaTab(body) {
-  const w = rand(2, 4);
-  const h = rand(1, 3);
-  const [area, around] = [w * h, 2 * (w + h)];
+  const side = [6, 8, 8][level];
+  const w = level ? rand(4, 7) : rand(2, 4);
+  const h = level ? rand(3, 6) : rand(1, 3);
+  // En Expert, on retire un coin : même tour que le grand rectangle, mais moins de surface
+  const notch = level === 2 ? rand(1, w - 2) * rand(1, h - 2) : 0;
+  const [area, around] = [w * h - notch, 2 * (w + h)];
   body.innerHTML = `
-    <p class="disc-question">Colorie un rectangle qui couvre ${area} carreau${area > 1 ? 'x' : ''} et dont le tour mesure ${around} côtés de carreau.</p>
+    ${levelChips()}
+    <p class="disc-question">${level === 2 ? 'Colorie une figure d’un seul morceau, qui n’est pas un rectangle,' : 'Colorie un rectangle'} qui couvre ${area} carreau${area > 1 ? 'x' : ''} et dont le tour mesure ${around} côtés de carreau.</p>
     <div class="grid-zone"></div>
     <p class="disc-feedback" aria-live="polite">Surface : 0 carreau · Tour : 0</p>
     <button type="button" class="btn-secondary disc-again">Autre défi</button>`;
   let won = false;
-  grid(body.querySelector('.grid-zone'), 6, 6, null, (on) => {
+  grid(body.querySelector('.grid-zone'), side, side, null, (on) => {
     const cells = [...on].map((k) => k.split(',').map(Number));
-    const perimeter = cells.reduce((n, [x, y]) => n + [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(([dx, dy]) => !on.has(`${x + dx},${y + dy}`)).length, 0);
+    const near = ([x, y]) => [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([dx, dy]) => `${x + dx},${y + dy}`);
+    const perimeter = cells.reduce((n, c) => n + near(c).filter((k) => !on.has(k)).length, 0);
     const xs = cells.map((c) => c[0]);
     const ys = cells.map((c) => c[1]);
     const rectangle = cells.length && (Math.max(...xs) - Math.min(...xs) + 1) * (Math.max(...ys) - Math.min(...ys) + 1) === cells.length;
-    const ok = rectangle && on.size === area && perimeter === around;
+    const seen = new Set([...on].slice(0, 1));
+    for (const key of seen) near(key.split(',').map(Number)).forEach((k) => { if (on.has(k)) seen.add(k); });
+    const shapeOk = level === 2 ? !rectangle && seen.size === on.size : rectangle;
+    const ok = shapeOk && on.size === area && perimeter === around;
     say(body.querySelector('.disc-feedback'), `Surface : ${on.size} carreau${on.size > 1 ? 'x' : ''} · Tour : ${perimeter}${ok ? ' · Bravo.' : ''}`, ok ? true : undefined);
     if (ok && !won) { won = true; reward(body.querySelector('.grid-zone'), 4); }
   });
   body.querySelector('.disc-again').addEventListener('click', () => areaTab(body));
+  bindLevels(body, areaTab);
 }
 
 const SOLIDS = [
@@ -174,6 +196,11 @@ function solidsTab(body) {
 }
 
 const GEO_QUIZ = [
+  ['Combien d’arêtes a un pavé droit ?', '12', ['8', '6'], '4 en haut, 4 en bas, 4 debout.'],
+  ['Combien de faces a une pyramide à base carrée ?', '5', ['4', '6'], 'La base et 4 triangles.'],
+  ['Un triangle a des angles de 50° et 60°. Le troisième mesure…', '70°', ['80°', '110°'], 'Les trois angles font 180°.'],
+  ['Un losange qui a un angle droit est…', 'un carré', ['un trapèze', 'un cerf-volant sans côtés égaux'], '4 côtés égaux et des angles droits.'],
+  ['Combien de sommets a un prisme à base triangulaire ?', '6', ['5', '9'], 'Trois sur chaque base.'],
   ['Combien de côtés a un triangle ?', '3', ['4', '5'], '« Tri » veut dire trois.'],
   ['Quel instrument trace un cercle ?', 'Le compas', ['L’équerre', 'La gomme'], 'Sa pointe marque le centre.'],
   ['Quel instrument vérifie un angle droit ?', 'L’équerre', ['Le compas', 'La balance'], 'On la place dans le coin.'],

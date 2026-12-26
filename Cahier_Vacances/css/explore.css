@@ -175,7 +175,7 @@
 .jug-answer { position: absolute; left: 0; right: 0; border-top: 4px dashed var(--success); pointer-events: none; }
 
 /* Géométrie */
-.shape-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.shape-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px; }
 .shape-grid button { aspect-ratio: 1; padding: 2px; border: 2px solid var(--border-subtle); border-radius: 12px; background: #fff; cursor: pointer; }
 .shape-grid button.is-good { border-color: var(--success); background: var(--success-bg); opacity: 1; }
 .shape-grid button.is-bad { border-color: var(--danger); background: var(--danger-bg); }
@@ -232,4 +232,4 @@
 .discover-row .discover-card span { font-size: 1.6rem; }
 .discover-row .discover-card strong { line-height: 1.2; font-size: .95rem; }
 .discover-row .discover-card small { grid-column: 1 / -1; line-height: 1.35; }
-.discover-row .discover-card:last-child:nth-child(odd) { grid-column: auto; }
+.discover-row .discover-card:last-child:nth-child(odd) { grid-column: auto; }.geo-levels button[aria-pressed="true"] { font-weight: 800; outline: 3px solid var(--primary, #6366f1); }

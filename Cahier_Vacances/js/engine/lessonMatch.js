@@ -1,6 +1,6 @@
 // Retrouve la leçon qui parle de la même chose qu'une question ratée.
 // Sans certitude, on propose toutes les leçons de la matière plutôt qu'une mauvaise.
-import { lessonsFor } from './lessons.js';
+import { lessonsFor, expertLessonOf } from './lessons.js';
 
 const COMMON = new Set(('avec dans pour plus quel quelle quels quelles est-ce sont cette comme entre apres avant mais tous tout ' +
   'leur elle nous vous faire fait faut peut doit appelle combien comment pourquoi quand choisis complete classe associe ' +
@@ -11,6 +11,8 @@ const stems = (text) => new Set(String(text ?? '').toLowerCase().normalize('NFD'
   .split(/[^a-z]+/).filter((w) => w.length > 3 && !COMMON.has(w)).map((w) => w.replace(/(s|x)$/, '').slice(0, 6)));
 
 export function lessonsForMistake(grade, exo) {
+  const own = expertLessonOf(exo);
+  if (own) return { lessons: [own], matched: true };
   const lessons = lessonsFor(grade, exo.subject);
   if (!lessons.length) return { lessons: [], matched: false };
   const asked = stems(`${exo.question} ${exo.explanation}`);

@@ -3,6 +3,9 @@ import { isEnglish, say as sayEnglish } from './english.js';
 
 export const canSpeak = () => 'speechSynthesis' in window;
 
+const quality = (v) => (/natural|neural/i.test(v.name) ? 3 : /enhanced|premium|améliorée|siri/i.test(v.name) ? 2 : /google|audrey|amélie|thomas|denise|julie/i.test(v.name) ? 1 : 0) + (v.lang === 'fr-FR' ? 0.5 : 0);
+export const frenchVoice = () => (canSpeak() ? speechSynthesis.getVoices().filter((v) => v.lang.startsWith('fr') && v.localService).sort((a, b) => quality(b) - quality(a))[0] : undefined);
+
 export function speakExercise(exo, zone) {
   if (!canSpeak()) return;
   speechSynthesis.cancel();
@@ -12,7 +15,7 @@ export function speakExercise(exo, zone) {
     u.lang = lang;
     u.rate = 0.9;
     // Voix installée sur l'appareil de préférence : rien n'est envoyé en ligne
-    const local = speechSynthesis.getVoices().find((v) => v.lang.startsWith('fr') && v.localService);
+    const local = frenchVoice();
     if (local) u.voice = local;
     speechSynthesis.speak(u);
   };

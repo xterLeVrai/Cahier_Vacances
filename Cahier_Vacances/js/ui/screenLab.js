@@ -3,7 +3,7 @@ import { lessonItem, bindLessonAudio } from './lessonView.js';
 // Trois ateliers d'expériences : informatique, robotique, physique.
 import { shell, quiz, ordering, sorting, shuffle, rand, reward, say } from './discoverKit.js';
 import { sfx } from './soundManager.js';
-import { GEO_LAB } from './geoLab.js';
+import { GEO_LAB, setGeoGrade } from './geoLab.js';
 import { escapeHtml } from './notebookDecor.js';
 
 /* ================= Informatique ================= */
@@ -420,5 +420,6 @@ const LABS = {
 
 export function renderLabScreen(container, params, navigate) {
   const lab = LABS[params.lab] || LABS.info;
+  setGeoGrade(params.grade);
   shell(container, { ...lab, onBack: () => navigate('hub', { grade: params.grade }) });
 }
