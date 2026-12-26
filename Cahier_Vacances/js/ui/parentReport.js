@@ -3,8 +3,8 @@ import { loadSave } from '../storage/saveManager.js';
 import { escapeHtml as esc } from './notebookDecor.js';
 
 const SUBJECTS = {
-  francais: '📖 Français', maths: '📐 Mathématiques', sciences_hg: '🔬 Sciences', histoire_geo: '🗺️ Histoire-Géographie', anglais: '🇬🇧 Anglais', emc: '🤝 Éducation civique',
-  logique: '🧩 Logique et codage', musique: '🎵 Musique', arts: '🎨 Arts', sante: '🍎 Santé et sport', nature: '🌻 Nature et jardin'
+  francais: '📖 Français', maths: '🔢 Mathématiques', sciences_hg: '🔬 Sciences', histoire_geo: '🗺️ Histoire-Géographie', anglais: '🇬🇧 Anglais', emc: '🤝 Éducation civique',
+  geometrie: '📐 Géométrie', logique: '🧩 Logique et codage', musique: '🎵 Musique', arts: '🎨 Arts', sante: '🍎 Santé et sport', nature: '🌻 Nature et jardin'
 };
 const MIN_ANSWERS = 5; // en dessous, trop peu de réponses pour juger
 

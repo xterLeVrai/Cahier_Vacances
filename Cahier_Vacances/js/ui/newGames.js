@@ -111,7 +111,7 @@ function lights({ exo, zone, actionZone, showFeedback, isAnswered }) {
   exo.presses.forEach((i) => toggle(initial, i));
   let board = [...initial];
   let moves = 0;
-  zone.innerHTML = `${text(`Un clic change la lampe et ses voisines. Solution possible en ${exo.presses.length} clic${exo.presses.length > 1 ? 's' : ''}. <span data-moves></span>`)}
+  zone.innerHTML = `${text(`Toucher une lampe change la lampe et ses voisines. Solution possible en ${exo.presses.length} coup${exo.presses.length > 1 ? 's' : ''}. <span data-moves></span>`)}
     <div class="lights">${board.map((_, i) => `<button type="button" data-lamp="${i}" aria-label="Lampe ${i + 1}">💡</button>`).join('')}</div>`;
   const lamps = [...zone.querySelectorAll('[data-lamp]')];
   const draw = () => {
@@ -145,7 +145,7 @@ function piano({ exo, zone, actionZone, showFeedback, isAnswered }) {
   let pos = 0;
   let tries = 3;
   let demo = false;
-  zone.innerHTML = `${text('<span data-msg>Clique sur « Écouter », puis rejoue les notes.</span>')}
+  zone.innerHTML = `${text('<span data-msg>Touche « Écouter », puis rejoue les notes.</span>')}
     <div class="piano">${exo.keys.map((k, i) => `<button type="button" data-note="${k}" style="--hue:${i * 40}">${NAMES[k]}</button>`).join('')}</div>`;
   const msg = (t) => { zone.querySelector('[data-msg]').textContent = t; };
   const flash = (k) => {
@@ -190,7 +190,7 @@ const POTS = { rouge: '#e5484d', jaune: '#f7d038', bleu: '#3b6fd4', blanc: '#fff
 
 function mix({ exo, zone, actionZone, showFeedback, isAnswered }) {
   const chosen = new Set();
-  zone.innerHTML = `${text('Clique sur les pots à verser dans le bol (clique à nouveau pour en retirer un).')}
+  zone.innerHTML = `${text('Touche les pots à verser dans le bol (touche à nouveau pour en retirer un).')}
     <div class="mix-row"><div class="mix-target"><small>Modèle</small><span style="background:${exo.hex}"></span></div>
     <div class="mix-target"><small>Mon bol</small><span class="mix-bowl"></span></div></div>
     <div class="mix-pots">${Object.entries(POTS).map(([name, c]) => `<button type="button" data-pot="${name}" style="--pot:${c}"><i></i>${name}</button>`).join('')}</div>`;
@@ -225,7 +225,7 @@ function pixel({ exo, zone, actionZone, showFeedback, isAnswered }) {
   const cells = Array(exo.n * exo.n).fill(0);
   let brush = 1;
   const grid = (values, cls) => `<div class="pixel-grid ${cls}" style="--n:${exo.n}">${values.map((v, i) => `<button type="button" data-i="${i}" style="background:${exo.palette[v]}" ${cls ? 'disabled' : ''} aria-label="Case ${i + 1}"></button>`).join('')}</div>`;
-  zone.innerHTML = `${text('Choisis une couleur, puis clique (ou glisse) sur les cases.')}
+  zone.innerHTML = `${text('Choisis une couleur, puis touche (ou glisse) les cases.')}
     <div class="pixel-row">${grid(exo.model, 'is-model')}${grid(cells, '')}</div>
     <div class="pixel-palette">${exo.palette.map((c, i) => `<button type="button" data-brush="${i}" style="background:${c}" class="${i === brush ? 'is-picked' : ''}" aria-label="Couleur ${i + 1}"></button>`).join('')}</div>`;
   const board = zone.querySelector('.pixel-grid:not(.is-model)');

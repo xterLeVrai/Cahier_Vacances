@@ -7,7 +7,7 @@ import { applyProgramme } from '../engine/programme.js';
 
 export const MODES = [
   { id: 'seance', icon: '🌞', name: 'Ma séance du jour', desc: '8 questions choisies pour toi, puis c’est fini pour aujourd’hui.' },
-  { id: 'atelier', icon: '🖐️', name: 'L’atelier à manipuler', desc: 'Horloge, pizza à partager et droite graduée.' },
+  { id: 'atelier', icon: '🖐️', name: 'L’atelier à manipuler', desc: 'Horloge, balance, abaque, verre doseur, pizza, monnaie, géoplan…' },
   { id: 'revoir', icon: '🔁', name: 'Je revois mes erreurs', desc: 'Les notions ratées reviennent jusqu’à ce qu’elles soient sues.' },
   { id: 'melange', icon: '🎲', name: 'Le défi mélangé', desc: '8 questions de matières différentes, pour bien choisir sa méthode.' },
   { id: 'sprint', icon: '⚡', name: 'Calcul mental', desc: '10 calculs de tête. Essaie de battre ton propre record.' }
@@ -63,7 +63,7 @@ function levelFor(grade, subjectId) {
   return p.moyen?.bestScore >= 70 ? 'difficile' : p.facile?.bestScore >= 70 ? 'moyen' : 'facile';
 }
 
-const HANDS_ON = ['clock', 'pizza', 'numberline'];
+const HANDS_ON = ['clock', 'pizza', 'numberline', 'balance', 'abacus', 'jug', 'geoboard', 'money', 'mirror'];
 
 function manipulations(grade, kind) {
   const all = applyProgramme(generateGames(grade, 'maths', levelFor(grade, 'maths')), grade);
@@ -72,9 +72,8 @@ function manipulations(grade, kind) {
 
 function workshop(grade, kind) {
   if (kind) return manipulations(grade, kind);
-  // Deux exercices de chaque sorte, en alternance
-  const sets = shuffle(HANDS_ON).map((type) => manipulations(grade, type).slice(0, 2));
-  return [0, 1].flatMap((i) => sets.map((set) => set[i])).filter(Boolean);
+  // Huit sortes différentes à chaque partie
+  return shuffle(HANDS_ON).map((type) => manipulations(grade, type)[0]).filter(Boolean).slice(0, 8);
 }
 
 // Séance courte : d'abord des erreurs à revoir, deux manipulations, puis des matières variées
@@ -106,21 +105,36 @@ function calculation(grade) {
       () => { const a = rand(12, 69); const b = rand(3, 30); return [`${a} + ${b}`, a + b]; },
       () => { const a = rand(30, 99); const b = rand(3, 29); return [`${a} − ${b}`, a - b]; },
       () => { const a = rand(1, 9) * 10 + rand(1, 9); return [`100 − ${a}`, 100 - a]; },
-      () => { const a = rand(6, 50); return [`le double de ${a}`, a * 2]; }
+      () => { const a = rand(6, 50); return [`le double de ${a}`, a * 2]; },
+      () => { const a = rand(12, 88); return [`ce qu’il faut ajouter à ${a} pour faire 100`, 100 - a]; },
+      () => { const a = rand(2, 9); const b = rand(2, 9); return [`le nombre caché : ${a} × ? = ${a * b}`, b]; },
+      () => { const a = rand(2, 9) * 2; return [`la moitié de ${a * 5}`, (a * 5) / 2]; },
+      () => { const a = rand(13, 79); return [`${a} + 9`, a + 9]; },
+      () => { const a = rand(2, 9); return [`${a} × 20`, a * 20]; }
     ],
     cm1: [
       table,
       () => { const a = rand(12, 99); const k = [10, 100][rand(0, 1)]; return [`${a} × ${k}`, a * k]; },
       () => { const a = rand(101, 899); return [`1 000 − ${a}`, 1000 - a]; },
       () => { const a = rand(6, 90); return [`la moitié de ${a * 2}`, a]; },
-      () => { const a = rand(25, 90); const b = [19, 29, 9, 11][rand(0, 3)]; return [`${a} + ${b}`, a + b]; }
+      () => { const a = rand(25, 90); const b = [19, 29, 9, 11][rand(0, 3)]; return [`${a} + ${b}`, a + b]; },
+      () => { const a = rand(3, 12); const b = rand(3, 9); return [`${a * b} ÷ ${b}`, a]; },
+      () => { const a = rand(12, 36); return [`${a} × 5`, a * 5]; },
+      () => { const a = rand(11, 48); return [`${a} × 11`, a * 11]; },
+      () => { const a = rand(2, 9) * 100; const b = rand(11, 89); return [`${a} − ${b}`, a - b]; },
+      () => { const a = rand(3, 40); return [`le triple de ${a}`, a * 3]; }
     ],
     cm2: [
       table,
       () => { const a = rand(11, 99) / 10; const k = [10, 100][rand(0, 1)]; return [`${String(a).replace('.', ',')} × ${k}`, Math.round(a * k)]; },
       () => { const a = rand(1, 9) / 10; return [`1 − ${String(a).replace('.', ',')}`, Math.round((1 - a) * 10) / 10]; },
       () => { const a = rand(3, 25); return [`le quart de ${a * 4}`, a]; },
-      () => { const a = rand(12, 45); const b = rand(3, 9); return [`${a} × ${b}`, a * b]; }
+      () => { const a = rand(12, 45); const b = rand(3, 9); return [`${a} × ${b}`, a * b]; },
+      () => { const a = rand(2, 30) * 4; return [`${a} × 25`, a * 25]; },
+      () => { const a = rand(2, 9); const b = rand(2, 9); const c = rand(2, 20); return [`${c} + ${a} × ${b}`, c + a * b]; },
+      () => { const a = rand(11, 99); return [`${a} ÷ 10`, a / 10]; },
+      () => { const a = [20, 40, 60, 80, 120, 200][rand(0, 5)]; return [`les trois quarts de ${a}`, (a * 3) / 4]; },
+      () => { const a = rand(11, 49) / 10; const b = rand(11, 49) / 10; const f = (v) => String(v).replace('.', ','); return [`${f(a)} + ${f(b)}`, Math.round((a + b) * 10) / 10]; }
     ]
   };
   return kinds[grade][rand(0, kinds[grade].length - 1)]();

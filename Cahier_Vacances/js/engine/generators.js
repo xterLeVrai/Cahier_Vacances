@@ -1,4 +1,5 @@
 import { programGame, lightsGame, pianoGame, mixGame, pixelGame } from './newSubjects.js';
+import { balance, abacus, jug, geoboard } from './manips.js';
 /**
  * Fabrique des exercices de jeu à la volée. Le niveau L va de 0 (CE2 facile)
  * à 4 (CM2 difficile).
@@ -228,6 +229,13 @@ function letters(L, subject) {
 }
 
 Object.assign(GROUPS, {
+  geometrie: [
+    ['Attrape les figures planes.', 'carré rectangle triangle cercle losange', 'cube boule cylindre cône pyramide'],
+    ['Attrape les solides.', 'cube boule cylindre cône pyramide pavé', 'carré rectangle triangle cercle losange'],
+    ['Attrape les figures à 4 côtés.', 'carré rectangle losange trapèze', 'triangle cercle pentagone hexagone'],
+    ['Attrape les instruments de géométrie.', 'règle équerre compas', 'fourchette marteau pinceau balance thermomètre'],
+    ['Attrape les polygones.', 'triangle carré rectangle losange pentagone hexagone', 'cercle boule cylindre cône']
+  ],
   logique: [
     ['Attrape les nombres pairs.', '2 8 14 20 36 48', '3 7 11 25 39 41'],
     ['Attrape les multiples de 3.', '6 9 12 21 27 33', '10 14 16 22 25 29'],
@@ -265,6 +273,7 @@ Object.assign(GROUPS, {
   ]
 });
 Object.assign(WORDS, Object.fromEntries(Object.entries({
+  geometrie: ['CUBE:Un dé en a la forme', 'CERCLE:On le trace au compas', 'ANGLE:Il peut être droit, aigu ou obtus', 'SOMMET:Le point où deux côtés se rejoignent', 'PERIMETRE:La longueur du tour d’une figure'],
   logique: ['ROBOT:Une machine qu’on programme', 'CODE:Des instructions ou un secret', 'BOUCLE:Elle répète des instructions', 'CLAVIER:On y tape les lettres', 'ALGORITHME:Une suite d’instructions pour résoudre un problème'],
   musique: ['NOTE:Do en est une', 'PIANO:Il a des touches noires et blanches', 'VIOLON:On frotte ses cordes avec un archet', 'CHORALE:Un groupe qui chante', 'ORCHESTRE:Beaucoup de musiciens ensemble'],
   arts: ['BLEU:La couleur du ciel', 'PINCEAU:Il sert à peindre', 'PALETTE:On y mélange les couleurs', 'SCULPTURE:Une œuvre en volume', 'AQUARELLE:Peinture à l’eau transparente'],
@@ -278,7 +287,8 @@ const MAKERS = {
   arts: [mixGame, pixelGame, wordBubbles, letters],
   sante: [wordBubbles, letters],
   nature: [wordBubbles, letters],
-  maths: [clock, money, pizza, numberline, mirror, robot, calcBubbles],
+  maths: [clock, money, pizza, numberline, balance, abacus, jug, robot, calcBubbles],
+  geometrie: [geoboard, mirror, wordBubbles, letters],
   francais: [wordBubbles, letters],
   sciences_hg: [wordBubbles, letters],
   histoire_geo: [wordBubbles, letters],
@@ -291,7 +301,7 @@ export function generateGames(grade, subject, difficulty) {
   const makers = MAKERS[subject] || [];
   const out = [];
   const seen = new Set();
-  const each = subject === 'maths' ? 3 : 5;
+  const each = subject === 'maths' ? 2 : 5;
   for (const make of new Set(makers)) {
     for (let i = 0; i < each; i++) {
       const exo = make(L, subject);

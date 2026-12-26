@@ -144,7 +144,7 @@ export function openImagier() {
   overlay.innerHTML = `
     <div class="imagier-box" role="dialog" aria-modal="true" aria-label="Imagier anglais parlant">
       <div class="imagier-head"><h2>🔊 Imagier anglais</h2><button type="button" class="btn-ghost btn-sm" data-close>✕ Fermer</button></div>
-      <p>Clique sur une image pour entendre le mot, puis répète-le.</p>
+      <p>Touche une image pour entendre le mot, puis répète-le.</p>
       <div class="imagier-tabs">${VOCAB.map((t, i) => `<button type="button" data-tab="${i}">${t.icon} ${t.name}</button>`).join('')}</div>
       <div class="imagier-grid"></div>
     </div>`;

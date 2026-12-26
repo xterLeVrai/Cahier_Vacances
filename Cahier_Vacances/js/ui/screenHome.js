@@ -201,7 +201,7 @@ export function renderHomeScreen(container, navigate) {
         <div class="section-heading">
           <div>
             <h2>📚 Choisis ta classe et ta mascotte</h2>
-            <p>Clique sur une classe pour ouvrir les cahiers des 11 matières.</p>
+            <p>Choisis une classe pour ouvrir les cahiers des 11 matières.</p>
           </div>
         </div>
         <div class="grid-cards grade-grid">

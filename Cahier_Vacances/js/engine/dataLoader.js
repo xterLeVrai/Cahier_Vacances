@@ -6,6 +6,7 @@ import { bankExercises } from './bank/index.js';
 import { dataExercises } from './bank/donnees.js';
 import { applyProgramme } from './programme.js';
 import { splitHistoryGeo, HG_SUBJECT } from './histoireGeo.js';
+import { splitGeometry, geometryExercises, GEO_SUBJECT } from './geometry.js';
 
 const gradeCache = new Map();
 
@@ -36,7 +37,8 @@ export async function loadGradeData(grade) {
     }
   }
   data.exercises.push(...bankExercises(grade), ...dataExercises(grade));
-  data.exercises = splitHistoryGeo(applyProgramme(data.exercises, grade));
+  data.exercises = [...splitGeometry(splitHistoryGeo(applyProgramme(data.exercises, grade))), ...geometryExercises(grade)];
+  data.subjects.splice(data.subjects.findIndex((s) => s.id === 'maths') + 1, 0, GEO_SUBJECT);
   const sciences = data.subjects.findIndex((s) => s.id === 'sciences_hg');
   data.subjects[sciences] = { ...data.subjects[sciences], name: 'Sciences', icon: '🔬' };
   data.subjects.splice(sciences, 0, HG_SUBJECT);

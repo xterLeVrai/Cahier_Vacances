@@ -13,6 +13,7 @@ export const SUBJECT_THEMES = {
     soft: '#e8f1ff',
     tape: '#ffb4a2'
   },
+  geometrie: { accent: '#0e9f8e', accentDark: '#0b6e63', soft: '#e0f6f3', tape: '#ffd6a5' },
   sciences_hg: {
     accent: '#20a497',
     accentDark: '#168277',

@@ -3,6 +3,7 @@ import { isCalm } from './accessState.js';
 import { escapeHtml as esc } from './notebookDecor.js';
 import { sfx } from './soundManager.js';
 import { burst } from './fx.js';
+import { MANIP_GAMES, MANIP_LABELS } from './manipGames.js';
 
 const rnd = (a, b) => a + Math.random() * (b - a);
 const shuffle = (arr) => {
@@ -152,7 +153,7 @@ function clock({ exo, zone, actionZone, showFeedback, isAnswered }) {
     return `<text x="${120 + Math.sin(a) * 84}" y="${120 - Math.cos(a) * 84 + 7}">${i + 1}</text>`;
   }).join('');
   const ticks = Array.from({ length: 60 }, (_, i) => `<line x1="120" y1="14" x2="120" y2="${i % 5 ? 19 : 24}" transform="rotate(${i * 6} 120 120)"/>`).join('');
-  zone.innerHTML = `${instructions('Attrape les aiguilles avec la souris (ou utilise les flèches du clavier) : la petite (rouge) pour les heures, la grande (bleue) pour les minutes.')}
+  zone.innerHTML = `${instructions('Fais tourner les aiguilles : la petite (rouge) pour les heures, la grande (bleue) pour les minutes.')}
     <div class="clock-wrap no-fx"><svg class="clock" viewBox="0 0 240 240" tabindex="0" role="group" aria-label="Horloge à régler : flèches gauche et droite pour les minutes, haut et bas pour les heures">
       <circle cx="120" cy="120" r="112" class="clock-face"/><g class="clock-ticks">${ticks}</g><g class="clock-numbers">${numbers}</g>
       <g class="hand hand-h" data-hand="h"><line x1="120" y1="132" x2="120" y2="68"/><circle cx="120" cy="68" r="11"/></g>
@@ -250,11 +251,15 @@ function pizza({ exo, zone, actionZone, showFeedback, isAnswered }) {
     const a = (i / n) * Math.PI * 2 - Math.PI / 2;
     return [120 + Math.cos(a) * r, 120 + Math.sin(a) * r];
   };
-  zone.innerHTML = `${instructions(canCut ? 'Choisis en combien de parts égales couper la pizza, puis clique sur les parts à garnir.' : 'Clique sur les parts pour les garnir (tu peux faire glisser la souris).')}
+  zone.innerHTML = `${instructions(canCut ? 'Choisis en combien de parts égales couper la pizza, puis touche les parts à garnir.' : 'Touche les parts pour les garnir (tu peux aussi glisser).')}
     ${canCut ? '<div class="pizza-cut"><button type="button" class="btn-secondary" data-cut="-1" aria-label="Une part de moins">−</button><strong></strong><button type="button" class="btn-secondary" data-cut="1" aria-label="Une part de plus">+</button></div>' : ''}
     <div class="pizza-wrap no-fx"><svg class="pizza" viewBox="0 0 240 240"></svg></div><p class="pizza-count" aria-live="polite"></p>`;
   const svg = zone.querySelector('.pizza');
   let painting = null;
+  const stop = () => { painting = null; };
+  svg.addEventListener('pointerup', stop);
+  svg.addEventListener('pointercancel', stop);
+  svg.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') stop(); });
   const count = () => { zone.querySelector('.pizza-count').textContent = `${on.size} part${on.size > 1 ? 's' : ''} garnie${on.size > 1 ? 's' : ''} sur ${n}`; };
   const set = (g, value) => {
     const i = Number(g.dataset.slice);
@@ -275,6 +280,7 @@ function pizza({ exo, zone, actionZone, showFeedback, isAnswered }) {
         set(g, painting);
         e.target.releasePointerCapture?.(e.pointerId);
       });
+      g.addEventListener('mousedown', (e) => e.preventDefault());
       g.addEventListener('pointerenter', (e) => { if (painting !== null && e.buttons) set(g, painting); });
       g.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); set(g, !on.has(Number(g.dataset.slice))); }
@@ -317,7 +323,8 @@ function numberline({ exo, zone, actionZone, showFeedback, isAnswered }) {
   zone.innerHTML = `${instructions('Fais glisser le renard jusqu’au bon endroit sur la droite.')}
     <div class="line-wrap no-fx"><div class="numline" tabindex="0" role="slider" aria-label="Position du renard">
       ${Array.from({ length: count + 1 }, (_, i) => `<i class="line-tick ${i % labelEvery ? '' : 'is-major'}" style="left:${(i / count) * 100}%">${i % labelEvery ? '' : `<em>${fmt(min + i * step)}</em>`}</i>`).join('')}
-      <span class="line-fox">🦊</span></div></div>`;
+      <span class="line-fox">🦊</span></div></div>
+    <div class="line-nudge"><button type="button" class="btn-secondary" data-nudge="-1">◀ un trait</button><button type="button" class="btn-secondary" data-nudge="1">un trait ▶</button></div>`;
   const line = zone.querySelector('.numline');
   const fox = zone.querySelector('.line-fox');
   const set = (p) => {
@@ -339,6 +346,7 @@ function numberline({ exo, zone, actionZone, showFeedback, isAnswered }) {
     if (e.key === 'ArrowLeft') set(pos - 1);
   });
   set(0);
+  zone.querySelectorAll('[data-nudge]').forEach((b) => b.addEventListener('click', () => { if (!isAnswered()) set(pos + Number(b.dataset.nudge)); }));
   validateButton(actionZone, 'Valider la position', (btn) => {
     btn.disabled = true;
     const ok = Math.abs(min + pos * step - target) < step / 2;
@@ -352,7 +360,7 @@ function mirror({ exo, zone, actionZone, showFeedback, isAnswered }) {
   const n = exo.size;
   const given = new Set(exo.cells.map(([r, c]) => `${r},${c}`));
   const drawn = new Set();
-  zone.innerHTML = `${instructions('Colorie la partie droite pour obtenir le reflet de la partie gauche. Maintiens le clic pour dessiner.')}
+  zone.innerHTML = `${instructions('Colorie la partie droite pour obtenir le reflet de la partie gauche. Glisse pour dessiner plusieurs cases.')}
     <div class="mirror-grid no-fx" style="--n:${n}">${Array.from({ length: n * n }, (_, i) => {
       const r = Math.floor(i / n);
       const c = i % n;
@@ -501,13 +509,13 @@ function letters({ exo, zone, actionZone, showFeedback, isAnswered }) {
   actionZone.innerHTML = '';
 }
 
-export const MINI_GAMES = { bubbles, memory, clock, money, pizza, numberline, mirror, robot, letters };
+export const MINI_GAMES = { bubbles, memory, clock, money, pizza, numberline, mirror, robot, letters, ...MANIP_GAMES };
 
 export const GAME_LABELS = {
   qcm: '✅ Quiz', fill_blank: '✏️ Texte à trous', matching: '🔗 Relier', problem: '🧠 Problème',
   ordering: '🔢 Remettre en ordre', sorting: '🗂️ Trier', bubbles: '🫧 Chasse aux réponses', memory: '🃏 Memory',
   clock: '🕰️ Horloge', money: '🐷 Tirelire', pizza: '🍕 Fractions', numberline: '📏 Droite graduée',
-  mirror: '🪞 Miroir', robot: '🤖 Programmation', letters: '🔤 Mot mystère'
+  mirror: '🪞 Miroir', robot: '🤖 Programmation', letters: '🔤 Mot mystère', ...MANIP_LABELS
 };
 
 /**

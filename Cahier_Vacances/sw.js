@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cap-rentree-v28';
+const CACHE_NAME = 'cap-rentree-v29';
 
 const ASSETS_TO_CACHE = [
   './',
@@ -23,6 +23,17 @@ const ASSETS_TO_CACHE = [
   './js/ui/modes.js',
   './js/engine/lessons.js',
   './js/engine/histoireGeo.js',
+  './css/explore.css',
+  './js/engine/manips.js',
+  './js/ui/manipGames.js',
+  './js/engine/mapData.js',
+  './js/engine/poemTexts.js',
+  './js/ui/discoverKit.js',
+  './js/ui/screenMaps.js',
+  './js/ui/screenPoetry.js',
+  './js/ui/screenLab.js',
+  './js/ui/geoLab.js',
+  './js/engine/geometry.js',
   './css/variables.css',
   './css/layout.css',
   './css/components.css',

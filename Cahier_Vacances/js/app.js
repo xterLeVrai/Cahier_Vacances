@@ -81,8 +81,26 @@ export async function navigate(screen, params = {}) {
   currentRoute = { screen, params };
   renderHeader();
 
+  // Un mot d'attente si l'écran met du temps à arriver (réseau lent)
+  const waiting = setTimeout(() => {
+    const note = document.createElement('p');
+    note.className = 'loading-note';
+    note.setAttribute('role', 'status');
+    note.textContent = 'Chargement…';
+    document.body.appendChild(note);
+  }, 250);
+
   try {
     switch (screen) {
+      case 'maps':
+        (await import('./ui/screenMaps.js')).renderMapsScreen(mainEl, params, navigate);
+        break;
+      case 'poetry':
+        (await import('./ui/screenPoetry.js')).renderPoetryScreen(mainEl, params, navigate);
+        break;
+      case 'lab':
+        (await import('./ui/screenLab.js')).renderLabScreen(mainEl, params, navigate);
+        break;
       case 'home':
         renderHomeScreen(mainEl, navigate);
         break;
@@ -120,6 +138,9 @@ export async function navigate(screen, params = {}) {
       </div>
     `;
     mainEl.querySelector('#btn-recover').addEventListener('click', () => navigate('home'));
+  } finally {
+    clearTimeout(waiting);
+    document.querySelectorAll('.loading-note').forEach((n) => n.remove());
   }
 
   window.scrollTo(0, 0);

@@ -3,6 +3,8 @@
 // Format d'une ligne : matière|titre|point ; point ; point|exemple
 
 const CE2 = `
+geometrie|Les figures planes|Un carré a 4 côtés égaux et 4 angles droits. ; Un rectangle a 4 angles droits, et ses côtés opposés sont égaux. ; Un triangle a 3 côtés. ; Un cercle se trace avec un compas.|Une porte a la forme d’un rectangle.
+geometrie|La symétrie|Une figure est symétrique si on peut la plier en deux moitiés qui se superposent. ; Le pli s’appelle l’axe de symétrie.|Les ailes d’un papillon se répondent de part et d’autre de son corps.
 francais|La phrase et le verbe|Une phrase commence par une majuscule et finit par un point. ; Le verbe dit ce que l’on fait ou ce que l’on est. ; Pour trouver le verbe, change le temps de la phrase : le mot qui change est le verbe.|« Le chat dort. » devient « Hier, le chat dormait. » : le verbe est « dort ».
 francais|Le présent des verbes en -er|On enlève -er pour garder le radical. ; On ajoute : -e, -es, -e, -ons, -ez, -ent. ; Le verbe s’accorde avec son sujet.|Je chante, tu chantes, il chante, nous chantons, vous chantez, elles chantent.
 francais|Le pluriel des noms|En général, on ajoute un s. ; Les noms en -au et -eu prennent souvent un x. ; Beaucoup de noms en -al font -aux.|Un chat, des chats. Un bateau, des bateaux. Un cheval, des chevaux.
@@ -28,12 +30,13 @@ nature|Les saisons au jardin|Il y a quatre saisons. ; On sème beaucoup au print
 `;
 
 const CM1 = `
+geometrie|Droites perpendiculaires et parallèles|Deux droites perpendiculaires se coupent en formant un angle droit. ; Deux droites parallèles gardent toujours le même écart. ; On utilise la règle et l’équerre.|Les bords opposés d’une feuille sont parallèles.
 francais|Les classes de mots|Le nom désigne une personne, un animal, une chose ou une idée. ; Le déterminant l’introduit, l’adjectif le précise. ; Le verbe exprime une action ou un état.|« Le petit chien aboie » : déterminant, adjectif, nom, verbe.
 francais|L’imparfait|Il sert à décrire ou à raconter une habitude du passé. ; Terminaisons : -ais, -ais, -ait, -ions, -iez, -aient. ; Seul le verbe être a un radical à part : j’étais.|Chaque été, nous jouions dans le jardin.
 francais|Homophones : a ou à, et ou est|« a » est le verbe avoir : on peut dire « avait ». ; « est » est le verbe être : on peut dire « était ». ; « et » veut dire « et puis ».|Il a (avait) un vélo à réparer.
 maths|Les grands nombres|On groupe les chiffres par trois, à partir de la droite. ; 1 000 milliers font 1 million. ; Pour comparer, on regarde d’abord le nombre de chiffres.|305 040 : trois cent cinq mille quarante.
 maths|Les fractions|Le dénominateur dit en combien de parts égales on partage l’unité. ; Le numérateur dit combien de parts on prend. ; Une fraction peut dépasser 1.|3/4 d’une tarte : trois parts sur quatre parts égales.
-maths|Périmètre et aire|Le périmètre est la longueur du tour. ; L’aire mesure la surface. ; Rectangle : périmètre = 2 × (longueur + largeur).|Rectangle de 5 cm sur 3 cm : périmètre 16 cm, aire 15 cm².
+geometrie|Périmètre et aire|Le périmètre est la longueur du tour. ; L’aire mesure la surface. ; Rectangle : périmètre = 2 × (longueur + largeur).|Rectangle de 5 cm sur 3 cm : périmètre 16 cm, aire 15 cm².
 histoire_geo|Les premiers rois de France|Clovis est un roi des Francs, baptisé vers 500. ; Charlemagne est couronné empereur en 800. ; Hugues Capet devient roi en 987.|Sa famille, les Capétiens, a régné pendant des siècles.
 histoire_geo|François Ier et Louis XIV|François Ier règne au début du XVIe siècle, à la Renaissance. ; Louis XIV règne de 1643 à 1715. ; Il installe la cour à Versailles.|Louis XIV est surnommé le Roi-Soleil.
 histoire_geo|Habiter en France|On vit dans des villes, des campagnes, sur des littoraux ou à la montagne. ; Une métropole est une très grande ville qui rayonne. ; Les habitants ont besoin de se loger, travailler, se déplacer et se divertir.|Lyon est une métropole ; les Vosges sont un massif montagneux.
@@ -52,12 +55,13 @@ nature|Les insectes utiles|L’abeille transporte le pollen d’une fleur à l�
 `;
 
 const CM2 = `
+geometrie|Le cercle et les solides|Le rayon va du centre au cercle ; le diamètre vaut deux rayons. ; Un cube a 6 faces, 8 sommets et 12 arêtes.|Une roue de 30 cm de rayon a un diamètre de 60 cm.
 francais|Sujet et compléments|Le sujet fait l’action ; le verbe s’accorde avec lui. ; Le complément d’objet direct répond à « qui ? » ou « quoi ? » après le verbe. ; Un complément de phrase peut souvent être déplacé ou supprimé.|« Ce matin, Lina lit un roman. » : « un roman » est complément d’objet direct.
 francais|Le passé composé|Auxiliaire avoir ou être au présent, puis participe passé. ; Avec être, le participe passé s’accorde avec le sujet. ; Avec avoir, il ne s’accorde jamais avec le sujet.|Elles sont parties. Elles ont mangé.
 francais|Le passé simple|C’est un temps du récit écrit. ; Il dit des actions brèves ou successives. ; On le rencontre surtout à la 3e personne.|Il entra, il vit la lettre, ils partirent.
 maths|Les nombres décimaux|La virgule sépare la partie entière de la partie décimale. ; Après la virgule : dixièmes, centièmes, millièmes. ; 2,5 et 2,50 sont égaux.|3,45 = 3 unités + 4 dixièmes + 5 centièmes.
 maths|La proportionnalité|Quand une quantité double, l’autre double aussi. ; On peut passer par la valeur d’une unité. ; 50 % veut dire la moitié, 25 % le quart.|3 cahiers coûtent 6 €, donc 1 cahier 2 € et 5 cahiers 10 €.
-maths|Les angles et les triangles|Un angle droit mesure 90°. ; Un angle aigu est plus petit, un angle obtus plus grand. ; Un triangle équilatéral a trois côtés égaux.|Le coin d’une feuille forme un angle droit.
+geometrie|Les angles et les triangles|Un angle droit mesure 90°. ; Un angle aigu est plus petit, un angle obtus plus grand. ; Un triangle équilatéral a trois côtés égaux.|Le coin d’une feuille forme un angle droit.
 histoire_geo|La Révolution et l’Empire|En 1789, la Bastille est prise et la Déclaration des droits de l’homme et du citoyen est adoptée. ; La République est proclamée en 1792. ; Napoléon devient empereur en 1804.|Le 14 juillet est la fête nationale.
 histoire_geo|La République et les deux guerres|Dans les années 1880, les lois Jules Ferry rendent l’école gratuite, laïque et l’instruction obligatoire. ; Première Guerre mondiale : 1914-1918. ; Seconde Guerre mondiale : 1939-1945.|Les Françaises obtiennent le droit de vote en 1944.
 histoire_geo|La France dans l’Union européenne|L’Union européenne réunit 27 États. ; L’euro est la monnaie de beaucoup d’entre eux, pas de tous. ; La France a aussi des territoires d’outre-mer.|Strasbourg accueille le Parlement européen.
