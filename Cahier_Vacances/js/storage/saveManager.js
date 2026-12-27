@@ -1,4 +1,5 @@
 import { parseBackup } from './sanitize.js';
+import { clearResume } from '../engine/resume.js';
 
 const STORAGE_KEY = 'cap_rentree_save_v1';
 const RESCUE_KEY = 'cap_rentree_save_v1_secours';
@@ -165,7 +166,7 @@ export function getActiveStudent(state = loadSave()) {
 export function createDefaultSave() {
   const first = normalizeStudent({
     id: 'stu-default',
-    name: 'Juliette',
+    name: 'Explorateur',
     avatar: '🦊',
     color: '#ff8a3d',
     grade: 'cm2'
@@ -204,7 +205,7 @@ function normalizeSave(parsed) {
     // Migration des anciennes sauvegardes mono-élève
     const legacy = normalizeStudent({
       id: 'stu-default',
-      name: parsed.playerName || 'Juliette',
+      name: parsed.playerName || 'Explorateur',
       avatar: parsed.mascot?.equipped?.hat === 'crown' ? '👑' : '🦊',
       grade: parsed.activeGrade || 'cm2',
       points: Number(parsed.points) || 0,
@@ -245,6 +246,8 @@ export function loadSave() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) {
       memoryState = createDefaultSave();
+      // Aucune sauvegarde : premier lancement
+      memoryState.needsProfile = true;
       return memoryState;
     }
     memoryState = normalizeSave(JSON.parse(raw));
@@ -368,6 +371,7 @@ export function deleteStudent(studentId) {
   if (idx < 0) return false;
   const wasActive = state.activeStudentId === studentId;
   state.students.splice(idx, 1);
+  clearResume(studentId);
   if (wasActive) {
     applyStudentToTopLevel(state, state.students[0]);
   }
@@ -389,11 +393,14 @@ export function setActiveGrade(grade) {
 export function resetGradeProgress(grade) {
   const state = loadSave();
   state.progress[grade] = {};
+  clearResume(state.activeStudentId);
   return saveState(state);
 }
 
 export function resetAllProgress() {
   const fresh = createDefaultSave();
+  fresh.needsProfile = true;
+  clearResume();
   return saveState(fresh);
 }
 

@@ -1,4 +1,9 @@
 import { lessonsForMistake } from '../engine/lessonMatch.js';
+import { getResume, saveResume, clearResume } from '../engine/resume.js';
+import { addFlag, answerText } from '../engine/flags.js';
+import { REVIEW_POINTS } from '../engine/quizEngine.js';
+import { attachKeypad, isNumericAnswer } from './keypad.js';
+import { attachSlate } from './slate.js';
 import { lessonItem, bindLessonAudio } from './lessonView.js';
 import { usesKeyboard } from './access.js';
 import { loadGradeData, getExercisesFor, pickSeriesWithHistory, generateGames } from '../engine/dataLoader.js';
@@ -18,7 +23,7 @@ import { playCorrectSound, playWrongSound, sfx } from './soundManager.js';
 import { MINI_GAMES, GAME_LABELS, enableDragAndDrop } from './miniGames.js';
 import { celebrate, shake, fireworks } from './fx.js';
 import { renderTrack, moveHero, reactionHtml } from './companion.js';
-import { canSpeak, speakExercise } from './speech.js';
+import { canSpeak, speakExercise, speakText } from './speech.js';
 import { NEW_GAMES, NEW_GAME_LABELS } from './newGames.js';
 import { playNotes, stopNotes } from './music.js';
 import { say, learnEnglish, makeSpeakable, listenList, bindListenList } from './english.js';
@@ -49,6 +54,36 @@ function offerLesson(box, grade, exo) {
   box.append(button, panel);
 }
 
+// Lire la correction à voix haute, et signaler une question qui semble fausse
+function feedbackTools(box, grade, subjectId, exo, spoken) {
+  const row = document.createElement('div');
+  row.className = 'feedback-tools';
+  if (canSpeak()) {
+    const read = document.createElement('button');
+    read.type = 'button';
+    read.className = 'btn-secondary btn-sm';
+    read.textContent = '🔈 Lire la correction';
+    read.addEventListener('click', () => speakText(spoken));
+    row.appendChild(read);
+  }
+  const flag = document.createElement('button');
+  flag.type = 'button';
+  flag.className = 'btn-ghost btn-sm';
+  flag.textContent = '🚩 Signaler cette question';
+  flag.addEventListener('click', () => {
+    const saved = addFlag({ grade, subject: subjectId, question: exo.question, answer: answerText(exo), explanation: exo.explanation || '' });
+    flag.textContent = saved ? '✓ Signalée, merci' : 'Impossible de l’enregistrer';
+    flag.disabled = true;
+  });
+  row.appendChild(flag);
+  box.appendChild(row);
+}
+
+// Une deuxième chance n'a de sens que s'il reste quelque chose à chercher
+const SINGLE_TRY = ['problem', 'program', 'lights', 'piano', 'memory'];
+const allowsRetry = (exo, mode) => !exo.puzzle && mode !== 'sprint' && !SINGLE_TRY.includes(exo.type)
+  && !((exo.type === 'qcm' || exo.type === 'bubbles') && exo.choices?.length <= 2);
+
 function shuffleArray(items) {
   const arr = [...items];
   for (let i = arr.length - 1; i > 0; i--) {
@@ -62,6 +97,13 @@ export async function renderGameScreen(container, params, navigate) {
   const { grade, mode, kind } = params;
   // En mode de jeu, la matière change à chaque question
   let { subjectId, difficulty = 'moyen' } = params;
+  const studentId = loadSave().activeStudentId;
+  // Reprise d'une série interrompue : mêmes questions, mêmes réponses déjà données
+  const saved = params.resume ? getResume(studentId) : null;
+  if (params.resume && !saved) {
+    navigate('hub', { grade });
+    return;
+  }
   const modeInfo = MODES.find((m) => m.id === mode);
   const gradeData = await loadGradeData(grade);
   const allExercises = getExercisesFor(gradeData, subjectId, difficulty);
@@ -74,7 +116,9 @@ export async function renderGameScreen(container, params, navigate) {
   const previousHistory = Array.isArray(state.questionHistory[historyKey])
     ? state.questionHistory[historyKey]
     : [];
-  const { series: exercises, history: nextHistory } = modeInfo
+  const { series: exercises, history: nextHistory } = saved
+    ? { series: saved.exercises, history: [] }
+    : modeInfo
     ? { series: buildMode(mode, gradeData, grade, kind), history: [] }
     : pickSeriesWithHistory(
       [...allExercises, ...fresh()],
@@ -82,7 +126,7 @@ export async function renderGameScreen(container, params, navigate) {
       previousHistory,
       applyProgramme(generateGames(grade, subjectId, difficulty), grade)
     );
-  if (!modeInfo && exercises.length) {
+  if (!modeInfo && !saved && exercises.length) {
     state.questionHistory[historyKey] = nextHistory;
     saveState(state);
   }
@@ -95,7 +139,7 @@ export async function renderGameScreen(container, params, navigate) {
   };
 
   // En anglais, chaque série contient au moins un exercice d'écoute
-  if (subjectId === 'anglais' && exercises.length && !exercises.some((e) => e.audio)) {
+  if (!saved && subjectId === 'anglais' && exercises.length && !exercises.some((e) => e.audio)) {
     const listening = shuffleArray(fresh().filter((e) => e.audio));
     if (listening.length) exercises[Math.floor(Math.random() * exercises.length)] = listening[0];
   }
@@ -104,17 +148,26 @@ export async function renderGameScreen(container, params, navigate) {
   if (!exercises.length) {
     container.innerHTML = `<div class="card"><p>${mode === 'revoir' ? 'Aucune erreur à revoir pour le moment. Fais d’abord quelques exercices, puis reviens ici.' : 'Aucun exercice disponible pour ce niveau.'}</p><button type="button" class="btn-primary" id="btn-empty-back">Retour</button></div>`;
     container.querySelector('#btn-empty-back').addEventListener('click', () => navigate('hub', { grade }));
+    if (mode === 'lecon') container.querySelector('p').textContent = 'Pas assez de questions sur cette leçon.';
     return;
   }
 
-  let currentIndex = 0;
-  let correctCount = 0;
-  let currentStreak = 0;
-  let bestStreak = 0;
+  let currentIndex = saved?.index || 0;
+  let correctCount = saved?.correctCount || 0;
+  let currentStreak = saved?.currentStreak || 0;
+  let bestStreak = saved?.bestStreak || 0;
   let answered = false;
-  const results = [];
-  const mistakes = [];
-  const startedAt = Date.now();
+  // Première erreur déjà notée sur la question en cours
+  let missed = Boolean(saved?.missed);
+  const results = saved ? [...saved.results] : [];
+  const mistakes = saved ? [...saved.mistakes] : [];
+  const startedAt = Date.now() - (saved?.elapsed || 0);
+  const label = modeInfo ? modeInfo.name : `${subjectOf(params.subjectId).name}, niveau ${difficultyInfo.label.toLowerCase()}`;
+  const persist = (index) => saveResume(studentId, {
+    grade, mode, kind, subjectId: params.subjectId, difficulty: params.difficulty, label,
+    exercises, index, missed, results, correctCount, currentStreak, bestStreak, mistakes,
+    elapsed: Date.now() - startedAt
+  });
 
   // Fin d'un mode de jeu : pas d'étoiles de niveau, un bilan simple et le record personnel
   const finishMode = () => {
@@ -161,18 +214,34 @@ export async function renderGameScreen(container, params, navigate) {
         ${mistakes.length ? `<details class="summary-mistakes"><summary>Revoir mes erreurs (${mistakes.length})</summary>
           <ul>${mistakes.map((m) => `<li><strong>${escapeHtml(m.question)}</strong><span>${escapeHtml(m.explanation)}</span></li>`).join('')}</ul></details>` : '<p>Aucune erreur, bravo.</p>'}
         <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+          ${mode === 'lecon' ? '<button type="button" class="btn-secondary" id="btn-mode-book">📖 Retour au cahier</button>' : ''}
           ${session ? '<button type="button" class="btn-primary" id="btn-mode-garden">🌻 Voir mon jardin</button>' : '<button type="button" class="btn-primary" id="btn-mode-again">Rejouer</button>'}
           <button type="button" class="btn-secondary" id="btn-mode-back">Retour aux matières</button>
         </div>
       </div>`;
-    container.querySelector('#btn-mode-again')?.addEventListener('click', () => navigate('game', { grade, mode, kind }));
+    container.querySelector('#btn-mode-again')?.addEventListener('click', () => navigate('game', { grade, mode, kind, subjectId: params.subjectId }));
+    container.querySelector('#btn-mode-book')?.addEventListener('click', () => navigate('levels', { grade, subjectId: params.subjectId }));
     container.querySelector('#btn-mode-garden')?.addEventListener('click', () => navigate('garden', { grade }));
     container.querySelector('#btn-mode-back').addEventListener('click', () => navigate('hub', { grade }));
     container.querySelector('h2').focus();
   };
 
+  const finishRun = () => {
+    clearResume(studentId);
+    if (modeInfo) {
+      finishMode();
+      return;
+    }
+    const summary = recordSeriesResult(grade, subjectId, difficulty, correctCount, exercises.length);
+    const questUpdate = recordDailyQuestProgress(summary);
+    const rewards = evaluateRewards(loadSave(), { ...summary, difficulty, grade, subjectId, bestStreak });
+    navigate('summary', { grade, subjectId, difficulty, summary: { ...summary, bestStreak }, mistakes, rewards, questUpdate });
+  };
+
   const renderCurrent = () => {
     answered = false;
+    const shownAt = Date.now();
+    const seconds = () => (Date.now() - shownAt) / 1000;
     stopNotes();
     const exo = exercises[currentIndex];
     if (modeInfo) {
@@ -225,8 +294,8 @@ export async function renderGameScreen(container, params, navigate) {
     `;
 
     container.querySelector('#btn-quit-game').addEventListener('click', () => {
-      if (modeInfo) navigate('hub', { grade });
-      else navigate('levels', { grade, subjectId });
+      if (modeInfo && mode !== 'lecon') navigate('hub', { grade });
+      else navigate('levels', { grade, subjectId: params.subjectId });
     });
 
     container.querySelector('#btn-speak')?.addEventListener('click', () => speakExercise(exo, container.querySelector('#exercise-interactive-zone')));
@@ -239,7 +308,7 @@ export async function renderGameScreen(container, params, navigate) {
       if (visible) hint.scrollIntoView({ block: 'nearest' });
     });
 
-    const interactiveZone = container.querySelector('#exercise-interactive-zone');
+    let interactiveZone = container.querySelector('#exercise-interactive-zone');
     const actionZone = container.querySelector('#action-zone');
     const feedbackEl = container.querySelector('#feedback-container');
 
@@ -250,16 +319,68 @@ export async function renderGameScreen(container, params, navigate) {
       setTimeout(() => { if (listenBtn.isConnected && !answered) listen(); }, 450);
     }
 
+    const retryNote = () => {
+      if (container.querySelector('.retry-note')) return;
+      const note = document.createElement('p');
+      note.className = 'retry-note';
+      note.setAttribute('role', 'status');
+      note.textContent = '🔄 Pas encore. Tu as une deuxième chance.';
+      interactiveZone.before(note);
+    };
+
+    const noteMistake = () => {
+      recordAnswer(grade, subjectId, exo, false, seconds());
+      mistakes.push({ question: exo.question, explanation: exo.explanation });
+    };
+
+    // La première erreur compte pour la révision ; l'enfant peut encore réussir la question
+    const secondChance = (reset) => {
+      missed = true;
+      noteMistake();
+      currentStreak = 0;
+      playWrongSound();
+      shake(container.querySelector('.game-stage'));
+      persist(currentIndex);
+      // On laisse le jeu finir son traitement avant de remettre la question en place
+      queueMicrotask(() => {
+        reset();
+        retryNote();
+      });
+    };
+
+    const remount = () => {
+      const fresh = interactiveZone.cloneNode(false);
+      interactiveZone.replaceWith(fresh);
+      interactiveZone = fresh;
+      actionZone.innerHTML = '';
+      mount();
+    };
+
     const showFeedback = (isCorrect, note = '') => {
       if (answered) return;
+      if (!isCorrect && !missed && allowsRetry(exo, mode)) {
+        secondChance(exo.type === 'fill_blank' ? () => {
+          const input = interactiveZone.querySelector('#fill-answer-input');
+          input.disabled = false;
+          input.focus();
+          input.select();
+        } : remount);
+        return;
+      }
       answered = true;
       results.push(isCorrect);
-      recordAnswer(grade, subjectId, exo, isCorrect);
-      if (!isCorrect) mistakes.push({ question: exo.question, explanation: exo.explanation });
+      let review;
+      if (!missed) {
+        if (isCorrect) review = recordAnswer(grade, subjectId, exo, true, seconds());
+        else noteMistake();
+      }
+      container.querySelector('.retry-note')?.remove();
+      interactiveZone.querySelector('.keypad')?.remove();
       moveHero(container, exercises.length, results);
       if (isCorrect) {
         correctCount++;
-        currentStreak++;
+        // Réussie au second essai : la question compte, mais la série de réussites repart
+        currentStreak = missed ? 0 : currentStreak + 1;
         bestStreak = Math.max(bestStreak, currentStreak);
         playCorrectSound(currentStreak);
         celebrate(interactiveZone, currentStreak);
@@ -276,10 +397,14 @@ export async function renderGameScreen(container, params, navigate) {
         <strong>${isCorrect ? '🎉 Bravo ! Bonne réponse !' : '💡 Pas tout à fait, voici l’astuce :'}</strong>
         ${note ? `<span>${escapeHtml(note)}</span>` : ''}
         <span>${escapeHtml(exo.explanation)}</span>
+        ${review?.reviewed ? `<span><strong>🔁 Erreur corrigée : +${REVIEW_POINTS} points.</strong></span>` : ''}
         ${subjectId === 'anglais' ? listenList(exo) : ''}
       `;
       bindListenList(feedbackEl);
+      feedbackTools(feedbackEl, grade, subjectId, exo, [note, exo.explanation].filter(Boolean).join('. '));
       if (!isCorrect) offerLesson(feedbackEl, grade, { ...exo, subject: exo.subject || subjectId });
+      missed = false;
+      persist(currentIndex + 1);
       feedbackEl.classList.remove('hidden');
 
       const isLast = currentIndex === exercises.length - 1;
@@ -293,36 +418,21 @@ export async function renderGameScreen(container, params, navigate) {
         container.querySelector('.notebook-actions-row').scrollIntoView({ block: 'center' });
       }
       actionZone.querySelector('#btn-next-question').addEventListener('click', () => {
-        if (isLast && modeInfo) {
-          finishMode();
-        } else if (isLast) {
-          const summary = recordSeriesResult(grade, subjectId, difficulty, correctCount, exercises.length);
-          const questUpdate = recordDailyQuestProgress(summary);
-          const rewards = evaluateRewards(loadSave(), {
-            ...summary,
-            difficulty,
-            grade,
-            subjectId,
-            bestStreak
-          });
-          navigate('summary', {
-            grade,
-            subjectId,
-            difficulty,
-            summary: { ...summary, bestStreak },
-            mistakes,
-            rewards,
-            questUpdate
-          });
+        stopNotes();
+        window.speechSynthesis?.cancel();
+        if (isLast) {
+          finishRun();
         } else {
           sfx('flip');
           currentIndex++;
           renderCurrent();
           window.scrollTo(0, 0);
+          dispatchEvent(new CustomEvent('cap:pause-point'));
         }
       });
     };
 
+    const mount = () => {
     if (exo.puzzle) {
       renderPuzzle({ mode, board: exo.puzzle, zone: interactiveZone, actionZone, showFeedback });
     } else if (exo.type === 'qcm') {
@@ -345,6 +455,13 @@ export async function renderGameScreen(container, params, navigate) {
           if (answered) return;
           const chosen = Number(btn.dataset.choice);
           const ok = validateExerciseAnswer(exo, chosen);
+          if (!ok && !missed && allowsRetry(exo, mode)) {
+            // La bonne réponse reste cachée pour le second essai
+            btn.disabled = true;
+            btn.classList.add('is-wrong');
+            secondChance(() => {});
+            return;
+          }
           interactiveZone.querySelectorAll('[data-choice]').forEach((b) => {
             b.disabled = true;
             const idx = Number(b.dataset.choice);
@@ -377,6 +494,7 @@ export async function renderGameScreen(container, params, navigate) {
       input.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') submitFill();
       });
+      if (isNumericAnswer(exo.acceptedAnswers)) attachKeypad(input, interactiveZone.querySelector('.fill-blank-box'));
       input.focus();
     } else if (exo.type === 'matching') {
       const rightItems = shuffleArray(exo.pairs.map((p) => ({ id: p.id, text: p.right })));
@@ -472,6 +590,14 @@ export async function renderGameScreen(container, params, navigate) {
     }
     enableDragAndDrop(interactiveZone);
     if (subjectId === 'anglais') makeSpeakable(interactiveZone);
+    };
+
+    attachSlate(container.querySelector('.notebook-actions-row'));
+    mount();
+    if (missed) retryNote();
   };
-  renderCurrent();
+
+  // Toutes les réponses étaient données : il ne restait qu'à voir le bilan
+  if (currentIndex >= exercises.length) setTimeout(finishRun, 0);
+  else renderCurrent();
 }

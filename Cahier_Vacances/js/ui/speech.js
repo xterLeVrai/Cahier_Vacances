@@ -6,6 +6,18 @@ export const canSpeak = () => 'speechSynthesis' in window;
 const quality = (v) => (/natural|neural/i.test(v.name) ? 3 : /enhanced|premium|améliorée|siri/i.test(v.name) ? 2 : /google|audrey|amélie|thomas|denise|julie/i.test(v.name) ? 1 : 0) + (v.lang === 'fr-FR' ? 0.5 : 0);
 export const frenchVoice = () => (canSpeak() ? speechSynthesis.getVoices().filter((v) => v.lang.startsWith('fr') && v.localService).sort((a, b) => quality(b) - quality(a))[0] : undefined);
 
+/** Lit un texte court, par exemple la correction. */
+export function speakText(text) {
+  if (!canSpeak()) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(String(text).replace(/[\p{Extended_Pictographic}\uFE0F]/gu, ' '));
+  u.lang = 'fr-FR';
+  u.rate = 0.9;
+  const local = frenchVoice();
+  if (local) u.voice = local;
+  speechSynthesis.speak(u);
+}
+
 export function speakExercise(exo, zone) {
   if (!canSpeak()) return;
   speechSynthesis.cancel();

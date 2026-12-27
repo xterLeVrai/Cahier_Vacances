@@ -1,0 +1,49 @@
+/* Reprise, deuxième essai, brouillon, pavé de chiffres, pause, bilan */
+.app-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 14px; padding: 14px 18px; border-radius: 18px; background: #fff6d6; border: 2px solid #f2c94c; color: #23304a; }
+.app-banner p { flex: 1 1 220px; margin: 0; }
+.app-banner strong, .app-banner span { display: block; }
+.app-banner.is-warning { background: #ffe8e8; border-color: #e5484d; }
+
+.update-bar { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 150; display: flex; align-items: center; gap: 12px; width: max-content; max-width: calc(100vw - 24px); padding: 10px 16px; border-radius: 999px; background: #23304a; color: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.3); }
+
+.retry-note { margin: 0 0 10px; padding: 10px 14px; border-radius: 14px; background: #fff0d9; border: 2px solid #f59e0b; color: #23304a; font-weight: 700; }
+.feedback-tools { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.keypad { display: grid; grid-template-columns: repeat(3, minmax(52px, 72px)); justify-content: center; gap: 8px; margin: 12px 0 4px; }
+.keypad button { min-height: 46px; border-radius: 14px; border: 2px solid #d9d3c7; background: #fff; color: #23304a; font: inherit; font-size: 1.35rem; font-weight: 800; cursor: pointer; touch-action: manipulation; }
+.keypad button:active { background: #e6f4f1; transform: translateY(1px); }
+
+.slate { position: relative; z-index: 1; margin-top: 10px; }
+.slate canvas { display: block; width: 100%; height: auto; border: 2px dashed #9aa5bd; border-radius: 16px; background: repeating-linear-gradient(#fff 0 27px, #dbe4f3 27px 28px); touch-action: none; cursor: crosshair; }
+.slate-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+
+.break-overlay { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 16px; background: linear-gradient(160deg, #cfeee6, #e7f0ff); color: #23304a; text-align: center; }
+.break-card { max-width: 420px; padding: 28px; border-radius: 26px; background: #fffdf9; box-shadow: 0 18px 50px rgba(35,48,74,.2); }
+.break-icon { font-size: 4rem; margin: 0; }
+.break-clock { font-size: 2rem; font-weight: 800; margin: 14px 0; }
+
+.report-card { max-height: 92dvh; }
+.report-totals { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 8px; text-align: center; }
+.report-totals div { padding: 8px; border-radius: 14px; background: #f4efe6; }
+.report-totals strong { display: block; font-size: 1.35rem; }
+.report-days { display: grid; grid-template-columns: repeat(14, 1fr); gap: 3px; height: 92px; flex-shrink: 0; }
+.report-days div { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; min-width: 0; }
+.report-days span { width: 100%; max-height: 70px; border-radius: 5px 5px 0 0; background: #20a497; }
+.report-days small { font-size: .55rem; white-space: nowrap; }
+.report-actions { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.print-only { display: none; }
+.field-row { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.field-row select { padding: 8px; border-radius: 10px; font: inherit; }
+
+@media print {
+  body > *:not(#modal-root) { display: none !important; }
+  #modal-root { position: static !important; display: block !important; background: none !important; backdrop-filter: none !important; padding: 0 !important; }
+  .report-card { max-width: none !important; max-height: none !important; overflow: visible !important; box-shadow: none !important; border: 0 !important; animation: none !important; }
+  .report-bar, .report-bar span, .report-days span, .report-totals div { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .no-print { display: none !important; }
+  .print-only { display: block; }
+}
+
+/* Le bandeau de mise à jour ne masque pas les boutons d’une fenêtre */
+body:has(#modal-root:not(.hidden)) .update-bar { display: none; }
+.keypad button:last-child { grid-column: 1 / -1; min-height: 40px; }

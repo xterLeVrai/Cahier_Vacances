@@ -4,6 +4,7 @@ import {
   createStudent,
   updateStudent,
   deleteStudent,
+  saveState,
   STUDENT_AVATARS,
   STUDENT_COLORS
 } from '../storage/saveManager.js';
@@ -17,7 +18,7 @@ const GRADES = [
   { id: '6e', label: '6e' }
 ];
 
-export function openStudentModal({ student = null, onDone, showToast }) {
+export function openStudentModal({ student = null, onDone, showToast, welcome = false }) {
   const modalRoot = document.getElementById('modal-root');
   const isEdit = Boolean(student);
   const state = loadSave();
@@ -30,9 +31,14 @@ export function openStudentModal({ student = null, onDone, showToast }) {
   let selectedAvatar = initial.avatar;
   let selectedColor = initial.color;
   let selectedGrade = initial.grade;
-  let currentName = initial.name || '';
+  let currentName = welcome ? '' : initial.name || '';
 
   const close = () => {
+    if (welcome) {
+      const save = loadSave();
+      save.needsProfile = false;
+      saveState(save);
+    }
     modalRoot.classList.add('hidden');
     modalRoot.innerHTML = '';
   };
@@ -42,8 +48,8 @@ export function openStudentModal({ student = null, onDone, showToast }) {
       <div class="modal-card student-modal">
         <div class="student-modal-head">
           <div>
-            <small>${isEdit ? 'Modifier le profil' : 'Nouveau profil'}</small>
-            <h3>${isEdit ? '✏️ Modifier l’élève' : '🧑‍🎓 Créer un élève'}</h3>
+            <small>${welcome ? 'Avant de commencer' : isEdit ? 'Modifier le profil' : 'Nouveau profil'}</small>
+            <h3>${welcome ? '👋 Qui fait le cahier ?' : isEdit ? '✏️ Modifier l’élève' : '🧑‍🎓 Créer un élève'}</h3>
           </div>
           <button type="button" class="btn-ghost btn-sm" id="student-modal-close" aria-label="Fermer">✕</button>
         </div>
@@ -92,14 +98,14 @@ export function openStudentModal({ student = null, onDone, showToast }) {
 
         <div class="student-modal-foot">
           ${
-            isEdit && state.students.length > 1
+            isEdit && !welcome && state.students.length > 1
               ? '<button type="button" class="btn-ghost btn-danger-text" id="student-delete-btn">🗑 Supprimer</button>'
               : '<span></span>'
           }
           <div class="student-modal-actions">
-            <button type="button" class="btn-secondary" id="student-cancel-btn">Annuler</button>
+            <button type="button" class="btn-secondary" id="student-cancel-btn">${welcome ? 'Plus tard' : 'Annuler'}</button>
             <button type="button" class="btn-primary" id="student-save-btn">
-              ${isEdit ? 'Enregistrer' : 'Créer l’élève'}
+              ${welcome ? 'C’est parti' : isEdit ? 'Enregistrer' : 'Créer l’élève'}
             </button>
           </div>
         </div>
@@ -144,7 +150,7 @@ export function openStudentModal({ student = null, onDone, showToast }) {
           avatar: selectedAvatar,
           color: selectedColor
         });
-        showToast?.(`Profil de ${name} mis à jour !`);
+        showToast?.(welcome ? `Bienvenue ${name} ! 🎉` : `Profil de ${name} mis à jour !`);
       } else {
         createStudent({
           name,

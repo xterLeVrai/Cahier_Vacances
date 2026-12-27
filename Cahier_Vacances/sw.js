@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cap-rentree-v46';
+const CACHE_NAME = 'cap-rentree-v47';
 
 const ASSETS_TO_CACHE = [
   './',
@@ -6,6 +6,16 @@ const ASSETS_TO_CACHE = [
   './demarche.html',
   './mentions.html',
   './js/ui/homeStudio.js',
+  './css/extras.css',
+  './js/engine/mistakes.js',
+  './js/engine/grades.js',
+  './js/engine/resume.js',
+  './js/engine/flags.js',
+  './js/engine/lessonRules.js',
+  './js/ui/banners.js',
+  './js/ui/keypad.js',
+  './js/ui/slate.js',
+  './js/ui/breakTimer.js',
   './css/pages.css',
   './css/fonts.css',
   './css/access.css',
@@ -16,6 +26,7 @@ const ASSETS_TO_CACHE = [
   './assets/icons/favicon.svg',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
+  './assets/icons/icon-maskable-512.png',
   './assets/icons/apple-touch-icon.png',
   './js/storage/driveBackup.js',
   './js/ui/modalBackup.js',
@@ -167,42 +178,46 @@ const isSound = (url) => url.includes('/sounds/');
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    // Indispensable : sans ces fichiers, l'application ne démarre pas hors ligne
-    await cache.addAll(ASSETS_TO_CACHE.filter((url) => !isSound(url)));
+    // Indispensable : sans ces fichiers, l'application ne démarre pas hors ligne.
+    // 'reload' évite de reprendre une ancienne copie gardée par le navigateur.
+    await cache.addAll(ASSETS_TO_CACHE.filter((url) => !isSound(url)).map((url) => new Request(url, { cache: 'reload' })));
     // Les sons : repris de l'ancienne version si possible, un échec ne bloque rien
     await Promise.allSettled(ASSETS_TO_CACHE.filter(isSound).map(async (url) => {
       const old = await caches.match(url);
       return old ? cache.put(url, old) : cache.add(url);
     }));
   })());
-  self.skipWaiting();
+});
+
+// La nouvelle version attend que l'utilisateur touche « Recharger » (ou ferme l'application)
+self.addEventListener('message', (event) => {
+  if (event.data === 'activer') self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    )
-  );
-  self.clients.claim();
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)));
+    await self.clients.claim();
+  })());
 });
 
-// Réseau d'abord ; après 3 secondes sans réponse, la copie en cache prend le relais
+// La copie gardée d'abord : ouverture immédiate. Chaque publication change CACHE_NAME.
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
-  const network = fetch(event.request).then(async (response) => {
-    if (response && response.status === 200 && response.type === 'basic') {
-      const cache = await caches.open(CACHE_NAME);
-      await cache.put(event.request, response.clone());
-    }
-    return response;
-  });
-  event.waitUntil(network.catch(() => {}));
+  const { request } = event;
+  if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
+  // Les lectures partielles (sons sur iPad) passent par le réseau
+  if (request.headers.has('range')) {
+    event.respondWith(fetch(request).catch(async () => (await caches.match(request.url)) || Response.error()));
+    return;
+  }
   event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME);
     // Une page ouverte avec des paramètres (?…) doit aussi s'ouvrir hors ligne
-    const cached = await caches.match(event.request, { ignoreSearch: event.request.mode === 'navigate' });
-    if (!cached) return network;
-    const slow = new Promise((resolve) => setTimeout(() => resolve(cached), 3000));
-    return Promise.race([network.catch(() => cached), slow]);
+    const cached = await cache.match(request, { ignoreSearch: request.mode === 'navigate' });
+    if (cached) return cached;
+    const response = await fetch(request);
+    if (response.status === 200 && response.type === 'basic') await cache.put(request, response.clone());
+    return response;
   })());
 });

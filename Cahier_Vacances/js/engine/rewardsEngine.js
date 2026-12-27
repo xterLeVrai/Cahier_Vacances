@@ -47,7 +47,10 @@ export const BADGES = [
   { id: 'shop_5', name: 'Collectionneur', icon: '🧺', desc: 'Acheter 5 articles.' },
   { id: 'shop_15', name: 'Grand collectionneur', icon: '🗃️', desc: 'Acheter 15 articles.' },
   { id: 'shop_30', name: 'Musée personnel', icon: '🏛️', desc: 'Acheter 30 articles.' },
-  { id: 'friends_3', name: 'Bande de copains', icon: '🐾', desc: 'Acheter 3 nouveaux compagnons.' }
+  { id: 'friends_3', name: 'Bande de copains', icon: '🐾', desc: 'Acheter 3 nouveaux compagnons.' },
+  { id: 'review_1', name: 'Seconde manche', icon: '🔁', desc: 'Réussir une erreur à revoir.' },
+  { id: 'review_10', name: 'Mémoire tenace', icon: '🐘', desc: 'Réussir 10 erreurs à revoir.' },
+  { id: 'review_30', name: 'Rien ne m’échappe', icon: '🦉', desc: 'Réussir 30 erreurs à revoir.' }
 ];
 
 export const MASCOT_ITEMS = [...WARDROBE, ...SPECIES];
@@ -128,7 +131,8 @@ export function evaluateRewards(state, lastRun) {
     ['stars', state.stars || 0, [20, 50]],
     ['points', points, [2500, 5000]],
     ['shop', bought.length, [1, 5, 15, 30]],
-    ['friends', bought.filter((id) => id.startsWith('pet_')).length, [3]]
+    ['friends', bought.filter((id) => id.startsWith('pet_')).length, [3]],
+    ['review', stats.reviewed || 0, [1, 10, 30]]
   ].forEach(([prefix, value, steps]) => steps.forEach((n) => { if (value >= n) grantBadge(`${prefix}_${n}`); }));
 
   const passedSubjects = new Set();

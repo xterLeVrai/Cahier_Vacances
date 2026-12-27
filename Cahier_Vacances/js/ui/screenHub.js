@@ -122,7 +122,7 @@ export async function renderHubScreen(container, params, navigate) {
 
     <h2 class="discover-title">Modes de jeu</h2>
     <section class="mode-row" aria-label="Modes de jeu">
-      ${MODES.filter((m) => m.id !== 'expert').map((m) => `
+      ${MODES.filter((m) => m.id !== 'expert' && !m.hidden).map((m) => `
         <button type="button" class="card card-interactive mode-card" data-mode="${m.id}" ${m.id === 'seance' && sessionDone(grade) ? 'disabled' : ''}>
           <span class="mode-icon" aria-hidden="true">${m.icon}</span>
           <strong>${m.name}</strong>

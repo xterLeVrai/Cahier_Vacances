@@ -18,8 +18,7 @@ import { dejaVue } from './doublons.js';
 const gradeCache = new Map();
 
 export const GRADES = ['ce1', 'ce2', 'cm1', 'cm2', '6e'];
-/** Matières par classe, pour l'accueil (vérifié par les tests contre les cahiers chargés). */
-export const SUBJECT_COUNTS = { ce1: 12, ce2: 12, cm1: 12, cm2: 12, '6e': 12 };
+export { SUBJECT_COUNTS } from './grades.js';
 
 /**
  * Charge les données d'une classe depuis /data/<grade>.json avec mise en cache.

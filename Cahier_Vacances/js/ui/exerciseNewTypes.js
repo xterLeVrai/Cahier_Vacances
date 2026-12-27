@@ -1,3 +1,4 @@
+import { attachKeypad, isNumericAnswer } from './keypad.js';
 import { validateExerciseAnswer, validateProblemStep } from '../engine/validators.js';
 import { escapeHtml } from './notebookDecor.js';
 import { playCorrectSound, playWrongSound } from './soundManager.js';
@@ -146,6 +147,7 @@ export function renderProblemExercise({ exo, interactiveZone, actionZone, showFe
     } else {
       const input = interactiveZone.querySelector('#problem-step-input');
       const inputBox = interactiveZone.querySelector('.problem-input-box');
+      if (isNumericAnswer(step.acceptedAnswers || step.answers)) attachKeypad(input, inputBox);
       actionEl.innerHTML = `<button type="button" class="btn-primary" id="btn-problem-validate">Valider l’étape</button>`;
       const submit = () => {
         if (stepSolved || isAnswered()) return;

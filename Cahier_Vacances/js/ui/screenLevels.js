@@ -1,4 +1,5 @@
 import { lessonsFor, expertLessonsFor } from '../engine/lessons.js';
+import { exercisesByLesson } from '../engine/lessonMatch.js';
 import { loadSave } from '../storage/saveManager.js';
 import { loadGradeData, getExercisesFor } from '../engine/dataLoader.js';
 import {
@@ -34,21 +35,26 @@ function expertHtml(grade, subjectId) {
     ${lessons.map((l) => lessonItem(l, { listen: subjectId !== 'anglais' })).join('')}`;
 }
 
-function lessonsHtml(grade, subjectId) {
+function lessonsHtml(grade, subjectId, gradeData) {
   const lessons = lessonsFor(grade, subjectId);
   if (!lessons.length) return '';
+  const practice = exercisesByLesson(gradeData, grade, subjectId);
+  const train = (l) => ((practice.get(l.id)?.length || 0) >= 4
+    ? `<button type="button" class="btn-primary btn-sm lesson-train" data-lesson="${l.id}">✏️ M’entraîner sur cette leçon</button>`
+    : '');
   return `<section class="card lessons" aria-labelledby="lessons-title">
     <h2 id="lessons-title">📖 Les leçons</h2>
     <p class="lessons-note">${lessons.length} leçons : lis-en une, réponds à la petite question, puis entraîne-toi.</p>
     ${lessons.map((l) => lessonItem(l, {
       listen: subjectId !== 'anglais',
-      extra: l.clocks.length ? `<div class="lesson-clocks">${l.clocks.map(clockHtml).join('')}</div><p class="lessons-note">Petite aiguille en rouge, grande aiguille en bleu.</p><button type="button" class="btn-primary btn-sm lesson-practice">🖐️ Je m’entraîne avec l’horloge</button>` : ''
+      extra: (l.clocks.length ? `<div class="lesson-clocks">${l.clocks.map(clockHtml).join('')}</div><p class="lessons-note">Petite aiguille en rouge, grande aiguille en bleu.</p><button type="button" class="btn-primary btn-sm lesson-practice">🖐️ Je m’entraîne avec l’horloge</button>` : '') + train(l)
     })).join('')}
     ${expertHtml(grade, subjectId)}
   </section>`;
 }
 
-function bindLessons(container, grade, navigate) {
+function bindLessons(container, grade, navigate, subjectId) {
+  container.querySelectorAll('.lesson-train').forEach((btn) => btn.addEventListener('click', () => navigate('game', { grade, subjectId, mode: 'lecon', kind: btn.dataset.lesson })));
   container.querySelectorAll('.lesson-practice').forEach((btn) => btn.addEventListener('click', () => navigate('game', { grade, mode: 'atelier', kind: 'clock' })));
   bindLessonAudio(container);
 }
@@ -134,11 +140,11 @@ export async function renderLevelsScreen(container, params, navigate) {
 
       ${subjectId === 'anglais' ? '<button type="button" class="btn-teal imagier-open" id="btn-imagier">🔊 Imagier parlant : écoute les mots en anglais</button>' : ''}
 
-      ${lessonsHtml(grade, subjectId)}
+      ${lessonsHtml(grade, subjectId, gradeData)}
     </div>
   `;
 
-  bindLessons(container, grade, navigate);
+  bindLessons(container, grade, navigate, subjectId);
   container.querySelector('#btn-go-lessons')?.addEventListener('click', () => {
     const lessons = container.querySelector('.lessons');
     lessons.querySelector('summary')?.focus({ preventScroll: true });

@@ -5,13 +5,8 @@ import { openBackupModal } from './ui/modalBackup.js';
 import { getLevelInfo } from './engine/levelEngine.js';
 import { renderMascotSvg, getMascotForGrade } from './ui/mascotRenderer.js';
 import { renderHomeScreen } from './ui/screenHome.js';
-import { renderHubScreen } from './ui/screenHub.js';
-import { renderLevelsScreen } from './ui/screenLevels.js';
-import { renderGameScreen } from './ui/screenGame.js';
-import { renderSummaryScreen } from './ui/screenSummary.js';
-import { renderTrophiesScreen } from './ui/screenTrophies.js';
-import { renderQuestsScreen } from './ui/screenQuests.js';
-import { renderGardenScreen } from './ui/screenGarden.js';
+import { mountBanners } from './ui/banners.js';
+import { initBreakTimer, checkBreak } from './ui/breakTimer.js';
 import { getSpendablePoints } from './engine/shopEngine.js';
 import { openParentModal } from './ui/modalParent.js';
 import { initTheme, openThemeModal } from './ui/themeManager.js';
@@ -79,8 +74,55 @@ function renderHeader() {
   });
 }
 
-export async function navigate(screen, params = {}) {
+// Historique : « Retour » du navigateur ou du téléphone revient à l'écran précédent
+const routes = [];
+let position = 0;
+const routeKey = (r) => [r.screen, r.params?.grade || '', r.params?.subjectId || '', r.params?.lab || ''].join('|');
+// Écrans auxquels on ne revient pas : la série se reprend par son bandeau
+const TRANSIENT = ['game', 'summary'];
+
+export function navigate(screen, params = {}) {
+  const route = { screen, params };
+  if (!routes.length) {
+    routes.push(route);
+    history.replaceState({ i: 0 }, '');
+  } else if (position && routeKey(routes[position - 1]) === routeKey(route)) {
+    // La destination est l'écran précédent : on recule vraiment
+    routes[position - 1] = route;
+    history.back();
+    return Promise.resolve();
+  } else if (TRANSIENT.includes(routes[position].screen) || routeKey(routes[position]) === routeKey(route)) {
+    routes[position] = route;
+    history.replaceState({ i: position }, '');
+  } else {
+    position++;
+    routes.length = position;
+    routes.push(route);
+    history.pushState({ i: position }, '');
+  }
+  return show(screen, params);
+}
+
+addEventListener('popstate', (event) => {
+  if (typeof event.state?.i !== 'number') return;
+  const modal = document.getElementById('modal-root');
+  if (!modal.classList.contains('hidden')) {
+    // Une fenêtre est ouverte : « Retour » la ferme sans changer d'écran
+    modal.classList.add('hidden');
+    modal.innerHTML = '';
+    history.pushState({ i: position }, '');
+    return;
+  }
+  position = event.state.i;
+  let route = routes[position] || { screen: 'home', params: {} };
+  if (TRANSIENT.includes(route.screen)) route = { screen: 'hub', params: { grade: route.params.grade } };
+  routes[position] = route;
+  show(route.screen, route.params);
+});
+
+async function show(screen, params) {
   currentRoute = { screen, params };
+  window.speechSynthesis?.cancel();
   renderHeader();
 
   // Un mot d'attente si l'écran met du temps à arriver (réseau lent)
@@ -107,25 +149,26 @@ export async function navigate(screen, params = {}) {
         renderHomeScreen(mainEl, navigate);
         break;
       case 'hub':
-        await renderHubScreen(mainEl, params, navigate);
+        await (await import('./ui/screenHub.js')).renderHubScreen(mainEl, params, navigate);
+        mountBanners(mainEl, navigate);
         break;
       case 'levels':
-        await renderLevelsScreen(mainEl, params, navigate);
+        await (await import('./ui/screenLevels.js')).renderLevelsScreen(mainEl, params, navigate);
         break;
       case 'game':
-        await renderGameScreen(mainEl, params, navigate);
+        await (await import('./ui/screenGame.js')).renderGameScreen(mainEl, params, navigate);
         break;
       case 'summary':
-        renderSummaryScreen(mainEl, params, navigate);
+        (await import('./ui/screenSummary.js')).renderSummaryScreen(mainEl, params, navigate);
         break;
       case 'trophies':
-        renderTrophiesScreen(mainEl, params, navigate, renderHeader);
+        (await import('./ui/screenTrophies.js')).renderTrophiesScreen(mainEl, params, navigate, renderHeader);
         break;
       case 'garden':
-        renderGardenScreen(mainEl, params, navigate);
+        (await import('./ui/screenGarden.js')).renderGardenScreen(mainEl, params, navigate);
         break;
       case 'quests':
-        renderQuestsScreen(mainEl, params, navigate, renderHeader);
+        (await import('./ui/screenQuests.js')).renderQuestsScreen(mainEl, params, navigate, renderHeader);
         break;
       default:
         renderHomeScreen(mainEl, navigate);
@@ -147,6 +190,7 @@ export async function navigate(screen, params = {}) {
 
   window.scrollTo(0, 0);
   mainEl.focus({ preventScroll: true });
+  if (screen !== 'game') checkBreak();
 }
 
 // Actions pied de page
@@ -229,10 +273,39 @@ document.getElementById('btn-parent-mode').addEventListener('click', () => {
   openParentModal(() => navigate(currentRoute.screen, currentRoute.params), showToast);
 });
 
-// Enregistrement du Service Worker pour le mode hors-ligne
+// Enregistrement du Service Worker pour le mode hors-ligne.
+// L'application s'ouvre depuis la copie gardée ; une nouvelle version est proposée par un bandeau.
+let updateAsked = false;
+function offerUpdate(worker) {
+  if (!navigator.serviceWorker.controller || document.querySelector('.update-bar')) return;
+  const bar = document.createElement('div');
+  bar.className = 'update-bar';
+  bar.setAttribute('role', 'status');
+  bar.innerHTML = '<span>Nouvelle version disponible</span><button type="button" class="btn-primary btn-sm">Recharger</button>';
+  bar.querySelector('button').addEventListener('click', () => {
+    updateAsked = true;
+    worker.postMessage('activer');
+  });
+  document.body.appendChild(bar);
+}
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!updateAsked) return;
+    updateAsked = false;
+    location.reload();
+  });
+  window.addEventListener('load', async () => {
+    try {
+      const registration = await navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' });
+      if (registration.waiting) offerUpdate(registration.waiting);
+      registration.addEventListener('updatefound', () => {
+        const worker = registration.installing;
+        worker?.addEventListener('statechange', () => { if (worker.state === 'installed') offerUpdate(worker); });
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') registration.update().catch(() => {});
+      });
+    } catch { /* sans service worker, l'application fonctionne en ligne */ }
   });
 }
 
@@ -250,3 +323,12 @@ if ('scrollRestoration' in history) {
 navigate('home');
 
 initAccess(showToast);
+initBreakTimer();
+
+// La classe de l'élève est préparée pendant que l'accueil est affiché
+setTimeout(async () => {
+  try {
+    await import('./ui/screenHub.js');
+    await (await import('./engine/dataLoader.js')).loadGradeData(loadSave().activeGrade || 'cm2');
+  } catch { /* le chargement se fera à l'ouverture de la classe */ }
+}, 1500);

@@ -2,7 +2,7 @@
 const MAX_BYTES = 3 * 1024 * 1024;
 const NUMBERS = new Set(['points', 'stars', 'spentPoints', 'bestScore', 'bestStars', 'attempts', 'seriesCompleted',
   'perfectRuns', 'correctAnswers', 'answeredQuestions', 'count', 'step', 'ok', 'total', 'score', 'seconds',
-  'series', 'perfect', 'correct']);
+  'series', 'perfect', 'correct', 'reviewed']);
 
 function clean(value, key = '', depth = 0) {
   if (depth > 12) return null;
@@ -39,6 +39,8 @@ export function parseBackup(text) {
     if (s.color !== undefined && !/^#[0-9a-f]{3,8}$/i.test(s.color)) delete s.color;
     if (s.id !== undefined && !SIMPLE.test(s.id)) delete s.id;
     if (s.avatar !== undefined && String(s.avatar).length > 8) delete s.avatar;
+    // La copie d'un exercice ne vient jamais d'un fichier : on la retrouvera dans les cahiers
+    if (Array.isArray(s.stats?.mistakes)) s.stats.mistakes.forEach((m) => { if (m) delete m.data; });
     if (s.name !== undefined) s.name = String(s.name).replace(/[<>"]/g, '').slice(0, 40);
     for (const list of ['badges', 'purchases']) {
       if (s[list] !== undefined) s[list] = Array.isArray(s[list]) ? s[list].filter((v) => SIMPLE.test(v)) : [];

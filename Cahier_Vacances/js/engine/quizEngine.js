@@ -1,5 +1,6 @@
 import { loadSave, saveState } from '../storage/saveManager.js';
 import { computePointsBreakdown, getLevelInfo } from './levelEngine.js';
+import { mistakeKey, packExercise } from './mistakes.js';
 
 export const DIFFICULTIES = [
   { id: 'facile', label: 'Facile', badge: '🌱', desc: 'Pour bien démarrer en douceur', color: '#22a06b' },
@@ -41,6 +42,7 @@ export function computeStarsFromScore(percentage) {
 }
 
 export const REVIEW_DELAYS = [1, 3, 7];
+export const REVIEW_POINTS = 5;
 export const dayFromNow = (days = 0) => {
   const d = new Date();
   d.setDate(d.getDate() + days);
@@ -48,7 +50,7 @@ export const dayFromNow = (days = 0) => {
 };
 
 /** Note chaque réponse pour le bilan destiné aux parents. */
-export function recordAnswer(grade, subjectId, exo, isCorrect) {
+export function recordAnswer(grade, subjectId, exo, isCorrect, seconds = 0) {
   const state = loadSave();
   if (!state.stats) state.stats = {};
   const bySubject = { ...(state.stats.bySubject || {}) };
@@ -56,26 +58,41 @@ export function recordAnswer(grade, subjectId, exo, isCorrect) {
   bySubject[subjectId] = { ok: entry.ok + (isCorrect ? 1 : 0), total: entry.total + 1 };
   state.stats.bySubject = bySubject;
 
+  // Activité jour par jour, pour le bilan des parents (60 jours gardés)
+  const today = dayFromNow();
+  const days = { ...(state.stats.days || {}) };
+  const day = days[today] || { n: 0, ok: 0, s: 0 };
+  days[today] = { n: day.n + 1, ok: day.ok + (isCorrect ? 1 : 0), s: day.s + Math.round(Math.min(120, Math.max(0, seconds))) };
+  state.stats.days = Object.fromEntries(Object.entries(days).sort(([a], [b]) => a.localeCompare(b)).slice(-60));
+
   // Les nombres sont ignorés pour regrouper les erreurs de même nature
   const text = String(exo.question);
-  const answer = exo.type === 'qcm' && !/\d/.test(text) ? exo.choices?.[exo.answerIndex] : '';
-  const key = `${subjectId}|${text.replace(/\d+/g, '#')}|${answer}`;
+  const key = mistakeKey(subjectId, exo);
   let mistakes = [...(state.stats.mistakes || [])];
-  const found = mistakes.find((m) => m.key === key);
-  if (isCorrect && found && found.due > dayFromNow()) {
+  const found = mistakes.find((m) => m.key === key && m.grade === grade)
+    // Anciennes erreurs notées sans la bonne réponse
+    || mistakes.find((m) => !m.data && m.grade === grade && m.subjectId === subjectId && m.question === text && String(m.key).endsWith('|'));
+  if (isCorrect && found && found.due > today) {
     // Réussie avant la date prévue : on garde le rendez-vous
     saveState(state);
-    return;
+    return { reviewed: false };
   }
-  mistakes = mistakes.filter((m) => m.key !== key);
+  // Une erreur retrouvée le jour prévu rapporte des points
+  const reviewed = Boolean(isCorrect && found);
+  if (reviewed) {
+    state.points = (state.points || 0) + REVIEW_POINTS;
+    state.stats.reviewed = (state.stats.reviewed || 0) + 1;
+  }
+  mistakes = mistakes.filter((m) => m !== found && !(m.key === key && m.grade === grade));
   if (!isCorrect) {
-    mistakes.unshift({ key, subjectId, grade, question: text, explanation: exo.explanation || '', count: (found?.count || 0) + 1, step: 0, due: dayFromNow(REVIEW_DELAYS[0]) });
+    mistakes.unshift({ key, subjectId, grade, question: text, explanation: exo.explanation || '', data: packExercise(exo), count: (found?.count || 0) + 1, step: 0, due: dayFromNow(REVIEW_DELAYS[0]) });
   } else if (found && (found.step || 0) + 1 < REVIEW_DELAYS.length) {
     const step = (found.step || 0) + 1;
     mistakes.push({ ...found, step, due: dayFromNow(REVIEW_DELAYS[step]) });
   }
   state.stats.mistakes = mistakes.slice(0, 60);
   saveState(state);
+  return { reviewed };
 }
 
 /**

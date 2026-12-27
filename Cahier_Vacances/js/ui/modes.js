@@ -6,6 +6,8 @@ import { generateGames } from '../engine/generators.js';
 import { applyProgramme } from '../engine/programme.js';
 import { expertExercises } from '../engine/bank/experts.js';
 import { puzzleSeries } from '../engine/puzzleModes.js';
+import { mistakeKey as keyOf, unpackExercise } from '../engine/mistakes.js';
+import { exercisesForLesson } from '../engine/lessonMatch.js';
 
 export const MODES = [
   { id: 'seance', icon: '🌞', name: 'Ma séance du jour', desc: '8 questions choisies pour toi, puis c’est fini pour aujourd’hui.' },
@@ -16,10 +18,11 @@ export const MODES = [
   { id: 'revoir', icon: '🔁', name: 'Je revois mes erreurs', desc: 'Les notions ratées reviennent après 1, 3 puis 7 jours, jusqu’à ce qu’elles soient sues.' },
   { id: 'melange', icon: '🎲', name: 'Le défi mélangé', desc: '8 questions de matières différentes, pour bien choisir sa méthode.' },
   { id: 'sprint', icon: '⚡', name: 'Calcul mental', desc: '10 calculs de tête. Essaie de battre ton propre record.' },
-  { id: 'expert', icon: '🚀', name: 'Défi expert', desc: '8 questions un peu plus dures, pour aller plus loin. Les étoiles ne changent pas.' }
+  { id: 'expert', icon: '🚀', name: 'Défi expert', desc: '8 questions un peu plus dures, pour aller plus loin. Les étoiles ne changent pas.' },
+  // Lancé depuis une leçon, pas depuis la liste des modes
+  { id: 'lecon', icon: '📖', name: 'Je m’entraîne sur la leçon', desc: '', hidden: true }
 ];
 
-const DIGITS = /\d+/g;
 const rand = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const shuffle = (list) => {
   const a = [...list];
@@ -38,11 +41,7 @@ const mix = (exo) => {
 };
 
 // Même clé que celle du bilan parents (voir recordAnswer)
-function mistakeKey(exo) {
-  const text = String(exo.question);
-  const answer = exo.type === 'qcm' && !/\d/.test(text) ? exo.choices?.[exo.answerIndex] : '';
-  return `${exo.subject}|${text.replace(DIGITS, '#')}|${answer}`;
-}
+const mistakeKey = (exo) => keyOf(exo.subject, exo);
 
 // dueOnly : seulement les notions dont la date de révision est arrivée
 function toReview(gradeData, grade, dueOnly = false) {
@@ -52,7 +51,15 @@ function toReview(gradeData, grade, dueOnly = false) {
     .sort((a, b) => String(a.due || '').localeCompare(String(b.due || '')));
   const found = [];
   for (const m of mistakes) {
-    let same = [...gradeData.exercises, ...expertExercises(grade)].filter((e) => mistakeKey(e) === m.key);
+    // L'exercice raté a été gardé : on le repose tel quel
+    const kept = unpackExercise(m);
+    if (kept) {
+      found.push(kept);
+      if (found.length === 8) break;
+      continue;
+    }
+    const bank = [...gradeData.exercises, ...expertExercises(grade)];
+    let same = bank.filter((e) => mistakeKey(e) === m.key);
     // Les calculs mentaux sont fabriqués à la demande : on en retrouve un de la même forme
     for (let i = 0; !same.length && i < 30 && m.question.startsWith('Calcule de tête'); i++) {
       same = sprint(grade).filter((e) => mistakeKey(e) === m.key);
@@ -61,6 +68,7 @@ function toReview(gradeData, grade, dueOnly = false) {
     for (let i = 0; !same.length && i < 30 && m.subjectId === 'maths'; i++) {
       same = manipulations(grade).filter((e) => mistakeKey(e) === m.key);
     }
+    if (!same.length) same = bank.filter((e) => e.subject === m.subjectId && e.question === m.question);
     if (same.length) found.push(same[rand(0, same.length - 1)]);
     if (found.length === 8) break;
   }
@@ -189,6 +197,7 @@ function sprint(grade) {
 export function buildMode(mode, gradeData, grade, kind) {
   if (['piste', 'pont', 'intrus'].includes(mode)) return puzzleSeries(mode, gradeData, grade, levelFor);
   if (mode === 'sprint') return sprint(grade);
+  if (mode === 'lecon') return shuffle(exercisesForLesson(gradeData, grade, kind)).slice(0, 8).map(mix);
   if (mode === 'atelier') return workshop(grade, kind);
   if (mode === 'expert') return shuffle(expertExercises(grade)).slice(0, 8).map(mix);
   const build = { revoir: toReview, seance: session }[mode] || mixed;

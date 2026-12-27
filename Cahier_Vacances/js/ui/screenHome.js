@@ -12,7 +12,8 @@ import {
 import { escapeHtml } from './notebookDecor.js';
 import { renderHomeStudio, bindHomeStudio } from './homeStudio.js';
 import { openStudentModal } from './studentModal.js';
-import { SUBJECT_COUNTS } from '../engine/dataLoader.js';
+import { SUBJECT_COUNTS } from '../engine/grades.js';
+import { mountBanners } from './banners.js';
 
 const GRADE_CARDS = [
   { id: 'ce1', label: 'CE1', age: '7-8 ans', desc: 'Lire, compter jusqu’à 1 000 et découvrir le monde.', ready: true },
@@ -266,6 +267,17 @@ export function renderHomeScreen(container, navigate) {
     `;
 
     bindHomeStudio(container);
+    mountBanners(container, navigate);
+    // Premier lancement : on demande le prénom et la classe
+    const save = loadSave();
+    if (save.needsProfile && document.getElementById('modal-root').classList.contains('hidden')) {
+      openStudentModal({
+        student: save.students.find((s) => s.id === save.activeStudentId),
+        welcome: true,
+        onDone: render,
+        showToast: (msg) => window.dispatchEvent(new CustomEvent('app-toast', { detail: msg }))
+      });
+    }
 
     const openCreate = () => {
       openStudentModal({

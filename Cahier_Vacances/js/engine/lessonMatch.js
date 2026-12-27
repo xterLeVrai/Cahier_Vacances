@@ -1,6 +1,7 @@
 // Retrouve la leçon qui parle de la même chose qu'une question ratée.
 // Sans certitude, on propose toutes les leçons de la matière plutôt qu'une mauvaise.
 import { lessonsFor, expertLessonOf } from './lessons.js';
+import { LESSON_RULES, STRICT_LESSONS } from './lessonRules.js';
 
 const COMMON = new Set(('avec dans pour plus quel quelle quels quelles est-ce sont cette comme entre apres avant mais tous tout ' +
   'leur elle nous vous faire fait faut peut doit appelle combien comment pourquoi quand choisis complete classe associe ' +
@@ -33,4 +34,24 @@ export function lessonsForMistake(grade, exo) {
   const [best, next] = ranked;
   const matched = best.sure && best.score >= 2 && (!next || best.score >= next.score * 1.25);
   return matched ? { lessons: [best.l], matched } : { lessons, matched };
+}
+
+/** Les questions qui permettent de s'entraîner sur une leçon précise. */
+export function exercisesByLesson(gradeData, grade, subjectId) {
+  const lessons = lessonsFor(grade, subjectId);
+  const lists = new Map(lessons.map((l) => [l.id, []]));
+  const rules = lessons.map((l) => ({ id: l.id, rule: LESSON_RULES[l.title] })).filter((x) => x.rule);
+  for (const exo of gradeData.exercises) {
+    if (exo.subject !== subjectId) continue;
+    for (const { id, rule } of rules) if (rule.test(exo.question)) lists.get(id).push(exo);
+    const best = lessonsForMistake(grade, exo);
+    const id = best.matched && !STRICT_LESSONS.has(best.lessons[0].title) ? best.lessons[0].id : null;
+    if (id && lists.has(id) && !lists.get(id).includes(exo)) lists.get(id).push(exo);
+  }
+  return lists;
+}
+
+export function exercisesForLesson(gradeData, grade, lessonId) {
+  const subjectId = String(lessonId).replace(/-\d+$/, '');
+  return exercisesByLesson(gradeData, grade, subjectId).get(lessonId) || [];
 }
