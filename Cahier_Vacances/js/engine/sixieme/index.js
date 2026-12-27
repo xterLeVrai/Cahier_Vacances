@@ -2,6 +2,7 @@
 import { MATHS, GEOMETRY } from './maths.js';
 import { BANK } from './bank.js';
 import { plusExercises } from '../bank/plus/index.js';
+import { NEW_BANK } from '../newSubjects.js';
 
 const SUBJECTS = [
   { id: 'francais', name: 'Français', icon: '📚' },
@@ -10,8 +11,26 @@ const SUBJECTS = [
   { id: 'histoire_geo', name: 'Histoire-Géographie', icon: '🗺️' },
   { id: 'sciences_hg', name: 'Sciences et technologie', icon: '🔬' },
   { id: 'anglais', name: 'Anglais', icon: '🇬🇧' },
-  { id: 'emc', name: 'Éducation civique', icon: '⚖️' }
+  { id: 'emc', name: 'Éducation civique', icon: '⚖️' },
+  { id: 'logique', name: 'Logique et codage', icon: '🧩' },
+  { id: 'musique', name: 'Musique', icon: '🎵' },
+  { id: 'arts', name: 'Arts', icon: '🎨' },
+  { id: 'sante', name: 'Santé et sport', icon: '🍎' },
+  { id: 'nature', name: 'Nature et jardin', icon: '🌻' }
 ];
+
+// Écoutes musicales : instrument, hauteur, nombre de coups, air connu
+function listening(difficulty, level, count = 16) {
+  const seen = new Set();
+  const out = [];
+  for (let i = 0; out.length < count && i < count * 20; i++) {
+    const exo = NEW_BANK.musique[i % 4](level);
+    const { key, ...rest } = exo;
+    const id = JSON.stringify([rest.question, key, rest.choices[rest.answerIndex], rest.audio?.notes]);
+    if (!seen.has(id)) { seen.add(id); out.push(rest); }
+  }
+  return out;
+}
 
 const rand = (n) => Math.floor(Math.random() * n);
 const shuffle = (list) => {
@@ -83,7 +102,7 @@ function fromLine(line, icon) {
   return { type: 'qcm', question, choices, answerIndex: choices.indexOf(good), explanation, hint: hintFor(question), illustration: icon };
 }
 
-function generated(makers, icon, count = 40) {
+function generated(makers, icon, count) {
   const seen = new Set();
   const out = [];
   for (let i = 0; out.length < count && i < count * 30; i++) {
@@ -98,9 +117,10 @@ function generated(makers, icon, count = 40) {
 
 export function buildSixieme() {
   const exercises = SUBJECTS.flatMap((subject) => ['facile', 'moyen', 'difficile'].flatMap((difficulty) => {
-    const list = subject.id === 'maths' ? generated(MATHS[difficulty], '🧮')
-      : subject.id === 'geometrie' ? generated(GEOMETRY[difficulty], '📐')
-        : BANK[subject.id][difficulty].trim().split('\n').map((line) => fromLine(line, subject.icon));
+    const list = subject.id === 'maths' ? generated(MATHS[difficulty], '🧮', 90)
+      : subject.id === 'geometrie' ? generated(GEOMETRY[difficulty], '📐', 60)
+        : subject.id === 'musique' ? listening(difficulty, ['facile', 'moyen', 'difficile'].indexOf(difficulty) + 2)
+          : (BANK[subject.id]?.[difficulty].trim().split('\n') || []).map((line) => fromLine(line, subject.icon));
     return list.map((exo, i) => ({ id: `6e-${subject.id}-${difficulty}-${i + 1}`, subject: subject.id, difficulty, ...exo }));
   }));
   return { grade: '6e', label: '6e (bêta)', description: 'Version d’essai', subjects: SUBJECTS.map((s) => ({ ...s })), exercises: [...exercises, ...plusExercises('6e')] };

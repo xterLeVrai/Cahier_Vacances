@@ -522,7 +522,6 @@ Quel encadrement de 17/5 est juste ?|entre 3 et 4|entre 2 et 3|entre 4 et 5|entr
 T|Fraction décimale ou non ?|Fraction décimale : 7/10 / 23/100 / 9/1000|Pas une fraction décimale : 7/9 / 5/11 / 2/3
 P|Une tablette coûte 250 €. Elle est soldée à −20 %, puis on paie la livraison 7 €.|De combien baisse le prix ? ; 50 ; € ; 250 × 0,2 = 50.|Combien paie-t-on au total ? ; 207 ; € ; 250 − 50 + 7 = 207.
 @maths difficile
-=Calcule la moyenne.|Températures : −2 °C, 3 °C et 5 °C. Moyenne : ___ °C|2|3 + 5 − 2 = 6 et 6 : 3 = 2.
 =Trouve le nombre.|Le tiers d’un nombre est 14. Ce nombre est ___.|42|14 × 3 = 42.
 On a payé 18 € pour 1,2 kg de fromage. Quel est le prix d’un kilogramme ?|15 €|21,60 €|16,80 €|12 €|18 : 1,2 = 15.
 Quelle affirmation est vraie pour tous les nombres divisibles par 10 ?|ils sont divisibles par 2 et par 5|ils sont divisibles par 3|ils sont divisibles par 4|ils sont plus grands que 100|10 = 2 × 5.

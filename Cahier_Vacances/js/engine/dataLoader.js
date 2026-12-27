@@ -13,12 +13,13 @@ import { tooEasy } from './geometryAdvanced.js';
 
 import { buildCe1 } from './ce1/index.js';
 import { buildSixieme } from './sixieme/index.js';
+import { dejaVue } from './doublons.js';
 
 const gradeCache = new Map();
 
 export const GRADES = ['ce1', 'ce2', 'cm1', 'cm2', '6e'];
 /** Matières par classe, pour l'accueil (vérifié par les tests contre les cahiers chargés). */
-export const SUBJECT_COUNTS = { ce1: 12, ce2: 12, cm1: 12, cm2: 12, '6e': 7 };
+export const SUBJECT_COUNTS = { ce1: 12, ce2: 12, cm1: 12, cm2: 12, '6e': 12 };
 
 /**
  * Charge les données d'une classe depuis /data/<grade>.json avec mise en cache.
@@ -37,6 +38,7 @@ export async function loadGradeData(grade) {
   }
   if (grade === '6e') {
     const sixieme = buildSixieme();
+    sixieme.exercises = sixieme.exercises.filter((exo) => !dejaVue(exo, grade));
     gradeCache.set(grade, sixieme);
     return sixieme;
   }
@@ -58,6 +60,7 @@ export async function loadGradeData(grade) {
   data.exercises = [...splitGeometry(splitHistoryGeo(applyProgramme(data.exercises, grade))), ...geometryExercises(grade)].filter((exo) => !tooEasy(exo, grade));
   // Banque complémentaire : la matière y est déjà indiquée, aucun tri n’est nécessaire
   data.exercises.push(...plusExercises(grade));
+  data.exercises = data.exercises.filter((exo) => !dejaVue(exo, grade));
   data.subjects.splice(data.subjects.findIndex((s) => s.id === 'maths') + 1, 0, GEO_SUBJECT);
   const sciences = data.subjects.findIndex((s) => s.id === 'sciences_hg');
   data.subjects[sciences] = { ...data.subjects[sciences], name: 'Sciences', icon: '🔬' };

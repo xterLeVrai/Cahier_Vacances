@@ -8,14 +8,21 @@
  *   T|consigne|Catégorie : mot / mot|Catégorie : mot / mot
  *   O|consigne|premier / deuxième / troisième|explication (facultative)
  *   P|énoncé|question ; réponse ; unité ; explication|question ; réponse ; unité ; explication
+ *   F|question {}|question inverse {}|élément : réponse / élément : réponse|consigne d’association (facultative)
+ *     une ligne F donne une question par élément, puis les inverses (quand la réponse est unique)
+ *     et une association par groupe de quatre.
  */
 import ce1 from './ce1.js';
 import ce2 from './ce2.js';
 import cm1 from './cm1.js';
 import cm2 from './cm2.js';
 import sixieme from './sixieme.js';
+import ce2b from './ce2b.js';
+import cm1b from './cm1b.js';
+import cm2b from './cm2b.js';
+import sixiemeb from './sixiemeb.js';
 
-const SOURCES = { ce1, ce2, cm1, cm2, '6e': sixieme };
+const SOURCES = { ce1, ce2: ce2 + '\n' + ce2b, cm1: cm1 + '\n' + cm1b, cm2: cm2 + '\n' + cm2b, '6e': sixieme + '\n' + sixiemeb };
 const ICONS = { francais: '📖', maths: '🔢', geometrie: '📐', histoire_geo: '🗺️', sciences_hg: '🔬', anglais: '🇬🇧', emc: '⚖️', logique: '🧩', musique: '🎵', arts: '🎨', sante: '🤸', nature: '🌱' };
 const DEFAULT_HINTS = {
   matching: 'Commence par la paire dont tu es sûr, puis procède par élimination.',
@@ -75,6 +82,35 @@ function parseLine(line, icon) {
   return { type: 'qcm', question, choices, answerIndex: choices.indexOf(good), explanation };
 }
 
+function parseTable(line) {
+  const [, ask, back, table, assoc] = line.split('|');
+  const rows = list(table).map((r) => r.split(' : '));
+  const values = [...new Set(rows.map((r) => r[1]))];
+  const fill = (t, x) => t.replace('{}', x).replace(/\b([Qq])ue (un|une) /g, '$1u’$2 ');
+  const make = (question, good, others, explanation) => {
+    const choices = shuffle([good, ...shuffle(others).slice(0, 3)]);
+    return { type: 'qcm', question, choices, answerIndex: choices.indexOf(good), explanation };
+  };
+  const why = ([k, v]) => stop(`${k[0].toUpperCase()}${k.slice(1)} → ${bare(v)}`);
+  const out = [];
+  for (const row of rows) out.push(make(fill(ask, row[0]), row[1], values.filter((v) => v !== row[1]), why(row)));
+  if (back) {
+    for (const row of rows) {
+      if (rows.filter((r) => r[1] === row[1]).length > 1) continue;
+      out.push(make(fill(back, row[1]), row[0], rows.filter((r) => r[1] !== row[1]).map((r) => r[0]), why(row)));
+    }
+  }
+  if (assoc) {
+    const seen = new Set();
+    const unique = rows.filter((r) => !seen.has(r[1]) && seen.add(r[1]));
+    for (let i = 0; i + 4 <= unique.length; i += 4) {
+      const pairs = unique.slice(i, i + 4).map(([left, right], n) => ({ id: `p${n + 1}`, left, right }));
+      out.push({ type: 'matching', question: assoc, pairs, explanation: stop(`Les bonnes paires : ${pairs.map((p) => `${p.left} → ${bare(p.right)}`).join(' ; ')}`) });
+    }
+  }
+  return out;
+}
+
 export function plusExercises(grade) {
   const out = [];
   let subject = '';
@@ -87,10 +123,11 @@ export function plusExercises(grade) {
     if (line[0] === '@') { [subject, difficulty] = line.slice(1).split(' '); hint = ''; continue; }
     if (line[0] === '#') { hint = line.slice(1).trim(); continue; }
     const key = `${subject}-${difficulty}`;
-    count[key] = (count[key] || 0) + 1;
-    const exo = parseLine(line, ICONS[subject]);
-    const ownHint = exo.type === 'qcm' || exo.type === 'fill_blank' ? hint : '';
-    out.push({ id: `plus-${grade}-${key}-${count[key]}`, subject, difficulty, hint: ownHint || DEFAULT_HINTS[exo.type], illustration: ICONS[subject], ...exo });
+    for (const exo of line.startsWith('F|') ? parseTable(line) : [parseLine(line, ICONS[subject])]) {
+      count[key] = (count[key] || 0) + 1;
+      const ownHint = exo.type === 'qcm' || exo.type === 'fill_blank' ? hint : '';
+      out.push({ id: `plus-${grade}-${key}-${count[key]}`, subject, difficulty, hint: ownHint || DEFAULT_HINTS[exo.type], illustration: ICONS[subject], ...exo });
+    }
   }
   return out;
 }

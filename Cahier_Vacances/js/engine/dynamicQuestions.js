@@ -4,6 +4,7 @@
  */
 import { MORE_MATHS, MORE_FRENCH, MORE_ENGLISH, MORE_SCIENCES, MORE_CIVICS } from './corpus.js';
 import { NEW_BANK, ENGLISH_LISTENING, extraMakers } from './newSubjects.js';
+import { dejaVue } from './doublons.js';
 
 const int = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const pick = (arr) => arr[int(0, arr.length - 1)];
@@ -244,9 +245,9 @@ export function generateQuestions(grade, subject, difficulty, count = 60) {
   const L = ['ce2', 'cm1', 'cm2'].indexOf(grade) + ['facile', 'moyen', 'difficile'].indexOf(difficulty);
   const makers = BANK[subject] || [];
   const out = new Map();
-  for (let i = 0; i < count * 4 && out.size < count && makers.length; i++) {
+  for (let i = 0; i < count * 8 && out.size < count && makers.length; i++) {
     const exo = makers[i % makers.length](L);
-    if (!exo) continue;
+    if (!exo || dejaVue(exo, grade)) continue;
     // Même contenu dans un ordre différent = même question
     const content = JSON.stringify([exo.type, exo.question, exo.acceptedAnswers?.[0], exo.choices?.[exo.answerIndex], exo.pairs?.map((p) => p.left).sort(), exo.type === 'ordering' ? exo.items : exo.items?.map((i) => i.label).sort()]);
     const id = `dyn-${grade}-${subject}-${difficulty}-${hash(content + (exo.key || ''))}`;

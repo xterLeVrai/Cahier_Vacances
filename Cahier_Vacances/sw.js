@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cap-rentree-v43';
+const CACHE_NAME = 'cap-rentree-v44';
 
 const ASSETS_TO_CACHE = [
   './',
@@ -39,6 +39,13 @@ const ASSETS_TO_CACHE = [
   './js/engine/bank/plus/cm1.js',
   './js/engine/bank/plus/cm2.js',
   './js/engine/bank/plus/sixieme.js',
+  './js/engine/bank/plus/outils.js',
+  './js/engine/doublons.js',
+  './js/engine/doublonsListe.js',
+  './js/engine/bank/plus/ce2b.js',
+  './js/engine/bank/plus/cm1b.js',
+  './js/engine/bank/plus/cm2b.js',
+  './js/engine/bank/plus/sixiemeb.js',
   './js/engine/puzzleModes.js',
   './js/ui/puzzleGames.js',
   './js/engine/lessons.js',
