@@ -83,7 +83,7 @@ const MAKERS = {
 
 /* ---------- Géométrie et mesures ---------- */
 const UNIT_LENGTH = rows('la distance entre deux villes:en kilomètres|la hauteur d’une porte:en mètres|la longueur d’une trousse:en centimètres|la longueur d’une gomme:en centimètres|la longueur d’une piscine:en mètres|le trajet d’un avion:en kilomètres|la largeur d’un cahier:en centimètres|la hauteur d’un immeuble:en mètres|la longueur d’une rivière:en kilomètres|la longueur d’une cour d’école:en mètres|la taille d’un doigt:en centimètres');
-const HEAVY = rows('une pomme:environ 150 g|une plume:moins de 1 g|un paquet de farine:1 kg|un chat adulte:environ 4 kg|un enfant de 7 ans:environ 25 kg|une voiture:environ 1 000 kg|un œuf:environ 60 g|une tablette de chocolat:environ 100 g|un cartable rempli:environ 4 kg');
+const HEAVY = rows('une pomme:environ 150 g|une plume:moins de 1 g|un paquet de farine:1 kg|un chat adulte:environ 4 kg|un enfant de 7 ans:environ 25 kg|une voiture:environ 1 000 kg|un œuf:environ 60 g|un vélo d’enfant:environ 10 kg|un cartable rempli:environ 4 kg');
 const WEIGH_UNIT = rows('une cerise:en grammes|un sac de pommes de terre:en kilogrammes|une lettre:en grammes|un gros chien:en kilogrammes|une gomme:en grammes|un adulte:en kilogrammes|un bonbon:en grammes|une valise pleine:en kilogrammes|un crayon:en grammes|une machine à laver:en kilogrammes');
 const SHAPE_FACTS = rows('le carré:4 côtés égaux et 4 angles droits|le rectangle:4 angles droits, 2 grands côtés et 2 petits côtés|le cercle:tous ses points à la même distance du centre|le triangle rectangle:3 côtés et un angle droit|le pentagone:5 côtés|l’hexagone:6 côtés');
 const SOLIDS = rows('le cube:6 faces carrées|la boule:aucune face plate|le cylindre:deux faces en forme de disque et peut rouler|le cône:un disque et une pointe|la pyramide:des faces triangulaires qui se rejoignent en un sommet|le pavé droit:6 faces rectangulaires');
@@ -128,7 +128,7 @@ export function mathsExercises() {
     ...sorts(t, 'Grammes ou kilogrammes ?', [['En grammes', ['une cerise', 'un bonbon', 'une gomme', 'une lettre', 'un crayon', 'une plume']], ['En kilogrammes', ['un adulte', 'un gros chien', 'une valise pleine', 'un vélo', 'un sac de pommes de terre', 'une table']]], 5),
     ...sorts(t, 'La lettre a-t-elle un axe de symétrie ?', [['Oui', SYM.oui], ['Non', SYM.non]], 8, 'difficile'),
     ...[['Le cube', 'faces', 6], ['Le cube', 'sommets', 8], ['Le cube', 'arêtes', 12], ['Le pavé droit', 'faces', 6], ['Le pavé droit', 'sommets', 8], ['Le pavé droit', 'arêtes', 12], ['La pyramide à base carrée', 'faces', 5], ['La pyramide à base carrée', 'sommets', 5], ['La pyramide à base carrée', 'arêtes', 8]]
-      .map(([s, part, n]) => ({ ...qcm(t, `${s} : combien a-t-il de ${part} ?`.replace('pyramide à base carrée : combien a-t-il', 'pyramide à base carrée : combien a-t-elle'), n, [4, 5, 6, 8, 10, 12], `${s} a ${n} ${part}.`, 'Imagine le solide dans ta main.'), difficulty: part === 'arêtes' ? 'difficile' : 'moyen' }))
+      .map(([s, part, n]) => ({ ...qcm(t, `${s} : combien a-t-il ${de(part)} ?`.replace('pyramide à base carrée : combien a-t-il', 'pyramide à base carrée : combien a-t-elle'), n, [4, 5, 6, 8, 10, 12], `${s} a ${n} ${part}.`, 'Imagine le solide dans ta main.'), difficulty: part === 'arêtes' ? 'difficile' : 'moyen' }))
   ];
   Object.entries(GEO_DRAW).forEach(([level, makers], i) => geo.push(...draw(toolbox(5501 + i * 17), makers, level === 'facile' ? 24 : 32, level)));
   return [...out, ...geo.map((e) => ({ ...e, subject: 'geometrie' }))];

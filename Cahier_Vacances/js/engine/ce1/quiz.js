@@ -41,7 +41,7 @@ Que fait-on avant de manger une pomme cueillie ?|on la lave|on la frotte par ter
 Quel aliment faut-il garder au réfrigérateur ?|le yaourt|les pâtes sèches|le riz sec|le sel
 Quand as-tu faim et besoin de manger ?|quand mon ventre me le signale, aux heures des repas|toutes les cinq minutes|seulement en pleine nuit|jamais de la journée
 Manger devant un écran, est-ce une bonne habitude ?|non, on fait moins attention à ce que l’on mange|oui, toujours|oui, surtout dans le noir|oui, pour mieux dormir
-Que porte-t-on sur le dos sans se faire mal ?|un cartable avec seulement ce qui est utile|un sac rempli de pierres|trois cartables à la fois|une chaise
+Que peut-on porter sur le dos sans se faire mal ?|un cartable avec seulement ce qui est utile|un sac rempli de pierres|trois cartables à la fois|une chaise
 Comment s’asseoir pour écrire ?|le dos droit et les pieds au sol|couché sur la table|debout sur la chaise|la tête à l’envers
 Que faut-il faire quand on a très longtemps regardé un écran ?|faire une pause et bouger|se rapprocher de l’écran|éteindre la lumière et continuer|frotter fort ses yeux
 Qu’est-ce qui peut abîmer les oreilles ?|un son très fort|un chuchotement|le chant d’un oiseau au loin|le silence
@@ -122,7 +122,7 @@ Au musée, que fait-on avec les œuvres ?|on les regarde sans les toucher|on les
 Comment s’appelle l’endroit où un artiste travaille ?|un atelier|un stade|une étable|un garage à vélos
 Comment appelle-t-on le bord qui entoure un tableau ?|le cadre|le chevalet|la palette|le socle
 Sur quoi pose-t-on souvent une statue ?|un socle|un chevalet|une palette|un cadre
-Dans quoi un artiste peintre tend-il souvent sa peinture ?|sur une toile|sur un nuage|dans un moule à gâteau|sur une vitre de train
+Sur quoi un peintre peint-il souvent ses tableaux ?|sur une toile|sur un nuage|dans un moule à gâteau|sur une vitre de train
 Quel matériau le potier utilise-t-il ?|l’argile|le coton|le verre pilé|la laine
 Que fait-on à l’argile pour la durcir ?|on la cuit dans un four|on la met dans l’eau|on la met au soleil une minute|on la plie
 Qu’est-ce qu’un pochoir ?|une forme découpée pour reproduire un motif|un gros pinceau|une sorte de colle|un tableau très ancien

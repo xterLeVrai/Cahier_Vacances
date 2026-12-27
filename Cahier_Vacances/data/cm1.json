@@ -15183,7 +15183,7 @@
       "type": "matching",
       "subject": "anglais",
       "difficulty": "moyen",
-      "question": "Associe chaque expression anglaise (CM1 moyen, série 6).",
+      "question": "Associe chaque pays anglophone à son emblème.",
       "pairs": [
         {
           "id": "p1",
@@ -15203,7 +15203,7 @@
         {
           "id": "p4",
           "left": "Ireland",
-          "right": "trèfle vert"
+          "right": "trèfle"
         }
       ],
       "hint": "Repère les mots-clés de temps, de lieu ou d'action.",

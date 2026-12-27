@@ -52,7 +52,7 @@ Combien de pattes a la coccinelle ?|6|4|8|10
 Quel animal mue en changeant de peau ?|le serpent|le chat|le cheval|le poisson rouge
 Comment s’appelle la maison du lapin sauvage ?|le terrier|le nid|la ruche|la bauge
 Comment s’appelle la maison de l’oiseau pour ses petits ?|le nid|le terrier|la tanière|la soue
-Qui une mangeoire aide-t-elle en hiver ?|les oiseaux|les poissons|les taupes|les abeilles endormies
+À qui une mangeoire est-elle utile en hiver ?|les oiseaux|les poissons|les taupes|les abeilles endormies
 Que faut-il éviter de donner aux oiseaux ?|du pain salé ou du lait|des graines de tournesol|de l’eau propre|des boules de graisse adaptées
 Quel champignon rouge à points blancs est toxique ?|l’amanite tue-mouches|le champignon de Paris|la girolle|la morille cuite
 Que forment beaucoup d’arbres ensemble ?|une forêt|une prairie|un étang|une haie de fleurs

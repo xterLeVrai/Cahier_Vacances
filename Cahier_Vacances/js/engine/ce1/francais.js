@@ -72,7 +72,7 @@ Le chien remue la queue quand Hugo rentre.|Comment est le chien ?|content|fâch�
 Zoé bâille et ses yeux se ferment.|Que ressent Zoé ?|elle a sommeil|elle a faim|elle a peur|elle a soif
 Papa met des œufs dans la poêle.|Où se trouve papa ?|dans la cuisine|dans le garage|dans la salle de bain|au jardin
 La maîtresse dit : « Rangez vos cahiers, la cloche a sonné. »|Où se passe la scène ?|à l’école|à la piscine|au marché|dans un train
-Le matin, Lucas trouve des traces de pattes dans la neige.|Qu’est-il passé ?|un animal|une voiture|un avion|un bateau
+Le matin, Lucas trouve des traces de pattes dans la neige.|Qui est passé par là ?|un animal|une voiture|un avion|un bateau
 Emma serre fort son doudou pendant l’orage.|Pourquoi serre-t-elle son doudou ?|elle a peur|elle est en colère|elle a chaud|elle s’ennuie
 Le boulanger sort les baguettes toutes chaudes.|D’où sortent les baguettes ?|du four|du frigo|de la machine à laver|du congélateur
 Adam arrose ses graines. Une semaine plus tard, des petites feuilles sortent de terre.|Qu’est-ce qui a poussé ?|une plante|un caillou|un jouet|un champignon en plastique

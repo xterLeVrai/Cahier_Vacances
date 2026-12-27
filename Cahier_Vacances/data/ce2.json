@@ -14515,7 +14515,7 @@
       "illustration": "✍️",
       "choices": [
         "voyagent",
-        "voyagons",
+        "voyageons",
         "voyage",
         "voyages"
       ],
@@ -14558,7 +14558,7 @@
         {
           "id": "p3",
           "left": "nous",
-          "right": "voyagons"
+          "right": "voyageons"
         },
         {
           "id": "p4",
@@ -21686,11 +21686,7 @@
         "Loire",
         "le Loire",
         "la Loire",
-        "les Loire",
-        "Garonne",
-        "le Garonne",
-        "la Garonne",
-        "les Garonne"
+        "les Loire"
       ],
       "caseSensitive": false,
       "hint": "Indice : cela commence par « Lo... ».",

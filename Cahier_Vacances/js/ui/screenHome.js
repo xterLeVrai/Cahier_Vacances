@@ -10,6 +10,7 @@ import {
   getMascotInfo
 } from './mascotRenderer.js';
 import { escapeHtml } from './notebookDecor.js';
+import { renderHomeStudio, bindHomeStudio } from './homeStudio.js';
 import { openStudentModal } from './studentModal.js';
 import { SUBJECT_COUNTS } from '../engine/dataLoader.js';
 
@@ -253,6 +254,7 @@ export function renderHomeScreen(container, navigate) {
               </div>
             `;
           }).join('')}
+          ${renderHomeStudio()}
         </div>
       </section>
 
@@ -262,6 +264,8 @@ export function renderHomeScreen(container, navigate) {
         <div class="home-tip"><span>3</span><strong>Gagne des points</strong><small>Monte de niveau et débloque des trésors</small></div>
       </section>
     `;
+
+    bindHomeStudio(container);
 
     const openCreate = () => {
       openStudentModal({

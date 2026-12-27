@@ -1,10 +1,11 @@
-const CACHE_NAME = 'cap-rentree-v45';
+const CACHE_NAME = 'cap-rentree-v46';
 
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './demarche.html',
   './mentions.html',
+  './js/ui/homeStudio.js',
   './css/pages.css',
   './css/fonts.css',
   './css/access.css',

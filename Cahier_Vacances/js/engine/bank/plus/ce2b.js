@@ -42,7 +42,7 @@ const longueur = (seed, count) => serie(seed, count, (t) => {
   const unit = t.int(2, 10);
   const n = t.int(1, d - 1);
   const total = d * unit;
-  return ligne(`Une bande mesure ${total} cm. ${d === 2 ? 'Combien mesure la moitié de cette bande ?' : `Combien mesurent les ${n}/${d} de cette bande ?`}`, `${n * unit} cm`, [`${unit === n * unit ? 2 * unit : unit} cm`, `${n * unit + unit} cm`, `${total - n} cm`, `${n + d} cm`, `${n * unit + 2} cm`], `1/${d} de ${total} cm, c’est ${unit} cm ; ${n}/${d}, c’est ${n} × ${unit} = ${n * unit} cm.`);
+  return ligne(`Une bande mesure ${total} cm. ${d === 2 ? 'Combien mesure la moitié de cette bande ?' : `Quelle longueur représente la fraction ${n}/${d} de cette bande ?`}`, `${n * unit} cm`, [`${unit === n * unit ? 2 * unit : unit} cm`, `${n * unit + unit} cm`, `${total - n} cm`, `${n + d} cm`, `${n * unit + 2} cm`], `1/${d} de ${total} cm, c’est ${unit} cm ; ${n}/${d}, c’est ${n} × ${unit} = ${n * unit} cm.`);
 });
 
 const PC = {

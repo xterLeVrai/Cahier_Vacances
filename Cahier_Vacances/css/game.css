@@ -2031,3 +2031,35 @@
 
 /* Niveaux avant les leçons */
 .notebook-level-list { margin-bottom: 18px; }
+
+
+/* Accueil : grille des classes et panneau d'ambiance */
+.grade-grid { grid-template-columns: minmax(0, 1fr); }
+.grade-card-foot { width: 100%; flex-wrap: wrap; }
+.home-studio { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.home-studio h3 { margin: 0; }
+.home-studio p { margin: 0; font-size: 0.85rem; color: var(--text-muted); }
+.studio-themes { display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 8px; }
+.studio-theme {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 4px;
+  border: 2px solid var(--border-subtle); border-radius: 14px; background: #fff;
+  color: var(--text-primary); font: inherit; font-size: 0.78rem; font-weight: 800; cursor: pointer;
+}
+.studio-theme:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+.studio-theme.is-active { border-color: var(--brand-orange); background: #fff4e8; }
+.studio-theme.is-locked { border-style: dashed; color: var(--text-muted); }
+.studio-swatch {
+  display: grid; place-items: center; width: 100%; height: 32px; border-radius: 10px; font-size: 1.05rem;
+  background: linear-gradient(135deg, var(--swatch-bg) 45%, var(--swatch-accent));
+}
+.studio-toggles { display: flex; flex-wrap: wrap; gap: 6px; }
+.studio-toggles button[aria-pressed='true'] { background: #e3f6f3; }
+/* Sur l'accueil, ces réglages sont dans le panneau : on ne les répète pas en bas. */
+.app-shell:has(.home-studio) :is(#btn-theme, #btn-sound, #btn-music, #btn-calm, #btn-dys) { display: none; }
+@media (min-width: 640px) { .grade-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 640px) and (max-width: 899px) { .grade-grid > .grade-card-6e, .home-studio { grid-column: 1 / -1; } }
+@media (min-width: 900px) { .grade-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1140px) {
+  .grade-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .home-studio { grid-column: span 3; }
+}

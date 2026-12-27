@@ -30,14 +30,14 @@ export const write = (question, promptBefore, answers, explanation, hint = 'Écr
 );
 
 export const matching = (question, pairs, hint = 'Commence par ceux dont tu es sûr.') => (
-  { type: 'matching', question, instructions: 'Clique sur un élément à gauche, puis sur sa correspondance à droite.', pairs: pairs.map(([left, right]) => ({ left, right })), explanation: pairs.map(([l, r]) => `${l} → ${r}`).join(' ; '), hint, illustration: '🔗' }
+  { type: 'matching', question, instructions: 'Clique sur un élément à gauche, puis sur sa correspondance à droite.', pairs: pairs.map(([left, right], i) => ({ id: `p${i + 1}`, left, right })), explanation: pairs.map(([l, r]) => `${l} → ${r}`).join(' ; '), hint, illustration: '🔗' }
 );
 
 export const sorting = (question, groups, hint = 'Place d’abord les plus faciles.') => (
   {
     type: 'sorting', question, instructions: 'Place chaque étiquette dans la bonne catégorie.',
-    categories: groups.map(([name], i) => ({ id: `c${i + 1}`, name })),
-    items: groups.flatMap(([, labels], i) => labels.map((label) => ({ label, category: `c${i + 1}` }))),
+    categories: groups.map(([label], i) => ({ id: `c${i + 1}`, label })),
+    items: groups.flatMap(([, labels], i) => labels.map((label) => ({ label, category: `c${i + 1}` }))).map((item, k) => ({ id: `s${k + 1}`, ...item })),
     explanation: groups.map(([name, labels]) => `${name} : ${labels.join(', ')}`).join('. '), hint, illustration: '🗂️'
   }
 );

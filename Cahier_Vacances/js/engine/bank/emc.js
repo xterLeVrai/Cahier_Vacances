@@ -34,7 +34,7 @@ Dans quel bac va un journal ?|le bac des papiers|le bac à verre|le compost à v
 Que veut dire « partager » ?|donner une part aux autres|tout garder|cacher|casser en morceaux
 Que veut dire « être solidaire » ?|aider les autres|se battre|rester seul|se moquer
 Un camarade tombe et pleure. Que fais-tu ?|je l’aide et j’appelle un adulte|je ris|je le filme|je continue sans regarder
-Quelqu’un te demande un secret qui te fait peur. Que fais-tu ?|j’en parle à un adulte de confiance|je garde tout pour moi|je fais ce qu’il veut|je me cache
+Quelqu’un te demande de garder un secret qui te fait peur. Que fais-tu ?|j’en parle à un adulte de confiance|je garde tout pour moi|je fais ce qu’il veut|je me cache
 La nuit, que porte un piéton pour être vu au bord d’une route ?|un gilet réfléchissant|des habits noirs|des lunettes de soleil|un masque
 Avant de traverser, que fais-tu ?|je regarde à gauche et à droite|je ferme les yeux|je cours|je regarde mon jouet
 Où joue-t-on au ballon sans danger ?|dans un parc ou une cour|sur la route|sur un parking actif|près des voies ferrées

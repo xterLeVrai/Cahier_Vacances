@@ -160,7 +160,7 @@ Comment appelle-t-on la cérémonie où un roi reçoit sa couronne ?|le sacre|le
 # Imagine une carte de France.
 Quel massif montagneux se trouve entre la France et l’Italie ?|les Alpes|les Vosges|le Massif central|le Massif armoricain|Le mont Blanc s’y trouve.
 Où trouve-t-on une plage ?|sur le littoral|au sommet d’une montagne|dans un centre-ville sans rivière|dans une mine|Le littoral est le bord de la mer.
-=Complète.|Le chef-lieu où siège le préfet se trouve dans chaque ___ (Vosges, Nord, Paris…).|département / departement|La France est divisée en départements.
+=Complète.|Le préfet représente l’État dans chaque ___ (Vosges, Nord, Paris…).|département / departement|La France est divisée en départements.
 =Complète.|Le TGV roule sur des ___.|rails / voies ferrées|Il a ses lignes à grande vitesse.
 A|Associe chaque habitant du château à son rôle.|le seigneur → il possède le château / le chevalier → il combat à cheval / le paysan → il cultive la terre / le forgeron → il travaille le fer
 A|Associe chaque moyen de transport à son lieu.|l’avion → l’aéroport / le train → la gare / le navire → le port / le bus → l’arrêt
@@ -389,7 +389,7 @@ A|Associe chaque opération mystère (★) à son résultat, si a ★ b veut dir
 A|Chacun a un animal différent. Eva n’aime que les poissons. Luc a un animal qui aboie. Nina a un animal qui ronronne. Hugo a un animal à plumes.|Eva → poisson rouge / Luc → chien / Nina → chat / Hugo → perruche
 T|Règle secrète : range ces nombres.|La somme des chiffres est 9 : 45 / 63 / 108|La somme des chiffres est 10 : 46 / 91 / 208
 O|Quatre maisons se suivent. La bleue est la première. La jaune est juste après la bleue. La verte est la dernière. Il y a aussi une rouge.|bleue / jaune / rouge / verte
-O|Range les étapes pour trouver le plus grand de trois nombres.|Comparer les deux premiers / Garder le plus grand / Le comparer au troisième / Annoncer le plus grand des deux
+O|Range les étapes pour trouver le plus grand de trois nombres.|Comparer les deux premiers / Garder le plus grand / Le comparer au troisième / Annoncer le plus grand
 P|Dans une tirelire, il y a seulement des pièces de 2 € et de 1 €. Il y a 10 pièces en tout, et 14 €.|Si toutes les pièces étaient de 1 €, combien d’argent aurait-on ? ; 10 ; € ; 10 × 1 = 10.|Combien y a-t-il de pièces de 2 € ? ; 4 ; pièces ; 14 − 10 = 4.
 @musique facile
 # Pense à la façon dont on joue de l’instrument.
