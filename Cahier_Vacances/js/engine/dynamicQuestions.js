@@ -240,7 +240,7 @@ const hash = (s) => {
 };
 
 export function generateQuestions(grade, subject, difficulty, count = 60) {
-  if (grade === '6e') return [];
+  if (grade === '6e' || grade === 'ce1') return [];
   const L = ['ce2', 'cm1', 'cm2'].indexOf(grade) + ['facile', 'moyen', 'difficile'].indexOf(difficulty);
   const makers = BANK[subject] || [];
   const out = new Map();

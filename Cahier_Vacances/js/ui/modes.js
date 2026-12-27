@@ -110,6 +110,16 @@ function mixed(gradeData, grade) {
 function calculation(grade) {
   const table = () => { const a = rand(2, 9); const b = rand(2, 9); return [`${a} × ${b}`, a * b]; };
   const kinds = {
+    ce1: [
+      () => { const a = rand(2, 9); const b = rand(2, 9); return [`${a} + ${b}`, a + b]; },
+      () => { const a = rand(11, 59); const b = rand(2, 9); return [`${a} + ${b}`, a + b]; },
+      () => { const a = rand(11, 30); const b = rand(2, 9); return [`${a} − ${b}`, a - b]; },
+      () => { const a = rand(2, 15); return [`le double de ${a}`, a * 2]; },
+      () => { const a = rand(2, 15); return [`la moitié de ${a * 2}`, a]; },
+      () => { const a = [2, 5, 10][rand(0, 2)]; const b = rand(2, 9); return [`${a} × ${b}`, a * b]; },
+      () => { const a = rand(1, 9); return [`ce qu’il faut ajouter à ${a} pour faire 10`, 10 - a]; },
+      () => { const a = rand(1, 8); const b = rand(1, 9 - a); return [`${a * 10} + ${b * 10}`, (a + b) * 10]; }
+    ],
     ce2: [
       table,
       () => { const a = rand(12, 69); const b = rand(3, 30); return [`${a} + ${b}`, a + b]; },

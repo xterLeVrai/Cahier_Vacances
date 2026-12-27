@@ -5,6 +5,7 @@ const RESCUE_KEY = 'cap_rentree_save_v1_secours';
 const warn = (message) => globalThis.window?.dispatchEvent(new CustomEvent('cap:storage-problem', { detail: message }));
 
 const DEFAULT_PROGRESS = () => ({
+  ce1: {},
   ce2: {},
   cm1: {},
   cm2: {},
@@ -20,6 +21,7 @@ const DEFAULT_STATS = () => ({
 
 const DEFAULT_MASCOT = () => ({
   byGrade: {
+    ce1: 'fox',
     ce2: 'owl',
     cm1: 'chameleon',
     cm2: 'fox',

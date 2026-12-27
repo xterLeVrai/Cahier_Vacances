@@ -101,6 +101,7 @@ export function openParentModal(onStateChanged, showToast, onVerified) {
         <div style="display:flex; flex-direction:column; gap:8px;">
           <strong>Réinitialiser une classe :</strong>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn-secondary btn-sm" data-reset-grade="ce1">RAZ CE1</button>
             <button type="button" class="btn-secondary btn-sm" data-reset-grade="ce2">RAZ CE2</button>
             <button type="button" class="btn-secondary btn-sm" data-reset-grade="cm1">RAZ CM1</button>
             <button type="button" class="btn-secondary btn-sm" data-reset-grade="cm2">RAZ CM2</button>

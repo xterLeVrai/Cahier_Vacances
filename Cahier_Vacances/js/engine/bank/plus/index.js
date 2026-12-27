@@ -9,12 +9,13 @@
  *   O|consigne|premier / deuxième / troisième|explication (facultative)
  *   P|énoncé|question ; réponse ; unité ; explication|question ; réponse ; unité ; explication
  */
+import ce1 from './ce1.js';
 import ce2 from './ce2.js';
 import cm1 from './cm1.js';
 import cm2 from './cm2.js';
 import sixieme from './sixieme.js';
 
-const SOURCES = { ce2, cm1, cm2, '6e': sixieme };
+const SOURCES = { ce1, ce2, cm1, cm2, '6e': sixieme };
 const ICONS = { francais: '📖', maths: '🔢', geometrie: '📐', histoire_geo: '🗺️', sciences_hg: '🔬', anglais: '🇬🇧', emc: '⚖️', logique: '🧩', musique: '🎵', arts: '🎨', sante: '🤸', nature: '🌱' };
 const DEFAULT_HINTS = {
   matching: 'Commence par la paire dont tu es sûr, puis procède par élimination.',

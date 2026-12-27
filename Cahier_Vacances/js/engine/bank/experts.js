@@ -1,6 +1,30 @@
 // « Défi expert » : un peu au-dessus de la classe, mais à la portée d'un bon élève.
 // Format : matière|question|bonne réponse|autre|autre|autre|explication
 // Ce mode ne change rien aux étoiles ni au déblocage des niveaux.
+const ce1 = `
+maths|Je pense à un nombre. J’ajoute 5 et j’obtiens 20. Quel est ce nombre ?|15|25|20|10|On revient en arrière : 20 − 5 = 15.
+maths|Je double un nombre et j’obtiens 14. Quel est ce nombre ?|7|12|16|28|La moitié de 14 est 7.
+maths|Tom a 3 sachets de 5 billes. Il en perd 4. Combien lui en reste-t-il ?|11|15|19|8|3 × 5 = 15, puis 15 − 4 = 11.
+maths|Léa a un billet de 10 € et une pièce de 2 €. Elle achète un jeu à 9 €. Combien lui reste-t-il ?|3 €|1 €|12 €|21 €|12 − 9 = 3.
+maths|Quel est le plus grand nombre que l’on peut écrire avec 4, 9 et 1, chacun une fois ?|941|914|491|149|Le plus grand chiffre va dans les centaines.
+maths|Il est 4 heures. Quelle heure sera-t-il dans 3 heures ?|7 heures|1 heure|3 heures|12 heures|4 + 3 = 7.
+maths|13 enfants s’assoient sur des bancs de 4 places. Combien de bancs faut-il ?|4|3|5|2|3 bancs ne font que 12 places : il en faut un quatrième.
+geometrie|Combien d’arêtes a un cube ?|12|6|8|4|4 en haut, 4 en bas et 4 debout.
+geometrie|Combien de faces a un cube ?|6|4|8|12|Comme un dé, de 1 à 6.
+geometrie|Combien de côtés ont ensemble un triangle et un carré ?|7|6|8|5|3 + 4 = 7.
+francais|Quel est le sujet dans « Le petit chien de Sami aboie. » ?|Le petit chien de Sami|Sami|aboie|petit|C’est tout le groupe qui fait l’action.
+francais|Quelle phrase est bien accordée ?|Les roses sont jolies.|Les roses sont jolie.|Les roses est jolies.|Les roses sont jolis.|Féminin pluriel : jolies.
+francais|Complète : « Lila … une sœur et elle … gentille. »|a, est|à, et|a, et|à, est|« a » vient d’avoir, « est » vient d’être.
+francais|Quel mot est de la même famille que « dent » ?|dentiste|danse|dedans|don|Le dentiste soigne les dents.
+logique|Continue : 2, 5, 8, 11, …|14|12|13|15|On ajoute 3.
+logique|Noa est plus âgé que Lou. Lou est plus âgée qu’Eli. Qui est le plus jeune ?|Eli|Lou|Noa|On ne peut pas savoir|Noa, puis Lou, puis Eli.
+sciences_hg|Lequel de ces animaux allaite ses petits ?|le dauphin|la poule|la grenouille|le saumon|Le dauphin est un mammifère.
+sciences_hg|Où va l’eau d’une flaque qui sèche ?|dans l’air, sous forme de vapeur|elle n’existe plus|dans la Lune|dans un glaçon|C’est l’évaporation.
+histoire_geo|Combien de mois y a-t-il dans deux années ?|24|12|14|20|12 + 12 = 24.
+histoire_geo|Ton dos est au nord. Vers où regardes-tu ?|vers le sud|vers le nord|vers l’est|vers l’ouest|Le sud est à l’opposé du nord.
+anglais|Que veut dire « I have two cats » ?|J’ai deux chats|Je vois deux chiens|J’aime les chats|J’ai dix chats|two = 2, cats = des chats.
+anglais|Que répondre à « What’s your name? » ?|My name is Lina.|I am seven.|I am fine.|I like milk.|On demande ton prénom.`;
+
 const ce2 = `
 maths|Je pense à un nombre. Je le double, puis j’ajoute 10 : j’obtiens 50. Quel est ce nombre ?|20|30|25|40|On remonte : 50 − 10 = 40, puis la moitié de 40 est 20.
 maths|Une salle a 6 rangées de 8 chaises. 13 chaises sont vides. Combien de chaises sont occupées ?|35|61|48|27|6 × 8 = 48 chaises, puis 48 − 13 = 35.
@@ -97,7 +121,7 @@ sciences_hg|Que fait un panneau solaire photovoltaïque ?|il transforme la lumi�
 anglais|Complète : « Look! It … . »|is raining|rains|rain|rained|« Look! » montre que cela se passe maintenant.
 anglais|Complète : « Did you … your homework? »|do|did|does|done|Après « did », le verbe reste à la base.`;
 
-const BANKS = { ce2, cm1, cm2, '6e': sixieme };
+const BANKS = { ce1, ce2, cm1, cm2, '6e': sixieme };
 
 export function expertExercises(grade) {
   return (BANKS[grade] || '').trim().split('\n').filter(Boolean).map((line, i) => {

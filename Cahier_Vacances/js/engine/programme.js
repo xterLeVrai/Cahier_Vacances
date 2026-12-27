@@ -37,10 +37,10 @@ export function fitsGrade(exo, grade) {
   if (CM2_ONLY.test(text)) return false;
   if (numeric) {
     const biggest = Math.max(0, ...(text.match(/\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+/g) || []).map((n) => Number(n.replace(/\s/g, ''))));
-    if (biggest > (grade === 'ce2' ? 10000 : 999999)) return false;
+    if (biggest > (grade === 'ce1' ? 1000 : grade === 'ce2' ? 10000 : 999999)) return false;
     if (AFTER_CM1.test(text)) return false;
   }
-  if (grade !== 'ce2') return true;
+  if (grade !== 'ce2' && grade !== 'ce1') return true;
   if (AFTER_CE2.test(text)) return false;
   // Au CE2, les décimaux ne servent qu'à la monnaie
   if (numeric && /\d,\d/.test(text) && !text.includes('€')) return false;

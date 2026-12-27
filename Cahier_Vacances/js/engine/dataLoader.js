@@ -11,13 +11,14 @@ import { splitGeometry, geometryExercises, GEO_SUBJECT } from './geometry.js';
 
 import { tooEasy } from './geometryAdvanced.js';
 
+import { buildCe1 } from './ce1/index.js';
 import { buildSixieme } from './sixieme/index.js';
 
 const gradeCache = new Map();
 
-export const GRADES = ['ce2', 'cm1', 'cm2', '6e'];
+export const GRADES = ['ce1', 'ce2', 'cm1', 'cm2', '6e'];
 /** Matières par classe, pour l'accueil (vérifié par les tests contre les cahiers chargés). */
-export const SUBJECT_COUNTS = { ce2: 12, cm1: 12, cm2: 12, '6e': 7 };
+export const SUBJECT_COUNTS = { ce1: 12, ce2: 12, cm1: 12, cm2: 12, '6e': 7 };
 
 /**
  * Charge les données d'une classe depuis /data/<grade>.json avec mise en cache.
@@ -28,6 +29,11 @@ export async function loadGradeData(grade) {
   }
   if (gradeCache.has(grade)) {
     return gradeCache.get(grade);
+  }
+  if (grade === 'ce1') {
+    const ce1 = buildCe1();
+    gradeCache.set(grade, ce1);
+    return ce1;
   }
   if (grade === '6e') {
     const sixieme = buildSixieme();

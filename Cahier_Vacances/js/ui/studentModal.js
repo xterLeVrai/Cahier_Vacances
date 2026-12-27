@@ -10,6 +10,7 @@ import {
 import { escapeHtml } from './notebookDecor.js';
 
 const GRADES = [
+  { id: 'ce1', label: 'CE1' },
   { id: 'ce2', label: 'CE2' },
   { id: 'cm1', label: 'CM1' },
   { id: 'cm2', label: 'CM2' },

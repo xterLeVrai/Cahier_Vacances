@@ -5,7 +5,7 @@ import { SHAPES, LEVELS, shapeRound } from '../engine/geoShapes.js';
 
 // Le niveau suit la classe, et l'enfant peut en changer
 let level = 1;
-export const setGeoGrade = (grade) => { level = { ce2: 0, cm1: 1, cm2: 1, '6e': 2 }[grade] ?? 1; };
+export const setGeoGrade = (grade) => { level = { ce1: 0, ce2: 0, cm1: 1, cm2: 1, '6e': 2 }[grade] ?? 1; };
 const levelChips = () => `<div class="map-chips geo-levels">${LEVELS.map((l, i) => `<button type="button" data-level="${i}" aria-pressed="${i === level}">${l.label}</button>`).join('')}</div>`;
 const bindLevels = (body, redraw) => body.querySelectorAll('[data-level]').forEach((b) => b.addEventListener('click', () => { level = Number(b.dataset.level); sfx('tick'); redraw(body); }));
 

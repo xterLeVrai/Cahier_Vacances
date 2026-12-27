@@ -312,7 +312,8 @@ const MAKERS = {
 export function generateGames(grade, subject, difficulty) {
   // En 6e : seuls les jeux de maths et de géométrie, au niveau le plus élevé
   const sixieme = grade === '6e';
-  const L = sixieme ? 4 : ['ce2', 'cm1', 'cm2'].indexOf(grade) + ['facile', 'moyen', 'difficile'].indexOf(difficulty);
+  // CE1 : mêmes jeux que le CE2, aux réglages les plus simples
+  const L = sixieme ? 4 : grade === 'ce1' ? (difficulty === 'difficile' ? 1 : 0) : ['ce2', 'cm1', 'cm2'].indexOf(grade) + ['facile', 'moyen', 'difficile'].indexOf(difficulty);
   const makers = sixieme && subject !== 'maths' && subject !== 'geometrie' ? [] : MAKERS[subject] || [];
   const out = [];
   const seen = new Set();

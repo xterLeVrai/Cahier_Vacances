@@ -417,6 +417,7 @@
   background: linear-gradient(90deg, var(--grade-accent, var(--brand-orange)), var(--grade-accent-2, #ffd166));
 }
 
+.grade-card-ce1 { --grade-accent: #e0569b; --grade-accent-2: #fbb6d5; }
 .grade-card-ce2 { --grade-accent: #22a06b; --grade-accent-2: #86efac; }
 .grade-card-cm1 { --grade-accent: #3b82f6; --grade-accent-2: #93c5fd; }
 .grade-card-cm2 { --grade-accent: #8b5cf6; --grade-accent-2: #f0abfc; }
@@ -444,6 +445,7 @@
 }
 
 .grade-card-head {
+  padding-right: 46px; /* place du ruban */
   display: flex;
   justify-content: space-between;
   width: 100%;

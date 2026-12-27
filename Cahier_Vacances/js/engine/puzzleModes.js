@@ -29,7 +29,7 @@ function eligible(exo, mode) {
 
 function wordBoard(exo, grade) {
   const word = answer(exo).toUpperCase();
-  const size = Math.max(grade === 'ce2' ? 5 : 6, word.length);
+  const size = Math.max(grade === 'ce1' || grade === 'ce2' ? 5 : 6, word.length);
   const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
   const letters = Array.from({ length: size * size }, () => pick(alphabet));
   const diagonal = grade === 'cm2' || grade === '6e';
@@ -59,18 +59,18 @@ export function wordPath({ size, diagonal, word }, first, last) {
 
 function bridgeBoard(exo, grade) {
   const target = Number(answer(exo));
-  const count = grade === 'ce2' || grade === 'cm1' ? 2 : 3;
+  const count = ['ce1', 'ce2', 'cm1'].includes(grade) ? 2 : 3;
   // Des coupes distinctes dans [1, cible[ garantissent une décomposition positive.
   const pool = Array.from({ length: target - 1 }, (_, i) => i + 1);
   const cuts = [0, ...pickRandomSeries(pool, count - 1).sort((a, b) => a - b), target];
   const solution = cuts.slice(1).map((n, i) => n - cuts[i]);
-  const decoys = pickRandomSeries(pool.filter((n) => !solution.includes(n)), grade === 'ce2' ? 2 : 3);
+  const decoys = pickRandomSeries(pool.filter((n) => !solution.includes(n)), grade === 'ce1' || grade === 'ce2' ? 2 : 3);
   return { target, count, solution, stones: shuffle([...solution, ...decoys]) };
 }
 
 function oddBoard(exo, grade) {
   const groups = exo.categories.map((c) => ({
-    ...c, cards: pickRandomSeries(exo.items.filter((i) => i.category === c.id), grade === 'ce2' ? 2 : 3)
+    ...c, cards: pickRandomSeries(exo.items.filter((i) => i.category === c.id), grade === 'ce1' || grade === 'ce2' ? 2 : 3)
   })).filter((g) => g.cards.length >= 2);
   const [a, b] = pickRandomSeries(groups, 2);
   [a.cards[0], b.cards[0]] = [b.cards[0], a.cards[0]];

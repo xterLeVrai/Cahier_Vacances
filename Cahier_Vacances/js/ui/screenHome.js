@@ -14,6 +14,7 @@ import { openStudentModal } from './studentModal.js';
 import { SUBJECT_COUNTS } from '../engine/dataLoader.js';
 
 const GRADE_CARDS = [
+  { id: 'ce1', label: 'CE1', age: '7-8 ans', desc: 'Lire, compter jusqu’à 1 000 et découvrir le monde.', ready: true },
   { id: 'ce2', label: 'CE2', age: '8-9 ans', desc: 'Les bases du cycle 2 : lecture, calcul et découverte.', ready: true },
   { id: 'cm1', label: 'CM1', age: '9-10 ans', desc: 'Cap sur les fractions, la conjugaison et l’histoire.', ready: true },
   { id: 'cm2', label: 'CM2', age: '10-11 ans', desc: 'Prépare l’entrée au collège en t’amusant !', ready: true },
@@ -38,7 +39,7 @@ export function renderHomeScreen(container, navigate) {
     const previewSpecies = getMascotForGrade(state, previewGrade);
     const previewInfo = getMascotInfo(previewSpecies);
     const levelInfo = getLevelInfo(state.points || 0);
-    const gradeLabel = (GRADE_CARDS.find((g) => g.id === previewGrade) || GRADE_CARDS[2]).label;
+    const gradeLabel = (GRADE_CARDS.find((g) => g.id === previewGrade) || GRADE_CARDS.find((g) => g.id === 'cm2')).label;
     const questSummary = getDailyQuestsSummary(state);
     const availablePoints = getSpendablePoints(state);
 
@@ -149,7 +150,7 @@ export function renderHomeScreen(container, navigate) {
             .map((student) => {
               const lvl = getLevelInfo(student.points || 0);
               const active = student.id === state.activeStudentId;
-              const studentGrade = (GRADE_CARDS.find((g) => g.id === student.grade) || GRADE_CARDS[2]).label;
+              const studentGrade = (GRADE_CARDS.find((g) => g.id === student.grade) || GRADE_CARDS.find((g) => g.id === 'cm2')).label;
               return `
                 <div
                   class="student-card ${active ? 'is-active' : ''}"
@@ -256,7 +257,7 @@ export function renderHomeScreen(container, navigate) {
       </section>
 
       <section class="home-tips">
-        <div class="home-tip"><span>1</span><strong>Choisis ta classe</strong><small>CE2, CM1, CM2 ou 6e (bêta)</small></div>
+        <div class="home-tip"><span>1</span><strong>Choisis ta classe</strong><small>CE1, CE2, CM1, CM2 ou 6e (bêta)</small></div>
         <div class="home-tip"><span>2</span><strong>Ouvre un cahier</strong><small>Choisis la matière à explorer</small></div>
         <div class="home-tip"><span>3</span><strong>Gagne des points</strong><small>Monte de niveau et débloque des trésors</small></div>
       </section>
