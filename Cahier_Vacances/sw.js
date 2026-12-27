@@ -1,10 +1,14 @@
-const CACHE_NAME = 'cap-rentree-v47';
+importScripts('./js/version.js');
+const CACHE_NAME = `cap-rentree-v${self.APP_VERSION}`;
 
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './demarche.html',
   './mentions.html',
+  './contact.html',
+  './js/version.js',
+  './js/ui/contact.js',
   './js/ui/homeStudio.js',
   './css/extras.css',
   './js/engine/mistakes.js',

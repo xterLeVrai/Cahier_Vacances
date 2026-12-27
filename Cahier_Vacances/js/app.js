@@ -332,3 +332,6 @@ setTimeout(async () => {
     await (await import('./engine/dataLoader.js')).loadGradeData(loadSave().activeGrade || 'cm2');
   } catch { /* le chargement se fera à l'ouverture de la classe */ }
 }, 1500);
+
+const versionTag = document.getElementById('app-version');
+if (versionTag && self.APP_VERSION) versionTag.textContent = ` • Version ${self.APP_VERSION}`;
