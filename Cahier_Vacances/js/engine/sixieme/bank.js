@@ -1,5 +1,5 @@
 /**
- * 6e (bêta). Une ligne = question|bonne réponse|mauvaise|mauvaise|mauvaise|explication
+ * 6e. Une ligne = question|bonne réponse|mauvaise|mauvaise|mauvaise|explication
  * T| = tri : T|consigne|catégorie:mot,mot|catégorie:mot,mot
  * O| = remise en ordre : O|consigne|premier,deuxième,troisième…
  */

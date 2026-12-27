@@ -18,7 +18,7 @@ const GRADE_CARDS = [
   { id: 'ce2', label: 'CE2', age: '8-9 ans', desc: 'Les bases du cycle 2 : lecture, calcul et découverte.', ready: true },
   { id: 'cm1', label: 'CM1', age: '9-10 ans', desc: 'Cap sur les fractions, la conjugaison et l’histoire.', ready: true },
   { id: 'cm2', label: 'CM2', age: '10-11 ans', desc: 'Prépare l’entrée au collège en t’amusant !', ready: true },
-  { id: '6e', label: '6e bêta', age: '11-12 ans', desc: 'Version d’essai : pour aller plus loin, comme au collège.', ready: true }
+  { id: '6e', label: '6e', age: '11-12 ans', desc: 'Pour aller plus loin, comme au collège.', ready: true }
 ];
 
 function countGradeStars(state, gradeId) {
@@ -247,7 +247,7 @@ export function renderHomeScreen(container, navigate) {
                 </div>
 
                 <div class="grade-card-foot">
-                  ${g.id === '6e' ? `<span class="pill pill-gold">Bêta • ${SUBJECT_COUNTS['6e']} matières</span>` : g.ready ? `<span class="pill pill-teal">Complet • ${SUBJECT_COUNTS[g.id]} matières</span>` : '<span class="pill">Bientôt</span>'}
+                  ${g.ready ? `<span class="pill pill-teal">Complet • ${SUBJECT_COUNTS[g.id]} matières</span>` : '<span class="pill">Bientôt</span>'}
                   <span class="grade-open">Ouvrir →</span>
                 </div>
               </div>
@@ -257,7 +257,7 @@ export function renderHomeScreen(container, navigate) {
       </section>
 
       <section class="home-tips">
-        <div class="home-tip"><span>1</span><strong>Choisis ta classe</strong><small>CE1, CE2, CM1, CM2 ou 6e (bêta)</small></div>
+        <div class="home-tip"><span>1</span><strong>Choisis ta classe</strong><small>CE1, CE2, CM1, CM2 ou 6e</small></div>
         <div class="home-tip"><span>2</span><strong>Ouvre un cahier</strong><small>Choisis la matière à explorer</small></div>
         <div class="home-tip"><span>3</span><strong>Gagne des points</strong><small>Monte de niveau et débloque des trésors</small></div>
       </section>

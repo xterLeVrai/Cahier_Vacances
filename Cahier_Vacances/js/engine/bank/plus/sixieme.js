@@ -183,7 +183,7 @@ Dans l’angle noté ABC, quel est le sommet ?|B|A|C|aucun|C’est toujours la l
 A|Associe chaque notation à son objet.|(AB) → la droite / [AB] → le segment / [AB) → la demi-droite / AB → la longueur
 A|Associe chaque angle à sa nature.|30° → aigu / 90° → droit / 140° → obtus / 180° → plat
 A|Associe chaque symbole à sa signification.|∈ → appartient à / ∉ → n’appartient pas à / ⊥ → est perpendiculaire à / // → est parallèle à
-A|Associe chaque solide à la forme de sa base.|cylindre → disque / cube → carré / prisme triangulaire → triangle / cône → disque unique
+A|Associe chaque solide à la forme de sa base.|cylindre → disque / cube → carré / prisme triangulaire → triangle / pyramide à base pentagonale → pentagone
 T|Angle aigu ou obtus ?|Aigu : 12° / 75° / 89°|Obtus : 91° / 130° / 175°
 T|Quelle unité convient ?|Longueur : m / km|Aire : m² / cm²|Volume : m³ / L
 O|Mesurer un angle au rapporteur : remets dans l’ordre.|Placer le centre du rapporteur sur le sommet / Aligner le zéro sur un côté / Lire la graduation sur l’autre côté / Vérifier si l’angle est aigu ou obtus
@@ -266,7 +266,7 @@ Pourquoi les premières cités naissent-elles près des grands fleuves ?|l’eau
 Pourquoi l’écriture est-elle inventée en Mésopotamie ?|pour tenir les comptes des biens|pour écrire des romans policiers|pour remplacer la monnaie|pour signer des tableaux|Les premières tablettes notent des quantités de grain et de bétail.
 Quelle croyance distingue les Hébreux de leurs voisins ?|ils croient en un seul dieu|ils ne croient à rien|ils adorent seulement le Soleil|ils ont douze dieux|C’est le monothéisme.
 Qui pouvait être citoyen à Athènes au Ve siècle avant J.-C. ?|les hommes nés de parents athéniens|toutes les femmes|les esclaves|les étrangers riches|Une minorité des habitants avait ce droit.
-Que se passe-t-il à Marathon en 490 avant J.-C. ?|les Athéniens battent les Perses|les Romains battent les Gaulois|Sparte battue brûle|Alexandre est couronné|La course de marathon rappelle cette bataille.
+Que se passe-t-il à Marathon en 490 avant J.-C. ?|les Athéniens battent les Perses|les Romains battent les Gaulois|Sparte est détruite|Alexandre est couronné|La course de marathon rappelle cette bataille.
 Qui étaient les plébéiens à Rome ?|les gens du peuple|les sénateurs les plus riches|les empereurs|les prêtres égyptiens|Les patriciens étaient les grandes familles.
 Quel empereur romain permet aux chrétiens de pratiquer leur religion en 313 ?|Constantin|Auguste|Néron|Trajan|C’est la paix de Constantin, ou édit de Milan.
 Où va la soie transportée le long de la route de la soie ?|de la Chine vers Rome|de Rome vers le pôle Nord|de l’Égypte vers l’Amérique|de la Gaule vers l’Australie|L’échange se faisait aussi pour les épices et le verre.

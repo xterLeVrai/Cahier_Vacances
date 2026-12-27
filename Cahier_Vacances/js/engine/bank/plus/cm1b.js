@@ -121,7 +121,7 @@ export default [
     return ligne(`Je pense à un nombre. Je le multiplie par ${k} puis j’ajoute ${add} : je trouve ${x * k + add}. Quel est ce nombre ?`, String(x), [String(x + 1), String(x - 1), String(x + k), String(x * k)], `On remonte : ${x * k + add} − ${add} = ${x * k}, puis ${x * k} : ${k} = ${x}.`);
   })),
   rubrique('musique', 'facile', '# Range d’abord les instruments : cordes, vents ou percussions.',
-    'F|À quelle famille appartient {} ?||la harpe : les cordes / la contrebasse : les cordes / le banjo : les cordes / le hautbois : les vents / le tuba : les vents / le basson : les vents / les cymbales : les percussions / le triangle : les percussions / les maracas : les percussions|Associe chaque instrument à sa famille.',
+    'F|Dans quelle famille d’instruments classe-t-on {} ?||la harpe : les cordes / la contrebasse : les cordes / le banjo : les cordes / le hautbois : les vents / le tuba : les vents / le basson : les vents / les cymbales : les percussions / le triangle : les percussions / les maracas : les percussions|Associe chaque instrument à sa famille.',
     'F|Comment joue-t-on {} ?|De quel instrument joue-t-on {} ?|du violon : avec un archet / des timbales : avec des mailloches / du piano : sur un clavier / de la trompette : en soufflant dans une embouchure / de la harpe : en pinçant les cordes avec les doigts / de l’accordéon : avec un soufflet et des boutons|'),
   rubrique('musique', 'moyen',
     'F|Que veut dire « {} » en musique ?|Quel mot musical veut dire « {} » ?|piano : doucement / forte : fort / crescendo : de plus en plus fort / decrescendo : de moins en moins fort / allegro : rapide / adagio : lent / legato : en liant les notes / staccato : en détachant les notes|Associe chaque mot à son sens.',

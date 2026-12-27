@@ -14,7 +14,7 @@ const GRADES = [
   { id: 'ce2', label: 'CE2' },
   { id: 'cm1', label: 'CM1' },
   { id: 'cm2', label: 'CM2' },
-  { id: '6e', label: '6e bêta' }
+  { id: '6e', label: '6e' }
 ];
 
 export function openStudentModal({ student = null, onDone, showToast }) {

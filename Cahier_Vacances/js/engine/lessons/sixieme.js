@@ -1,4 +1,4 @@
-// 6e (bêta). Format : matière|titre|point ; point|exemple|astuce|question|réponse
+// 6e. Format : matière|titre|point ; point|exemple|astuce|question|réponse
 export default `
 maths|Nombres décimaux : calculer|On aligne les virgules pour additionner et soustraire. ; Pour multiplier, on calcule sans les virgules puis on replace la virgule. ; Le produit a autant de chiffres après la virgule que les deux facteurs réunis. ; Un ordre de grandeur permet de contrôler.|2,4 × 1,5 : 24 × 15 = 360, donc 3,60.|Multiplier par un nombre plus petit que 1 donne un résultat plus petit.|Combien font 0,5 × 18 ?|9.
 maths|Fractions et quantités|a/b peut désigner un partage et le quotient de a par b. ; Pour prendre les 3/4 d’une quantité, on divise par 4 puis on multiplie par 3. ; On obtient une fraction égale en multipliant en haut et en bas par le même nombre. ; Pour additionner, il faut le même dénominateur.|Les 3/4 de 60 : 60 : 4 = 15, puis 15 × 3 = 45.|1/2 + 1/4 = 2/4 + 1/4 = 3/4.|Les 2/5 de 35 ?|14.

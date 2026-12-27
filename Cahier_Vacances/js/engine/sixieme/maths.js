@@ -1,4 +1,4 @@
-/** 6e (bêta) : nombres, calculs et géométrie fabriqués à partir de modèles. */
+/** 6e : nombres, calculs et géométrie fabriqués à partir de modèles. */
 const rand = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const pick = (list) => list[rand(0, list.length - 1)];
 const shuffle = (list) => {
@@ -44,9 +44,9 @@ export const MATHS = {
     () => { const x = rand(4, 20); const k = rand(3, 6); const c = rand(5, 30); return num(`Je pense à un nombre. Je le multiplie par ${k} puis j’ajoute ${c}. J’obtiens ${k * x + c}. Quel est ce nombre ?`, x, '', [k * x, x + c, Math.round((k * x + c) / k)], `On remonte : ${k * x + c} − ${c} = ${k * x}, puis ${k * x} : ${k} = ${x}.`); },
     () => { const k = rand(3, 9); const x = rand(3, 15); const c = rand(2, 20); return num(`Trouve le nombre manquant : ${k} × ? + ${c} = ${k * x + c}`, x, '', [x + 1, x - 1, x + k, k * x], `${k * x + c} − ${c} = ${k * x}, puis ${k * x} : ${k} = ${x}.`); },
     () => { const d = pick([4, 5, 8, 10]); const q = rand(4, 12); const n = rand(1, d - 1); return num(`Un collège compte ${d * q} élèves de 6e. Les ${n}/${d} mangent à la cantine. Combien ne mangent pas à la cantine ?`, (d - n) * q, ' élèves', [n * q, d * q - n, q], `Cantine : ${n * q}. ${d * q} − ${n * q} = ${(d - n) * q}.`); },
-    () => { const scale = pick([100, 200, 500]); const cm = rand(3, 12); return num(`Sur un plan à l’échelle 1/${scale}, un mur mesure ${cm} cm. Quelle est sa longueur réelle en mètres ?`, cm * scale / 100, ' m', [cm * scale, cm * scale / 10, scale / cm], `${cm} × ${scale} = ${fr(cm * scale)} cm = ${fr(cm * scale / 100)} m.`); },
+    () => { const scale = pick([100, 200, 500]); const cm = rand(3, 12); return num(`Sur un plan à l’échelle 1/${scale}, un mur mesure ${cm} cm. Quelle est sa longueur réelle en mètres ?`, cm * scale / 100, ' m', [cm * scale, cm * scale / 10, cm * scale / 1000], `${cm} × ${scale} = ${fr(cm * scale)} cm = ${fr(cm * scale / 100)} m.`); },
     () => { const a = rand(2, 9); const b = rand(2, 9); const c = rand(2, 9); return num(`Calcule en respectant les priorités : ${a * 10} − ${b} × ${c > a * 10 / b ? 1 : c}`, a * 10 - b * (c > a * 10 / b ? 1 : c), '', [(a * 10 - b) * c, a * 10 + b * c, a * 10 - b - c], 'La multiplication se calcule avant la soustraction.'); },
-    () => { const v = pick([60, 80, 90, 120]); const min = pick([20, 30, 40, 90]); return num(`Une voiture roule à ${v} km en 1 heure, à vitesse régulière. Quelle distance parcourt-elle en ${min} minutes ?`, v * min / 60, ' km', [v * min / 100, v + min, v - min], `En 1 minute : ${fr(v / 60)} km ; en ${min} minutes : ${fr(v * min / 60)} km.`); }
+    () => { const v = pick([60, 90, 120]); const min = pick([20, 30, 40, 90]); return num(`Une voiture roule à ${v} km en 1 heure, à vitesse régulière. Quelle distance parcourt-elle en ${min} minutes ?`, v * min / 60, ' km', [v * min / 100, v + min, v - min], `En 1 minute : ${fr(v / 60)} km ; en ${min} minutes : ${fr(v * min / 60)} km.`); }
   ]
 };
 
@@ -65,7 +65,7 @@ export const GEOMETRY = {
     () => { const a = rand(25, 90); const b = rand(20, 80); return num(`Dans un triangle, deux angles mesurent ${a}° et ${b}°. Combien mesure le troisième ?`, 180 - a - b, '°', [360 - a - b, a + b, 90 - Math.min(a, b) / 2], `La somme fait 180° : 180 − ${a} − ${b} = ${180 - a - b}°.`); },
     () => { const l = rand(3, 12); const w = rand(2, 8); const h = rand(2, 9); return num(`Quel est le volume d’un pavé droit de ${l} cm × ${w} cm × ${h} cm ?`, l * w * h, ' cm³', [l * w, l + w + h, 2 * (l * w + l * h + w * h)], `${l} × ${w} × ${h} = ${l * w * h} cm³.`); },
     () => { const d = rand(2, 20); return num(`Avec π ≈ 3,14, quelle est la longueur d’un cercle de diamètre ${d} cm ?`, 3.14 * d, ' cm', [3.14 * d * 2, 3.14 * d / 2, 3 * d + 1], `Longueur = π × diamètre = 3,14 × ${d}.`); },
-    () => { const v = rand(2, 30) / 2; const [from, to, k] = pick([['dm³', 'L', 1], ['L', 'cm³', 1000], ['m³', 'L', 1000]]); return num(`Convertis : ${fr(v)} ${from} = … ${to}`, v * k, ` ${to}`, [v * 10, v * 100, v / 1000], '1 L = 1 dm³ = 1 000 cm³ et 1 m³ = 1 000 L.'); }
+    () => { const v = rand(2, 30) / 2; const [from, to, k] = pick([['dm³', 'L', 1], ['L', 'cm³', 1000], ['m³', 'L', 1000]]); return num(`Convertis : ${fr(v)} ${from} = … ${to}`, v * k, ` ${to}`, k === 1 ? [v * 10, v * 100, v * 1000] : [v * 100, v * 10, v * 10000], '1 L = 1 dm³ = 1 000 cm³ et 1 m³ = 1 000 L.'); }
   ],
   difficile: [
     () => { const top = 2 * rand(15, 70); return num(`Un triangle isocèle a un angle principal de ${top}°. Combien mesure chacun des deux angles à la base ?`, (180 - top) / 2, '°', [180 - top, top / 2, 90 - top / 4], `(180 − ${top}) : 2 = ${(180 - top) / 2}°.`); },

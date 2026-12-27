@@ -82,6 +82,13 @@ function parseLine(line, icon) {
   return { type: 'qcm', question, choices, answerIndex: choices.indexOf(good), explanation };
 }
 
+// Étiquette d’association : « du cerf » → « le cerf », « de la cuisse » → « la cuisse », « pour le SAMU » → « le SAMU ».
+function etiquette(text, tousAvecDe) {
+  if (/^(du|de la|de l’) .* (au|à|aux) /.test(text)) return text; // « du solide au liquide » reste entier
+  if (tousAvecDe && text.startsWith('des ')) return `les ${text.slice(4)}`;
+  return text.replace(/^du /, 'le ').replace(/^de (la |l’)/, '$1').replace(/^d’(un|une) /, '$1 ').replace(/^pour (?=(le |la |les |l’))/, '');
+}
+
 function parseTable(line) {
   const [, ask, back, table, assoc] = line.split('|');
   const rows = list(table).map((r) => r.split(' : '));
@@ -103,8 +110,9 @@ function parseTable(line) {
   if (assoc) {
     const seen = new Set();
     const unique = rows.filter((r) => !seen.has(r[1]) && seen.add(r[1]));
+    const tousAvecDe = rows.every((r) => /^(du |de la |de l’|des |d’un |d’une )/.test(r[0]));
     for (let i = 0; i + 4 <= unique.length; i += 4) {
-      const pairs = unique.slice(i, i + 4).map(([left, right], n) => ({ id: `p${n + 1}`, left, right }));
+      const pairs = unique.slice(i, i + 4).map(([left, right], n) => ({ id: `p${n + 1}`, left: etiquette(left, tousAvecDe), right }));
       out.push({ type: 'matching', question: assoc, pairs, explanation: stop(`Les bonnes paires : ${pairs.map((p) => `${p.left} → ${bare(p.right)}`).join(' ; ')}`) });
     }
   }
