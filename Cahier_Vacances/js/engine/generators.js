@@ -28,7 +28,7 @@ function clock(L) {
 }
 
 function money(L) {
-  const target = L === 0 ? int(3, 19) * 100 : L <= 2 ? int(12, 120) * 25 : int(105, 3995) - (int(105, 3995) % 5);
+  const target = L === 0 ? int(3, 19) * 100 : L <= 2 ? int(12, 120) * 25 : int(21, 799) * 5;
   const t = target < 5 ? 500 : target;
   const coins = L === 0 ? [100, 200, 500, 1000] : [5, 10, 20, 50, 100, 200, 500, 1000, 2000];
   return { type: 'money', target: t, coins, key: String(t), illustration: '💶', question: `Mets exactement ${(t / 100).toLocaleString('fr-FR', { minimumFractionDigits: t % 100 ? 2 : 0 })} € dans la tirelire.`, hint: 'Commence par les plus grosses pièces ou billets, puis complète.', explanation: `La somme à obtenir était ${(t / 100).toLocaleString('fr-FR', { minimumFractionDigits: t % 100 ? 2 : 0 })} €. Il y a souvent plusieurs façons d’y arriver.` };

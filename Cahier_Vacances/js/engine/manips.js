@@ -72,7 +72,7 @@ export function geoboard(L) {
   const both = L >= 3;
   return {
     type: 'geoboard', size, area, perimeter: both ? perimeter : 0, rectangle: true, key: `r${area}-${both ? perimeter : 0}`, illustration: '📐',
-    question: both ? `Colorie un rectangle d’aire ${area} carreaux et de périmètre ${perimeter} côtés.` : `Colorie un rectangle plein de ${area} carreaux.`,
+    question: both ? `Colorie un rectangle d’aire ${area} carreaux et de périmètre ${perimeter} côtés.${w === h ? ' Un carré est aussi un rectangle.' : ''}` : `Colorie un rectangle plein de ${area} carreaux.`,
     hint: 'Un rectangle : des rangées toutes de la même longueur. Cherche deux nombres dont le produit donne l’aire.',
     explanation: `Par exemple, un rectangle de ${w} carreaux sur ${h} : ${w} × ${h} = ${area}${both ? `, et son périmètre vaut 2 × (${w} + ${h}) = ${perimeter}` : ''}.`
   };

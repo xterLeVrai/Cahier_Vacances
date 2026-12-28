@@ -43,9 +43,13 @@ function bubbles({ exo, zone, actionZone, showFeedback, isAnswered }) {
   actionZone.innerHTML = '';
   const arena = zone.querySelector('.arena');
   const W = arena.clientWidth || 600;
-  const H = arena.clientHeight || 320;
-  const cols = Math.ceil(Math.sqrt(items.length * 1.7));
+  // Arène étroite (téléphone) : colonnes selon la largeur, et rien ne bouge pour éviter les chevauchements
+  const narrow = W < 480;
+  const cols = Math.min(Math.ceil(Math.sqrt(items.length * 1.7)), Math.max(2, Math.floor(W / 100)));
   const rows = Math.ceil(items.length / cols);
+  if (narrow) arena.style.height = `${Math.max(arena.clientHeight, rows * 100)}px`;
+  const H = arena.clientHeight || 320;
+  const still = narrow || isCalm();
   const balls = items.map((item, i) => {
     const el = document.createElement('button');
     el.type = 'button';
@@ -54,7 +58,7 @@ function bubbles({ exo, zone, actionZone, showFeedback, isAnswered }) {
     el.innerHTML = `<span>${esc(item.t)}</span>`;
     arena.appendChild(el);
     const size = Math.max(el.offsetWidth, el.offsetHeight);
-    return { el, item, size, x: ((i % cols) + 0.5) * (W / cols) - size / 2, y: (Math.floor(i / cols) + 0.5) * (H / rows) - size / 2, vx: isCalm() ? 0 : rnd(-0.5, 0.5), vy: isCalm() ? 0 : rnd(-0.4, 0.4), dead: false };
+    return { el, item, size, x: ((i % cols) + 0.5) * ((W - (narrow && skin === 'fish' ? 16 : 0)) / cols) - size / 2, y: (Math.floor(i / cols) + 0.5) * (H / rows) - size / 2, vx: still ? 0 : rnd(-0.5, 0.5), vy: still ? 0 : rnd(-0.4, 0.4), dead: false };
   });
   let found = 0;
   let done = false;

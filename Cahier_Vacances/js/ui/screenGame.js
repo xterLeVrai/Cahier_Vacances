@@ -415,7 +415,7 @@ export async function renderGameScreen(container, params, navigate) {
       `;
       if (usesKeyboard()) actionZone.querySelector('#btn-next-question').focus();
       if (feedbackEl.getBoundingClientRect().bottom > window.innerHeight) {
-        container.querySelector('.notebook-actions-row').scrollIntoView({ block: 'center' });
+        feedbackEl.scrollIntoView({ block: 'nearest' });
       }
       actionZone.querySelector('#btn-next-question').addEventListener('click', () => {
         stopNotes();

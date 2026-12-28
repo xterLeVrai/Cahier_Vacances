@@ -136,7 +136,7 @@ function areaTab(body) {
   const [area, around] = [w * h - notch, 2 * (w + h)];
   body.innerHTML = `
     ${levelChips()}
-    <p class="disc-question">${level === 2 ? 'Colorie une figure d’un seul morceau, qui n’est pas un rectangle,' : 'Colorie un rectangle'} qui couvre ${area} carreau${area > 1 ? 'x' : ''} et dont le tour mesure ${around} côtés de carreau.</p>
+    <p class="disc-question">${level === 2 ? 'Colorie une figure d’un seul morceau, sans trou, qui n’est pas un rectangle,' : 'Colorie un rectangle'} qui couvre ${area} carreau${area > 1 ? 'x' : ''} et dont le tour mesure ${around} côtés de carreau.</p>
     <div class="grid-zone"></div>
     <p class="disc-feedback" aria-live="polite">Surface : 0 carreau · Tour : 0</p>
     <button type="button" class="btn-secondary disc-again">Autre défi</button>`;
@@ -151,8 +151,17 @@ function areaTab(body) {
     const seen = new Set([...on].slice(0, 1));
     for (const key of seen) near(key.split(',').map(Number)).forEach((k) => { if (on.has(k)) seen.add(k); });
     const shapeOk = level === 2 ? !rectangle && seen.size === on.size : rectangle;
-    const ok = shapeOk && on.size === area && perimeter === around;
-    say(body.querySelector('.disc-feedback'), `Surface : ${on.size} carreau${on.size > 1 ? 'x' : ''} · Tour : ${perimeter}${ok ? ' · Bravo.' : ''}`, ok ? true : undefined);
+    // Trou : une case vide qu'on ne peut pas rejoindre depuis l'extérieur de la grille
+    const outside = new Set(['-1,-1']);
+    for (const key of outside) {
+      near(key.split(',').map(Number)).forEach((k) => {
+        const [x, y] = k.split(',').map(Number);
+        if (x >= -1 && y >= -1 && x <= side && y <= side && !on.has(k)) outside.add(k);
+      });
+    }
+    const hole = outside.size + on.size < (side + 2) ** 2;
+    const ok = shapeOk && !hole && on.size === area && perimeter === around;
+    say(body.querySelector('.disc-feedback'), `Surface : ${on.size} carreau${on.size > 1 ? 'x' : ''} · Tour : ${perimeter}${hole ? ' · Ta figure a un trou : son bord compte aussi, bouche-le.' : ''}${ok ? ' · Bravo.' : ''}`, ok ? true : undefined);
     if (ok && !won) { won = true; reward(body.querySelector('.grid-zone'), 4); }
   });
   body.querySelector('.disc-again').addEventListener('click', () => areaTab(body));

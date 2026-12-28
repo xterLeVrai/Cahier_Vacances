@@ -47,3 +47,14 @@
 /* Le bandeau de mise à jour ne masque pas les boutons d’une fenêtre */
 body:has(#modal-root:not(.hidden)) .update-bar { display: none; }
 .keypad button:last-child { grid-column: 1 / -1; min-height: 40px; }
+
+/* Petit écran : la barre d'action passe sous la correction et reste visible */
+@media (max-width: 720px), (max-height: 600px) {
+  .notebook-game .notebook-sheet.game-stage > .notebook-actions-row {
+    order: 10; position: sticky; bottom: 0; z-index: 6;
+    margin: 0 -12px -14px -30px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)) 30px;
+    background: #fffdf8; border-top: 2px solid #eadfcd; border-radius: 0 0 16px 16px;
+  }
+  .notebook-game .notebook-actions-row > #action-zone { margin-left: auto; }
+  .notebook-game .hint-box, .notebook-game .feedback-banner { scroll-margin-bottom: 96px; }
+}

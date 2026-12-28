@@ -8,6 +8,8 @@ const ASSETS_TO_CACHE = [
   './mentions.html',
   './contact.html',
   './js/version.js',
+  './js/stats.js',
+  ...['ce1', 'ce2', 'cm1', 'cm2', '6e'].map((g) => `./niveaux/${g}.html`),
   './js/ui/contact.js',
   './js/ui/homeStudio.js',
   './css/extras.css',

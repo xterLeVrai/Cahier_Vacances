@@ -194,7 +194,7 @@ P|Un drapeau rectangulaire mesure 1,5 m sur 1 m.|Quel est son périmètre ? ; 5 
 Que vaut la somme des angles d’un triangle ?|180°|90°|360°|270°|C’est vrai pour tous les triangles.
 Dans un triangle rectangle, l’un des angles aigus mesure 40°. L’autre mesure…|50°|40°|140°|60°|180 − 90 − 40 = 50.
 Un point est à égale distance de A et de B. Où se trouve-t-il ?|sur la médiatrice de [AB]|sur la droite (AB) à coup sûr|sur A|n’importe où|C’est la propriété de la médiatrice.
-Dans un triangle isocèle en A, quels angles sont égaux ?|ceux de sommets B et C|ceux de sommets A et B|ceux de sommets A et C|aucun|Ce sont les angles à la base [BC].
+Dans un triangle isocèle en A, quels angles sont forcément égaux ?|ceux de sommets B et C|ceux de sommets A et B|ceux de sommets A et C|aucun|Ce sont les angles à la base [BC].
 Si (d) est parallèle à (e) et (f) perpendiculaire à (d), alors…|(f) est perpendiculaire à (e)|(f) est parallèle à (e)|(e) coupe (d)|on ne sait rien|Une perpendiculaire à l’une l’est aussi à l’autre.
 Combien mesure chaque angle d’un triangle équilatéral ?|60°|90°|45°|30°|180 : 3 = 60.
 Quel est l’effet d’une symétrie axiale sur une longueur ?|elle est conservée|elle double|elle est divisée par 2|elle s’inverse|Les angles et les aires sont aussi conservés.

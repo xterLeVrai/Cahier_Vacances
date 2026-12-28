@@ -14,6 +14,7 @@ import { isSoundEnabled, setSoundEnabled, playCorrectSound, isMusicEnabled, setM
 import { initAccess } from './ui/access.js';
 import { initFx } from './ui/fx.js';
 import { escapeHtml } from './ui/notebookDecor.js';
+import { count } from './stats.js';
 
 const headerEl = document.getElementById('app-header');
 const mainEl = document.getElementById('main-content');
@@ -120,8 +121,24 @@ addEventListener('popstate', (event) => {
   show(route.screen, route.params);
 });
 
+// Titre de l'onglet et compteur d'usage selon l'écran (aucun prénom, aucune réponse)
+const HOME_TITLE = document.title;
+const SCREEN_NAMES = { home: 'Accueil', hub: 'Ma classe', levels: 'Choix du niveau', game: 'Exercices', summary: 'Série terminée', maps: 'Cartes', poetry: 'Poésie', lab: 'Ateliers', garden: 'Jardin', quests: 'Défis', trophies: 'Récompenses' };
+let lastCounted = '';
+function track(screen, params) {
+  const detail = [params.grade, params.subjectId, params.lab].filter((v) => typeof v === 'string');
+  const name = SCREEN_NAMES[screen] || screen;
+  document.title = screen === 'home' ? HOME_TITLE : `${name}${params.grade ? ` ${params.grade.toUpperCase().replace('6E', '6e')}` : ''} — Cap sur la Rentrée`;
+  const path = ['', screen, ...detail].join('/');
+  if (path === lastCounted) return;
+  lastCounted = path;
+  if (screen === 'summary') count(['serie-terminee', ...detail].join('/'), 'Série terminée', true);
+  else count(path, name);
+}
+
 async function show(screen, params) {
   currentRoute = { screen, params };
+  track(screen, params);
   window.speechSynthesis?.cancel();
   renderHeader();
 
