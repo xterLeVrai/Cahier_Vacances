@@ -14,7 +14,7 @@ export function getMascotInfo(speciesId) {
 }
 
 /**
- * Génère le SVG modulaire de la mascotte (Renard, Chouette, Caméléon, Loup blanc, Lapin ou Ours) avec ses accessoires équipés.
+ * Génère le SVG modulaire de la mascotte (Renard, Chouette, Caméléon, Loup blanc, Lapin, Ours ou Écureuil) avec ses accessoires équipés.
  */
 export function renderMascotSvg(equipped = {}, size = 140, species = 'fox') {
   const { hat = 'none', glasses = 'none', neck = 'none', bg = 'meadow' } = equipped;

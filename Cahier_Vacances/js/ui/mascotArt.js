@@ -14,6 +14,34 @@ const muzzle = (fill, nose) => oval(80, 96, 22, 15, fill) + oval(80, 90, 6.5, 4.
 const whiskers = line('M58 92 L36 88 M58 98 L38 101 M102 92 L124 88 M102 98 L122 101', '#57534e', 1.5);
 
 export const SPECIES_ART = {
+  squirrel: `
+    <path d="M104 152 C150 156 162 112 146 84 C134 62 142 46 154 42 C132 26 106 44 112 72 C118 98 130 112 106 128 Z" fill="#c2561f"/>
+    <path d="M114 142 C140 140 148 112 135 88 C126 70 130 56 138 48 C124 46 116 60 122 78 C130 100 138 118 114 132 Z" fill="#e8823c"/>
+    <path d="M50 156 C50 108 110 108 110 156 Z" fill="#d9661f"/>
+    <ellipse cx="80" cy="142" rx="18" ry="17" fill="#ffead2"/>
+    <polygon points="43,58 39,20 68,44" fill="#d9661f"/>
+    <polygon points="117,58 121,20 92,44" fill="#d9661f"/>
+    <path d="M39 22 L32 8 M39 22 L40 6 M39 22 L48 10 M121 22 L128 8 M121 22 L120 6 M121 22 L112 10" stroke="#a84516" stroke-width="4" stroke-linecap="round"/>
+    <polygon points="47,48 44,29 60,43" fill="#ffd9b0"/>
+    <polygon points="113,48 116,29 100,43" fill="#ffd9b0"/>
+    <ellipse cx="80" cy="79" rx="41" ry="36" fill="#df6d24"/>
+    <path d="M42 86 Q60 80 80 94 Q100 80 118 86 Q112 114 80 115 Q48 114 42 86 Z" fill="#ffead2"/>
+    <circle cx="61" cy="74" r="5.5" fill="#262338"/>
+    <circle cx="99" cy="74" r="5.5" fill="#262338"/>
+    <circle cx="62.8" cy="72.2" r="1.8" fill="#fff"/>
+    <circle cx="100.8" cy="72.2" r="1.8" fill="#fff"/>
+    <ellipse cx="50" cy="89" rx="6.5" ry="4.5" fill="#ff9d8a" opacity="0.6"/>
+    <ellipse cx="110" cy="89" rx="6.5" ry="4.5" fill="#ff9d8a" opacity="0.6"/>
+    <ellipse cx="80" cy="91" rx="6" ry="4" fill="#4a2414"/>
+    <path d="M80 95 L80 99 M80 99 Q75 104 71 100 M80 99 Q85 104 89 100" fill="none" stroke="#7a3a1c" stroke-width="2.2" stroke-linecap="round"/>
+    <rect x="75" y="101.5" width="4.6" height="6.5" rx="1.2" fill="#fff" stroke="#d9b08c" stroke-width="0.8"/>
+    <rect x="80.4" y="101.5" width="4.6" height="6.5" rx="1.2" fill="#fff" stroke="#d9b08c" stroke-width="0.8"/>
+    <ellipse cx="80" cy="141" rx="11" ry="12" fill="#c98a3d"/>
+    <path d="M67 137 Q80 122 93 137 Z" fill="#7b4a23"/>
+    <path d="M80 129 L82 123" stroke="#7b4a23" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="68" cy="143" rx="6" ry="5" fill="#d9661f"/>
+    <ellipse cx="92" cy="143" rx="6" ry="5" fill="#d9661f"/>
+  `,
   cat: body('#9ca3af', '#f3f4f6') + pointed('#9ca3af', '#f9a8d4') + head('#9ca3af') + line('M72 46 L74 56 M80 44 L80 56 M88 46 L86 56', '#6b7280') + eyes() + muzzle('#f3f4f6', '#db2777') + whiskers,
   hen: body('#fafaf9', '#fef3c7') + shape('M66 46 Q62 24 74 34 Q78 16 86 34 Q98 26 94 46 Z', '#ef4444') + head('#fafaf9') + eyes() + shape('M69 87 L91 87 L80 102 Z', '#f59e0b') + oval(80, 107, 6, 9, '#ef4444') + oval(52, 89, 6, 4, '#fca5a5'),
   hedgehog: shape('M22 120 L30 92 L18 84 L36 72 L28 52 L50 52 L50 32 L68 44 L80 24 L92 44 L110 32 L110 52 L132 52 L124 72 L142 84 L130 92 L138 120 Z', '#78583c') + body('#d6b48c', '#f5e6d3') + head('#e7cba5') + eyes() + muzzle('#f5e6d3', '#3f2a1a'),

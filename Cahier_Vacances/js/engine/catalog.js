@@ -97,6 +97,7 @@ export const SPECIES = parse('species', `
   wolf|🐺|Neige le Loup Blanc|E0
   rabbit|🐰|Noisette le Petit Lapin|E0
   bear|🐻|Moka l’Ours|E0
+  squirrel|🐿️|Pistache l’Écureuil|E0
   cat|🐱|Plume-Douce le Chat|N2
   hen|🐔|Cocotte la Poule|N3
   hedgehog|🦔|Piquou le Hérisson|E12
