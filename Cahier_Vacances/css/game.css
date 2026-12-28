@@ -222,8 +222,42 @@
 /* Élèves */
 .students-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
+}
+@media (min-width: 640px) { .students-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 900px) {
+  /* Peu d'élèves : les cartes se partagent toute la largeur */
+  .students-grid.count-1 { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); }
+  .students-grid.count-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 0.7fr); }
+  .students-grid.count-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 0.7fr); }
+  .students-grid.count-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  /* Un seul élève : carte en bandeau, moins haute */
+  .students-grid.count-1 .student-card:not(.student-card-add) {
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) minmax(0, 2fr);
+    grid-template-areas: 'top level' 'top bar' 'top foot';
+    align-content: center;
+    column-gap: 28px;
+  }
+  .count-1 .student-card-top { grid-area: top; }
+  .count-1 .student-level-row { grid-area: level; }
+  .count-1 .student-card .progress-track { grid-area: bar; }
+  .count-1 .student-card-foot { grid-area: foot; }
+  .count-1 .student-card-add { min-height: 0; }
+  .count-1 .student-card-add small { display: none; }
+}
+/* Beaucoup d'élèves : liste repliée */
+.students-grid.is-collapsed .student-card.is-extra { display: none; }
+.students-toggle { display: block; margin: 12px auto 0; background: #fff; border: 2px solid #ecdfcd; }
+.students-toggle.mobile-only { display: none; }
+/* Le bouton d'en-tête ne double pas la carte « Nouvel élève » */
+.students-section.has-few #btn-new-student { display: none; }
+@media (max-width: 639px) {
+  .students-grid.is-collapsed .student-card.is-extra-mobile { display: none; }
+  .students-toggle.mobile-only { display: block; }
+  .students-grid .student-card-add { flex-direction: row; min-height: 0; padding: 10px 16px; }
+  .students-grid .student-card-add small { display: none; }
 }
 
 .student-card {

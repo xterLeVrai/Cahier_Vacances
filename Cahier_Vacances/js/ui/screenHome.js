@@ -34,6 +34,9 @@ function countGradeStars(state, gradeId) {
   return total;
 }
 
+// La liste dépliée le reste quand on change d'élève
+let showAllStudents = false;
+
 export function renderHomeScreen(container, navigate) {
   const render = () => {
     const state = loadSave();
@@ -139,7 +142,7 @@ export function renderHomeScreen(container, navigate) {
         </div>
       </section>
 
-      <section class="students-section">
+      <section class="students-section ${state.students.length <= 3 ? 'has-few' : 'has-many'}">
         <div class="section-heading">
           <div>
             <h2>🧑‍🎓 Les élèves</h2>
@@ -147,15 +150,17 @@ export function renderHomeScreen(container, navigate) {
           </div>
           <button type="button" class="btn-teal btn-sm" id="btn-new-student">＋ Nouvel élève</button>
         </div>
-        <div class="students-grid">
-          ${state.students
-            .map((student) => {
+        <div id="students-list" class="students-grid count-${Math.min(state.students.length, 4)} ${showAllStudents ? '' : 'is-collapsed'}">
+          ${[...state.students]
+            // L'élève actif en premier : il reste visible quand la liste est repliée
+            .sort((a, b) => (b.id === state.activeStudentId) - (a.id === state.activeStudentId))
+            .map((student, index) => {
               const lvl = getLevelInfo(student.points || 0);
               const active = student.id === state.activeStudentId;
               const studentGrade = (GRADE_CARDS.find((g) => g.id === student.grade) || GRADE_CARDS.find((g) => g.id === 'cm2')).label;
               return `
                 <div
-                  class="student-card ${active ? 'is-active' : ''}"
+                  class="student-card ${active ? 'is-active' : ''} ${index >= 4 ? 'is-extra' : ''} ${index >= 2 ? 'is-extra-mobile' : ''}"
                   style="--student-color:${escapeHtml(student.color || '#ff8a3d')};"
                   data-student-card="${escapeHtml(student.id)}"
                   role="button"
@@ -190,12 +195,17 @@ export function renderHomeScreen(container, navigate) {
               `;
             })
             .join('')}
+          ${state.students.length <= 3 ? `
           <button type="button" class="student-card student-card-add" id="btn-new-student-card">
             <span class="student-add-icon">＋</span>
             <strong>Nouvel élève</strong>
             <small>Créer un profil avec son prénom et sa classe</small>
-          </button>
+          </button>` : ''}
         </div>
+        ${state.students.length > 2 ? `
+        <button type="button" class="btn-ghost btn-sm students-toggle ${state.students.length <= 4 ? 'mobile-only' : ''}" aria-controls="students-list" aria-expanded="${showAllStudents}">
+          ${showAllStudents ? 'Réduire la liste' : `Voir les ${state.students.length} élèves`}
+        </button>` : ''}
       </section>
 
       <section>
@@ -286,7 +296,13 @@ export function renderHomeScreen(container, navigate) {
       });
     };
     container.querySelector('#btn-new-student').addEventListener('click', openCreate);
-    container.querySelector('#btn-new-student-card').addEventListener('click', openCreate);
+    container.querySelector('#btn-new-student-card')?.addEventListener('click', openCreate);
+    container.querySelector('.students-toggle')?.addEventListener('click', (e) => {
+      showAllStudents = !showAllStudents;
+      container.querySelector('#students-list').classList.toggle('is-collapsed', !showAllStudents);
+      e.currentTarget.setAttribute('aria-expanded', String(showAllStudents));
+      e.currentTarget.textContent = showAllStudents ? 'Réduire la liste' : `Voir les ${state.students.length} élèves`;
+    });
     container.querySelector('#btn-continue-grade').addEventListener('click', () => {
       navigate('hub', { grade: previewGrade });
     });
