@@ -2057,9 +2057,14 @@
 /* Sur l'accueil, ces réglages sont dans le panneau : on ne les répète pas en bas. */
 .app-shell:has(.home-studio) :is(#btn-theme, #btn-sound, #btn-music, #btn-calm, #btn-dys) { display: none; }
 @media (min-width: 640px) { .grade-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 640px) and (max-width: 899px) { .grade-grid > .grade-card-6e, .home-studio { grid-column: 1 / -1; } }
+/* Le panneau prend toute la largeur : sinon les cartes voisines s'étirent et restent à moitié vides */
+@media (min-width: 640px) and (max-width: 1139px) { .home-studio { grid-column: 1 / -1; } }
+@media (min-width: 640px) and (max-width: 899px) { .grade-grid > .grade-card-6e { grid-column: 1 / -1; } }
+@media (min-width: 900px) and (max-width: 1139px) { .grade-grid > .grade-card-6e { grid-column: span 2; } }
 @media (min-width: 900px) { .grade-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 1140px) {
   .grade-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .home-studio { grid-column: span 3; }
+  /* 17 thèmes sur deux rangées : le panneau reste à la hauteur de la carte */
+  .studio-themes { grid-template-columns: repeat(9, minmax(0, 1fr)); }
 }
