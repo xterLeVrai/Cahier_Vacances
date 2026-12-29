@@ -12,6 +12,7 @@ import { getLevelBonusLabel } from '../engine/levelEngine.js';
 import { notebookRings, notebookThemeStyle, escapeHtml } from './notebookDecor.js';
 import { openImagier } from './english.js';
 import { lessonItem, bindLessonAudio } from './lessonView.js';
+import { adventureMapHtml } from './adventureMap.js';
 
 const CLOCK_WORDS = { '00': 'heures', 15: 'heures et quart', 30: 'heures et demie' };
 
@@ -86,6 +87,8 @@ export async function renderLevelsScreen(container, params, navigate) {
           </div>
         </div>
       </section>
+
+      ${adventureMapHtml(state, grade, subjectId)}
 
       <div class="notebook-level-list">
         ${DIFFICULTIES.map((diff, index) => {

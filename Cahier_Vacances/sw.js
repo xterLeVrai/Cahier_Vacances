@@ -104,6 +104,8 @@ const ASSETS_TO_CACHE = [
   './css/finale.css',
   './js/ui/sessionFinale.js',
   './css/magic.css',
+  './js/ui/adventureMap.js',
+  './js/ui/season.js',
   './css/scene.css',
   './data/ce2.json',
   './data/cm1.json',

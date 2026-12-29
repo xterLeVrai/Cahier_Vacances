@@ -83,6 +83,7 @@ export function openBackupModal(onRestored, showToast) {
     on('bk-share', async () => {
       try {
         await navigator.share({ files: [backup.shareableFile()], title: 'Sauvegarde Cap sur la Rentrée' });
+        backup.postponeReminder();
       } catch (err) {
         if (err.name !== 'AbortError') showToast('Partage impossible.');
       }
@@ -90,6 +91,7 @@ export function openBackupModal(onRestored, showToast) {
     modalRoot.querySelector('button')?.focus();
   };
 
+  backup.keepData();
   modalRoot.classList.remove('hidden');
   render();
 }

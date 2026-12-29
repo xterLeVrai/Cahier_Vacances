@@ -209,3 +209,45 @@ html[data-theme='aurore'] .app-header, html[data-theme='nuit'] .app-header, html
 .pizza-cut { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 8px; }
 .pizza-cut button { min-width: 48px; min-height: 48px; font-size: 1.4rem; }
 .mode-card:disabled { opacity: .7; cursor: default; }
+
+/* Mascotte vivante : elle respire et cligne des yeux (coupé par le mode calme) */
+.mascot-svg .m-alive { transform-box: view-box; transform-origin: 80px 160px; animation: mBreathe 3.4s ease-in-out var(--blink, 0s) infinite; }
+.mascot-svg .m-eye { transform-box: fill-box; transform-origin: center; animation: mBlink 4.6s linear var(--blink, 0s) infinite; }
+@keyframes mBreathe { 50% { transform: scale(1.012, 1.035); } }
+@keyframes mBlink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.08); } }
+@media (prefers-reduced-motion: reduce) { .mascot-svg .m-alive, .mascot-svg .m-eye { animation: none; } }
+
+/* Carte d'aventure */
+.adventure-map { padding: 12px 16px 18px; }
+.adventure-map h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0 0 8px; font-size: 1.15rem; }
+.adventure-map h2 small { font-size: .85rem; color: var(--text-secondary); }
+.map-field { position: relative; width: 100%; max-width: 640px; margin: 18px auto 0; aspect-ratio: 8 / 3; min-height: 132px; border-radius: 18px; background: linear-gradient(#dff3ff 0 45%, #d9f2c9 45% 100%); }
+.map-field svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map-field path { fill: none; stroke-linecap: round; }
+.map-fog { stroke: #8a93a6; stroke-width: 4; stroke-dasharray: 2 11; opacity: .55; }
+.map-road { stroke: #e08a2e; stroke-width: 9; stroke-dasharray: 1; animation: mapReveal 700ms ease-in-out both; }
+@keyframes mapReveal { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.map-stop, .map-treasure, .map-deco, .map-hero { position: absolute; translate: -50% -50%; }
+.map-stop { width: 44px; height: 44px; min-height: 0; padding: 0; border-radius: 50%; border: 3px solid #fff; background: #ff8a3d; color: #23304a; font-weight: 900; font-size: 1.1rem; box-shadow: 0 4px 10px rgba(0,0,0,.25); cursor: pointer; }
+.map-stop.is-done { background: #4ade80; }
+.map-stop.is-locked { background: #cbd2de; cursor: default; opacity: 1; }
+.map-treasure { font-size: 2rem; filter: grayscale(.8); opacity: .75; }
+.map-treasure.is-found { filter: none; opacity: 1; }
+.map-deco { font-size: 1.5rem; pointer-events: none; }
+.map-hero { margin-top: -34px; width: 46px; height: 46px; pointer-events: none; z-index: 1; }
+@media (prefers-reduced-motion: reduce) { .map-road { animation: none; } }
+
+/* Ambiance d'hiver */
+.winter-garland { position: absolute; left: 0; top: 0; z-index: 70; display: flex; justify-content: space-around; width: 100%; height: 13px; overflow: hidden; pointer-events: none; border-top: 2px solid #2f6b45; }
+.winter-garland i { flex: 0 0 7px; height: 10px; border-radius: 40% 40% 50% 50%; background: #ef4444; box-shadow: 0 0 6px 1px currentColor; color: #fca5a5; animation: winterTwinkle 2.4s ease-in-out infinite; }
+.winter-garland i:nth-child(4n + 2) { background: #fbbf24; color: #fde68a; animation-delay: .6s; }
+.winter-garland i:nth-child(4n + 3) { background: #22c55e; color: #86efac; animation-delay: 1.2s; }
+.winter-garland i:nth-child(4n) { background: #3b82f6; color: #93c5fd; animation-delay: 1.8s; }
+@keyframes winterTwinkle { 50% { opacity: .45; box-shadow: none; } }
+.winter-snow { position: fixed; inset: 0; z-index: 80; overflow: hidden; pointer-events: none; }
+.winter-snow i { position: absolute; top: -24px; font-style: normal; color: #8cc4ee; opacity: .75; animation: winterFall linear infinite; }
+@keyframes winterFall { to { transform: translate(28px, 110vh) rotate(300deg); } }
+/* Pas de neige pendant les exercices, ni en mode calme */
+html[data-screen="game"] .winter-snow, html.calm .winter-snow { display: none; }
+@media (prefers-reduced-motion: reduce) { .winter-snow { display: none; } .winter-garland i { animation: none; } }
+@media print { .winter-snow, .winter-garland { display: none; } }

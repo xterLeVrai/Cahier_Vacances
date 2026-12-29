@@ -6,9 +6,13 @@ import { loadSave, importSaveFromFile } from './saveManager.js';
 const DB = 'cap_rentree_backup';
 const LAST_KEY = 'cap_rentree_backup_last';
 const PREFIX = 'cap-sur-la-rentree-auto-';
+const REMIND_KEY = 'cap_rentree_backup_remind';
+const ERROR_KEY = 'cap_rentree_backup_error';
+const WEEK = 7 * 24 * 3600 * 1000;
 
 let folder = null;
 let timer = null;
+let started = Promise.resolve();
 
 function store(mode, action) {
   return new Promise((resolve, reject) => {
@@ -37,7 +41,7 @@ export async function hasPermission(ask = false) {
 }
 
 // Un profil tout neuf ne doit jamais recouvrir une vraie sauvegarde
-function hasProgress() {
+export function hasProgress() {
   const state = loadSave();
   return [state, ...(state.students || [])].some((s) => s.points > 0 || s.stars > 0 || Object.keys(s.stats?.bySubject || {}).length > 0)
     || (state.students || []).length > 1;
@@ -52,7 +56,39 @@ export async function backupNow() {
   await out.write(JSON.stringify(loadSave(), null, 2));
   await out.close();
   localStorage.setItem(LAST_KEY, now.toISOString());
+  localStorage.removeItem(ERROR_KEY);
   return true;
+}
+
+/** Attendre que le dossier choisi soit relu au démarrage. */
+export const ready = () => started;
+
+/** État à signaler aux parents : « paused » (accès retiré), « failed » (écriture impossible) ou rien. */
+export async function backupProblem() {
+  await started;
+  if (!folder) return '';
+  if (!await hasPermission()) return 'paused';
+  return localStorage.getItem(ERROR_KEY) ? 'failed' : '';
+}
+
+export function postponeReminder() {
+  localStorage.setItem(REMIND_KEY, String(Date.now() + WEEK));
+}
+
+/** Sans dossier automatique : un rappel une semaine après les premiers progrès, puis chaque semaine. */
+export function reminderDue() {
+  if (folder || !hasProgress()) return false;
+  const at = Number(localStorage.getItem(REMIND_KEY));
+  if (!at) {
+    postponeReminder();
+    return false;
+  }
+  return Date.now() > at;
+}
+
+/** Demande au navigateur de ne pas effacer les données quand la place manque. */
+export function keepData() {
+  navigator.storage?.persist?.().catch(() => {});
 }
 
 export async function latestBackup() {
@@ -80,6 +116,7 @@ export async function connectFolder(handle) {
 export async function disconnectFolder() {
   folder = null;
   localStorage.removeItem(LAST_KEY);
+  localStorage.removeItem(ERROR_KEY);
   await store('readwrite', (s) => s.delete('folder'));
 }
 
@@ -93,16 +130,16 @@ export function shareableFile() {
 export const canShare = () => !!navigator.canShare?.({ files: [shareableFile()] });
 
 export async function initDriveBackup() {
-  try {
-    folder = await store('readonly', (s) => s.get('folder')) || null;
-  } catch {
-    folder = null;
-  }
+  started = store('readonly', (s) => s.get('folder')).then((f) => { folder = f || null; }, () => { folder = null; });
+  await started;
   window.addEventListener('cap:saved', () => {
     if (!folder) return;
     clearTimeout(timer);
     timer = setTimeout(() => {
-      if (hasProgress()) backupNow().catch((err) => console.warn('Sauvegarde automatique impossible :', err));
+      if (hasProgress()) backupNow().catch((err) => {
+        localStorage.setItem(ERROR_KEY, '1');
+        console.warn('Sauvegarde automatique impossible :', err);
+      });
     }, 1500);
   });
 }

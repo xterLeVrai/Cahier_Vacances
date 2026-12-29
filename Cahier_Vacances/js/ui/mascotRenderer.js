@@ -1,7 +1,17 @@
 import { SPECIES } from '../engine/catalog.js';
+import { reduceMotion } from './accessState.js';
 import { SPECIES_ART, HAT_ART, GLASSES_ART, NECK_ART, BACK_ART, BG_ART } from './mascotArt.js';
 
 export const MASCOT_SPECIES = SPECIES;
+
+// Toucher la mascotte la fait sauter de joie
+if (typeof document !== 'undefined') {
+  document.addEventListener('pointerdown', (e) => {
+    const svg = e.target.closest?.('.mascot-svg');
+    if (!svg || reduceMotion()) return;
+    svg.animate([{ translate: '0 0' }, { translate: '0 -18px', rotate: '-7deg' }, { translate: '0 0', rotate: '5deg' }, { translate: '0 0', rotate: '0deg' }], { duration: 600, easing: 'ease-out' });
+  });
+}
 
 export function getMascotForGrade(state, grade) {
   const defaults = { ce1: 'fox', ce2: 'owl', cm1: 'chameleon', cm2: 'fox', '6e': 'wolf' };
@@ -363,14 +373,21 @@ export function renderMascotSvg(equipped = {}, size = 140, species = 'fox') {
     `
   }[species] || SPECIES_ART[species] || '';
 
+  // Les yeux (autour de 61 et 99 × 74) clignent
+  const alive = bodyLayers.replace(/<circle cx="([\d.]+)" cy="([\d.]+)"/g, (tag, cx, cy) =>
+    (cy >= 70 && cy <= 76 && (Math.abs(cx - 61) <= 4 || Math.abs(cx - 99) <= 4) ? tag.replace('<circle', '<circle class="m-eye"') : tag));
+  const delay = (Math.random() * 4).toFixed(2);
+
   return `
-    <svg width="${size}" height="${size}" viewBox="0 0 160 160" style="border-radius:17%" role="img" aria-label="${info.name}">
+    <svg class="mascot-svg" style="--blink:-${delay}s;border-radius:17%" width="${size}" height="${size}" viewBox="0 0 160 160" role="img" aria-label="${info.name}">
       ${bgLayer}
+      <g class="m-alive">
       ${BACK_ART[neck] || ''}
-      ${bodyLayers}
+      ${alive}
       ${neckLayer}
       ${glassesLayer}
       ${hatLayer}
+      </g>
     </svg>
   `;
 }

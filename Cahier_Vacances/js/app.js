@@ -1,6 +1,6 @@
 import { requireParent } from './ui/modalParent.js';
 import { loadSave, exportSaveAsJson, importSaveFromFile } from './storage/saveManager.js';
-import { initDriveBackup } from './storage/driveBackup.js';
+import { initDriveBackup, postponeReminder, keepData } from './storage/driveBackup.js';
 import { openBackupModal } from './ui/modalBackup.js';
 import { getLevelInfo } from './engine/levelEngine.js';
 import { renderMascotSvg, getMascotForGrade } from './ui/mascotRenderer.js';
@@ -13,6 +13,8 @@ import { initTheme, openThemeModal } from './ui/themeManager.js';
 import { isSoundEnabled, setSoundEnabled, playCorrectSound, isMusicEnabled, setMusicEnabled, initAudioUnlock } from './ui/soundManager.js';
 import { initAccess } from './ui/access.js';
 import { initFx } from './ui/fx.js';
+import { initSeason } from './ui/season.js';
+import { reduceMotion } from './ui/accessState.js';
 import { escapeHtml } from './ui/notebookDecor.js';
 import { count } from './stats.js';
 
@@ -138,6 +140,7 @@ function track(screen, params) {
 
 async function show(screen, params) {
   currentRoute = { screen, params };
+  document.documentElement.dataset.screen = screen;
   track(screen, params);
   window.speechSynthesis?.cancel();
   renderHeader();
@@ -202,6 +205,8 @@ async function show(screen, params) {
     mainEl.querySelector('#btn-recover').addEventListener('click', () => navigate('home'));
   } finally {
     clearTimeout(waiting);
+    // Transition douce entre les écrans
+    if (!reduceMotion()) mainEl.animate?.([{ opacity: 0, translate: '0 12px' }, { opacity: 1, translate: '0 0' }], { duration: 280, easing: 'ease-out' });
     document.querySelectorAll('.loading-note').forEach((n) => n.remove());
   }
 
@@ -213,6 +218,8 @@ async function show(screen, params) {
 // Actions pied de page
 document.getElementById('btn-export-save').addEventListener('click', () => {
   exportSaveAsJson();
+  postponeReminder();
+  keepData();
   showToast('Sauvegarde exportée !');
 });
 
@@ -332,6 +339,7 @@ window.addEventListener('app-toast', (e) => {
 
 // Démarrage
 initFx();
+initSeason();
 initAudioUnlock();
 initTheme();
 if ('scrollRestoration' in history) {

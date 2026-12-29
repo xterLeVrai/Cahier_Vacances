@@ -4,19 +4,25 @@ import { sfx } from './soundManager.js';
 import { reduceMotion } from './accessState.js';
 import { confetti, fireworks, burst } from './fx.js';
 
+const CHEST = `<button type="button" class="fin-chest" aria-label="Ouvrir le coffre">
+      <span class="fin-loot">💎</span><span class="fin-loot">🪙</span><span class="fin-loot">⭐</span><span class="fin-loot">👑</span><span class="fin-loot">🪙</span>
+      <span class="fin-chest-lid"></span><span class="fin-chest-body"><i></i></span>
+    </button>`;
+
+/** Petite surprise au fond du coffre : pour le plaisir, sans effet sur les points. */
+const SURPRISES = ['🦄 Une licorne passe te féliciter', '🐉 Un petit dragon applaudit', '🚀 Une fusée décolle en ton honneur', '🌈 Un arc-en-ciel rien que pour toi',
+  '🐙 Une pieuvre t’envoie huit bravos', '🦋 Un papillon se pose sur ton cahier', '🎈 Des ballons pour fêter ça', '🐬 Un dauphin fait un saut pour toi'];
+
 const SCENES = {
   perfect: {
     title: 'Sans faute !',
     cheers: ['Tu es en or !', 'Quel talent !', 'Champion du cahier !'],
-    prop: '<span class="fin-trophy">🏆</span>'
+    prop: CHEST.replace('</button>', '<span class="fin-trophy">🏆</span></button>')
   },
   success: {
     title: 'Objectif réussi !',
     cheers: ['Le trésor est à toi !', 'Beau travail !', 'Tu progresses à vue d’œil !'],
-    prop: `<div class="fin-chest">
-      <span class="fin-loot">💎</span><span class="fin-loot">🪙</span><span class="fin-loot">⭐</span><span class="fin-loot">👑</span><span class="fin-loot">🪙</span>
-      <div class="fin-chest-lid"></div><div class="fin-chest-body"><i></i></div>
-    </div>`
+    prop: CHEST
   },
   retry: {
     title: 'Séance terminée !',
@@ -50,8 +56,8 @@ export function playSessionFinale({ summary, success, mascot, playerName, reward
     <div class="fin-card">
       <h2>${scene.title}</h2>
       <p class="fin-cheer">${name ? `${cheer.replace(/[ !.]+$/, '')}, <strong>${name}</strong> !` : cheer}</p>
-      <div class="fin-stage" aria-hidden="true">
-        <div class="fin-mascot">${renderMascotSvg(mascot.equipped, 130, mascot.species)}</div>
+      <div class="fin-stage">
+        <div class="fin-mascot" aria-hidden="true">${renderMascotSvg(mascot.equipped, 130, mascot.species)}</div>
         ${scene.prop}
       </div>
       <div class="fin-stars" aria-label="${summary.earnedStars} étoiles sur 3">
@@ -62,7 +68,8 @@ export function playSessionFinale({ summary, success, mascot, playerName, reward
         <div><strong data-count="${summary.pointsEarned || 0}" data-prefix="+">+0</strong><small>points 🪙</small></div>
       </div>
       <div class="fin-extras">${extras.map((t) => `<span>${t}</span>`).join('')}</div>
-      <button type="button" class="btn-primary fin-next">Voir mon bilan ›</button>
+      <p class="fin-surprise" role="status"></p>
+      <button type="button" class="btn-primary fin-next">${kind === 'retry' ? 'Voir mon bilan ›' : '🎁 Ouvrir le coffre'}</button>
     </div>`;
   document.body.appendChild(overlay);
   document.body.classList.add('nb-transitioning');
@@ -71,6 +78,8 @@ export function playSessionFinale({ summary, success, mascot, playerName, reward
   const at = (ms, fn) => timers.push(setTimeout(fn, ms));
   const started = Date.now();
   const button = overlay.querySelector('.fin-next');
+  const chest = overlay.querySelector('.fin-chest');
+  let opened = false;
 
   const close = () => {
     timers.forEach(clearTimeout);
@@ -87,11 +96,13 @@ export function playSessionFinale({ summary, success, mascot, playerName, reward
     }
     if (e.key === 'Escape' || e.key === 'Enter') {
       e.preventDefault();
-      close();
+      if (e.key === 'Enter' && chest && !opened) open();
+      else close();
     }
   };
   window.addEventListener('keydown', onKey);
-  button.addEventListener('click', close);
+  button.addEventListener('click', () => (chest && !opened ? open() : close()));
+  chest?.addEventListener('click', () => open());
 
   const countUp = (el) => {
     const target = Number(el.dataset.count);
@@ -106,14 +117,21 @@ export function playSessionFinale({ summary, success, mascot, playerName, reward
   };
 
   at(30, () => { overlay.classList.add('is-on'); sfx('whoosh'); });
-  at(900, () => {
-    overlay.classList.add('is-open');
-    sfx(kind === 'retry' ? 'pop' : 'fanfare');
-    if (kind === 'perfect') { confetti(120); fireworks(2); }
-    if (kind === 'success') confetti(90);
-  });
+  function open() {
+  if (opened) return;
+  opened = true;
+  overlay.classList.remove('is-ready');
+  overlay.classList.add('is-open');
+  sfx(kind === 'retry' ? 'pop' : 'fanfare');
+  if (kind === 'perfect') { confetti(120); fireworks(2); }
+  if (kind === 'success') confetti(90);
+  if (chest) {
+    chest.disabled = true;
+    button.textContent = 'Voir mon bilan ›';
+    overlay.querySelector('.fin-surprise').textContent = SURPRISES[Math.floor(Math.random() * SURPRISES.length)];
+  }
   overlay.querySelectorAll('.fin-stars span').forEach((star, i) => {
-    at(2100 + i * 450, () => {
+    at(900 + i * 450, () => {
       star.classList.add('show');
       if (!star.classList.contains('won')) return;
       sfx('star', i * 2);
@@ -121,11 +139,24 @@ export function playSessionFinale({ summary, success, mascot, playerName, reward
       burst(r.left + r.width / 2, r.top + r.height / 2, { count: 18, power: 6 });
     });
   });
-  at(3600, () => overlay.querySelectorAll('[data-count]').forEach(countUp));
-  at(4700, () => {
+  at(2200, () => overlay.querySelectorAll('[data-count]').forEach(countUp));
+  at(3200, () => {
     overlay.classList.add('is-done');
     if (extras.length) sfx('coin');
     button.focus({ preventScroll: true });
   });
+  }
+
+  if (chest) {
+    at(900, () => {
+      if (opened) return;
+      overlay.classList.add('is-ready');
+      chest.focus({ preventScroll: true });
+    });
+    // Le coffre finit par s'ouvrir seul si personne ne le touche
+    at(7000, open);
+  } else {
+    at(900, open);
+  }
   return true;
 }
