@@ -63,3 +63,38 @@ body:has(#modal-root:not(.hidden)) .update-bar { display: none; }
 .play-app .web-only { display: none !important; }
 .play-only { display: none; }
 .play-app .play-only { display: block; }
+
+/* Accueil : numéro à côté du texte et pied de page resserré. */
+.main-content .home-tips { padding: 8px; gap: 8px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.home-tips .home-tip {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  gap: 0 10px;
+  padding: 7px 10px;
+  border-radius: 14px;
+}
+.home-tips .home-tip > span { grid-row: 1 / 3; align-self: center; margin: 0; }
+.app-shell:has(.home-tips) .app-footer { margin-top: 12px; padding: 8px 14px; gap: 4px 10px; }
+.app-footer .footer-support { margin: 0; gap: 1px; }
+.app-footer .footer-links { margin: 0; gap: 2px 14px; }
+.app-footer .footer-brand { flex-basis: 100%; }
+@media (max-width: 960px) {
+  .app-shell:has(.home-tips) .app-footer { justify-content: center; text-align: center; }
+  .app-footer .footer-actions { justify-content: center; }
+}
+@media (max-width: 740px) {
+  .main-content .home-tips { grid-template-columns: 1fr; gap: 4px; padding: 6px; }
+  .home-tips .home-tip { padding: 5px 8px; }
+  .app-shell:has(.home-tips) .app-footer { padding: 8px; gap: 6px; }
+  .app-shell:has(.home-tips) .footer-actions {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .app-footer .footer-actions > :is(button,label) {
+    min-width: 0; min-height: 44px; padding: 4px; white-space: normal; overflow-wrap: anywhere;
+  }
+  .app-footer .footer-links a { display: inline-flex; align-items: center; min-height: 36px; }
+}
