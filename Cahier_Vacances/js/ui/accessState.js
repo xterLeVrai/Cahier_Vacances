@@ -16,6 +16,15 @@ function save() {
 }
 apply();
 
+/** Application Android (Play Store) : pas de lien de soutien ni de compteur de visites. */
+export const inPlayApp = (() => {
+  try {
+    if (new URLSearchParams(location.search).get('source') === 'play' || document.referrer.startsWith('android-app://')) sessionStorage.setItem('cap_play', '1');
+    return sessionStorage.getItem('cap_play') === '1';
+  } catch { return false; }
+})();
+document.documentElement.classList.toggle('play-app', inPlayApp);
+
 export const isCalm = () => settings.calm;
 export const isDys = () => settings.dys;
 export const setCalm = (value) => { settings.calm = !!value; save(); };

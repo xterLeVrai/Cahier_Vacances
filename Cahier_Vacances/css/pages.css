@@ -21,3 +21,8 @@ button.primary { background: #1d4ed8; color: #fff; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
 .hint { margin: 4px 0 0; font-size: 0.9rem; color: #5b576b; }
 .status { margin: 10px 0 0; min-height: 1.4em; }
+
+/* Masqué dans l'application Android */
+.play-app .web-only { display: none !important; }
+.play-only { display: none; }
+.play-app .play-only { display: block; }

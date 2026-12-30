@@ -58,3 +58,8 @@ body:has(#modal-root:not(.hidden)) .update-bar { display: none; }
   .notebook-game .notebook-actions-row > #action-zone { margin-left: auto; }
   .notebook-game .hint-box, .notebook-game .feedback-banner { scroll-margin-bottom: 96px; }
 }
+
+/* Masqué dans l'application Android */
+.play-app .web-only { display: none !important; }
+.play-only { display: none; }
+.play-app .play-only { display: block; }

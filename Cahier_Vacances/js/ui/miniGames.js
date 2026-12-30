@@ -1,11 +1,9 @@
-import { isCalm } from './accessState.js';
 /** Jeux à la souris et au doigt. Chaque jeu appelle showFeedback(juste ?). */
 import { escapeHtml as esc } from './notebookDecor.js';
 import { sfx } from './soundManager.js';
 import { burst } from './fx.js';
 import { MANIP_GAMES, MANIP_LABELS } from './manipGames.js';
 
-const rnd = (a, b) => a + Math.random() * (b - a);
 const shuffle = (arr) => {
   const a = [...arr];
   for (let i = a.length - 1; i > 0; i--) {
@@ -30,6 +28,30 @@ function validateButton(actionZone, label, onClick) {
 const instructions = (t) => `<p class="exercise-instructions">${esc(t)}</p>`;
 
 /* ---------- Bulles, ballons et poissons ---------- */
+function reefFish(i) {
+  const stripes = [
+    '<path d="M59 15 Q45 34 59 54 M78 20 Q67 34 78 49" fill="none" stroke="white" stroke-width="8"/>',
+    '<path d="M49 24 Q69 37 94 31 Q72 46 49 38Z" fill="#143359"/><circle cx="65" cy="32" r="4" fill="#ffdf60"/>',
+    '<g fill="#fff4b5"><circle cx="57" cy="24" r="5"/><circle cx="68" cy="36" r="6"/><circle cx="81" cy="30" r="4"/><circle cx="52" cy="39" r="3"/></g>'
+  ];
+  return `<svg aria-hidden="true" viewBox="0 0 128 70" class="reef-fish">
+    <g stroke="#173650" stroke-width="2.4" stroke-linejoin="round" fill="var(--fin)">
+      <path d="M38 18Q50 -4 75 7L70 22M47 50Q63 69 76 58L69 46"/>
+      <g class="reef-tail"><path d="M86 34Q103 13 121 14Q126 26 115 35Q126 45 121 56Q102 56 86 34Z"/>
+      <path d="M97 34L114 24M98 37L115 46" fill="none" stroke="#fff" opacity=".55"/></g>
+      <path d="M6 36C12 7 64 0 96 34C73 67 17 64 6 36Z" fill="var(--scales)"/>
+    </g>
+    ${stripes[i % 3]}
+    <path d="M12 42Q44 60 88 40Q39 73 12 42" fill="#fff" opacity=".54"/>
+    <path d="M48 37Q73 37 65 51Q54 51 48 37" fill="var(--fin)" stroke="#173650" stroke-width="2"/>
+    <circle cx="30" cy="30" r="11" fill="white" stroke="#173650" stroke-width="2"/>
+    <circle cx="27" cy="31" r="7" fill="#152940"/><circle cx="25" cy="28" r="2.8" fill="white"/>
+    <ellipse cx="37" cy="43" rx="5" ry="3" fill="#fa677e"/>
+    <path d="M11 39Q18 46 23 40" stroke="#173650" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M33 18Q40 14 47 15" stroke="white" stroke-width="3" opacity=".75" stroke-linecap="round"/>
+  </svg>`;
+}
+
 function bubbles({ exo, zone, actionZone, showFeedback, isAnswered }) {
   const skin = exo.skin || 'bubble';
   const items = shuffle(exo.items);
@@ -38,47 +60,22 @@ function bubbles({ exo, zone, actionZone, showFeedback, isAnswered }) {
   const thing = skin === 'balloon' ? 'ballon' : skin === 'fish' ? 'poisson' : 'bulle';
   const feminine = thing === 'bulle';
   zone.innerHTML = `
-    ${instructions(goods > 1 ? `${verb} ${feminine ? 'toutes les' : 'tous les'} ${goods} ${feminine ? 'bonnes' : 'bons'} ${thing}s !` : `${verb} ${feminine ? 'la bonne' : 'le bon'} ${thing} !`)}
+    ${instructions(goods > 1 ? `${verb} les ${goods} ${feminine ? 'bonnes' : 'bons'} ${thing}s !` : `${verb} ${feminine ? 'la bonne' : 'le bon'} ${thing} !`)}
     <div class="arena arena-${skin} no-fx"></div>`;
   actionZone.innerHTML = '';
   const arena = zone.querySelector('.arena');
-  const W = arena.clientWidth || 600;
-  // Arène étroite (téléphone) : colonnes selon la largeur, et rien ne bouge pour éviter les chevauchements
-  const narrow = W < 480;
-  const cols = Math.min(Math.ceil(Math.sqrt(items.length * 1.7)), Math.max(2, Math.floor(W / 100)));
-  const rows = Math.ceil(items.length / cols);
-  if (narrow) arena.style.height = `${Math.max(arena.clientHeight, rows * 100)}px`;
-  const H = arena.clientHeight || 320;
-  const still = narrow || isCalm();
   const balls = items.map((item, i) => {
     const el = document.createElement('button');
     el.type = 'button';
     el.className = `floater floater-${skin}`;
-    el.style.setProperty('--hue', `${(i * 67 + 10) % 360}`);
-    el.innerHTML = `<span>${esc(item.t)}</span>`;
+    el.style.setProperty('--hue', [22, 182, 332, 48, 260, 122, 202, 8][i % 8]);
+    el.style.setProperty('--delay', `${-0.47 * i}s`);
+    el.innerHTML = `${skin === 'fish' ? reefFish(i) : ''}<span>${esc(item.t)}</span>`;
     arena.appendChild(el);
-    const size = Math.max(el.offsetWidth, el.offsetHeight);
-    return { el, item, size, x: ((i % cols) + 0.5) * ((W - (narrow && skin === 'fish' ? 16 : 0)) / cols) - size / 2, y: (Math.floor(i / cols) + 0.5) * (H / rows) - size / 2, vx: still ? 0 : rnd(-0.5, 0.5), vy: still ? 0 : rnd(-0.4, 0.4), dead: false };
+    return { el, item, dead: false };
   });
   let found = 0;
   let done = false;
-  const tick = () => {
-    if (!arena.isConnected) return;
-    const w = arena.clientWidth;
-    const h = arena.clientHeight;
-    for (const b of balls) {
-      if (b.dead) continue;
-      if (!done) {
-        b.x += b.vx;
-        b.y += b.vy;
-        if (b.x < 0 || b.x > w - b.el.offsetWidth) { b.vx *= -1; b.x = Math.max(0, Math.min(b.x, w - b.el.offsetWidth)); }
-        if (b.y < 0 || b.y > h - b.el.offsetHeight) { b.vy *= -1; b.y = Math.max(0, Math.min(b.y, h - b.el.offsetHeight)); }
-      }
-      if (skin === 'fish') b.el.classList.toggle('is-back', b.vx > 0);
-      b.el.style.transform = `translate(${b.x}px, ${b.y}px)`;
-    }
-    requestAnimationFrame(tick);
-  };
   const finish = (ok) => {
     done = true;
     balls.forEach((b) => {
@@ -88,14 +85,14 @@ function bubbles({ exo, zone, actionZone, showFeedback, isAnswered }) {
     showFeedback(ok);
   };
   balls.forEach((b) => {
-    b.el.addEventListener('pointerdown', (e) => e.preventDefault());
     b.el.addEventListener('click', () => {
-      if (done || isAnswered()) return;
+      if (done || b.dead || isAnswered()) return;
       const [x, y] = centerOf(b.el);
       if (b.item.ok) {
         sfx('pop');
         burst(x, y, { shape: 'dot', count: 22, power: 6 });
         b.dead = true;
+        b.el.disabled = true;
         b.el.classList.add('is-popped');
         if (++found === goods) finish(true);
       } else {
@@ -104,7 +101,6 @@ function bubbles({ exo, zone, actionZone, showFeedback, isAnswered }) {
       }
     });
   });
-  tick();
 }
 
 /* ---------- Memory ---------- */
@@ -322,40 +318,89 @@ function pizza({ exo, zone, actionZone, showFeedback, isAnswered }) {
 function numberline({ exo, zone, actionZone, showFeedback, isAnswered }) {
   const { min, max, step, labelEvery, target } = exo;
   const count = Math.round((max - min) / step);
-  const fmt = (v) => (Math.round(v * 1000) / 1000).toLocaleString('fr-FR');
-  let pos = 0;
-  zone.innerHTML = `${instructions('Fais glisser le renard jusqu’au bon endroit sur la droite.')}
-    <div class="line-wrap no-fx"><div class="numline" tabindex="0" role="slider" aria-label="Position du renard">
-      ${Array.from({ length: count + 1 }, (_, i) => `<i class="line-tick ${i % labelEvery ? '' : 'is-major'}" style="left:${(i / count) * 100}%">${i % labelEvery ? '' : `<em>${fmt(min + i * step)}</em>`}</i>`).join('')}
-      <span class="line-fox">🦊</span></div></div>
-    <div class="line-nudge"><button type="button" class="btn-secondary" data-nudge="-1">◀ un trait</button><button type="button" class="btn-secondary" data-nudge="1">un trait ▶</button></div>`;
+  const fmt = (i) => (Math.round((min + step * i) * 1000) / 1000).toLocaleString('fr-FR');
+  let pos = 0, start = 0, pointer = null, locked = false;
+  zone.innerHTML = `${instructions('Choisis une portion avec les flèches, puis touche un trait ou fais glisser le renard.')}
+    <div class="ruler-box no-fx">
+      <div class="ruler-nav"><button type="button" aria-label="Portion précédente">‹</button>
+      <strong aria-live="polite"></strong><button type="button" aria-label="Portion suivante">›</button></div>
+      <div class="line-wrap"><div class="numline" tabindex="0" role="slider" aria-label="Position du renard">
+        <div class="ruler-marks"></div><span class="line-fox" aria-hidden="true">🦊</span>
+      </div></div>
+      <div class="line-nudge"><button type="button" data-nudge="-1">◀ 1 trait</button><button type="button" data-nudge="1">1 trait ▶</button></div>
+    </div>`;
   const line = zone.querySelector('.numline');
-  const fox = zone.querySelector('.line-fox');
-  const set = (p) => {
+  const fox = line.querySelector('.line-fox');
+  const [prev, next] = zone.querySelectorAll('.ruler-nav button');
+  const [back, forward] = zone.querySelectorAll('[data-nudge]');
+  const end = () => Math.min(start + labelEvery, count);
+  const left = (i) => ((i - start) / (end() - start) * 100) + '%';
+  const draw = () => {
+    zone.querySelector('.ruler-nav strong').textContent = fmt(start) + ' à ' + fmt(end());
+    line.querySelector('.ruler-marks').innerHTML = Array.from({ length: end() - start + 1 }, (_, j) => {
+      const i = start + j;
+      const edge = i === start || i === end();
+      return `<i aria-hidden="true" class="line-tick ${edge ? 'is-major' : j * 2 === end() - start ? 'is-half' : ''}" style="left:${left(i)}">${edge ? '<em>' + fmt(i) + '</em>' : ''}</i>`;
+    }).join('');
+    prev.disabled = start === 0;
+    next.disabled = end() === count;
+  };
+  const set = (p, page) => {
+    if (locked || isAnswered()) return;
     const v = Math.max(0, Math.min(count, p));
     if (v !== pos) sfx('tick');
     pos = v;
-    fox.style.left = `${(pos / count) * 100}%`;
+    if (page !== undefined || pos < start || pos > end()) {
+      start = page ?? Math.floor(pos / labelEvery) * labelEvery;
+      draw();
+    }
+    fox.style.left = left(pos);
+    line.setAttribute('aria-valuenow', String(pos));
+    line.setAttribute('aria-valuetext', 'Graduation ' + pos + ' sur ' + count);
+    back.disabled = pos === 0;
+    forward.disabled = pos === count;
   };
+  line.setAttribute('aria-valuemin', '0');
+  line.setAttribute('aria-valuemax', String(count));
+  set(0, 0);
+  prev.onclick = () => set(start, start - labelEvery);
+  next.onclick = () => set(end(), end());
+  back.onclick = () => set(pos - 1);
+  forward.onclick = () => set(pos + 1);
   const move = (e) => {
-    if (isAnswered()) return;
+    if (pointer !== e.pointerId) return;
     const r = line.getBoundingClientRect();
-    set(Math.round(((e.clientX - r.left) / r.width) * count));
+    const ratio = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+    set(start + Math.round(ratio * (end() - start)));
   };
-  line.addEventListener('pointerdown', (e) => { line.setPointerCapture(e.pointerId); move(e); });
-  line.addEventListener('pointermove', (e) => { if (line.hasPointerCapture(e.pointerId)) move(e); });
-  line.addEventListener('keydown', (e) => {
-    if (isAnswered()) return;
-    if (e.key === 'ArrowRight') set(pos + 1);
-    if (e.key === 'ArrowLeft') set(pos - 1);
-  });
-  set(0);
-  zone.querySelectorAll('[data-nudge]').forEach((b) => b.addEventListener('click', () => { if (!isAnswered()) set(pos + Number(b.dataset.nudge)); }));
+  line.onpointerdown = (e) => {
+    if (locked || !e.isPrimary || e.button !== 0) return;
+    line.setPointerCapture(e.pointerId);
+    pointer = e.pointerId;
+    move(e);
+  };
+  line.onpointermove = move;
+  line.onlostpointercapture = () => { pointer = null; };
+  line.onkeydown = (e) => {
+    const keys = { ArrowRight: pos + 1, ArrowLeft: pos - 1, ArrowUp: pos + 1, ArrowDown: pos - 1, Home: 0, End: count };
+    if (Object.prototype.hasOwnProperty.call(keys, e.key)) { e.preventDefault(); set(keys[e.key]); }
+  };
   validateButton(actionZone, 'Valider la position', (btn) => {
-    btn.disabled = true;
-    const ok = Math.abs(min + pos * step - target) < step / 2;
-    if (!ok) line.insertAdjacentHTML('beforeend', `<span class="line-answer" style="left:${((target - min) / (max - min)) * 100}%">📍</span>`);
-    showFeedback(ok, ok ? '' : `Tu avais placé le renard sur ${fmt(min + pos * step)}. Le repère 📍 montre la bonne place.`);
+    if (locked || isAnswered()) return;
+    locked = btn.disabled = true;
+    const answer = Math.round((target - min) / step);
+    const ok = pos === answer;
+    if (!ok) {
+      if (answer < start || answer > end()) {
+        start = Math.floor(answer / labelEvery) * labelEvery;
+        draw();
+      }
+      fox.hidden = true;
+      line.insertAdjacentHTML('beforeend', `<span class="line-answer" style="left:${left(answer)}">📍</span>`);
+    }
+    line.setAttribute('aria-disabled', 'true');
+    zone.querySelectorAll('.ruler-box button').forEach(b => { b.disabled = true; });
+    showFeedback(ok, ok ? '' : `Tu avais placé le renard sur ${fmt(pos)}. Le repère 📍 montre la bonne place : ${fmt(answer)}.`);
   });
 }
 
