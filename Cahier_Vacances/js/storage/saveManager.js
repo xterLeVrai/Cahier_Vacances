@@ -244,7 +244,8 @@ export function loadSave() {
   if (memoryState) return memoryState;
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) {
+    // Une ancienne session de test a pu enregistrer cette chaîne au lieu d’un profil.
+    if (!raw || raw === 'undefined') {
       memoryState = createDefaultSave();
       // Aucune sauvegarde : premier lancement
       memoryState.needsProfile = true;

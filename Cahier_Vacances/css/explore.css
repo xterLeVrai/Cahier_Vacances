@@ -2,6 +2,36 @@
 .discover-title { margin: 4px 0 10px; font-family: var(--font-display); font-size: 1.3rem; color: var(--text-primary); background: var(--bg-surface); display: inline-block; padding: 4px 14px; border-radius: var(--radius-pill); }
 .discover-row, .disc-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 20px; }
 .disc-tiles { margin: 0; }
+.disc-tile[hidden], .junior [hidden] { display:none !important; }
+.junior { max-width:660px; margin:auto; line-height:1.5; overflow-wrap:anywhere; }
+.junior .mission { padding:14px; background:#eff8ff; color:#173655; border:1px solid #b9d9ef; border-radius:18px; margin:12px 0; }
+.junior .mission strong { font:650 1.18rem var(--font-display); color:#184c82; }
+.junior p { margin:8px 0 12px; }
+.junior summary { cursor:pointer; color:#105b63; font-weight:800; padding:10px 0; }
+.junior label { display:block; font-weight:800; }
+.junior input[type=range], .junior meter { display:block; width:100%; min-width:0; height:40px; margin:0; accent-color:#08786e; }
+.junior output { color:#145b8c; margin-left:6px; font-weight:800; }
+.junior .map-chips button { min-height:44px; }
+.junior .science-view { display:block; width:100%; max-width:480px; background:linear-gradient(#d7eeff,#f4faff); margin:auto; border-radius:18px; }
+.junior .science-result { background:#163955; color:white; padding:10px; border-radius:13px; text-align:center; font-weight:800; }
+.dragon,.shapes-ai { font-size:2.2rem; text-align:center; line-height:1.2; }
+.dragon span { color:#14699a; font-size:1.2rem; }
+.shapes-ai span { display:inline-block; margin:0 6px; }
+.plot { width:min(100%,360px); aspect-ratio:1; margin:12px auto; border-radius:18px; position:relative; overflow:hidden;
+  background-color:#eef7ff; background-image:linear-gradient(#bbdaeb 1px,transparent 1px),linear-gradient(90deg,#bbdaeb 1px,transparent 1px);
+  background-size:20.16129% 20.16129%; background-position:12.1212% 12.1212%; }
+.plot svg { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.plot button { position:absolute; transform:translate(-50%,-50%); width:19.3%; height:19.3%; padding:0; border:0; border-radius:50%; background:transparent; color:white; font:700 17px var(--font-display); display:grid; place-items:center; cursor:pointer; touch-action:manipulation; isolation:isolate; }
+.plot button::before { content:""; position:absolute; width:10px; height:10px; border-radius:50%; background:#507a98; z-index:-1; }
+.plot button:not(:empty)::before { width:28px; height:28px; background:#164a83; }
+.plot button[aria-pressed=true]::before { background:#ad4408; box-shadow:0 0 0 3px white,0 0 0 5px #ee9b40; }
+.plot button:disabled { opacity:1; }
+@media(max-width:540px) {
+  .disc-tabs { gap:5px; }
+  .disc .disc-tabs button { padding:6px 9px; font-size:.92rem; min-height:44px; }
+  .disc .disc-body { padding:12px; }
+  .junior .mission { padding:10px; }
+}
 .discover-card, .disc-tile { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; font: inherit; color: var(--text-primary); }
 .discover-card span { font-size: 2.2rem; }
 .discover-card small, .disc-tile small { color: var(--text-secondary); font-size: .85rem; }

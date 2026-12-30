@@ -1,7 +1,9 @@
 import { atelierLessons } from '../engine/lessons.js';
 import { lessonItem, bindLessonAudio } from './lessonView.js';
 // Coin poésie : lire, écouter, apprendre par cœur, jouer avec les vers et les rimes.
-import { POEM_TEXTS } from '../engine/poemTexts.js';
+import { POEM_TEXTS as classics } from '../engine/poemTexts.js';
+import { originals } from '../engine/originalPoems.js';
+const POEM_TEXTS = [...classics, ...originals];
 import { shell, quiz, ordering, shuffle, rand, reward, say } from './discoverKit.js';
 import { sfx } from './soundManager.js';
 import { canSpeak, frenchVoice } from './speech.js';
@@ -10,6 +12,7 @@ import { escapeHtml } from './notebookDecor.js';
 
 // Pour chaque poème : un emoji, des paires de vers qui riment (rang du vers), des questions de compréhension.
 const EXTRA = {
+  ...Object.fromEntries(originals.map(p => [p.id, p])),
   cigale: { icon: '🐜', rhymes: [[2, 3], [4, 5], [6, 7], [8, 9], [12, 13]], quiz: [
     ['Qu’a fait la cigale pendant l’été ?', 'Elle a chanté', ['Elle a rempli son grenier', 'Elle a dormi'], '« La cigale, ayant chanté tout l’été ».'],
     ['Que demande-t-elle à la fourmi ?', 'Quelques grains à lui prêter', ['Une chanson', 'Un toit pour dormir'], 'Elle promet de les rendre avec intérêt.'],
@@ -56,7 +59,7 @@ const EXTRA = {
 
 const lines = (poem) => poem.stanzas.flat();
 const lastWord = (line) => (line.match(/[\p{L}’'-]+(?=[^\p{L}]*$)/u) || [''])[0];
-const ALL_ENDS = POEM_TEXTS.flatMap((p) => EXTRA[p.id].rhymes.map(([, b]) => lastWord(lines(p)[b]).toLowerCase()));
+const ALL_ENDS = [...new Set(POEM_TEXTS.flatMap((p) => EXTRA[p.id].rhymes.map(([, b]) => lastWord(lines(p)[b]).toLowerCase())))];
 
 /* Lecture enregistrée (voix de synthèse) ; la voix de l'appareil sert de secours. */
 function readTab(body, poem) {
@@ -67,7 +70,7 @@ function readTab(body, poem) {
     <p class="poem-author">${escapeHtml(poem.author)}</p>
     <div class="map-chips"><button type="button" class="poem-listen">🔊 Écouter</button><button type="button" class="poem-slow" aria-pressed="false">🐢 Plus lentement</button></div>
     <div class="poem">${poem.stanzas.map((s) => `<p>${s.map((l) => `<span>${escapeHtml(l)}</span>`).join('')}</p>`).join('')}</div>
-    <p class="poem-source">Texte du domaine public, repris de <a href="${poem.source}" target="_blank" rel="noopener">Wikisource</a>. La lecture est une voix de synthèse.</p>`;
+    <p class="poem-source">${poem.original ? 'Création de Cap sur la Rentrée · CC BY-SA 4.0. Lecture par la voix de ton appareil.' : `Texte du domaine public, repris de <a href="${poem.source}" target="_blank" rel="noopener">Wikisource</a>. La lecture est une voix de synthèse.`}</p>`;
   const button = body.querySelector('.poem-listen');
   const slowButton = body.querySelector('.poem-slow');
   const spans = [...body.querySelectorAll('.poem span')];
@@ -87,7 +90,7 @@ function readTab(body, poem) {
     button.textContent = '🔊 Écouter';
   };
   const withDevice = () => {
-    if (!canSpeak()) return stop();
+    if (!canSpeak()) { stop(); button.textContent = 'Lecture indisponible sur cet appareil'; return; }
     const voice = frenchVoice();
     const next = (i) => {
       mark(i);
@@ -96,6 +99,7 @@ function readTab(body, poem) {
       u.lang = 'fr-FR';
       u.rate = slow ? 0.7 : 0.85;
       if (voice) u.voice = voice;
+      u.onerror = () => { if (playing) stop(); };
       u.onend = () => { if (playing && spans[i].isConnected) next(i + 1); };
       speechSynthesis.speak(u);
     };
@@ -122,7 +126,7 @@ function readTab(body, poem) {
     window.speechSynthesis?.cancel();
     playing = true;
     button.textContent = '⏹️ Arrêter';
-    withRecording();
+    if (poem.original) withDevice(); else withRecording();
   });
   slowButton.addEventListener('click', () => {
     slow = !slow;
@@ -167,7 +171,10 @@ function rhymeTab(body, poem) {
   const all = lines(poem);
   quiz(body, EXTRA[poem.id].rhymes.map(([a, b]) => {
     const good = lastWord(all[b]);
-    const wrong = shuffle(ALL_ENDS.filter((w) => w.slice(-2) !== good.toLowerCase().slice(-2))).slice(0, 2);
+    // Ces finales ne riment avec aucune des réponses des douze créations.
+    const wrong = poem.original
+      ? shuffle(['soleil', 'sourire', 'fenêtre', 'horloge', 'lampe', 'valise', 'plume', 'nuque']).slice(0, 2)
+      : shuffle(ALL_ENDS.filter((w) => w.slice(-2) !== good.toLowerCase().slice(-2))).slice(0, 2);
     const at = all[b].lastIndexOf(good);
     return [`« ${all[a]} »\n« ${all[b].slice(0, at)}……${all[b].slice(at + good.length)} »`, good, wrong, `« ${lastWord(all[a])} » et « ${good} » riment.`];
   }), 5);
@@ -233,7 +240,14 @@ export function renderPoetryScreen(container, params, navigate) {
       {
         label: '📚 Les poèmes',
         render: (body) => {
-          body.innerHTML = `<div class="disc-tiles">${POEM_TEXTS.map((p) => `<button type="button" class="disc-tile" data-poem="${p.id}"><span aria-hidden="true">${EXTRA[p.id].icon}</span><strong>${escapeHtml(p.title)}</strong><small>${escapeHtml(p.author)}</small></button>`).join('')}</div>`;
+          body.innerHTML = `<div class="map-chips"><button type="button" aria-pressed="true">Tous (${POEM_TEXTS.length})</button><button type="button" aria-pressed="false">Classiques (${classics.length})</button><button type="button" aria-pressed="false">Créations (${originals.length})</button></div><div class="disc-tiles">${POEM_TEXTS.map((p) => `<button type="button" class="disc-tile" data-poem="${p.id}"><span aria-hidden="true">${EXTRA[p.id].icon}</span><strong>${escapeHtml(p.title)}</strong><small>${escapeHtml(p.author)}</small></button>`).join('')}</div>`;
+          const filters = body.querySelectorAll('.map-chips button');
+          filters.forEach((f, i) => f.onclick = () => {
+            filters.forEach(x => x.setAttribute('aria-pressed', String(x === f)));
+            body.querySelectorAll('[data-poem]').forEach((b, k) => {
+              b.hidden = i !== 0 && Boolean(POEM_TEXTS[k].original) !== (i === 2);
+            });
+          });
           body.querySelectorAll('[data-poem]').forEach((b) => b.addEventListener('click', () => navigate('poetry', { grade: params.grade, poem: b.dataset.poem })));
         }
       },

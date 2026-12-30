@@ -1,5 +1,6 @@
 // Atelier de géométrie : figures, angles, symétrie, tour et surface, solides.
 import { quiz, shuffle, rand, reward, say } from './discoverKit.js';
+import { constructionTabs } from './constructions.js';
 import { sfx } from './soundManager.js';
 import { SHAPES, LEVELS, shapeRound } from '../engine/geoShapes.js';
 
@@ -224,6 +225,7 @@ export const GEO_LAB = {
   icon: '📐', title: 'L’atelier de géométrie', tabs: [
     { label: '🔺 Les figures', render: shapesTab },
     { label: '📏 Les angles', render: anglesTab },
+    ...constructionTabs(() => level),
     { label: '🪞 La symétrie', render: symmetryTab },
     { label: '🟦 Tour et surface', render: areaTab },
     { label: '🧊 Les solides', render: solidsTab },

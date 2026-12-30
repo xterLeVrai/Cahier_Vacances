@@ -1,6 +1,6 @@
 import { atelierLessons } from '../engine/lessons.js';
 import { lessonItem, bindLessonAudio } from './lessonView.js';
-// Trois ateliers d'expériences : informatique, robotique, physique.
+// Ateliers de découverte et de manipulation.
 import { shell, quiz, ordering, sorting, shuffle, rand, reward, say } from './discoverKit.js';
 import { sfx } from './soundManager.js';
 import { GEO_LAB, setGeoGrade } from './geoLab.js';
@@ -384,7 +384,11 @@ function lessonsTab(body, atelier) {
   bindLessonAudio(body);
 }
 
+import { physicsTabs, physicsQuestions } from './physicsPlus.js';
+import { aiLab } from './aiLab.js';
+
 const LABS = {
+  ia: aiLab,
   geo: GEO_LAB,
   info: {
     icon: '💻', title: 'L’atelier informatique', tabs: [
@@ -413,7 +417,8 @@ const LABS = {
       { label: '⚖️ Balançoire', render: leverTab },
       { label: '🧊 Les états de l’eau', render: waterTab },
       { label: '🌳 Les ombres', render: shadowTab },
-      { label: '❓ Quiz', render: (b) => quiz(b, PHYSICS_QUIZ) }
+      ...physicsTabs,
+      { label: '❓ Quiz', render: (b) => quiz(b, [...PHYSICS_QUIZ, ...physicsQuestions]) }
     ]
   }
 };
