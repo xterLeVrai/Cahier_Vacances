@@ -1,9 +1,14 @@
 /** Décor d'hiver pendant les vacances de Noël (du 18 décembre au 4 janvier). */
 export const isWinterHolidays = (date = new Date()) => (date.getMonth() === 11 && date.getDate() >= 18) || (date.getMonth() === 0 && date.getDate() <= 4);
 
-export function initSeason() {
-  if (!isWinterHolidays() || document.querySelector('.winter-garland')) return;
-  document.documentElement.classList.add('winter');
+export function initSeason(theme) {
+  const active = theme === 'noel' || (theme !== 'nouvelan' && isWinterHolidays());
+  document.documentElement.classList.toggle('winter', active);
+  if (!active) {
+    document.querySelectorAll('.winter-garland,.winter-snow').forEach(el => el.remove());
+    return;
+  }
+  if (document.querySelector('.winter-garland')) return;
 
   const garland = document.createElement('div');
   garland.className = 'winter-garland';

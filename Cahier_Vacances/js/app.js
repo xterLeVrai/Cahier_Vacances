@@ -13,7 +13,6 @@ import { initTheme, openThemeModal } from './ui/themeManager.js';
 import { isSoundEnabled, setSoundEnabled, playCorrectSound, isMusicEnabled, setMusicEnabled, initAudioUnlock } from './ui/soundManager.js';
 import { initAccess } from './ui/access.js';
 import { initFx } from './ui/fx.js';
-import { initSeason } from './ui/season.js';
 import { reduceMotion } from './ui/accessState.js';
 import { escapeHtml } from './ui/notebookDecor.js';
 import { count } from './stats.js';
@@ -339,7 +338,6 @@ window.addEventListener('app-toast', (e) => {
 
 // Démarrage
 initFx();
-initSeason();
 initAudioUnlock();
 initTheme();
 if ('scrollRestoration' in history) {

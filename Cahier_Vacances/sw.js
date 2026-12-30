@@ -4,6 +4,7 @@ const CACHE_NAME = `cap-rentree-v${self.APP_VERSION}`;
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
+  './bandeau-accueil.txt',
   './demarche.html',
   './mentions.html',
   './contact.html',
@@ -226,6 +227,16 @@ self.addEventListener('fetch', (event) => {
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
     // Une page ouverte avec des paramètres (?…) doit aussi s'ouvrir hors ligne
+    if (request.url.split('?')[0] === new URL('./bandeau-accueil.txt', self.location.href).href) {
+      try {
+        const fresh = await fetch(request, { cache: 'no-store' });
+        if (fresh.ok) {
+          await cache.put('./bandeau-accueil.txt', fresh.clone()).catch(() => {});
+          return fresh;
+        }
+      } catch { /* Hors ligne : reprendre le dernier message disponible. */ }
+      return (await cache.match('./bandeau-accueil.txt')) || Response.error();
+    }
     const cached = await cache.match(request, { ignoreSearch: request.mode === 'navigate' });
     if (cached) return cached;
     const response = await fetch(request);

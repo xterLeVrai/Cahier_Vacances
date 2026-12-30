@@ -15,6 +15,59 @@ import { openStudentModal } from './studentModal.js';
 import { SUBJECT_COUNTS } from '../engine/grades.js';
 import { mountBanners } from './banners.js';
 
+// Une ligne par paragraphe. [AAAA-MM-JJ] indique le dernier jour d'affichage.
+async function welcomeNote(hero) {
+  const response = await fetch('./bandeau-accueil.txt', { cache: 'no-store' });
+  if (!response.ok) return;
+  const raw = await response.text();
+  if (!hero.isConnected) return;
+  const now = new Date();
+  const today = [now.getFullYear(), String(now.getMonth()+1).padStart(2,'0'), String(now.getDate()).padStart(2,'0')].join('-');
+  const lines = raw.split(/\r?\n/).map(s => s.trim()).map(s => {
+    const dated = s.match(/^\[(\d{4}-\d{2}-\d{2})\]\s*(.*)$/);
+    return dated ? (today <= dated[1] ? dated[2] : '') : s;
+  }).filter(Boolean);
+  if (!lines.length) return;
+  const key = 'cap_message_ferme';
+  const message = lines.join('\n');
+  try { if (sessionStorage.getItem(key) === message) return; } catch {}
+  const note = document.createElement('aside');
+  note.className = 'family-note';
+  note.setAttribute('aria-label', 'Le mot des créateurs');
+  note.innerHTML = `<button type="button" class="note-close" aria-label="Fermer le message pour cette visite">×</button>
+    <div class="note-body"></div>
+    <div class="note-actions"><button type="button" class="note-share">Partager le cahier</button>
+    <a href="./contact.html">Donner mon avis</a>
+    <a class="web-only note-donate" href="https://fr.tipeee.com/cahier-de-vacances" target="_blank" rel="noopener noreferrer" aria-label="Faire un don sur Tipeee (pour les adultes, nouvel onglet)">Faire un don</a></div>`;
+  lines.forEach((s, i) => {
+    const el = document.createElement(i === 0 && s.length < 80 ? 'strong' : 'p');
+    el.textContent = s;
+    note.querySelector('.note-body').append(el);
+  });
+  note.querySelector('.note-close').onclick = () => {
+    try { sessionStorage.setItem(key, message); } catch {}
+    note.remove();
+  };
+  const share = note.querySelector('.note-share');
+  share.onclick = async () => {
+    const url = 'https://xterlevrai.github.io/Cahier_Vacances/Cahier_Vacances/';
+    if (navigator.share) {
+      try { await navigator.share({ title:'Cap sur la Rentrée !', url }); return; }
+      catch (err) { if (err.name === 'AbortError') return; }
+    }
+    try { await navigator.clipboard.writeText(url); share.textContent = 'Lien copié !'; }
+    catch {
+      const field = document.createElement('input');
+      field.value = url;
+      field.readOnly = true;
+      field.setAttribute('aria-label','Lien à copier');
+      share.replaceWith(field);
+      field.select();
+    }
+  };
+  hero.before(note);
+}
+
 const GRADE_CARDS = [
   { id: 'ce1', label: 'CE1', age: '7-8 ans', desc: 'Lire, compter jusqu’à 1 000 et découvrir le monde.', ready: true },
   { id: 'ce2', label: 'CE2', age: '8-9 ans', desc: 'Les bases du cycle 2 : lecture, calcul et découverte.', ready: true },
@@ -278,6 +331,7 @@ export function renderHomeScreen(container, navigate) {
 
     bindHomeStudio(container);
     mountBanners(container, navigate);
+    welcomeNote(container.querySelector('.home-hero')).catch(() => {});
     // Premier lancement : on demande le prénom et la classe
     const save = loadSave();
     if (save.needsProfile && document.getElementById('modal-root').classList.contains('hidden')) {

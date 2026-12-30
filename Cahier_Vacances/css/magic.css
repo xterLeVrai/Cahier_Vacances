@@ -308,3 +308,46 @@ html[data-theme='aurore'] .app-header, html[data-theme='nuit'] .app-header, html
 html[data-screen="game"] .winter-snow, html.calm .winter-snow { display: none; }
 @media (prefers-reduced-motion: reduce) { .winter-snow { display: none; } .winter-garland i { animation: none; } }
 @media print { .winter-snow, .winter-garland { display: none; } }
+
+/* Le mot de la famille, uniquement sur l'accueil. */
+.family-note {
+  --note-ink:#154d57; --note-bg:#f0fffb; --note-edge:#117a70;
+  position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px;
+  padding:12px 42px 12px 16px; color:var(--note-ink); background:var(--note-bg);
+  border-radius:18px; border-left:6px solid var(--note-edge); box-shadow:0 4px 12px #10284317;
+  font-size:.94rem; line-height:1.4; overflow-wrap:anywhere;
+}
+.note-body { flex:1 1 540px; min-width:0; }
+.family-note strong { display:block; font:650 1.25rem/1.15 var(--font-display); margin-bottom:4px; }
+.family-note p { margin:0; color:inherit; }
+.note-actions { display:flex; align-items:center; flex-wrap:wrap; gap:4px 14px; max-width:100%; }
+.note-actions input { width:100%; min-width:0; }
+.note-actions a,.family-note button { font:inherit; font-weight:800; color:inherit; cursor:pointer; }
+.note-actions a { padding:8px 0; text-underline-offset:3px; }
+.note-actions .note-donate { padding:9px 13px; border-radius:24px; background:#ffe5a6; color:#713705; text-decoration:none; }
+.note-actions .note-donate:hover { text-decoration:underline; }
+.family-note .note-share { color:#fff; border:0; background:var(--note-edge); border-radius:24px; padding:9px 14px; min-height:42px; }
+.family-note .note-close { position:absolute; top:0; right:0; width:42px; height:42px; background:none; padding:0; border:none; font-size:1.45rem; }
+html[data-theme=noel] .family-note { --note-ink:#123f32; --note-bg:#fff9eb; --note-edge:#ae2135; }
+html[data-theme=nouvelan] .family-note { --note-ink:#261e57; --note-bg:#fff6db; --note-edge:#52348c; }
+html[data-theme=noel] .home-hero { border-top:4px solid #176145; }
+html[data-theme=noel] .home-title { color:#ac2139; }
+html[data-theme=nouvelan] .home-hero { border-top:4px solid #ffcf6b; }
+html[data-theme=nouvelan] .home-title { color:#56328b; }
+html:is([data-theme=noel],[data-theme=nouvelan]) .app-header { background:#fffdf8; }
+html[data-theme=noel] .winter-snow { z-index:-1; }
+.sky-bloom { position:absolute; width:clamp(110px,19vw,270px); translate:-50% -50%; opacity:.78; }
+@keyframes skyBloom { 0%,100% { transform:scale(.2); opacity:0; } 18% { opacity:.9; } 60%,99% { transform:scale(1); opacity:0; } }
+@media (prefers-reduced-motion:no-preference) {
+  html:not(.calm):not([data-screen=game]) .sky-bloom { animation:skyBloom 5.8s ease-out infinite; }
+}
+html.calm .sky-bloom,html[data-screen=game] .sky-bloom { display:none; }
+html.calm .winter-garland i { animation:none; }
+@media (max-width:600px) {
+  .family-note { padding:10px 12px; font-size:.875rem; gap:6px; }
+  .family-note strong { font-size:1.1rem; }
+  .family-note .note-body > :first-child { padding-right:28px; }
+  .family-note .note-actions { gap:6px 10px; width:100%; justify-content:space-evenly; }
+  .family-note .note-share { flex:1 0 100%; }
+  .family-note .note-share { padding:8px 10px; }
+}

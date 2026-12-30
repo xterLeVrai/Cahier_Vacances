@@ -1,10 +1,10 @@
 import { PAID_THEMES } from '../engine/catalog.js';
 import { loadSave } from '../storage/saveManager.js';
 import { setWorld } from './worlds.js';
+import { initSeason } from './season.js';
 
 /**
- * Thèmes de fond du cahier : 8 ambiances colorées + 2 thèmes spéciaux
- * à débloquer dans la boutique.
+ * Ambiances gratuites et thèmes spéciaux à débloquer dans la boutique.
  * Le choix est enregistré sur l'appareil (localStorage) et s'applique à tout le cahier.
  */
 
@@ -12,6 +12,8 @@ const STORAGE_KEY = 'cap_rentree_theme';
 
 export const THEMES = [
   { id: 'miel', name: 'Miel', desc: 'La douceur du cahier', bg: '#fff8ee', accent: '#ff8a3d' },
+  { id: 'noel', name: 'Noël', desc: 'Sapins, neige et guirlandes', bg: '#e3f6ed', accent: '#b52639', icon: '🎄' },
+  { id: 'nouvelan', name: 'Nouvel An', desc: 'Minuit et feux d’artifice', bg: '#272353', accent: '#ffd477', icon: '🎆' },
   { id: 'corail', name: 'Corail', desc: 'Chaleureux et joyeux', bg: '#fff0eb', accent: '#ff6b6b' },
   { id: 'soleil', name: 'Soleil', desc: 'Éclatant comme l’été', bg: '#fffae0', accent: '#f5b700' },
   { id: 'menthe', name: 'Menthe', desc: 'Frais et reposant', bg: '#ecfaf1', accent: '#22a06b' },
@@ -53,6 +55,7 @@ export function applyTheme(id, { persist = true } = {}) {
   const theme = THEMES.find((t) => t.id === id) || THEMES[0];
   document.documentElement.dataset.theme = theme.id;
   setWorld(theme.id);
+  initSeason(theme.id);
   if (persist) {
     try {
       localStorage.setItem(STORAGE_KEY, theme.id);

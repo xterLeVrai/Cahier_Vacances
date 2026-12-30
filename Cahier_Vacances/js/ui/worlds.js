@@ -4,6 +4,7 @@ import { burst, floatText } from './fx.js';
 
 // Petit monde au sol, propre à chaque thème ; tout peut se toucher
 const GROUND = {
+  noel: '🎄🎁⛄🦌🏠', nouvelan: '🎉🎊🎈🕛⭐',
   miel: '🌻🌷🍄🐌🌼', corail: '🌷🪀🌺🐿️', soleil: '🦀🐚🏖️⭐', menthe: '🍄🐸🌿🐌', ocean: '🪸🐚🦀⭐',
   ciel: '🎪🌳🏡🐑', lavande: '🔮🍄🌷🐇', rose: '🍩🍭🎂🍓', espace: '👽🛰️🌑🤖', jungle: '🐸🌴🐍🍌',
   banquise: '🐧🦭⛄🧊', dinos: '🥚🌴🦴🦎', nuit: '🦔🏕️🍄🐺', sakura: '🌷⛩️🐇🍡', ferme: '🐔🚜🌽🐑🥕', pirates: '🏝️💰🦀⚓🐚', aurore: '🦌⛺🌲🦊❄️'
@@ -31,6 +32,8 @@ function initTaps() {
 
 // kind : fall (tombe), rise (monte), cross (traverse), twinkle (scintille)
 const WORLDS = {
+  noel: { sky: ['#10434d','#95d2c6'], hills: ['#c4e7ea','#fcfcff'], stars: 56, moon:true, mood:'foret', items:[['🛷','cross',1,40],['✨','twinkle',8,22]] },
+  nouvelan: { sky: ['#101538','#563580'], hills: ['#35275e','#191638'], stars: 88, mood:'nuit', items:[['🎈','rise',5,26],['✨','twinkle',10,16]] },
   miel: { sky: ['#8fd3ff', '#fff1d6'], hills: ['#a8dd7a', '#6cbf5a'], mood: 'soleil', sun: '#ffd34d', items: [['☁️', 'cross', 5, 60], ['🦋', 'cross', 4, 26], ['🐝', 'cross', 2, 20], ['🌼', 'fall', 6, 18]] },
   corail: { sky: ['#ff9a8b', '#ffe3c2'], hills: ['#ff8577', '#e85d75'], mood: 'soleil', sun: '#fff0a8', items: [['🎈', 'rise', 8, 34], ['☁️', 'cross', 4, 60], ['🪁', 'cross', 2, 36]] },
   soleil: { sky: ['#4fc3ff', '#d9f4ff'], hills: ['#ffe08a', '#f5bd4f'], mood: 'soleil', sun: '#ffcf1f', sea: '#33b5e5', items: [['☁️', 'cross', 4, 60], ['⛵', 'cross', 2, 40], ['🐚', 'twinkle', 5, 22], ['🕊️', 'cross', 3, 24]] },
@@ -64,6 +67,13 @@ export function setWorld(themeId) {
   let html = '';
   if (w.sun) html += `<div class="w-sun" style="--sun:${w.sun}"></div>`;
   if (w.moon) html += '<div class="w-moon"></div>';
+  if (themeId === 'nouvelan') {
+    const rays = Array.from({length:16}, (_, i) =>
+      `<path d="M0 -16V-43 M0 -51V-53" transform="rotate(${22.5*i})" stroke-width="${i%2?1.6:3}" />`).join('');
+    ['#ffda78','#7df5ee','#ff9ecb','#ffda78'].forEach((color,i) => {
+      html += `<svg class="sky-bloom" viewBox="-60 -60 120 120" style="left:${[7,91,10,93][i]}%;top:${[20,34,66,78][i]}%;stroke:${color};animation-delay:-${i*1.45}s" stroke-linecap="round">${rays}</svg>`;
+    });
+  }
   for (let i = 0; i < (w.stars || 0); i++) {
     html += `<i class="w-star" style="left:${r() * 100}%;top:${r() * 85}%;--d:${1 + r() * 3}s;--s:${1 + r() * 2.5}px;animation-delay:${-r() * 4}s"></i>`;
   }
