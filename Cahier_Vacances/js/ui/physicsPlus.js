@@ -66,7 +66,7 @@ const labs = [
     why:'Celle de la Terre. La Lune attire moins fortement la balle. Dans cette simulation, il n’y a ni résistance de l’air ni rebond.'
   },
   {
-    name:'Les couleurs',icon:'🌈',ask:'Peux-tu fabriquer du jaune avec de la lumière ?',
+    name:'Couleurs de l’écran',icon:'🖥️',ask:'Sur un écran, on additionne trois lumières : rouge, verte et bleue (RVB). Peux-tu obtenir du jaune ?',
     inputs:['Rouge','Vert','Bleu'].map((s,i)=>[s,0,100,10,i?0:100,'%']),
     draw:values=>{
       const c=values.map(v=>Math.round(v*255/100));
@@ -120,8 +120,80 @@ function experiment(body,lab) {
   };
   update();
 }
-export const physicsTabs=labs.map(lab=>({label:lab.icon+' '+lab.name,render:b=>experiment(b,lab)}));
+// Sur papier blanc, chaque encre idéale absorbe une composante de la lumière.
+// Les trois bits représentent le cyan, le magenta et le jaune, dans cet ordre.
+const inks = [[4,'Cyan','le rouge'],[2,'Magenta','le vert'],[1,'Jaune','le bleu']];
+const names = ['Blanc','Jaune','Magenta','Rouge','Cyan','Vert','Bleu','Noir'];
+const pigment = mask => '#' + inks.map(([bit]) => mask & bit ? '00' : 'ff').join('');
+function inkWorkshop(body) {
+  const goals = [5,6,3,7];
+  let mask = 0, round = 0, solved = false;
+  body.innerHTML = `<div class="junior ink-lab">
+    <p class="disc-question">Sur du papier blanc, quelles encres faut-il superposer ?</p>
+    <p>À la différence d’un écran, le papier ne produit pas de lumière. Chaque encre en absorbe une partie. Les trois encres de ce jeu sont le cyan, le magenta et le jaune (CMJ).</p>
+    <div class="mission">
+      <strong data-task></strong>
+      <div class="ink-pair">
+        <div><span data-goal></span>Modèle <b></b></div>
+        <div><span data-mix></span>Ton mélange <b aria-live="polite"></b></div>
+      </div>
+      <p>Touche une encre pour l’ajouter ou la retirer.</p>
+      <div class="ink-pots">${inks.map(([bit,name])=>`<button type="button" data-ink="${bit}" aria-pressed="false"><i style="background:${pigment(bit)}"></i>${name}</button>`).join('')}</div>
+      <p data-response aria-live="polite"></p>
+      <div class="map-chips"><button type="button" data-clear>Effacer</button><button type="button" data-check>Vérifier</button></div>
+    </div>
+    <details><summary>Comment font les encres ?</summary>
+      <p>${inks.map(([,name,light])=>`L’encre ${name.toLowerCase()} absorbe ${light}.`).join(' ')} Le reste de la lumière revient vers tes yeux.</p>
+      <p>Ici, les encres sont idéales. Les trois ensemble donnent du noir. Avec de vraies encres, le résultat est souvent brun ou gris foncé : les imprimantes ajoutent donc une encre noire.</p>
+    </details></div>`;
+  const q = s => body.querySelector(s);
+  const pots = [...body.querySelectorAll('[data-ink]')];
+  const feedback = q('[data-response]');
+  const check = q('[data-check]');
+  function draw() {
+    const goal = goals[round];
+    q('[data-task]').textContent = 'Défi ' + (round+1) + ' sur 4 : fabrique du ' + names[goal].toLowerCase() + '.';
+    q('[data-goal]').style.backgroundColor = pigment(goal);
+    q('[data-goal] + b').textContent = names[goal];
+    q('[data-mix]').style.backgroundColor = pigment(mask);
+    q('[data-mix] + b').textContent = names[mask];
+    pots.forEach(b => {
+      b.setAttribute('aria-pressed', String(Boolean(mask & Number(b.dataset.ink))));
+      b.disabled = solved;
+    });
+    q('[data-clear]').disabled = solved || mask === 0;
+    check.textContent = !solved ? 'Vérifier' : round === 3 ? 'Rejouer' : 'Défi suivant →';
+  }
+  function clear() { mask=0; solved=false; feedback.textContent=''; draw(); }
+  pots.forEach(b => b.onclick=()=>{
+    mask ^= Number(b.dataset.ink);
+    feedback.textContent='';
+    draw();
+  });
+  q('[data-clear]').onclick=clear;
+  check.onclick=()=>{
+    if (solved) { round=(round+1)%goals.length; clear(); return; }
+    const goal=goals[round];
+    if (mask !== goal) {
+      feedback.textContent = (mask & ~goal) ? 'Une encre de trop absorbe une couleur dont tu as besoin. Essaie de la retirer.' :
+        mask === 0 ? 'Pour le moment, on voit le papier blanc. Choisis une première encre.' : 'Il manque encore de l’encre. Essaie une autre couleur en plus !';
+      return;
+    }
+    solved=true;
+    const recipe=inks.filter(([bit])=>mask & bit).map(([,name])=>name.toLowerCase()).join(' + ');
+    feedback.textContent='Bravo ! '+recipe+' = '+names[mask].toLowerCase()+'. '+[
+      'Seul le vert revient vers tes yeux.','Seul le bleu revient vers tes yeux.',
+      'Seul le rouge revient vers tes yeux.','Tu as réussi les quatre défis ! Les trois encres idéales absorbent toute la lumière.'
+    ][round];
+    draw();
+  };
+  draw();
+}
+export const physicsTabs=[...labs.map(lab=>({label:lab.icon+' '+lab.name,render:b=>experiment(b,lab)})),
+  {label:'🎨 Encres sur papier',render:inkWorkshop}];
 export const physicsQuestions=[
+ ['Quelles encres donnent du vert sur du papier blanc ?','Cyan et jaune',['Magenta et jaune','Cyan et magenta'],'Le cyan absorbe le rouge, le jaune absorbe le bleu : il reste le vert.'],
+ ['Que donnent les trois lumières RVB au maximum sur un écran ?','Du blanc',['Du noir','Du gris'],'Les lumières s’additionnent. Sur le papier, les encres absorbent de la lumière.'],
  ['Qu’est-ce qui ralentit le balancier ?','Un fil plus long',['Un fil plus court','Une autre couleur'],'Essaie le pendule.'],
  ['Un rayon arrive à 40° par rapport à la perpendiculaire au miroir. À quel angle repart-il ?','40°',['20°','80°'],'Les deux angles sont égaux.'],
  ['Quel son est le plus aigu ?','600 Hz',['100 Hz','300 Hz'],'Sa fréquence est la plus grande.'],

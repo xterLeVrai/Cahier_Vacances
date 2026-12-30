@@ -60,7 +60,7 @@ export async function renderHubScreen(container, params, navigate) {
 
     <h2 class="discover-title">Découvrir et expérimenter</h2>
     <section class="discover-row">
-      ${[['maps', '', '🗺️', 'Cartes et planètes', 'Tous les continents, drapeaux, système solaire'], ['poetry', '', '🪶', 'Poésie', 'Lire, écouter, apprendre, rimer'], ['lab', 'geo', '📐', 'Géométrie', 'Tracés, angles, parallèles et solides'], ['lab', 'info', '💻', 'Informatique', 'Binaire, codes secrets, tri'], ['lab', 'robot', '🤖', 'Robotique', 'Programme ton robot'], ['lab', 'physique', '🔬', 'Physique', '11 expériences à tester'], ['lab', 'ia', '🧠', 'Intelligence artificielle', 'Entraîne un modèle et repère ses erreurs']]
+      ${[['maps', '', '🗺️', 'Cartes et planètes', 'Tous les continents, drapeaux, système solaire'], ['poetry', '', '🪶', 'Poésie', 'Lire, écouter, apprendre, rimer'], ['lab', 'geo', '📐', 'Géométrie', 'Tracés, angles, parallèles et solides'], ['lab', 'info', '💻', 'Informatique', 'Binaire, codes secrets, tri'], ['lab', 'robot', '🤖', 'Robotique', 'Programme ton robot'], ['lab', 'physique', '🔬', 'Physique', '12 expériences à tester'], ['lab', 'ia', '🧠', 'Intelligence artificielle', 'Entraîne un modèle et repère ses erreurs']]
         .map(([screen, lab, icon, name, desc]) => `<button type="button" class="card card-interactive discover-card" data-screen="${screen}" data-lab="${lab}"><span aria-hidden="true">${icon}</span><strong>${name}</strong><small>${desc}</small></button>`)
         .join('')}
     </section>
