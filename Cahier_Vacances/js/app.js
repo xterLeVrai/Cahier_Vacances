@@ -217,6 +217,16 @@ async function show(screen, params) {
 
   window.scrollTo(0, 0);
   mainEl.focus({ preventScroll: true });
+  // Depuis une fin de série : aller directement à la liste des cahiers, une seule fois
+  if (params?.toBooks) {
+    delete params.toBooks;
+    const grid = mainEl.querySelector('.subject-grid');
+    grid?.querySelector('button:not(:disabled)')?.focus({ preventScroll: true });
+    // offsetTop ignore l’animation d’entrée, qui fausserait la position
+    let top = -12;
+    for (let el = grid; el; el = el.offsetParent) top += el.offsetTop;
+    if (grid) window.scrollTo(0, top);
+  }
   if (screen !== 'game') checkBreak();
 }
 

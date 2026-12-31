@@ -184,6 +184,8 @@ export function renderSummaryScreen(container, params, navigate) {
           <button type="button" class="btn-primary" id="btn-levels">Choisir un niveau</button>
           <button type="button" class="btn-secondary" id="btn-summary-quests">🎯 Quêtes & Boutique</button>
           <button type="button" class="btn-teal" id="btn-trophies">🏆 Voir mes trophées</button>
+          <button type="button" class="btn-secondary" id="btn-other-book">📚 Choisir un autre cahier</button>
+          <button type="button" class="btn-secondary" id="btn-end-home">🏠 Accueil</button>
         </div>
       </section>
     </div>
@@ -203,6 +205,8 @@ export function renderSummaryScreen(container, params, navigate) {
   }
 
   container.querySelector('#btn-summary-garden').addEventListener('click', () => navigate('garden', { grade }));
+  container.querySelector('#btn-other-book').addEventListener('click', () => navigate('hub', { grade, toBooks: true }));
+  container.querySelector('#btn-end-home').addEventListener('click', () => navigate('home'));
   container.querySelector('#btn-replay').addEventListener('click', () =>
     navigate('game', { grade, subjectId, difficulty })
   );

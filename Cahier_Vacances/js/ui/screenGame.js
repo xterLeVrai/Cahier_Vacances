@@ -216,13 +216,15 @@ export async function renderGameScreen(container, params, navigate) {
         <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
           ${mode === 'lecon' ? '<button type="button" class="btn-secondary" id="btn-mode-book">📖 Retour au cahier</button>' : ''}
           ${session ? '<button type="button" class="btn-primary" id="btn-mode-garden">🌻 Voir mon jardin</button>' : '<button type="button" class="btn-primary" id="btn-mode-again">Rejouer</button>'}
-          <button type="button" class="btn-secondary" id="btn-mode-back">Retour aux matières</button>
+          <button type="button" class="btn-secondary" id="btn-other-book">📚 Choisir un autre cahier</button>
+          <button type="button" class="btn-secondary" id="btn-end-home">🏠 Accueil</button>
         </div>
       </div>`;
     container.querySelector('#btn-mode-again')?.addEventListener('click', () => navigate('game', { grade, mode, kind, subjectId: params.subjectId }));
     container.querySelector('#btn-mode-book')?.addEventListener('click', () => navigate('levels', { grade, subjectId: params.subjectId }));
     container.querySelector('#btn-mode-garden')?.addEventListener('click', () => navigate('garden', { grade }));
-    container.querySelector('#btn-mode-back').addEventListener('click', () => navigate('hub', { grade }));
+    container.querySelector('#btn-other-book').addEventListener('click', () => navigate('hub', { grade, toBooks: true }));
+    container.querySelector('#btn-end-home').addEventListener('click', () => navigate('home'));
     container.querySelector('h2').focus();
   };
 
