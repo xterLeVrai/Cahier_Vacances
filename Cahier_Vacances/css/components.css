@@ -602,3 +602,10 @@ button:disabled {
 .backup-link { padding: 6px 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
 .backup-other { margin-top: 14px; }
 .backup-other summary { padding: 8px 0; cursor: pointer; }
+.file-students, .file-steps { margin: 0; padding-left: 1.4em; }
+.file-students li, .file-steps li { margin: 4px 0; overflow-wrap: anywhere; }
+.file-name { font-weight: 700; overflow-wrap: anywhere; }
+.file-warning { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: 14px; background: #fff3d6; color: #5c3b00; }
+.file-error { padding: 10px 14px; border-radius: 14px; background: #fde8e6; color: #8a1c12; }
+.file-actions { display: flex; justify-content: flex-end; margin-top: 4px; }
+#fc-status:empty { display: none; }

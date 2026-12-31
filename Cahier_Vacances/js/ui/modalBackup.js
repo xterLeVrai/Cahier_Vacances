@@ -95,9 +95,9 @@ export function openBackupModal(onRestored, showToast) {
            ${button('bk-change', 'btn-teal', 'Choisir le dossier')}`;
     } else {
       body = backup.canShare()
-        ? `<p>Appuyez ci-dessous puis choisissez « Drive » dans la liste. Pour restaurer, utilisez « Importer sauvegarde » et ouvrez le fichier depuis Drive.</p>
+        ? `<p>Appuyez ci-dessous puis choisissez « Drive » dans la liste. Pour retrouver la progression, utilisez « Reprendre une copie » en bas de page et ouvrez le fichier depuis Drive.</p>
            ${button('bk-share', 'btn-teal', 'Envoyer vers Google Drive')}`
-        : `<p>Ce navigateur ne permet pas la copie directe. Utilisez « Exporter sauvegarde », puis ajoutez le fichier à votre Google Drive.</p>`;
+        : `<p>Ce navigateur ne permet pas la copie directe. Utilisez « Enregistrer une copie » en bas de page, puis ajoutez le fichier à votre Google Drive.</p>`;
     }
     modalRoot.innerHTML = `
       <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="bk-title">

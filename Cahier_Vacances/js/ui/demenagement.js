@@ -124,7 +124,7 @@ export async function receiveTransfer(showToast) {
     location.reload();
     return true;
   } catch {
-    showToast('La progression n’a pas pu être emportée. Utilisez « Exporter sauvegarde » sur l’ancienne adresse.');
+    showToast('La progression n’a pas pu être emportée. Utilisez « Enregistrer une copie » sur l’ancienne adresse, puis « Reprendre une copie » ici.');
     return false;
   }
 }

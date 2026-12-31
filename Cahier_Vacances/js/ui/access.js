@@ -5,19 +5,6 @@ import { stopMusic, startMusic, isMusicEnabled } from './soundManager.js';
 let keyboard = false;
 export const usesKeyboard = () => keyboard;
 
-/** Zones activables qui ne sont pas de vrais boutons (import de sauvegarde). */
-function initFileLabel() {
-  const label = document.querySelector('.file-label');
-  if (!label) return;
-  label.tabIndex = 0;
-  label.setAttribute('role', 'button');
-  label.addEventListener('keydown', (e) => {
-    if (e.key !== 'Enter' && e.key !== ' ') return;
-    e.preventDefault();
-    label.querySelector('input')?.click();
-  });
-}
-
 /** Dans les fenêtres : le focus reste à l'intérieur et « Échap » ferme. */
 function initModals() {
   const root = document.getElementById('modal-root');
@@ -87,7 +74,6 @@ export function initAccess(showToast) {
     e.preventDefault();
     document.getElementById('main-content').focus();
   });
-  initFileLabel();
   initModals();
   refresh();
 }

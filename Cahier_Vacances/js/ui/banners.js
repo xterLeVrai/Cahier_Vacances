@@ -1,9 +1,10 @@
 /** Bandeaux en haut de l'accueil et de la page de classe. */
-import { loadSave, exportSaveAsJson } from '../storage/saveManager.js';
+import { loadSave } from '../storage/saveManager.js';
 import * as backup from '../storage/driveBackup.js';
 import { getResume, clearResume } from '../engine/resume.js';
 import { escapeHtml } from './notebookDecor.js';
 import { pendingCodeReset } from './modalParent.js';
+import { openSaveCopy } from './modalFile.js';
 
 export function mountBanners(container, navigate) {
   container.querySelectorAll(':scope > .app-banner').forEach((el) => el.remove());
@@ -69,16 +70,6 @@ function banner(container, title, text, buttons, warning = false) {
 const isIos = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const installed = () => navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
 
-async function saveByHand() {
-  backup.keepData();
-  if (backup.canShare()) {
-    await navigator.share({ files: [backup.shareableFile()], title: 'Sauvegarde Cap sur la Rentrée' });
-  } else {
-    exportSaveAsJson();
-  }
-  backup.postponeReminder();
-}
-
 /** Messages destinés aux parents : sauvegarde en panne, rappel, conseil pour iPhone et iPad. */
 async function mountBackupBanners(container) {
   const problem = await backup.backupProblem();
@@ -104,12 +95,12 @@ async function mountBackupBanners(container) {
       localStorage.setItem(IOS_KEY, String(Date.now() + 30 * 24 * 3600 * 1000));
       box.remove();
     }]];
-    if (backup.hasProgress()) buttons.unshift(['Exporter d’abord la progression', 'btn-primary', () => saveByHand().catch(() => {})]);
+    if (backup.hasProgress()) buttons.unshift(['Enregistrer d’abord une copie', 'btn-primary', () => openSaveCopy()]);
     banner(container, '📱 Pour les parents : ajoutez le cahier à l’écran d’accueil',
-      'Dans Safari : Partager, puis « Sur l’écran d’accueil ». Sinon, la progression peut être effacée après 7 jours d’utilisation de Safari sans visite. Exportez-la d’abord, puis importez-la dans le cahier ajouté.', buttons);
+      'Dans Safari : Partager, puis « Sur l’écran d’accueil ». Sinon, la progression peut être effacée après 7 jours d’utilisation de Safari sans visite. Enregistrez d’abord une copie, puis ouvrez le cahier ajouté et choisissez « Reprendre une copie » en bas de page.', buttons);
   } else if (backup.reminderDue()) {
     banner(container, '💾 Pour les parents : pensez à sauvegarder', 'Une copie permet de retrouver la progression en cas de changement d’appareil.', [
-      ['Sauvegarder', 'btn-primary', (box) => saveByHand().then(() => box.remove(), () => {})],
+      ['Sauvegarder', 'btn-primary', (box) => openSaveCopy(() => box.remove())],
       ['Plus tard', 'btn-ghost', (box) => { backup.postponeReminder(); box.remove(); }]
     ]);
   }

@@ -260,7 +260,7 @@ export function loadSave() {
       if (raw) localStorage.setItem(RESCUE_KEY, raw);
     } catch { /* stockage indisponible */ }
     memoryState = createDefaultSave();
-    setTimeout(() => warn('La sauvegarde de cet appareil est illisible. Une copie de secours a été gardée : importez une sauvegarde récente.'), 500);
+    setTimeout(() => warn('La sauvegarde de cet appareil est illisible. Une copie de secours a été gardée : si vous avez une copie, utilisez « Reprendre une copie » en bas de page.'), 500);
     return memoryState;
   }
 }
@@ -288,7 +288,7 @@ export function saveState(nextState = memoryState) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(memoryState));
   } catch (err) {
     console.warn('Impossible de sauvegarder dans localStorage :', err);
-    warn('La progression ne peut pas être enregistrée sur cet appareil (stockage plein ou navigation privée). Utilisez « Exporter sauvegarde ».');
+    warn('La progression ne peut pas être enregistrée sur cet appareil (stockage plein ou navigation privée). Utilisez « Enregistrer une copie » en bas de page.');
   }
   window.dispatchEvent(new CustomEvent('cap:saved'));
   return memoryState;
@@ -307,7 +307,11 @@ export function exportSaveAsJson() {
   a.click();
   a.remove();
   URL.revokeObjectURL(url);
+  return a.download;
 }
+
+/** Lit un fichier pour l'afficher, sans rien modifier sur l'appareil. */
+export const readBackup = async (file) => normalizeSave(parseBackup(await file.text()));
 
 export async function importSaveFromFile(file) {
   const parsed = parseBackup(await file.text());

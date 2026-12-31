@@ -1,13 +1,13 @@
-import { requireParent } from './ui/modalParent.js';
 import { openShare } from './ui/partage.js';
 import { hasTransfer, receiveTransfer, transferWelcome } from './ui/demenagement.js';
 
 document.addEventListener('click', event => {
   if (event.target.closest?.('#share-footer, .note-share')) openShare();
 });
-import { loadSave, exportSaveAsJson, importSaveFromFile } from './storage/saveManager.js';
-import { initDriveBackup, postponeReminder, keepData } from './storage/driveBackup.js';
+import { loadSave } from './storage/saveManager.js';
+import { initDriveBackup } from './storage/driveBackup.js';
 import { openBackupModal } from './ui/modalBackup.js';
+import { openSaveCopy, openRestoreCopy } from './ui/modalFile.js';
 import { getLevelInfo } from './engine/levelEngine.js';
 import { renderMascotSvg, getMascotForGrade } from './ui/mascotRenderer.js';
 import { renderHomeScreen } from './ui/screenHome.js';
@@ -231,26 +231,9 @@ async function show(screen, params) {
 }
 
 // Actions pied de page
-document.getElementById('btn-export-save').addEventListener('click', () => {
-  exportSaveAsJson();
-  postponeReminder();
-  keepData();
-  showToast('Sauvegarde exportée !');
-});
-
-document.getElementById('input-import-save').addEventListener('change', (e) => {
-  const file = e.target.files?.[0];
-  e.target.value = '';
-  if (!file) return;
-  requireParent(async () => {
-    try {
-      await importSaveFromFile(file);
-      showToast('Sauvegarde importée avec succès !');
-      navigate(currentRoute.screen, currentRoute.params);
-    } catch (err) {
-      showToast(err.message || 'Erreur lors de l’import.');
-    }
-  }, showToast);
+document.getElementById('btn-export-save').addEventListener('click', () => openSaveCopy());
+document.getElementById('btn-import-save').addEventListener('click', () => {
+  openRestoreCopy(() => navigate(currentRoute.screen, currentRoute.params), showToast);
 });
 
 // Alerte visible si la progression ne peut pas être enregistrée

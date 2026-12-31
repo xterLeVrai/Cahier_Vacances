@@ -44,6 +44,7 @@ const ASSETS_TO_CACHE = [
   './js/storage/driveBackup.js',
   './js/storage/googleDrive.js',
   './js/ui/modalBackup.js',
+  './js/ui/modalFile.js',
   './js/engine/programme.js',
   './js/engine/bank/donnees.js',
   './js/engine/bank/experts.js',
