@@ -9,7 +9,7 @@ Adresse officielle : https://cahier-vacances.fr/
 ## Pages
 - [Accueil](https://cahier-vacances.fr/) : choisir sa classe et jouer
 - [Questions fréquentes](https://cahier-vacances.fr/questions.html)
-- [Notre démarche](https://cahier-vacances.fr/demarche.html) : origine du projet, relectures et limites
+- [Notre histoire et notre démarche](https://cahier-vacances.fr/demarche.html) : origine du projet, imaginé par Océane, relectures et limites
 - [Mentions légales et données](https://cahier-vacances.fr/mentions.html) : données, licences
 
 ## Classes
