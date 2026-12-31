@@ -7,6 +7,7 @@ const ASSETS_TO_CACHE = [
   './bandeau-accueil.txt',
   './messages-partage.txt',
   './js/ui/partage.js',
+  './js/ui/demenagement.js',
   './css/partage.css',
   ...['qr.png', 'story.png', 'apercu.png', ...['facebook','messenger','twitter-x','whatsapp','telegram','linkedin','instagram','tiktok','envelope','chat-dots','share','link-45deg'].map(name => name + '.svg')].map(file => './assets/partage/' + file),
   './demarche.html',

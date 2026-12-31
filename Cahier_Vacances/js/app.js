@@ -1,5 +1,6 @@
 import { requireParent } from './ui/modalParent.js';
 import { openShare } from './ui/partage.js';
+import { hasTransfer, receiveTransfer, transferWelcome } from './ui/demenagement.js';
 
 document.addEventListener('click', event => {
   if (event.target.closest?.('#share-footer, .note-share')) openShare();
@@ -348,7 +349,12 @@ initTheme();
 if ('scrollRestoration' in history) {
   history.scrollRestoration = 'manual';
 }
-navigate('home');
+// Arrivée depuis l'ancienne adresse : la progression emportée est reprise avant l'accueil
+if (hasTransfer()) receiveTransfer(showToast).then((reloading) => { if (!reloading) navigate('home'); });
+else {
+  navigate('home');
+  transferWelcome(showToast);
+}
 
 initAccess(showToast);
 initBreakTimer();

@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { lessonsFor } from '../js/engine/lessons.js';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
-const SITE = 'https://xterlevrai.github.io/Cahier_Vacances/Cahier_Vacances/';
+const SITE = 'https://cahier-vacances.fr/';
 const GRADES = [['ce1', 'CE1', '7-8 ans'], ['ce2', 'CE2', '8-9 ans'], ['cm1', 'CM1', '9-10 ans'], ['cm2', 'CM2', '10-11 ans'], ['6e', '6e', '11-12 ans']];
 const SUBJECTS = {
   francais: 'Français', maths: 'Mathématiques', geometrie: 'Géométrie', histoire_geo: 'Histoire-Géographie',

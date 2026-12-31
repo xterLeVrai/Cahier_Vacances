@@ -14,6 +14,7 @@ import { renderHomeStudio, bindHomeStudio } from './homeStudio.js';
 import { openStudentModal } from './studentModal.js';
 import { SUBJECT_COUNTS } from '../engine/grades.js';
 import { mountBanners } from './banners.js';
+import { movingBanner } from './demenagement.js';
 
 // Une ligne par paragraphe. [AAAA-MM-JJ] indique le dernier jour d'affichage.
 async function welcomeNote(hero) {
@@ -315,6 +316,7 @@ export function renderHomeScreen(container, navigate) {
 
     bindHomeStudio(container);
     mountBanners(container, navigate);
+    movingBanner(container);
     welcomeNote(container.querySelector('.home-hero')).catch(() => {});
     // Premier lancement : on demande le prénom et la classe
     const save = loadSave();
