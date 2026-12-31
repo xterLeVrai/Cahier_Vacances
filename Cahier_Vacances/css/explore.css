@@ -121,9 +121,9 @@
 .sort-bars span { background: linear-gradient(#6fb3ff, var(--brand-blue)); color: #fff; font-weight: 800; text-align: center; border-radius: 8px 8px 0 0; }
 .sort-swaps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; padding: 8px 6% 0; }
 .sort-swaps button { padding: 4px; }
-.robot-grid { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); width: min(100%, 320px); margin: 0 auto 12px; border: 3px solid var(--border-strong); border-radius: 12px; overflow: hidden; }
-.robot-grid > span { aspect-ratio: 1; border: 1px solid var(--border-subtle); display: grid; place-items: center; font-size: 1.6rem; background: var(--bg-cream); }
-.robot-grid > span.is-wall { background: repeating-linear-gradient(45deg, #8d6e63 0 8px, #a1887f 8px 16px); }
+.lab-grid { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); width: min(100%, 320px); margin: 0 auto 12px; border: 3px solid var(--border-strong); border-radius: 12px; overflow: hidden; }
+.lab-grid > span { aspect-ratio: 1; border: 1px solid var(--border-subtle); display: grid; place-items: center; font-size: 1.6rem; background: var(--bg-cream); }
+.lab-grid > span.is-wall { background: repeating-linear-gradient(45deg, #8d6e63 0 8px, #a1887f 8px 16px); }
 .robot { position: absolute; width: 20%; aspect-ratio: 1; display: grid; place-items: center; font-style: normal; font-size: 1.7rem; transition: left .35s, top .35s; }
 .robot b { position: absolute; inset: 0; color: var(--brand-orange-dark); font-size: .8rem; text-align: center; transition: transform .35s; }
 .robot-ops { justify-content: center; }

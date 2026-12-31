@@ -227,8 +227,8 @@ html[data-theme='aurore'] .app-header, html[data-theme='nuit'] .app-header, html
 .cell.is-hint { outline: 4px dashed var(--success); outline-offset: -4px; }
 
 /* ---------- Robot ---------- */
-.robot-grid { position: relative; display: grid; grid-template-columns: repeat(var(--n), 1fr); width: min(320px, 100%); aspect-ratio: 1; margin: 0 auto; border: 4px solid #6cae4f; border-radius: 14px; overflow: hidden; }
-.tile { display: flex; align-items: center; justify-content: center; font-size: 2rem; background: #d9f2c4; box-shadow: inset 0 0 0 1px #bfe0a5; min-height: 0; }
+.robot-grid { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); grid-template-rows: repeat(var(--n), minmax(0, 1fr)); width: min(320px, 100%); aspect-ratio: 1; margin: 0 auto; border: 4px solid #6cae4f; border-radius: 14px; overflow: hidden; }
+.tile { display: flex; align-items: center; justify-content: center; font-size: 2rem; background: #d9f2c4; box-shadow: inset 0 0 0 1px #bfe0a5; min-height: 0; line-height: 1; overflow: hidden; }
 .robot-hero { position: absolute; top: 0; left: 0; width: calc(100% / var(--n)); height: calc(100% / var(--n)); display: flex; align-items: center; justify-content: center; font-size: 2.3rem; transition: transform 320ms; }
 .robot-hero.is-bump { animation: fxShake 420ms 2; }
 .program { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; min-height: 40px; margin: 12px 0 8px; font-size: 1.4rem; }

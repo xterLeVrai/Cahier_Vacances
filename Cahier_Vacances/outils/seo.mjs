@@ -39,7 +39,8 @@ for (const [id, label, age] of GRADES) {
   <meta property="og:title" content="${esc(title)}" />
   <meta property="og:description" content="${esc(description)}" />
   <meta property="og:url" content="${url}" />
-  <meta property="og:image" content="${SITE}assets/icons/icon-512.png" />
+  <meta property="og:image" content="${SITE}assets/partage/apercu.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="../css/fonts.css" />
   <link rel="stylesheet" href="../css/pages.css" />
   <script type="application/ld+json">${JSON.stringify(data)}</script>
@@ -52,6 +53,8 @@ for (const [id, label, age] of GRADES) {
     <h1>Cahier de vacances ${label} en ligne</h1>
     <p class="lead">Pour les enfants de ${age} : des exercices, des jeux et des leçons basés sur les programmes scolaires français. Gratuit, sans compte et sans publicité.</p>
     <p><a href="../index.html">Ouvrir le cahier et choisir la classe de ${label}</a></p>
+    <h2>Jouer avec les mots et la grammaire</h2>
+    <p>Deux jeux de français adaptés à la classe de ${label} : « Les mots en famille » (familles de mots, orthographe et formation des mots) et « La grammaire en jeu » (nature des mots, sujet, accords, phrases).</p>
     <h2>Les leçons de ${label}</h2>
 ${parts.map(([name, list]) => `    <h3>${name}</h3>\n    <ul>\n${list.map((l) => `      <li>${esc(l.title)}</li>`).join('\n')}\n    </ul>`).join('\n')}
     <h2>Les autres classes</h2>
@@ -63,7 +66,7 @@ ${parts.map(([name, list]) => `    <h3>${name}</h3>\n    <ul>\n${list.map((l) =>
 `);
 }
 
-const pages = ['', 'demarche.html', 'contact.html', 'mentions.html', ...GRADES.map(([g]) => `niveaux/${g}.html`)];
+const pages = ['', 'questions.html', 'demarche.html', 'contact.html', 'mentions.html', ...GRADES.map(([g]) => `niveaux/${g}.html`)];
 writeFileSync(`${ROOT}sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${pages.map((p) => `  <url><loc>${SITE}${p}</loc></url>`).join('\n')}

@@ -21,6 +21,8 @@ import ce2b from './ce2b.js';
 import cm1b from './cm1b.js';
 import cm2b from './cm2b.js';
 import sixiemeb from './sixiemeb.js';
+import mots from './mots.js';
+import grammaire from './grammaire.js';
 
 const SOURCES = { ce1, ce2: ce2 + '\n' + ce2b, cm1: cm1 + '\n' + cm1b, cm2: cm2 + '\n' + cm2b, '6e': sixieme + '\n' + sixiemeb };
 const ICONS = { francais: '📖', maths: '🔢', geometrie: '📐', histoire_geo: '🗺️', sciences_hg: '🔬', anglais: '🇬🇧', emc: '⚖️', logique: '🧩', musique: '🎵', arts: '🎨', sante: '🤸', nature: '🌱' };
@@ -124,17 +126,19 @@ export function plusExercises(grade) {
   let subject = '';
   let difficulty = '';
   let hint = '';
+  let notion = ''; // « !rubrique » : questions du jeux « Les mots en famille » et « La grammaire en jeu » (g-…)
   const count = {}; // une même rubrique peut revenir plus bas dans le fichier
-  for (const raw of (SOURCES[grade] || '').split('\n')) {
+  for (const raw of `${SOURCES[grade] || ''}\n${mots[grade] || ''}\n${grammaire[grade] || ''}`.split('\n')) {
     const line = raw.trim();
     if (!line) continue;
-    if (line[0] === '@') { [subject, difficulty] = line.slice(1).split(' '); hint = ''; continue; }
+    if (line[0] === '@') { [subject, difficulty] = line.slice(1).split(' '); hint = ''; notion = ''; continue; }
+    if (line[0] === '!') { notion = line.slice(1).trim(); continue; }
     if (line[0] === '#') { hint = line.slice(1).trim(); continue; }
     const key = `${subject}-${difficulty}`;
     for (const exo of line.startsWith('F|') ? parseTable(line) : [parseLine(line, ICONS[subject])]) {
       count[key] = (count[key] || 0) + 1;
       const ownHint = exo.type === 'qcm' || exo.type === 'fill_blank' ? hint : '';
-      out.push({ id: `plus-${grade}-${key}-${count[key]}`, subject, difficulty, hint: ownHint || DEFAULT_HINTS[exo.type], illustration: ICONS[subject], ...exo });
+      out.push({ id: `plus-${grade}-${key}-${count[key]}`, subject, difficulty, hint: ownHint || DEFAULT_HINTS[exo.type], illustration: ICONS[subject], ...(notion && { notion }), ...exo });
     }
   }
   return out;

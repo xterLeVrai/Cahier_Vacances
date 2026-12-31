@@ -54,7 +54,15 @@
   <a class="skip-link" href="#main-content">Aller au contenu</a>
   <div id="app" class="app-shell">
     <header id="app-header" class="app-header hidden" aria-label="En-tête"></header>
-    <main id="main-content" class="main-content" tabindex="-1"></main>
+    <main id="main-content" class="main-content" tabindex="-1">
+      <!-- Présentation lue par les moteurs de recherche et les assistants IA ; l’application la remplace au démarrage -->
+      <section class="card">
+        <h1>Cahier de vacances gratuit en ligne, du CE1 à la 6e</h1>
+        <p>Cap sur la Rentrée est un cahier de vacances en jeux : français, mathématiques, géométrie, anglais, sciences, histoire-géographie, leçons et défis. Gratuit, sans compte et sans publicité, il fonctionne aussi hors connexion après une première visite.</p>
+        <p>Choisis ta classe : <a href="./niveaux/ce1.html">cahier de vacances CE1</a> · <a href="./niveaux/ce2.html">cahier de vacances CE2</a> · <a href="./niveaux/cm1.html">cahier de vacances CM1</a> · <a href="./niveaux/cm2.html">cahier de vacances CM2</a> · <a href="./niveaux/6e.html">cahier de vacances 6e</a>.</p>
+        <p><a href="./questions.html">Questions fréquentes</a> · <a href="./demarche.html">Notre démarche</a></p>
+      </section>
+    </main>
     <footer id="app-footer" class="app-footer">
       <div class="footer-actions">
         <button id="btn-theme" class="btn-ghost btn-sm" type="button" title="Changer la couleur du fond">
@@ -87,6 +95,7 @@
       <nav class="footer-links" aria-label="Informations">
         <button type="button" id="share-footer" aria-haspopup="dialog"><img src="./assets/partage/share.svg" alt=""> Partager le cahier</button>
         <a href="./demarche.html">Notre démarche</a>
+        <a href="./questions.html">Questions fréquentes</a>
         <a href="./mentions.html">Mentions légales et données</a>
         <a href="./contact.html">Nous contacter</a>
       </nav>

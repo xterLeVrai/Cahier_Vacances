@@ -11,6 +11,8 @@ import { exercisesForLesson } from '../engine/lessonMatch.js';
 
 export const MODES = [
   { id: 'seance', icon: '🌞', name: 'Ma séance du jour', desc: '8 questions choisies pour toi, puis c’est fini pour aujourd’hui.' },
+  { id: 'mots', icon: '🌳', name: 'Les mots en famille', desc: 'Intrus, radical, préfixes, lettres muettes et sons : 8 questions sur les mots.' },
+  { id: 'grammaire', icon: '✏️', name: 'La grammaire en jeu', desc: 'Nature des mots, sujet, accords, homophones et temps : 8 questions.' },
   { id: 'atelier', icon: '🖐️', name: 'L’atelier à manipuler', desc: 'Horloge, balance, abaque, verre doseur, pizza, monnaie, géoplan…' },
   { id: 'piste', icon: 'Aa', name: 'Mots cachés', desc: 'Devine la réponse et retrouve-la dans une grille de lettres.' },
   { id: 'pont', icon: '+', name: 'Le pont des nombres', desc: 'Résous le calcul et assemble les planches qui donnent le bon total.' },
@@ -194,7 +196,23 @@ function sprint(grade) {
   return out;
 }
 
+// Une question de chaque sorte à tour de rôle, pour varier la partie
+function words(gradeData, grammar) {
+  const groups = new Map();
+  for (const e of shuffle(gradeData.exercises.filter((x) => x.notion && x.notion.startsWith('g-') === grammar))) {
+    if (!groups.has(e.notion)) groups.set(e.notion, []);
+    groups.get(e.notion).push(e);
+  }
+  const lists = shuffle([...groups.values()]);
+  const out = [];
+  for (let i = 0; out.length < 8 && lists.some((l) => l[i]); i++) {
+    for (const list of lists) if (list[i] && out.length < 8) out.push(list[i]);
+  }
+  return out;
+}
+
 export function buildMode(mode, gradeData, grade, kind) {
+  if (mode === 'mots' || mode === 'grammaire') return words(gradeData, mode === 'grammaire').map(mix);
   if (['piste', 'pont', 'intrus'].includes(mode)) return puzzleSeries(mode, gradeData, grade, levelFor);
   if (mode === 'sprint') return sprint(grade);
   if (mode === 'lecon') return shuffle(exercisesForLesson(gradeData, grade, kind)).slice(0, 8).map(mix);

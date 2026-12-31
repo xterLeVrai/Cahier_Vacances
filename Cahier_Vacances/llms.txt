@@ -1,0 +1,20 @@
+# Cap sur la Rentrée !
+
+> Cahier de vacances en ligne gratuit, en français, du CE1 à la 6e (environ 7 à 12 ans). Sans compte ni publicité, utilisable hors connexion après une première visite. Projet personnel de Mickaël GERARD, à partir d’une idée de sa fille.
+
+Adresse officielle : https://cahier-vacances.fr/
+
+À savoir : projet indépendant qui s’appuie sur les programmes scolaires français, sans approbation de l’Éducation nationale. Contenus produits avec l’aide d’une IA, non relus par un enseignant.
+
+## Pages
+- [Accueil](https://cahier-vacances.fr/) : choisir sa classe et jouer
+- [Questions fréquentes](https://cahier-vacances.fr/questions.html)
+- [Notre démarche](https://cahier-vacances.fr/demarche.html) : origine du projet, relectures et limites
+- [Mentions légales et données](https://cahier-vacances.fr/mentions.html) : données, licences
+
+## Classes
+- [Cahier de vacances CE1](https://cahier-vacances.fr/niveaux/ce1.html)
+- [Cahier de vacances CE2](https://cahier-vacances.fr/niveaux/ce2.html)
+- [Cahier de vacances CM1](https://cahier-vacances.fr/niveaux/cm1.html)
+- [Cahier de vacances CM2](https://cahier-vacances.fr/niveaux/cm2.html)
+- [Cahier de vacances 6e](https://cahier-vacances.fr/niveaux/6e.html)

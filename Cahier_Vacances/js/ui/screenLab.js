@@ -143,7 +143,7 @@ function robotTab(body, n = 1) {
   let solved = false;
   body.innerHTML = `
     <p class="disc-question">Mission ${n} : écris le programme qui amène le robot jusqu’à la pile 🔋, sans toucher les murs.</p>
-    <div class="robot-grid">${Array.from({ length: SIZE * SIZE }, (_, i) => {
+    <div class="lab-grid">${Array.from({ length: SIZE * SIZE }, (_, i) => {
       const [x, y] = [i % SIZE, Math.floor(i / SIZE)];
       return `<span class="${level.walls.has(`${x},${y}`) ? 'is-wall' : ''}">${x === level.gx && y === level.gy ? '🔋' : ''}</span>`;
     }).join('')}<i class="robot" aria-label="Robot"><b>▲</b>🤖</i></div>
