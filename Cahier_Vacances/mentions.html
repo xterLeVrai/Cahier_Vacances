@@ -51,11 +51,12 @@
       <li>Conseil : un prénom seul ou un surnom suffit.</li>
       <li>Ces données restent jusqu'à leur suppression : suppression d'un profil, réinitialisation dans l'espace parent, ou effacement des données du site dans le navigateur.</li>
       <li>Le bouton « Exporter sauvegarde » crée un fichier sur votre appareil ; vous décidez de ce que vous en faites.</li>
-      <li>La sauvegarde Google Drive est facultative et désactivée tant qu’un parent ne l’active pas. L’application écrit alors un fichier (prénoms saisis et progression) dans le dossier choisi, ou le remet à l’application de partage du téléphone. Elle ne se connecte pas elle-même à Google ; la synchronisation éventuelle est faite par Google Drive, selon les conditions de Google.</li>
+      <li id="google-drive"><strong>Changer d’appareil avec Google Drive</strong> : cette fonction est facultative et ne sert qu’à la demande d’un parent. L’ouverture de la fenêtre « Changer d’appareil » charge le module de connexion de Google, qui reçoit alors les informations techniques habituelles du navigateur, dont l’adresse IP. Si le parent se connecte et l’accepte, l’application enregistre ou relit un seul fichier (prénoms saisis et progression) dans un espace de son Google Drive réservé à l’application. Elle n’a accès à aucun autre fichier, ne lit ni le nom ni l’adresse du compte, et ne conserve pas l’accès. L’éditeur ne reçoit rien, et ces données ne servent ni à la publicité ni à aucun autre usage. Le fichier reste dans le Drive jusqu’à sa suppression, avec le bouton « Supprimer la copie de mon Drive » ; l’autorisation se retire dans les <a href="https://myaccount.google.com/connections">connexions du compte Google</a>. L’utilisation des informations reçues des API Google respecte les <a href="https://developers.google.com/terms/api-services-user-data-policy">règles de Google sur les données des utilisateurs</a>, y compris les exigences d’utilisation limitée. Google traite ces données selon ses propres <a href="https://policies.google.com/privacy?hl=fr">règles de confidentialité</a>.</li>
+      <li>Sur ordinateur, un parent peut aussi choisir un dossier où l’application copie automatiquement la progression. Si ce dossier est synchronisé par un service en ligne, cette synchronisation dépend de ce service.</li>
     </ul>
     <h3>Ce qui passe par le réseau</h3>
     <ul>
-      <li>Les polices et les sons sont hébergés avec l'application : elle n'appelle pas de service tiers pour s'afficher.</li>
+      <li>Les polices et les sons sont hébergés avec l'application : elle n'appelle pas de service tiers pour s'afficher. Google n’est contacté que si vous ouvrez « Changer d’appareil ».</li>
       <li>Comme tout hébergeur, GitHub enregistre l'adresse IP des visiteurs à des fins de sécurité (<a href="https://docs.github.com/fr/pages/getting-started-with-github-pages/what-is-github-pages">documentation GitHub Pages</a>, <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">déclaration de confidentialité</a>).</li>
       <li>Les poèmes classiques sont lus par des enregistrements d’une voix de synthèse (IA), fournis avec l’application. Pour les créations du cahier et les autres activités, la lecture à voix haute utilise la synthèse vocale du navigateur. Une voix installée sur l'appareil est choisie en priorité ; à défaut, certains navigateurs envoient le texte lu à un service en ligne.</li>
     </ul>
@@ -71,7 +72,7 @@
       <li>Polices Fredoka, Nunito et OpenDyslexic : SIL Open Font License 1.1 (<a href="./assets/fonts/LICENCE-fredoka.txt">Fredoka</a>, <a href="./assets/fonts/LICENCE-nunito.txt">Nunito</a>, <a href="./assets/fonts/LICENCE-opendyslexic.txt">OpenDyslexic</a>).</li>
       <li>Notes d'instruments : FluidR3_GM (Frank Wen), via <a href="https://github.com/gleitz/midi-js-soundfonts">midi-js-soundfonts</a>, <a href="https://creativecommons.org/licenses/by/3.0/deed.fr">CC BY 3.0</a>.</li>
     </ul>
-    <p class="date">Page mise à jour le 30 décembre 2026.</p>
+    <p class="date">Page mise à jour le 31 décembre 2026.</p>
     <a class="back" href="./index.html">← Retour au cahier</a>
   </main>
 </body>

@@ -42,6 +42,7 @@ const ASSETS_TO_CACHE = [
   './assets/icons/icon-maskable-512.png',
   './assets/icons/apple-touch-icon.png',
   './js/storage/driveBackup.js',
+  './js/storage/googleDrive.js',
   './js/ui/modalBackup.js',
   './js/engine/programme.js',
   './js/engine/bank/donnees.js',

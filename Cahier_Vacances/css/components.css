@@ -594,3 +594,11 @@ button:disabled {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* Fenêtre « Changer d’appareil » */
+.backup-stack { display: flex; flex-direction: column; gap: 10px; }
+.backup-stack p { margin: 0; }
+#gd-status:empty { display: none; }
+.backup-link { padding: 6px 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+.backup-other { margin-top: 14px; }
+.backup-other summary { padding: 8px 0; cursor: pointer; }
