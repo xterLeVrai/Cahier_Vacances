@@ -101,7 +101,7 @@ export function openBackupModal(onRestored, showToast) {
     }
     modalRoot.innerHTML = `
       <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="bk-title">
-        <h3 id="bk-title">🔄 Changer d’appareil</h3>
+        <h3 id="bk-title">🔄 Changer d’appareil avec Google Drive</h3>
         <p style="color:var(--text-secondary);"><small>Pour les parents. La sauvegarde contient les prénoms saisis et la progression.</small></p>
         ${drive.isAvailable() ? `
         <div class="backup-stack">

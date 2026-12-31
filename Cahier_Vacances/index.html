@@ -45,7 +45,9 @@
     (function () {
       try {
         var theme = localStorage.getItem('cap_rentree_theme');
-        if (theme) document.documentElement.dataset.theme = theme;
+        // Thème de départ : Nouvel An jusqu'au 31 janvier 2027 (même date dans js/ui/themeManager.js)
+        if (!theme) theme = new Date() < new Date(2027, 1, 1) ? 'nouvelan' : 'miel';
+        document.documentElement.dataset.theme = theme;
       } catch (e) {}
     })();
   </script>
@@ -78,7 +80,7 @@
         <button id="btn-dys" class="btn-ghost btn-sm" type="button" title="Police et espacement adaptés" aria-pressed="false">🔤 Lecture dys</button>
         <button id="btn-export-save" class="btn-ghost btn-sm" type="button" title="Garder la progression dans un fichier" aria-haspopup="dialog">💾 Enregistrer une copie</button>
         <button id="btn-import-save" class="btn-ghost btn-sm" type="button" title="Retrouver une progression enregistrée dans un fichier" aria-haspopup="dialog">📂 Reprendre une copie</button>
-        <button id="btn-drive-backup" class="btn-ghost btn-sm" type="button" title="Retrouver la progression sur un autre appareil">🔄 Changer d’appareil</button>
+        <button id="btn-drive-backup" class="btn-ghost btn-sm" type="button" title="Retrouver la progression sur un autre appareil grâce à Google Drive" aria-haspopup="dialog">🔄 Changer d’appareil (avec Google Drive)</button>
         <button id="btn-parent-mode" class="btn-ghost btn-sm" type="button" title="Accès réservé aux parents">
           🔒 Mode Parent
         </button>

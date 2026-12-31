@@ -28,7 +28,8 @@ export const THEMES = [
   ...PAID_THEMES.map((t) => ({ ...t, special: true }))
 ];
 
-const DEFAULT_THEME = 'miel';
+// Thème de départ, pour ceux qui n'en ont pas choisi : Nouvel An jusqu'au 31 janvier 2027, puis Miel
+const defaultTheme = () => (new Date() < new Date(2027, 1, 1) ? 'nouvelan' : 'miel');
 
 export function isThemeUnlocked(themeId, state = loadSave()) {
   const theme = THEMES.find((t) => t.id === themeId);
@@ -44,7 +45,7 @@ export function getThemeId() {
   } catch {
     // localStorage indisponible : on garde le thème par défaut
   }
-  return DEFAULT_THEME;
+  return defaultTheme();
 }
 
 export function getThemeInfo(id = getThemeId()) {
