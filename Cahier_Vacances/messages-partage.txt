@@ -1,0 +1,8 @@
+# Modifiez le texte après chaque signe =. Gardez une ligne par message.
+# Le lien du cahier est ajouté automatiquement. Ne mettez pas de données personnelles.
+objet = Cap sur la Rentrée ! Un cahier de vacances gratuit du CE1 à la 6e
+message = Je te partage Cap sur la Rentrée ! Des jeux, des exercices et des expériences pour apprendre en s’amusant du CE1 à la 6e. C’est gratuit, sans compte et sans publicité.
+mail = Bonjour ! Je te recommande Cap sur la Rentrée, un cahier de vacances gratuit du CE1 à la 6e. On y trouve des jeux, des poésies et même un labo de sciences. Pas de compte à créer ni de publicité. Bonne découverte !
+sms = Cap sur la Rentrée ! Un cahier gratuit du CE1 à la 6e, en jeux :
+x = Des maths, des poésies et des expériences à faire en jouant ! Découvrez Cap sur la Rentrée, du CE1 à la 6e. Gratuit et sans publicité. #CahierDeVacances #Education
+story = Des vacances pour jouer et apprendre ! Découvre Cap sur la Rentrée du CE1 à la 6e. #CahierDeVacances #ApprendreEnSamusant

@@ -48,23 +48,7 @@ async function welcomeNote(hero) {
     try { sessionStorage.setItem(key, message); } catch {}
     note.remove();
   };
-  const share = note.querySelector('.note-share');
-  share.onclick = async () => {
-    const url = 'https://xterlevrai.github.io/Cahier_Vacances/Cahier_Vacances/';
-    if (navigator.share) {
-      try { await navigator.share({ title:'Cap sur la Rentrée !', url }); return; }
-      catch (err) { if (err.name === 'AbortError') return; }
-    }
-    try { await navigator.clipboard.writeText(url); share.textContent = 'Lien copié !'; }
-    catch {
-      const field = document.createElement('input');
-      field.value = url;
-      field.readOnly = true;
-      field.setAttribute('aria-label','Lien à copier');
-      share.replaceWith(field);
-      field.select();
-    }
-  };
+  note.querySelector('.note-share').setAttribute('aria-haspopup', 'dialog');
   hero.before(note);
 }
 

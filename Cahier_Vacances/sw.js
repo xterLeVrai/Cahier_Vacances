@@ -5,6 +5,10 @@ const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './bandeau-accueil.txt',
+  './messages-partage.txt',
+  './js/ui/partage.js',
+  './css/partage.css',
+  ...['qr.png', 'story.png', 'apercu.png', ...['facebook','messenger','twitter-x','whatsapp','telegram','linkedin','instagram','tiktok','envelope','chat-dots','share','link-45deg'].map(name => name + '.svg')].map(file => './assets/partage/' + file),
   './demarche.html',
   './mentions.html',
   './contact.html',
@@ -227,15 +231,17 @@ self.addEventListener('fetch', (event) => {
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
     // Une page ouverte avec des paramètres (?…) doit aussi s'ouvrir hors ligne
-    if (request.url.split('?')[0] === new URL('./bandeau-accueil.txt', self.location.href).href) {
+    const editable = ['./bandeau-accueil.txt', './messages-partage.txt'].find(path =>
+      request.url.split('?')[0] === new URL(path, self.location.href).href);
+    if (editable) {
       try {
         const fresh = await fetch(request, { cache: 'no-store' });
         if (fresh.ok) {
-          await cache.put('./bandeau-accueil.txt', fresh.clone()).catch(() => {});
+          await cache.put(editable, fresh.clone()).catch(() => {});
           return fresh;
         }
       } catch { /* Hors ligne : reprendre le dernier message disponible. */ }
-      return (await cache.match('./bandeau-accueil.txt')) || Response.error();
+      return (await cache.match(editable)) || Response.error();
     }
     const cached = await cache.match(request, { ignoreSearch: request.mode === 'navigate' });
     if (cached) return cached;

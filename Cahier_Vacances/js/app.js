@@ -1,4 +1,9 @@
 import { requireParent } from './ui/modalParent.js';
+import { openShare } from './ui/partage.js';
+
+document.addEventListener('click', event => {
+  if (event.target.closest?.('#share-footer, .note-share')) openShare();
+});
 import { loadSave, exportSaveAsJson, importSaveFromFile } from './storage/saveManager.js';
 import { initDriveBackup, postponeReminder, keepData } from './storage/driveBackup.js';
 import { openBackupModal } from './ui/modalBackup.js';
