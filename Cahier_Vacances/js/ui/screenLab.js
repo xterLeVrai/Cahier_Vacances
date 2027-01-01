@@ -166,6 +166,13 @@ function robotTab(body, n = 1) {
   place(level.x, level.y);
   drawProgram();
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  // Après une erreur : on laisse voir où le robot s’est arrêté, puis il revient au départ
+  const backToStart = async () => {
+    await wait(900);
+    turns = level.dir;
+    place(level.x, level.y);
+    running = false;
+  };
   body.querySelectorAll('[data-op]').forEach((b) => b.addEventListener('click', () => { if (running || program.length >= 24) return; program.push(b.dataset.op); sfx('pick'); drawProgram(); }));
   body.querySelector('[data-act="undo"]').addEventListener('click', () => { if (running) return; program.pop(); drawProgram(); });
   body.querySelector('[data-act="clear"]').addEventListener('click', () => { if (running) return; program.length = 0; drawProgram(); });
@@ -188,7 +195,7 @@ function robotTab(body, n = 1) {
         if (nx < 0 || ny < 0 || nx >= SIZE || ny >= SIZE || level.walls.has(`${nx},${ny}`)) {
           sfx('drop');
           say(feedback, `Boum. L’instruction ${i + 1} envoie le robot dans un mur. Corrige ton programme : c’est déboguer.`, false);
-          running = false;
+          await backToStart();
           return;
         }
         [x, y] = [nx, ny];
@@ -197,13 +204,16 @@ function robotTab(body, n = 1) {
       sfx('step');
       await wait(420);
     }
-    running = false;
     if (x === level.gx && y === level.gy) {
+      running = false;
       if (!solved) reward(robot, 4);
       solved = true;
       say(feedback, program.length === level.min ? `Parfait : ${level.min} instructions, le plus court possible.` : `Arrivé en ${program.length} instructions. Peux-tu le faire en ${level.min} ?`, true);
       body.querySelector('[data-act="skip"]').textContent = 'Mission suivante →';
-    } else say(feedback, 'Le robot s’est arrêté avant la pile. Ajoute ou change des instructions.', false);
+    } else {
+      say(feedback, 'Le robot s’est arrêté avant la pile. Ajoute ou change des instructions.', false);
+      await backToStart();
+    }
   });
 }
 

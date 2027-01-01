@@ -67,10 +67,13 @@ function program({ exo, zone, actionZone, showFeedback, isAnswered }) {
       tries--;
       zone.querySelector('[data-tries]').textContent = `${tries} essai${tries > 1 ? 's' : ''}`;
       sfx('wrong');
-      if (!tries) return showFeedback(false);
+      const over = !tries;
+      if (over) showFeedback(false);
       setTimeout(() => {
-        running = false;
-        btn.disabled = false;
+        if (!over) {
+          running = false;
+          btn.disabled = false;
+        }
         hero.classList.remove('is-bump');
         place(exo.start);
         zone.querySelectorAll('.tile').forEach((t) => { if (has(exo.stars, ...t.dataset.cell.split(',').map(Number))) t.textContent = '⭐'; });

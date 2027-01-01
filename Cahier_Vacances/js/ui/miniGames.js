@@ -500,6 +500,7 @@ function robot({ exo, zone, actionZone, showFeedback, isAnswered }) {
       const won = r === exo.goal[0] && c === exo.goal[1];
       if (won || i >= program.length) {
         if (won) burst(...centerOf(hero), { count: 40, power: 9 });
+        else setTimeout(() => place(exo.start), 900);
         showFeedback(won);
         return;
       }
@@ -509,6 +510,7 @@ function robot({ exo, zone, actionZone, showFeedback, isAnswered }) {
       const nc = c + dc;
       if (nr < 0 || nc < 0 || nr >= n || nc >= n || walls.has(`${nr},${nc}`)) {
         hero.classList.add('is-bump');
+        setTimeout(() => place(exo.start), 900);
         showFeedback(false);
         return;
       }
