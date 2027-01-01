@@ -16,7 +16,7 @@ const SURPRISES = ['🦄 Une licorne passe te féliciter', '🐉 Un petit dragon
 const SCENES = {
   perfect: {
     title: 'Sans faute !',
-    cheers: ['Tu es en or !', 'Quel talent !', 'Champion du cahier !'],
+    cheers: ['Tu es en or !', 'Quel talent !', 'Champion / championne du cahier !'],
     prop: CHEST.replace('</button>', '<span class="fin-trophy">🏆</span></button>')
   },
   success: {

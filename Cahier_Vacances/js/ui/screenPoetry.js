@@ -146,7 +146,7 @@ function heartTab(body, poem) {
   const draw = () => {
     const stanza = stanzas[start];
     body.innerHTML = `
-      <p class="disc-question">Apprends ce passage (${start + 1} sur ${stanzas.length}). Récite-le à voix haute, puis touche un mot caché si tu es bloqué.</p>
+      <p class="disc-question">Apprends ce passage (${start + 1} sur ${stanzas.length}). Récite-le à voix haute, puis touche un mot caché si tu as un trou de mémoire.</p>
       <div class="poem poem-heart"><p>${stanza.map((l) => `<span>${l.split(' ').map((w) => (/\p{L}{2,}/u.test(w) && Math.random() < LEVELS[level] ? `<button type="button" class="poem-hidden" aria-label="Mot caché">${escapeHtml(w)}</button>` : escapeHtml(w))).join(' ')}</span>`).join('')}</p></div>
       <div class="map-chips">
         <button type="button" data-act="harder" ${level === LEVELS.length - 1 ? 'disabled' : ''}>🙈 Cacher plus de mots</button>
