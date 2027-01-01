@@ -15,6 +15,27 @@ import { buildCe1 } from './ce1/index.js';
 import { buildSixieme } from './sixieme/index.js';
 import { dejaVue } from './doublons.js';
 
+const LEVELS = ['facile', 'moyen', 'difficile'];
+
+/** Une même question ne figure qu'une fois par classe, au niveau le plus simple où elle apparaît. */
+function withoutRepeats(exercises) {
+  const text = (v) => String(v ?? '').trim().toLowerCase().replace(/\s+/g, ' ').replace(/’/g, "'").replace(/[.!]+$/, '');
+  const first = new Map();
+  const rank = (e) => LEVELS.indexOf(e.difficulty);
+  for (const exo of exercises) {
+    if (exo.audio) continue;
+    const answer = exo.choices ? exo.choices[exo.answerIndex]
+      : exo.pairs ? exo.pairs.map((p) => p.left + '=' + p.right).sort().join('/')
+        : exo.items ? exo.items.map((i) => i.label ?? i.t ?? i).sort().join('/')
+          : exo.steps ? exo.steps.map((s) => s.prompt).join('/') : exo.acceptedAnswers?.[0];
+    const key = [exo.subject, exo.question, exo.promptBefore, exo.promptAfter, answer].map(text).join('|');
+    const kept = first.get(key);
+    if (!kept || rank(exo) < rank(kept)) first.set(key, exo);
+  }
+  const keep = new Set(first.values());
+  return exercises.filter((exo) => exo.audio || keep.has(exo));
+}
+
 const gradeCache = new Map();
 
 export const GRADES = ['ce1', 'ce2', 'cm1', 'cm2', '6e'];
@@ -32,12 +53,13 @@ export async function loadGradeData(grade) {
   }
   if (grade === 'ce1') {
     const ce1 = buildCe1();
+    ce1.exercises = withoutRepeats(ce1.exercises);
     gradeCache.set(grade, ce1);
     return ce1;
   }
   if (grade === '6e') {
     const sixieme = buildSixieme();
-    sixieme.exercises = sixieme.exercises.filter((exo) => !dejaVue(exo, grade));
+    sixieme.exercises = withoutRepeats(applyProgramme(sixieme.exercises, grade)).filter((exo) => !dejaVue(exo, grade));
     gradeCache.set(grade, sixieme);
     return sixieme;
   }
@@ -59,7 +81,8 @@ export async function loadGradeData(grade) {
   data.exercises = [...splitGeometry(splitHistoryGeo(applyProgramme(data.exercises, grade))), ...geometryExercises(grade)].filter((exo) => !tooEasy(exo, grade));
   // Banque complémentaire : la matière y est déjà indiquée, aucun tri n’est nécessaire
   data.exercises.push(...plusExercises(grade));
-  data.exercises = data.exercises.filter((exo) => !dejaVue(exo, grade));
+  // Dernier passage sur l'ensemble : la matière définitive est connue, les banques ajoutées aussi sont vérifiées
+  data.exercises = withoutRepeats(applyProgramme(data.exercises, grade)).filter((exo) => !dejaVue(exo, grade));
   data.subjects.splice(data.subjects.findIndex((s) => s.id === 'maths') + 1, 0, GEO_SUBJECT);
   const sciences = data.subjects.findIndex((s) => s.id === 'sciences_hg');
   data.subjects[sciences] = { ...data.subjects[sciences], name: 'Sciences', icon: '🔬' };
@@ -131,11 +154,25 @@ export function getExerciseContentKey(exo) {
 }
 
 /** Tournure d'une question, sans les nombres ni les mots cités : « 3 + 4 » et « 8 + 2 » se ressemblent. */
-function getStem(exo) {
+const NAMES = /(?<!\p{L})(?:Lina|Noé|Jade|Adam|Zoé|Louis|Mila|Hugo|Emma|Tom|Inès|Sami|Léo|Nina|Léa)(?!\p{L})/gu;
+const THINGS = /(?<!\p{L})(?:billes?|cartes|crayons|bonbons|cubes|images|perles|coquillages|autocollants|timbres|cahiers|stylos|croissants|roses|places de cinéma|balles de tennis|livres|farine|sucre|lait|beurre|riz|chocolat|rouges?|bleues?|vertes?|jaunes?)(?!\p{L})/giu;
+export function getStem(exo) {
+  // Questions tirées d'un même tableau (à l'endroit, à l'envers, en association)
+  if (exo.family) return exo.family;
   return String(exo.question || '')
+    .replace(NAMES, '@')
     .toLowerCase()
+    .replace(THINGS, '@')
     .replace(/«[^»]*»|"[^"]*"/g, '#')
-    .replace(/\d+([ .,]\d+)*/g, '#');
+    .replace(/\d+([\s.,]\d+)*/g, '#');
+}
+
+/** Mots au cœur de la question : réponse et termes cités. Deux questions sur le même mot se répètent. */
+export function getTopics(exo) {
+  const answer = exo.choices ? exo.choices[exo.answerIndex] : exo.acceptedAnswers?.[0];
+  return [answer, ...[...String(exo.question || '').matchAll(/«\s*([^»]+?)\s*»/g)].map((m) => m[1])]
+    .map((t) => String(t ?? '').toLowerCase().replace(/^(?:l['’]|(?:le|la|les|un|une|des) )/, '').replace(/[.!]+$/, '').trim())
+    .filter((t) => t.length > 3 && /\p{L}{3}/u.test(t));
 }
 
 /** Présente certains QCM et associations courts sous forme de jeux. */
@@ -193,13 +230,15 @@ export function pickSeriesWithHistory(exercises, count = 5, seenIds = [], games 
 
   const series = [];
   const takenStems = new Set();
+  const takenTopics = new Set();
   const typeCount = new Map();
 
-  // Plus la note est basse, meilleure est la candidature
+  // Plus la note est basse, meilleure est la candidature.
+  // Une question jamais vue passe avant une forme d'exercice plus rare mais déjà vue.
   const score = (exo) => {
     const seenAt = lastSeenIndex.get(exo.id);
     return (
-      (seenAt === undefined ? 0 : 100 + seenAt) +
+      (seenAt === undefined ? 0 : 2500 + seenAt) +
       (typeCount.get(exo.type) || 0) * 1000 +
       (recentStems.has(getStem(exo)) ? 40 : 0) +
       (recentTypes.includes(exo.type) ? 0.5 : 0) +
@@ -208,7 +247,8 @@ export function pickSeriesWithHistory(exercises, count = 5, seenIds = [], games 
   };
 
   const take = (pool) => {
-    let candidates = pool.filter((e) => !series.includes(e) && !takenStems.has(getStem(e)));
+    let candidates = pool.filter((e) => !series.includes(e) && !takenStems.has(getStem(e)) && !getTopics(e).some((t) => takenTopics.has(t)));
+    if (!candidates.length) candidates = pool.filter((e) => !series.includes(e) && !takenStems.has(getStem(e)));
     if (!candidates.length) candidates = pool.filter((e) => !series.includes(e));
     if (!candidates.length) return false;
     // Tirage d'abord par type, pour que les QCM, très nombreux, ne dominent pas
@@ -223,6 +263,7 @@ export function pickSeriesWithHistory(exercises, count = 5, seenIds = [], games 
     const chosen = ranked[0].e;
     series.push(chosen);
     takenStems.add(getStem(chosen));
+    getTopics(chosen).forEach((t) => takenTopics.add(t));
     typeCount.set(chosen.type, (typeCount.get(chosen.type) || 0) + 1);
     return true;
   };

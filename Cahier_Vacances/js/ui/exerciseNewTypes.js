@@ -189,38 +189,68 @@ export function renderProblemExercise({ exo, interactiveZone, actionZone, showFe
 export function renderOrderingExercise({ exo, interactiveZone, actionZone, showFeedback, isAnswered }) {
   const items = exo.items || [];
   let poolOrder = shuffleIndices(items.length);
-  let placed = [];
+  // Une case par numéro : null tant qu'elle est libre
+  let placed = items.map(() => null);
+  let target = null; // numéro choisi par l'élève pour la prochaine étiquette
   let lastResult = null;
 
-  const renderOrder = () => {
+  const firstFree = () => placed.indexOf(null);
+
+  // Étiquette venue de la réserve : celle qui occupait déjà la case y retourne
+  const placeFromPool = (idx, pos) => {
+    if (isAnswered() || pos < 0 || !poolOrder.includes(idx)) return;
+    poolOrder = poolOrder.filter((i) => i !== idx);
+    if (placed[pos] !== null) poolOrder.push(placed[pos]);
+    placed[pos] = idx;
+    target = null;
+    renderOrder();
+  };
+
+  const remove = (pos) => {
+    if (isAnswered() || placed[pos] === null) return;
+    poolOrder.push(placed[pos]);
+    placed[pos] = null;
+    target = null;
+    renderOrder();
+  };
+
+  const swap = (from, to) => {
+    if (isAnswered() || from === to) return;
+    [placed[from], placed[to]] = [placed[to], placed[from]];
+    target = null;
+    renderOrder();
+  };
+
+  const renderOrder = (focusSelector) => {
     const answered = isAnswered();
     interactiveZone.innerHTML = `
       <p class="exercise-instructions">
-        ${escapeHtml(exo.instructions || 'Touche les étiquettes dans le bon ordre, puis valide.')}
+        ${escapeHtml(exo.instructions || 'Glisse chaque étiquette sur son numéro, ou touche-les dans le bon ordre.')}
       </p>
-      <div class="ordering-slots" aria-label="Ordre choisi">
-        ${items
-          .map((_, pos) => {
-            const itemIdx = placed[pos];
-            if (itemIdx === undefined) {
+      <div class="ordering-slots" role="group" aria-label="Ordre choisi">
+        ${placed
+          .map((itemIdx, pos) => {
+            if (itemIdx === null) {
+              const chosen = target === pos;
               return `
-                <div class="ordering-slot is-empty">
+                <button type="button" class="ordering-slot is-empty ${chosen ? 'is-target' : ''}" data-slot="${pos}" aria-pressed="${chosen}" aria-label="Numéro ${pos + 1}, libre" ${answered ? 'disabled' : ''}>
                   <span class="ordering-number">${pos + 1}</span>
-                  <span class="ordering-empty-label">…</span>
-                </div>
+                  <span class="ordering-empty-label">${chosen ? 'Touche l’étiquette qui va ici' : '…'}</span>
+                </button>
               `;
             }
             const cls = lastResult === null ? '' : lastResult ? 'is-correct' : 'is-wrong';
             return `
-              <button type="button" class="ordering-slot is-filled ${cls}" data-placed-pos="${pos}" ${answered ? 'disabled' : ''}>
+              <button type="button" class="ordering-slot is-filled ${cls}" data-slot="${pos}" data-placed-pos="${pos}" aria-label="Numéro ${pos + 1} : ${escapeHtml(items[itemIdx])}. Toucher pour retirer" ${answered ? 'disabled' : ''}>
                 <span class="ordering-number">${pos + 1}</span>
                 <span class="ordering-label">${escapeHtml(items[itemIdx])}</span>
+                ${answered ? '' : '<span class="ordering-grip" aria-hidden="true">⠿</span>'}
               </button>
             `;
           })
           .join('')}
       </div>
-      <div class="ordering-pool" aria-label="Étiquettes à placer">
+      <div class="ordering-pool" role="group" aria-label="Étiquettes à placer">
         ${
           poolOrder.length
             ? poolOrder
@@ -236,53 +266,62 @@ export function renderOrderingExercise({ exo, interactiveZone, actionZone, showF
         }
       </div>
     `;
+    if (answered) return;
 
-    if (!answered) {
-      interactiveZone.querySelectorAll('[data-pool-idx]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          if (isAnswered()) return;
-          const idx = Number(btn.dataset.poolIdx);
-          poolOrder = poolOrder.filter((i) => i !== idx);
-          placed.push(idx);
-          renderOrder();
-        });
+    interactiveZone.querySelectorAll('[data-pool-idx]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        placeFromPool(Number(btn.dataset.poolIdx), target ?? firstFree());
+        // Au clavier, on garde la main sur l'étiquette suivante
+        if (e.detail === 0) (interactiveZone.querySelector('[data-pool-idx]') || actionZone.querySelector('#btn-validate-order'))?.focus();
       });
-      interactiveZone.querySelectorAll('[data-placed-pos]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          if (isAnswered()) return;
-          const pos = Number(btn.dataset.placedPos);
-          const [removed] = placed.splice(pos, 1);
-          if (removed !== undefined) poolOrder.push(removed);
-          renderOrder();
-        });
-      });
-    }
-
-    if (!answered) {
-      const complete = placed.length === items.length;
-      actionZone.innerHTML = `
-        <div class="exercise-actions">
-          <button type="button" class="btn-secondary btn-sm" id="btn-reset-order" ${placed.length ? '' : 'disabled'}>↺ Effacer</button>
-          <button type="button" class="btn-primary" id="btn-validate-order" ${complete ? '' : 'disabled'}>
-            Valider l’ordre
-          </button>
-        </div>
-      `;
-      actionZone.querySelector('#btn-reset-order').addEventListener('click', () => {
+    });
+    interactiveZone.querySelectorAll('[data-slot]').forEach((slot) => {
+      const pos = Number(slot.dataset.slot);
+      slot.addEventListener('click', () => {
         if (isAnswered()) return;
-        poolOrder = shuffleIndices(items.length);
-        placed = [];
+        if (placed[pos] !== null) remove(pos);
+        else {
+          target = target === pos ? null : pos;
+          renderOrder(`[data-slot="${pos}"]`);
+        }
+      });
+      // Envoyé par le glisser-déposer (voir miniGames.js)
+      slot.addEventListener('place', (e) => {
+        const { poolIdx, placedPos } = e.detail;
+        if (poolIdx !== undefined) placeFromPool(Number(poolIdx), pos);
+        else if (placedPos !== undefined) swap(Number(placedPos), pos);
+      });
+    });
+    interactiveZone.querySelector('.ordering-pool').addEventListener('place', (e) => {
+      if (e.detail.placedPos !== undefined) remove(Number(e.detail.placedPos));
+    });
+
+    const complete = !placed.includes(null);
+    const started = placed.some((v) => v !== null);
+    actionZone.innerHTML = `
+      <div class="exercise-actions">
+        <button type="button" class="btn-secondary btn-sm" id="btn-reset-order" ${started ? '' : 'disabled'}>↺ Effacer</button>
+        <button type="button" class="btn-primary" id="btn-validate-order" ${complete ? '' : 'disabled'}>
+          Valider l’ordre
+        </button>
+      </div>
+    `;
+    actionZone.querySelector('#btn-reset-order').addEventListener('click', () => {
+      if (isAnswered()) return;
+      poolOrder = shuffleIndices(items.length);
+      placed = items.map(() => null);
+      target = null;
+      renderOrder();
+    });
+    if (complete) {
+      actionZone.querySelector('#btn-validate-order').addEventListener('click', () => {
+        const ok = validateExerciseAnswer(exo, placed);
+        lastResult = ok;
+        showFeedback(ok);
         renderOrder();
       });
-      if (complete) {
-        actionZone.querySelector('#btn-validate-order').addEventListener('click', () => {
-          const ok = validateExerciseAnswer(exo, placed);
-          lastResult = ok;
-          showFeedback(ok);
-          renderOrder();
-        });
-      }
     }
+    if (focusSelector) interactiveZone.querySelector(focusSelector)?.focus({ preventScroll: true });
   };
 
   renderOrder();

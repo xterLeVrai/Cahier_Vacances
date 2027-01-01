@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.xterlevrai.capsurlarentree",
+        "sha256_cert_fingerprints": ["7F:44:31:AB:96:B6:D1:2D:C0:3A:22:ED:6B:0D:D9:4B:C4:A6:9F:0E:B9:09:5A:25:9F:61:B1:2F:65:6B:86:CA"]
+      }
+    }]

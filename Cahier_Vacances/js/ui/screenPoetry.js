@@ -6,7 +6,7 @@ import { originals } from '../engine/originalPoems.js';
 const POEM_TEXTS = [...classics, ...originals];
 import { shell, quiz, ordering, shuffle, rand, reward, say } from './discoverKit.js';
 import { sfx } from './soundManager.js';
-import { canSpeak, frenchVoice } from './speech.js';
+import { canSpeak, frenchVoice, stopSpeech } from './speech.js';
 import { POEM_TIMES } from '../engine/poemTimes.js';
 import { escapeHtml } from './notebookDecor.js';
 
@@ -85,7 +85,7 @@ function readTab(body, poem) {
     playing = false;
     audio?.pause();
     audio = null;
-    window.speechSynthesis?.cancel();
+    stopSpeech();
     mark(-1);
     button.textContent = '🔊 Écouter';
   };
@@ -123,7 +123,7 @@ function readTab(body, poem) {
   };
   button.addEventListener('click', () => {
     if (playing) return stop();
-    window.speechSynthesis?.cancel();
+    stopSpeech();
     playing = true;
     button.textContent = '⏹️ Arrêter';
     if (poem.original) withDevice(); else withRecording();

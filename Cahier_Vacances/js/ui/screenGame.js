@@ -23,13 +23,13 @@ import { playCorrectSound, playWrongSound, sfx } from './soundManager.js';
 import { MINI_GAMES, GAME_LABELS, enableDragAndDrop } from './miniGames.js';
 import { celebrate, shake, fireworks } from './fx.js';
 import { renderTrack, moveHero, reactionHtml } from './companion.js';
-import { canSpeak, speakExercise, speakText } from './speech.js';
+import { canSpeak, speakExercise, speakText, stopSpeech } from './speech.js';
 import { NEW_GAMES, NEW_GAME_LABELS } from './newGames.js';
 import { playNotes, stopNotes } from './music.js';
 import { say, learnEnglish, makeSpeakable, listenList, bindListenList } from './english.js';
 import { generateQuestions } from '../engine/dynamicQuestions.js';
 import { applyProgramme } from '../engine/programme.js';
-import { MODES, buildMode, today } from './modes.js';
+import { MODES, buildMode, today, modeHistory } from './modes.js';
 import { renderPuzzle } from './puzzleGames.js';
 
 // Après une erreur : la leçon s'ouvre sur place, sans quitter la partie
@@ -44,7 +44,7 @@ function offerLesson(box, grade, exo) {
   const panel = document.createElement('div');
   panel.className = 'lessons lesson-panel';
   panel.hidden = true;
-  panel.innerHTML = lessons.map((l) => lessonItem(l)).join('');
+  panel.innerHTML = lessons.map((l) => lessonItem(l, { subject: l.subject || exo.subject })).join('');
   if (matched) panel.querySelector('details').open = true;
   bindLessonAudio(panel);
   button.addEventListener('click', () => {
@@ -63,7 +63,7 @@ function feedbackTools(box, grade, subjectId, exo, spoken) {
     read.type = 'button';
     read.className = 'btn-secondary btn-sm';
     read.textContent = '🔈 Lire la correction';
-    read.addEventListener('click', () => speakText(spoken));
+    read.addEventListener('click', () => speakText(spoken, { subject: subjectId === 'anglais' || exo.subject === 'anglais' ? 'anglais' : exo.subject || subjectId }));
     row.appendChild(read);
   }
   const flag = document.createElement('button');
@@ -113,9 +113,12 @@ export async function renderGameScreen(container, params, navigate) {
   }
   const historyKey = `${grade}:${subjectId}:${difficulty}`;
   const fresh = () => applyProgramme(generateQuestions(grade, subjectId, difficulty), grade);
-  const previousHistory = Array.isArray(state.questionHistory[historyKey])
+  const ownHistory = Array.isArray(state.questionHistory[historyKey])
     ? state.questionHistory[historyKey]
     : [];
+  // Ce qui a été posé dans un mode de jeu compte aussi comme déjà vu
+  const inSeries = new Set(allExercises.map((e) => e.id));
+  const previousHistory = [...modeHistory(grade).filter((id) => inSeries.has(id) && !ownHistory.includes(id)), ...ownHistory];
   const { series: exercises, history: nextHistory } = saved
     ? { series: saved.exercises, history: [] }
     : modeInfo
@@ -421,7 +424,7 @@ export async function renderGameScreen(container, params, navigate) {
       }
       actionZone.querySelector('#btn-next-question').addEventListener('click', () => {
         stopNotes();
-        window.speechSynthesis?.cancel();
+        stopSpeech();
         if (isLast) {
           finishRun();
         } else {

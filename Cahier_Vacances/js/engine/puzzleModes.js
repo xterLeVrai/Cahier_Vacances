@@ -81,19 +81,20 @@ function oddBoard(exo, grade) {
 
 const boards = { piste: wordBoard, pont: bridgeBoard, intrus: oddBoard };
 
-export function puzzleSeries(mode, data, grade, levelFor) {
+export function puzzleSeries(mode, data, grade, levelFor, order = shuffle, seen = new Map()) {
   const levels = new Map(data.subjects.map(({ id }) => [id, levelFor(grade, id)]));
-  const pool = shuffle(data.exercises.filter((e) => eligible(e, mode)));
+  const pool = order(data.exercises.filter((e) => eligible(e, mode)));
   const chosen = [];
   const used = new Set();
   // Varier les matières et les énoncés, en privilégiant le niveau atteint.
   const ranks = ['facile', 'moyen', 'difficile'];
-  for (const distance of [0, 1, 2]) {
+  // Une question nouvelle du niveau voisin passe avant une question déjà vue.
+  for (const [distance, fresh] of [[0, true], [1, true], [0, false], [1, false], [2, true], [2, false]]) {
     const subjects = new Set();
     for (const differentSubject of [true, false]) {
       for (const exo of pool) {
         const gap = ranks.indexOf(exo.difficulty) - ranks.indexOf(levels.get(exo.subject));
-        if (Math.abs(gap) !== distance) continue;
+        if (Math.abs(gap) !== distance || !seen.has(exo.id) !== fresh) continue;
         if (differentSubject && subjects.has(exo.subject)) continue;
         const key = mode === 'piste' ? answer(exo).toLowerCase()
           : mode === 'intrus' ? exo.items.map((i) => i.label).sort().join('|') : exo.question;

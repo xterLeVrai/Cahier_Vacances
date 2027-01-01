@@ -575,11 +575,31 @@ export const GAME_LABELS = {
  */
 const DRAG = [
   ['[data-sort-item]', '[data-drop-category]', 'data-sort-item', true],
-  ['[data-pool-idx]', '.ordering-slots', 'data-pool-idx', false],
+  // « place » : la case visée reçoit un évènement, pour déposer sur n'importe quel numéro
+  ['[data-pool-idx]', '[data-slot]', 'data-pool-idx', 'place'],
+  ['[data-placed-pos]', '[data-slot], .ordering-pool', 'data-placed-pos', 'place'],
   ['[data-left]', '[data-right]', 'data-left', true],
   ['[data-letter]', '[data-drop="slots"]', 'data-letter', false],
   ['[data-coin]', '[data-drop="purse"]', 'data-coin', false]
 ];
+
+/** Case visée ; une étiquette déjà placée, lâchée hors des numéros, revient dans la réserve. */
+function dropTarget(zone, x, y, [, targetSel, attr]) {
+  const under = document.elementFromPoint(x, y);
+  return under?.closest(targetSel)
+    || (attr === 'data-placed-pos' && !under?.closest('.ordering-slots') ? zone.querySelector('.ordering-pool') : null);
+}
+
+/** Fait défiler la page quand on tient une étiquette près du haut ou du bas de l'écran. */
+function edgeScroll(getY) {
+  let frame = requestAnimationFrame(function step() {
+    const y = getY();
+    if (y < 80) scrollBy({ top: -7, behavior: 'instant' });
+    else if (y > innerHeight - 60) scrollBy({ top: 7, behavior: 'instant' });
+    frame = requestAnimationFrame(step);
+  });
+  return () => cancelAnimationFrame(frame);
+}
 
 export function enableDragAndDrop(zone) {
   let drag = null;
@@ -601,28 +621,34 @@ export function enableDragAndDrop(zone) {
         drag.ghost.classList.add('drag-ghost');
         drag.ghost.style.width = `${r.width}px`;
         document.body.appendChild(drag.ghost);
+        drag.stopScroll = edgeScroll(() => drag?.lastY ?? innerHeight / 2);
         sfx('pick');
       }
+      drag.lastY = ev.clientY;
       drag.ghost.style.left = `${ev.clientX}px`;
       drag.ghost.style.top = `${ev.clientY}px`;
       zone.querySelectorAll('.is-over').forEach((n) => n.classList.remove('is-over'));
-      document.elementFromPoint(ev.clientX, ev.clientY)?.closest(drag.rule[1])?.classList.add('is-over');
+      dropTarget(zone, ev.clientX, ev.clientY, drag.rule)?.classList.add('is-over');
     };
     const up = (ev) => {
       removeEventListener('pointermove', move);
       removeEventListener('pointerup', up);
       removeEventListener('pointercancel', up);
-      const { ghost, el: src, rule: [, targetSel, attr, selectFirst] } = drag;
+      const { ghost, el: src, rule, stopScroll } = drag;
+      const [, , attr, selectFirst] = rule;
       drag = null;
+      stopScroll?.();
       if (!ghost) return;
       ghost.remove();
       swallow = true;
       zone.querySelectorAll('.is-over').forEach((n) => n.classList.remove('is-over'));
-      const target = document.elementFromPoint(ev.clientX, ev.clientY)?.closest(targetSel);
+      const target = dropTarget(zone, ev.clientX, ev.clientY, rule);
       if (!target || ev.type === 'pointercancel') return;
       const keys = [...target.attributes].filter((a) => a.name.startsWith('data-'));
       const again = `[${attr}="${src.getAttribute(attr)}"]`;
-      if (!selectFirst) {
+      if (selectFirst === 'place') {
+        target.dispatchEvent(new CustomEvent('place', { detail: { ...src.dataset } }));
+      } else if (!selectFirst) {
         zone.querySelector(again)?.click();
       } else {
         const source = zone.querySelector(again);

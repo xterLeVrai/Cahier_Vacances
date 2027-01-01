@@ -1,6 +1,7 @@
 // Briques communes aux ateliers « Découvrir » : en-tête, onglets, quiz, rangements, classements.
 import { loadSave, saveState } from '../storage/saveManager.js';
 import { sfx } from './soundManager.js';
+import { stopSpeech } from './voices.js';
 import { burst } from './fx.js';
 import { escapeHtml } from './notebookDecor.js';
 
@@ -40,14 +41,14 @@ export function shell(container, { icon, title, intro, onBack, backLabel = '← 
     </section>`;
   const host = container.querySelector('.disc-body');
   const open = (i) => {
-    window.speechSynthesis?.cancel();
+    stopSpeech();
     container.querySelectorAll('[data-tab]').forEach((b) => b.setAttribute('aria-selected', String(Number(b.dataset.tab) === i)));
     // Une zone neuve par onglet : les animations de l'onglet quitté s'arrêtent d'elles-mêmes
     const body = document.createElement('div');
     host.replaceChildren(body);
     tabs[i].render(body);
   };
-  container.querySelector('.disc-back').addEventListener('click', () => { window.speechSynthesis?.cancel(); onBack(); });
+  container.querySelector('.disc-back').addEventListener('click', () => { stopSpeech(); onBack(); });
   container.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => { sfx('tick'); open(Number(b.dataset.tab)); }));
   open(start);
 }

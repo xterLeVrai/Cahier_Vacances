@@ -1,4 +1,5 @@
 /** 6e : ses propres cahiers, sans reprendre les exercices du CM2. */
+import { fitsGrade } from '../programme.js';
 import { MATHS, GEOMETRY } from './maths.js';
 import { BANK } from './bank.js';
 import { plusExercises } from '../bank/plus/index.js';
@@ -107,7 +108,7 @@ function generated(makers, icon, count) {
   const out = [];
   for (let i = 0; out.length < count && i < count * 30; i++) {
     const [question, good, wrong, explanation] = makers[i % makers.length]();
-    if (seen.has(question)) continue;
+    if (seen.has(question) || !fitsGrade({ subject: 'geometrie', question, choices: [good, ...wrong], explanation }, '6e')) continue;
     seen.add(question);
     const choices = shuffle([good, ...shuffle(wrong).slice(0, 3)]);
     out.push({ type: 'qcm', question, choices, answerIndex: choices.indexOf(good), explanation, hint: mathHint(question), illustration: icon });

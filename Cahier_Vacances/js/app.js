@@ -21,6 +21,7 @@ import { initAccess } from './ui/access.js';
 import { initFx } from './ui/fx.js';
 import { reduceMotion } from './ui/accessState.js';
 import { escapeHtml } from './ui/notebookDecor.js';
+import { stopSpeech } from './ui/voices.js';
 import { count } from './stats.js';
 
 const headerEl = document.getElementById('app-header');
@@ -147,7 +148,7 @@ async function show(screen, params) {
   currentRoute = { screen, params };
   document.documentElement.dataset.screen = screen;
   track(screen, params);
-  window.speechSynthesis?.cancel();
+  stopSpeech();
   renderHeader();
 
   // Un mot d'attente si l'écran met du temps à arriver (réseau lent)

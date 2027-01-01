@@ -16,6 +16,42 @@ const AFTER_CE2_ENGLISH = word('past simple|past tense|Present or past|comparati
 const SECOND_GROUP = word('(?:fin|chois|grand|rempl|réuss|obé|roug|applaud|bât|bond|guér|nourr)i(?:r|s|t|ssons|ssez|ssent|ssais|ssait|ssions|ssiez|ssaient|rai|ras|ra|rons|rez|ront)');
 const CONJUGATION = /conjug|imparfait|futur|présent|passé composé|verbe|\(\p{L}+ir\)/iu;
 
+// Programmes appliqués à la rentrée 2026 (français et maths : textes 2024 et 2025 ; histoire-géographie du CM1 : texte 2026)
+// CM1 : ni attribut, ni préposition, ni complément du nom, ni accord avec « avoir »
+const CM1_FRENCH = /attribut|prépositions?(?!\p{L})|complément du nom|quel groupe complète le nom|proposition|subordonnée|métaphore|complément de (?:temps|lieu|manière)|que j.ai (?:…|\.\.\.)|que Léa a/iu;
+// CM2 et avant : la relative et la complétive ne sont pas nommées
+const AFTER_CM2_FRENCH = /relative(?!\p{L}|ment)|complétive/iu;
+const AFTER_6E_FRENCH = /voix passive|subjonctif|bien qu.il|complétive|pronom adverbial/iu;
+// Seuls les critères de divisibilité par 2, 5 et 10 sont au programme, du CM1 à la 6e
+const DIVISIBLE = /divisible[^|]*par (?:\d+ et (?:par )?)?(?:3|9)(?!\d)|critère/i;
+const AVERAGE = /(?<!\p{L})moyennes?(?!\p{L})/iu;
+const VOLUME = /volume|m³|\d cubes|cubes de 1 cm|combien de cubes|(?:cm|dm|m) de haut/i;
+const TRIANGLE_AREA = /triangle[^|]*(?:base|hauteur) [^|]*aire|aire[^|]*triangle|triangle[^|]*aire|base × hauteur/i;
+const DEGREES = /\d\s?°(?!\s?C)/;
+// CM1 : aires par comptage de carreaux, en cm² seulement ; une seule part d'une quantité
+const CM1_MATHS = [/(?<!c)m²/, /\d,\d{3}(?!\d)/, /\/\s?1\s?000/, /(?:les|vaut|vaut :) [2-9]\/\d+ de \d/i, /km\/h/, /cordes? possible|plus longue corde/i, /quelles longueurs peut-on construire/i, /\d ?: ?\d[^|]*\d,\d/];
+const AREA = /(?<!\p{L})aires?(?!\p{L})/iu;
+// Histoire-géographie du CM1 : du Moyen Âge (XIe siècle) à 1789, puis se nourrir, se déplacer, communiquer
+const CM1_HISTORY = /gaul|vercing|alésia|(?<!\p{L})romaine?s?(?!\p{L})|pont du gard|aqueduc|thermes|clovis|charlemagne|capet|capétien|bouvines|saint louis|louis ix|jeanne d.arc|cent ans|croisade|nîmes|(?<!\d)(?:800|987|1214|1429|1453)(?!\d)/iu;
+const CM1_GEOGRAPHY = /fleuve|rivière|affluent|garonne|(?<!\p{L})rh(?:ône|in)(?!\p{L})|la seine|moselle|mont blanc|massif|les alpes|pyrénées|les vosges|préfecture|préfet|régions?(?! du monde)|départements?(?!\p{L})|périurb|pendulaire|agglomération|station d.épuration|cycle de l.eau|eaux usées|climat|palais-bourbon|désert chaud|capitale de|la réunion|usines/iu;
+
+// Classés en sciences par erreur : art médiéval, préhistoire, rois, société, géographie
+const MISPLACED_CM1 = /roman(?!\p{L}|t)|gothique|paléolithique|néolithique|préhisto|lascaux|clovis|jules césar|philippe auguste|gibraltar|puy de dôme|mont blanc|clergé|noblesse|tiers état|seigneur|colbert|vauban|molière|humanis|mont-saint|abbaye|cathédrale|versailles|renaissance|moyen âge/iu;
+// Sciences du CM1 (texte 2026) : ces notions sont désormais abordées au CM2. La dilatation et la fusion restent, en découverte.
+const CM1_SCIENCE = /circuit électrique|court-circuit|interrupteur|ampoule|(?<!\p{L})pile(?!\p{L})|conducteur|isolant|électricité|artère|veine|intestin|œsophage|suc gastrique|digestion|digestif|globule|circulation du sang|solstice|équinoxe|inclin|saisons?(?!\p{L})|tourne (?:autour|sur elle)|année bissextile|fossile|ammonite|dinosaure|séisme|volcan|tsunami|sismographe|énergies? (?:fossile|renouvelable|électrique|solaire|éolienne|hydraulique|non)|éolienne|barrage hydro|panneau solaire|réchauffement|effet de serre|climat/iu;
+// Sciences du CM2 (texte 2023) : ce qui est réservé à la 6e
+const CM2_SCIENCE = /78\s?%|21\s?%|diazote|gaz à effet de serre|plasma|globule|photosynthèse|inclin|pollinis|300\s?000|(?<!\p{L})volts?(?!\p{L})|ovule|spermatozoïde|cellule|bactéries? (?:du|lactique)|ferment|miscible|(?<!\p{L})vitesse|km\/h|saturé|masse volumique/iu;
+const MISPLACED_CM2 = /schengen|assemblée nationale|marseillaise|lisbonne|berlin|capitale|exode rural|guadeloupe|martinique|pendulaire|premier pouvoir|1er pouvoir|quel siècle|préfet|sénat/iu;
+// Anglais du primaire (A1) : prétérit, comparatif et superlatif relèvent du A2, donc de la 6e
+const PAST = '(?:went|saw|made|ate|bought|came|drank|took|wrote|did you|didn.t|was|were|wasn.t|weren.t|had|played|watched|visited|finished)';
+const AFTER_A1 = new RegExp('(?<![\\p{L}])' + PAST + '(?![\\p{L}])|prétérit|au passé|passé de|comparati|superlati|present perfect|past simple|(?:er|more \\p{L}+) than(?!\\p{L})|(?<!\\p{L})(?:biggest|tallest|smallest|oldest|the best|worst|the most)(?!\\p{L})|(?<!\\p{L})(?:would(?! (?:you )?like)|used to|have been|has been|going to|will)(?!\\p{L})', 'iu');
+const CM1_ENGLISH = new RegExp('(?<!\\p{L})(?:bigger|taller|smaller|older|better|worse|should)(?!\\p{L})', 'iu');
+
+/** Ce que l'élève doit savoir : la question et la bonne réponse, sans les mauvaises réponses. */
+function expectedText(exo) {
+  return exo.choices ? visibleText({ ...exo, choices: [exo.choices[exo.answerIndex]] }) : visibleText(exo);
+}
+
 /** Tout ce que l'élève lit ou doit répondre (pas l'indice ni l'explication). */
 function visibleText(exo) {
   const parts = [exo.question, exo.promptBefore, exo.promptAfter, exo.context, exo.statement, ...(exo.acceptedAnswers || []), ...(exo.choices || [])];
@@ -27,18 +63,44 @@ function visibleText(exo) {
 }
 
 export function fitsGrade(exo, grade) {
-  // La 6e a ses propres exercices : aucun filtre du primaire
-  if (grade === '6e') return true;
   const text = visibleText(exo);
   const numeric = exo.subject === 'maths' || exo.subject === 'logique';
+  const maths = numeric || exo.subject === 'geometrie';
+  if (maths && grade !== 'ce1' && (DIVISIBLE.test(text) || (numeric && AVERAGE.test(text)))) return false;
+  // La 6e a ses propres exercices : aucun autre filtre du primaire
+  if (grade === '6e') {
+    if (exo.subject === 'francais' && AFTER_6E_FRENCH.test(text)) return false;
+    return !(maths && (TRIANGLE_AREA.test(text) || /(?<!c)m³/.test(text) || /cm³[^|]* L(?!\p{L})|combien de litres[^|]*(?:pavé|cube|aquarium|cuve)/iu.test(text)));
+  }
   if (AFTER_CM.test(text)) return false;
+  if (grade === 'cm1' || grade === 'cm2') {
+    const expected = expectedText(exo);
+    if (exo.subject === 'sciences_hg') {
+      if (grade === 'cm1' && (CM1_HISTORY.test(expected) || MISPLACED_CM1.test(expected) || (CM1_SCIENCE.test(expected) && !/dilat|(?<!\p{L})fond(?!\p{L})|fusion/iu.test(expected)))) return false;
+      if (grade === 'cm2' && (CM2_SCIENCE.test(expected) || MISPLACED_CM2.test(expected))) return false;
+    }
+    if (exo.subject === 'anglais' && (AFTER_A1.test(expected) || (grade === 'cm1' && CM1_ENGLISH.test(expected)))) return false;
+  }
   if ((numeric || exo.subject === 'francais') && AFTER_CM_MATHS.test(text)) return false;
-  if (grade === 'cm2') return true;
+  if (grade === 'cm2' || grade === 'cm1') {
+    if (maths && (VOLUME.test(text) || TRIANGLE_AREA.test(text) || DEGREES.test(text.replace(/(?<!\d)90\s?°/g, '')))) return false;
+    if (exo.subject === 'francais' && AFTER_CM2_FRENCH.test(text)) return false;
+    // Au CM2, on distingue le temps, le lieu et la cause
+    if (exo.subject === 'francais' && /de manière/i.test(exo.choices?.[exo.answerIndex] || '')) return false;
+  }
+  if (grade === 'cm2') return !(maths && /vitesse|km\/h/i.test(text));
   if (CM2_ONLY.test(text)) return false;
   if (numeric) {
     const biggest = Math.max(0, ...(text.match(/\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+/g) || []).map((n) => Number(n.replace(/\s/g, ''))));
     if (biggest > (grade === 'ce1' ? 1000 : grade === 'ce2' ? 10000 : 999999)) return false;
     if (AFTER_CM1.test(text)) return false;
+  }
+  if (grade === 'cm1') {
+    if (maths && (CM1_MATHS.some((r) => r.test(text)) || DEGREES.test(text))) return false;
+    if (maths && AREA.test(text) && /\d\s?c?m(?![\p{L}²])|\d\s?cm²/u.test(text) && !/carreau|quadrillage/i.test(text)) return false;
+    if (exo.subject === 'francais' && CM1_FRENCH.test(text)) return false;
+    if (exo.subject === 'histoire_geo' && (CM1_HISTORY.test(text) || CM1_GEOGRAPHY.test(text))) return false;
+    return true;
   }
   if (grade !== 'ce2' && grade !== 'ce1') return true;
   if (AFTER_CE2.test(text)) return false;
@@ -92,11 +154,31 @@ function tidy(exo) {
   return copy;
 }
 
+// Au CM1, les compléments circonstanciels ne sont pas encore distingués entre eux
+const plainCircumstance = (v) => (typeof v === 'string' ? v.replace(/(complément circonstanciel) (?:de|d.)\s?(?:lieu|temps|manière|cause|but)/gi, '$1') : v);
+function mergeCircumstances(exo) {
+  const choices = [...new Set(exo.choices.map(plainCircumstance))];
+  if (choices.every((c, i) => c === exo.choices[i]) && choices.length === exo.choices.length) return exo;
+  const good = plainCircumstance(exo.choices[exo.answerIndex]);
+  for (const other of ['sujet', 'complément d’objet direct', 'verbe']) {
+    if (choices.length < 3 && !choices.some((c) => c.toLowerCase().includes(other))) choices.push(other);
+  }
+  return { ...exo, choices, answerIndex: choices.indexOf(good), explanation: plainCircumstance(exo.explanation) };
+}
+
 // Retire les paires hors programme d'une association, et les intrus absurdes d'un QCM
 function prune(exo, grade) {
+  if (grade === 'cm1' && exo.subject === 'francais' && exo.type === 'qcm') exo = mergeCircumstances(exo);
   if (exo.pairs) return { ...exo, pairs: exo.pairs.filter((p) => fitsGrade({ subject: exo.subject, pairs: [p] }, grade)) };
   if (exo.type === 'qcm') {
-    const choices = exo.choices.filter((c, i) => i === exo.answerIndex || !/prétérit de be/i.test(c));
+    const strict = ['francais', 'histoire_geo'].includes(exo.subject);
+    const choices = exo.choices.filter((c, i) => i === exo.answerIndex
+      || (!/prétérit de be/i.test(c) && (!strict || fitsGrade({ subject: exo.subject, choices: [c] }, grade))));
+    if (grade === 'cm1' && exo.subject === 'histoire_geo' && /^À quoi correspond/.test(exo.question || '')) {
+      for (const other of ['explore le Canada (1534)', 'atteint l\'Amérique en 1492', 'invente l\'imprimerie vers 1450']) {
+        if (choices.length < 4 && !choices.includes(other)) choices.push(other);
+      }
+    }
     if (choices.length >= 3) return { ...exo, choices, answerIndex: choices.indexOf(exo.choices[exo.answerIndex]) };
   }
   return exo;
@@ -106,6 +188,6 @@ export function applyProgramme(exercises, grade) {
   return exercises
     .map((exo) => prune(exo, grade))
     .filter((exo) => fitsGrade(exo, grade))
-    .map(tidy)
+    .map((exo) => (grade === '6e' ? exo : tidy(exo)))
     .filter((exo) => !exo.pairs || exo.pairs.length >= 3);
 }

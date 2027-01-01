@@ -143,7 +143,7 @@ export async function renderHubScreen(container, params, navigate) {
       <p class="lessons-note">Des leçons courtes, rédigées avec une IA et pas encore relues par un enseignant.</p>
       ${gradeData.subjects.map((subj) => {
         const list = expertLessonsFor(grade, subj.id);
-        return list.length ? `<div style="${notebookThemeStyle(subj.id)}"><h3 class="expert-title">${subj.icon} ${escapeHtml(subj.name)}</h3>${list.map((l) => lessonItem(l, { listen: subj.id !== 'anglais' })).join('')}</div>` : '';
+        return list.length ? `<div style="${notebookThemeStyle(subj.id)}"><h3 class="expert-title">${subj.icon} ${escapeHtml(subj.name)}</h3>${list.map((l) => lessonItem(l, { subject: subj.id })).join('')}</div>` : '';
       }).join('')}
     </details>
 

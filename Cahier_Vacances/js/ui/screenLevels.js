@@ -33,7 +33,7 @@ function expertHtml(grade, subjectId) {
   const lessons = expertLessonsFor(grade, subjectId);
   if (!lessons.length) return '';
   return `<h3 class="expert-title">🚀 Pour le Défi expert</h3>
-    ${lessons.map((l) => lessonItem(l, { listen: subjectId !== 'anglais' })).join('')}`;
+    ${lessons.map((l) => lessonItem(l, { subject: subjectId })).join('')}`;
 }
 
 function lessonsHtml(grade, subjectId, gradeData) {
@@ -47,7 +47,7 @@ function lessonsHtml(grade, subjectId, gradeData) {
     <h2 id="lessons-title">📖 Les leçons</h2>
     <p class="lessons-note">${lessons.length} leçons : lis-en une, réponds à la petite question, puis entraîne-toi.</p>
     ${lessons.map((l) => lessonItem(l, {
-      listen: subjectId !== 'anglais',
+      subject: subjectId,
       extra: (l.clocks.length ? `<div class="lesson-clocks">${l.clocks.map(clockHtml).join('')}</div><p class="lessons-note">Petite aiguille en rouge, grande aiguille en bleu.</p><button type="button" class="btn-primary btn-sm lesson-practice">🖐️ Je m’entraîne avec l’horloge</button>` : '') + train(l)
     })).join('')}
     ${expertHtml(grade, subjectId)}

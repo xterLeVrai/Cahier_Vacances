@@ -1122,6 +1122,33 @@
   color: var(--text-muted);
 }
 
+.ordering-slot.is-empty:not(:disabled) {
+  cursor: pointer;
+}
+
+.ordering-slot.is-target,
+.ordering-slot.is-over {
+  border-color: var(--subject-color, var(--brand-orange));
+  border-style: solid;
+  background: var(--subject-soft, #fff0e2);
+  color: var(--text-primary);
+}
+
+.ordering-label,
+.ordering-empty-label {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Poignée : seul endroit où le doigt déplace l'étiquette, pour garder le défilement de la page */
+.ordering-grip {
+  margin: -8px -14px -8px 0;
+  padding: 10px 16px;
+  color: var(--text-muted);
+  touch-action: none;
+  cursor: grab;
+}
+
 .ordering-slot.is-filled {
   cursor: pointer;
   transition: all var(--transition-fast);

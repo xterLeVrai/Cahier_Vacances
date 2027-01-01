@@ -19,13 +19,20 @@ import cm2 from './cm2.js';
 import sixieme from './sixieme.js';
 import ce2b from './ce2b.js';
 import cm1b from './cm1b.js';
+import cm1c from './cm1c.js';
 import cm2b from './cm2b.js';
 import sixiemeb from './sixiemeb.js';
 import mots from './mots.js';
 import grammaire from './grammaire.js';
 import matiere from './matiere.js';
+import suiteCe from './suite-ce.js';
+import suiteCm1 from './suite-cm1.js';
+import suiteCm2 from './suite-cm2.js';
+import suite6e from './suite-6e.js';
 
-const SOURCES = { ce1, ce2: ce2 + '\n' + ce2b, cm1: cm1 + '\n' + cm1b, cm2: cm2 + '\n' + cm2b, '6e': sixieme + '\n' + sixiemeb };
+const SOURCES = { ce1, ce2: ce2 + '\n' + ce2b, cm1: cm1 + '\n' + cm1b + '\n' + cm1c, cm2: cm2 + '\n' + cm2b, '6e': sixieme + '\n' + sixiemeb };
+// Toujours ajoutées en dernier : les numéros des questions existantes ne changent pas.
+const SUITE = { ...suiteCe, cm1: suiteCm1, cm2: suiteCm2, '6e': suite6e };
 const ICONS = { francais: '📖', maths: '🔢', geometrie: '📐', histoire_geo: '🗺️', sciences_hg: '🔬', anglais: '🇬🇧', emc: '⚖️', logique: '🧩', musique: '🎵', arts: '🎨', sante: '🤸', nature: '🌱' };
 const DEFAULT_HINTS = {
   matching: 'Commence par la paire dont tu es sûr, puis procède par élimination.',
@@ -128,15 +135,19 @@ export function plusExercises(grade) {
   let difficulty = '';
   let hint = '';
   let notion = ''; // « !rubrique » : questions du jeux « Les mots en famille » et « La grammaire en jeu » (g-…)
+  let tables = 0;
   const count = {}; // une même rubrique peut revenir plus bas dans le fichier
-  for (const raw of `${SOURCES[grade] || ''}\n${mots[grade] || ''}\n${grammaire[grade] || ''}\n${matiere[grade] || ''}`.split('\n')) {
+  for (const raw of `${SOURCES[grade] || ''}\n${mots[grade] || ''}\n${grammaire[grade] || ''}\n${matiere[grade] || ''}\n${SUITE[grade] || ''}`.split('\n')) {
     const line = raw.trim();
     if (!line) continue;
     if (line[0] === '@') { [subject, difficulty] = line.slice(1).split(' '); hint = ''; notion = ''; continue; }
     if (line[0] === '!') { notion = line.slice(1).trim(); continue; }
     if (line[0] === '#') { hint = line.slice(1).trim(); continue; }
     const key = `${subject}-${difficulty}`;
-    for (const exo of line.startsWith('F|') ? parseTable(line) : [parseLine(line, ICONS[subject])]) {
+    const table = line.startsWith('F|');
+    if (table) tables++;
+    for (const exo of table ? parseTable(line) : [parseLine(line, ICONS[subject])]) {
+      if (table) exo.family = 'table-' + tables;
       count[key] = (count[key] || 0) + 1;
       const ownHint = exo.type === 'qcm' || exo.type === 'fill_blank' ? hint : '';
       out.push({ id: `plus-${grade}-${key}-${count[key]}`, subject, difficulty, hint: ownHint || DEFAULT_HINTS[exo.type], illustration: ICONS[subject], ...(notion && { notion }), ...exo });

@@ -23,7 +23,25 @@ sciences_hg|Où va l’eau d’une flaque qui sèche ?|dans l’air, sous forme 
 histoire_geo|Combien de mois y a-t-il dans deux années ?|24|12|14|20|12 + 12 = 24.
 histoire_geo|Ton dos est au nord. Vers où regardes-tu ?|vers le sud|vers le nord|vers l’est|vers l’ouest|Le sud est à l’opposé du nord.
 anglais|Que veut dire « I have two cats » ?|J’ai deux chats|Je vois deux chiens|J’aime les chats|J’ai dix chats|two = 2, cats = des chats.
-anglais|Que répondre à « What’s your name? » ?|My name is Lina.|I am seven.|I am fine.|I like milk.|On demande ton prénom.`;
+anglais|Que répondre à « What’s your name? » ?|My name is Lina.|I am seven.|I am fine.|I like milk.|On demande ton prénom.
+maths|Un escargot avance de 4 cm, puis de 4 cm, puis de 4 cm. Quelle distance a-t-il parcourue ?|12 cm|8 cm|16 cm|44 cm|3 × 4 = 12 cm.
+maths|Je suis un nombre entre 30 et 40. Mes deux chiffres sont pareils. Qui suis-je ?|33|30|44|39|33 s’écrit avec deux fois le chiffre 3.
+maths|Quel nombre est juste avant 200 ?|199|201|190|100|200 − 1 = 199.
+maths|Lina partage 12 cerises entre 3 amis, à parts égales. Combien en reçoit chacun ?|4|3|9|6|3 × 4 = 12.
+maths|Un livre coûte 7 €. Combien coûtent deux livres ?|14 €|9 €|12 €|17 €|7 + 7 = 14 €.
+maths|Il y a 18 enfants dans le bus. 6 descendent, 4 montent. Combien sont-ils ?|16|12|28|8|18 − 6 = 12, puis 12 + 4 = 16.
+maths|Combien faut-il ajouter à 65 pour arriver à 100 ?|35|45|25|165|65 + 35 = 100.
+geometrie|Combien de sommets ont ensemble deux triangles séparés ?|6|3|8|4|3 + 3 = 6.
+geometrie|Une ficelle mesure 20 cm. On la coupe au milieu. Combien mesure chaque morceau ?|10 cm|20 cm|5 cm|40 cm|La moitié de 20 est 10.
+francais|Quel mot vient en premier dans le dictionnaire ?|balai|ballon|banane|bateau|On compare lettre par lettre : « bala » vient avant « ball ».
+francais|Combien de syllabes entends-tu dans « pantalon » ?|3|2|4|8|pan-ta-lon.
+francais|Quel est le contraire de « monter » ?|descendre|grimper|sauter|marcher|On monte l’escalier, puis on le descend.
+logique|Continue : lundi, mercredi, vendredi, …|dimanche|samedi|jeudi|mardi|On saute un jour à chaque fois.
+logique|Continue : 20, 18, 16, 14, …|12|13|10|15|On enlève 2 à chaque fois.
+logique|Dans une boîte, il y a 2 billes rouges et 5 billes bleues. J’en prends une sans regarder. Quelle couleur est la plus probable ?|bleue|rouge|verte|jaune|Il y a plus de billes bleues.
+sciences_hg|Quel animal sort d’un œuf ?|le canard|le chien|la vache|le lapin|La cane pond des œufs.
+histoire_geo|Après-demain, nous serons jeudi. Quel jour sommes-nous ?|mardi|mercredi|lundi|samedi|Mardi, puis mercredi, puis jeudi.
+histoire_geo|Quelle saison vient deux saisons après le printemps ?|l’automne|l’été|l’hiver|le printemps|Printemps, été, automne.`;
 
 const ce2 = `
 maths|Je pense à un nombre. Je le double, puis j’ajoute 10 : j’obtiens 50. Quel est ce nombre ?|20|30|25|40|On remonte : 50 − 10 = 40, puis la moitié de 40 est 20.
@@ -49,7 +67,25 @@ sciences_hg|Lequel de ces animaux est un mammifère ?|la baleine|le requin|le ma
 histoire_geo|Lequel est le plus ancien ?|les peintures de la grotte de Lascaux|les châteaux forts|la prise de la Bastille|le couronnement de Charlemagne|Les peintures de Lascaux datent de la Préhistoire.
 histoire_geo|Combien de siècles y a-t-il dans un millénaire ?|10|100|1 000|5|Un siècle dure 100 ans, un millénaire 1 000 ans.
 anglais|Que veut dire « There are twelve months in a year » ?|Il y a douze mois dans une année|Il y a douze jours dans une semaine|J’ai douze ans|Il y a douze semaines en été|« month » veut dire mois et « year » année.
-anglais|Que répondre à « How old are you? » ?|I am eight.|I am fine.|I am Léo.|I like apples.|La question demande l’âge.`;
+anglais|Que répondre à « How old are you? » ?|I am eight.|I am fine.|I am Léo.|I like apples.|La question demande l’âge.
+maths|Quel nombre multiplié par lui-même donne 49 ?|7|9|6|8|7 × 7 = 49.
+maths|Un paquet contient 12 gâteaux. Combien y en a-t-il dans 5 paquets ?|60|17|50|72|5 × 12 = 60.
+maths|Je dépense 3 € par jour pendant une semaine. Il me reste 9 €. Combien avais-je au départ ?|30 €|21 €|12 €|39 €|7 × 3 = 21 €, puis 21 + 9 = 30 €.
+maths|Combien de minutes y a-t-il dans 2 heures et quart ?|135|120|145|225|2 × 60 = 120, puis 120 + 15 = 135.
+maths|Quel est le plus petit nombre à trois chiffres tous différents ?|102|100|123|111|Le premier chiffre ne peut pas être 0 : 1, puis 0, puis 2.
+maths|Un ruban de 1 m est coupé en morceaux de 20 cm. Combien de morceaux obtient-on ?|5|20|4|10|1 m = 100 cm et 5 × 20 = 100.
+maths|Dans une ferme, 4 vaches et 3 poules. Combien de pattes en tout ?|22|14|28|20|4 × 4 = 16 et 3 × 2 = 6 : 16 + 6 = 22.
+geometrie|Un triangle a trois côtés de 6 cm. Quel est son périmètre ?|18 cm|12 cm|36 cm|9 cm|3 × 6 = 18 cm.
+geometrie|On assemble deux carrés identiques côte à côte. Quelle figure obtient-on ?|un rectangle|un triangle|un cercle|un carré|Sa longueur vaut deux fois sa largeur.
+francais|Quel mot vient en dernier dans le dictionnaire ?|prune|poire|pomme|prairie|Les lettres « pru » viennent après « pra » et « po ».
+francais|Dans « Hier, Zoé rangeait sa chambre. », à quel temps est le verbe ?|à l’imparfait|au présent|au futur|au passé composé|La terminaison -ait marque l’imparfait.
+francais|Que signifie « donner sa langue au chat » ?|renoncer à deviner|se taire toute la journée|nourrir un animal|dire un mensonge|On le dit quand on ne trouve pas la réponse.
+logique|Continue la suite : 50, 45, 41, 38, …|36|35|37|34|On enlève 5, puis 4, puis 3, puis 2.
+logique|Quatre amis se serrent tous la main, une seule fois chacun avec chacun. Combien de poignées de main ?|6|4|8|12|3 + 2 + 1 = 6.
+sciences_hg|Une plante est dans le noir depuis deux semaines. Comment deviennent ses feuilles ?|jaunes et pâles|plus vertes|bleues|plus épaisses|Sans lumière, la plante ne peut plus bien se nourrir.
+histoire_geo|Un événement a eu lieu il y a deux siècles. Combien d’années cela fait-il ?|200|20|2 000|102|Un siècle dure 100 ans.
+anglais|Que veut dire « My brother is ten and I’m eight » ?|mon frère a dix ans et moi huit|j’ai dix ans et mon frère huit|j’ai dix frères|mon frère a huit ans|En anglais, on dit l’âge avec « to be ».
+emc|Pourquoi le maire ne peut-il pas dépenser l’argent de la commune pour lui ?|cet argent est à tous les habitants|il en a déjà trop|la banque est fermée|il l’a oublié|C’est de l’argent public, utilisé pour l’intérêt général.`;
 
 const cm1 = `
 maths|Un lot de 6 yaourts coûte 2,40 €. Quel est le prix d’un yaourt ?|0,40 €|0,60 €|4 €|0,24 €|240 centimes partagés en 6 font 40 centimes.
@@ -70,10 +106,28 @@ logique|Continue la suite : 2, 3, 5, 8, 12, …|17|16|15|20|On ajoute 1, puis 2,
 logique|Un escargot grimpe un mur de 5 m. Le jour il monte de 3 m, la nuit il glisse de 2 m. Quel jour atteint-il le sommet ?|le 3e jour|le 5e jour|le 2e jour|le 4e jour|Le troisième matin il est à 2 m, et 2 + 3 = 5 : il est arrivé.
 sciences_hg|Pourquoi un glaçon flotte-t-il sur l’eau ?|à volume égal, la glace est plus légère que l’eau liquide|la glace est plus chaude que l’eau|la glace contient de l’huile|l’eau sous le glaçon est solide|En gelant, l’eau prend plus de place pour la même masse.
 sciences_hg|Dans herbe → sauterelle → oiseau, si les oiseaux disparaissent, que risque-t-il d’arriver d’abord ?|les sauterelles deviennent plus nombreuses|les sauterelles disparaissent|l’herbe devient plus abondante|rien ne change|Les sauterelles ont moins d’ennemis et mangent alors plus d’herbe.
-histoire_geo|Combien d’années environ séparent Alésia (52 av. J.-C.) du couronnement de Charlemagne (800) ?|environ 850 ans|environ 750 ans|environ 1 000 ans|environ 500 ans|On additionne : 52 + 800, soit environ 850 ans.
-histoire_geo|Dans quel siècle se trouve l’année 987 ?|le Xe siècle|le IXe siècle|le XIe siècle|le XIIe siècle|Le Xe siècle va de 901 à 1000.
+histoire_geo|Sur un plan, 1 cm représente 50 m. Deux places sont séparées de 6 cm. Quelle est la distance réelle ?|300 m|56 m|30 m|3 000 m|6 × 50 = 300 m.
+histoire_geo|Combien de siècles y a-t-il dans un millénaire et demi ?|15|10|12|150|Un millénaire compte 10 siècles, un demi-millénaire 5 siècles.
 anglais|Comment dit-on « Elle a les yeux bleus. » ?|She has got blue eyes.|She is blue eyes.|She have got blue eyes.|She has got eyes blues.|Avec « she », on dit « has got » ; l’adjectif se place avant le nom.
-emc|Que signifie « le vote est secret » ?|chacun fait son choix sans que les autres le voient|on ne dit jamais qui a gagné|seuls quelques habitants peuvent voter|la date du vote est cachée|Le secret protège la liberté de choisir.`;
+emc|Que signifie « le vote est secret » ?|chacun fait son choix sans que les autres le voient|on ne dit jamais qui a gagné|seuls quelques habitants peuvent voter|la date du vote est cachée|Le secret protège la liberté de choisir.
+maths|Quel nombre, multiplié par 25, donne 1 000 ?|40|25|400|4|4 × 25 = 100, donc 40 × 25 = 1 000.
+maths|Un ticket coûte 4,50 €. Combien coûtent 6 tickets ?|27 €|24 €|24,50 €|30 €|6 × 4 = 24 et 6 × 0,50 = 3 : 27 €.
+maths|Dans une ferme, 10 têtes et 28 pattes : des poules et des lapins. Combien de lapins ?|4|6|5|7|10 poules auraient 20 pattes. Il en manque 8 : 4 lapins.
+maths|Quelle fraction est égale à 1/2 ?|5/10|2/5|1/4|3/5|5 est la moitié de 10.
+maths|Un robinet perd 2 L d’eau par heure. Combien perd-il en une journée entière ?|48 L|24 L|12 L|20 L|24 × 2 = 48 L.
+maths|Combien y a-t-il de dizaines entières dans 3 472 ?|347|7|34|3 470|3 472 = 347 × 10 + 2.
+maths|La moitié d’un nombre est 35. Quel est le double de ce nombre ?|140|70|105|35|Le nombre est 70 et son double 140.
+geometrie|Un carré a un périmètre de 36 cm. Quelle est son aire ?|81 cm²|36 cm²|72 cm²|144 cm²|Le côté mesure 36 ÷ 4 = 9 cm ; 9 × 9 = 81 cm².
+geometrie|Combien d’axes de symétrie a un carré ?|4|2|1|8|Ses deux diagonales et les deux droites passant par les milieux des côtés.
+geometrie|Un quadrilatère a quatre côtés égaux, mais pas d’angle droit. Quel est son nom ?|un losange|un rectangle|un carré|un trapèze rectangle|Un losange a quatre côtés de même longueur.
+francais|Quel mot est un adverbe ?|lentement|lenteur|lent|ralentir|Il dit comment se fait l’action.
+francais|Que signifie « prendre ses jambes à son cou » ?|s’enfuir en courant|faire de la gymnastique|tomber|se reposer|C’est une expression au sens figuré.
+francais|Dans « Je les ai vus hier. », que remplace « les » ?|des personnes ou des choses déjà citées|le mot « hier »|le verbe|un lieu|« Les » est ici un pronom personnel.
+logique|Continue la suite : 1, 4, 9, 16, …|25|20|24|32|1 × 1, 2 × 2, 3 × 3, 4 × 4, puis 5 × 5.
+logique|Il y a 3 pulls et 4 pantalons. Combien de tenues différentes peut-on former ?|12|7|9|16|3 × 4 = 12.
+sciences_hg|On laisse de l’eau salée au soleil jusqu’à ce qu’il n’y ait plus d’eau. Que reste-t-il ?|le sel|rien|du sable|du sucre|L’eau s’évapore, le sel reste.
+anglais|Que veut dire « He can’t swim but he can ride a bike » ?|il ne sait pas nager mais il sait faire du vélo|il nage et fait du vélo|il ne sait rien faire|il n’aime pas nager|« Can’t » exprime ce que l’on ne sait pas faire.
+emc|Pourquoi deux élèves peuvent-ils recevoir une aide différente ?|chacun n’a pas les mêmes besoins|l’un est le préféré|c’est toujours injuste|la règle est tirée au sort|Être juste, c’est aussi tenir compte des besoins.`;
 
 const cm2 = `
 maths|Un pull à 40 € est soldé à −25 %. Quel est son nouveau prix ?|30 €|15 €|25 €|35 €|25 % de 40 € font 10 €.
@@ -98,7 +152,24 @@ histoire_geo|Combien d’années séparent 1789 de l’abolition de l’esclavag
 histoire_geo|Quelle est la capitale de l’Australie ?|Canberra|Sydney|Melbourne|Auckland|Sydney est la plus connue, mais la capitale est Canberra.
 anglais|Quelle phrase est au passé ?|We went to the zoo.|We go to the zoo.|We are going to the zoo.|We will go to the zoo.|« went » est le prétérit de « go ».
 anglais|Que veut dire « She is taller than her brother. » ?|Elle est plus grande que son frère.|Elle est aussi grande que son frère.|Elle est la plus grande de la famille.|Son frère est plus grand qu’elle.|« taller than » veut dire « plus grand que ».
-emc|Quel principe protège la liberté de croire ou de ne pas croire, à l’école publique comme ailleurs ?|la laïcité|la majorité|la solidarité|la parité|La laïcité protège la liberté de conscience.`;
+emc|Quel principe protège la liberté de croire ou de ne pas croire, à l’école publique comme ailleurs ?|la laïcité|la majorité|la solidarité|la parité|La laïcité protège la liberté de conscience.
+maths|Un article à 80 € est soldé à −10 %. Combien économise-t-on ?|8 €|10 €|72 €|18 €|10 % de 80 € = 8 €.
+maths|Quel est le plus petit nombre entier qui a 5 comme chiffre des centaines et qui est divisible par 9 ?|504|500|509|594|5 + 0 + 4 = 9 : 504 est divisible par 9, et aucun entier de 500 à 503 ne l’est.
+maths|6 stylos coûtent 9 €. Combien coûtent 10 stylos ?|15 €|13 €|90 €|12 €|Un stylo coûte 1,50 € ; 10 × 1,50 = 15 €.
+maths|Calcule : 0,25 × 16.|4|40|0,4|8|Prendre 0,25 fois un nombre, c’est en prendre le quart.
+maths|Il reste les 2/5 d’un trajet de 150 km. Quelle distance a déjà été parcourue ?|90 km|60 km|75 km|30 km|2/5 de 150 = 60 km, donc 150 − 60 = 90 km.
+maths|Combien de nombres entiers y a-t-il de 15 à 40, en comptant 15 et 40 ?|26|25|24|27|40 − 15 + 1 = 26.
+geometrie|On recouvre un sol de 4 m sur 3 m avec des carreaux de 50 cm de côté. Combien en faut-il ?|48|12|24|60|8 carreaux sur la longueur, 6 sur la largeur : 8 × 6 = 48.
+geometrie|Un rectangle a une aire de 60 cm² et une longueur de 12 cm. Quel est son périmètre ?|34 cm|17 cm|24 cm|72 cm|Largeur : 60 ÷ 12 = 5 cm ; 2 × (12 + 5) = 34 cm.
+geometrie|Combien d’arêtes a une pyramide à base carrée ?|8|5|6|12|4 arêtes à la base et 4 qui montent au sommet.
+francais|Quelle phrase est à la voix passive ?|La souris est mangée par le chat.|Le chat mange la souris.|Le chat est parti.|La souris est petite.|Le sujet « la souris » subit l’action.
+francais|Que signifie « être sur un petit nuage » ?|être très heureux|avoir la tête qui tourne|être en avion|être très fatigué|C’est une image du bonheur.
+francais|Dans « Il pleut. », que désigne « Il » ?|rien de précis|un garçon|le ciel|un nuage|C’est un verbe impersonnel : « Il » ne remplace aucun nom.
+logique|Une bouteille et son bouchon coûtent 11 €. La bouteille coûte 10 € de plus que le bouchon. Combien coûte le bouchon ?|0,50 €|1 €|10 €|1,50 €|0,50 € + 10,50 € = 11 €, et la différence est bien 10 €.
+logique|Continue la suite : 2, 6, 18, 54, …|162|108|72|216|On multiplie par 3 à chaque fois.
+sciences_hg|Pourquoi voit-on l’éclair avant d’entendre le tonnerre ?|la lumière va beaucoup plus vite que le son|le tonnerre part plus tard|l’œil est plus près|le vent retient le bruit|Le son parcourt environ 340 m par seconde dans l’air, la lumière environ 300 000 km.
+anglais|Que veut dire « Turn left after the bridge » ?|tourne à gauche après le pont|tourne à droite avant le pont|traverse le pont tout droit|reste sur le pont|« Left » : gauche ; « bridge » : pont.
+emc|Une photo choquante circule sans auteur ni date. Quel est le bon réflexe ?|chercher d’où elle vient avant d’y croire|la partager vite|l’imprimer|la modifier|Une image peut être ancienne, truquée ou sortie de son contexte.`;
 
 const sixieme = `
 maths|Calcule : 5 + 3 × (12 − 4 × 2).|17|32|64|29|Dans la parenthèse : 12 − 8 = 4. Puis 5 + 3 × 4 = 17.
@@ -119,7 +190,27 @@ histoire_geo|Pourquoi dit-on que la démocratie d’Athènes était limitée ?|l
 sciences_hg|On dissout 10 g de sel dans 100 g d’eau. Quelle est la masse du mélange ?|110 g|100 g|90 g|105 g|La masse se conserve : le sel est toujours là.
 sciences_hg|Que fait un panneau solaire photovoltaïque ?|il transforme la lumière en électricité|il transforme l’électricité en lumière|il stocke la pluie|il fabrique du gaz|Un panneau solaire thermique, lui, chauffe de l’eau.
 anglais|Complète : « Look! It … . »|is raining|rains|rain|rained|« Look! » montre que cela se passe maintenant.
-anglais|Complète : « Did you … your homework? »|do|did|does|done|Après « did », le verbe reste à la base.`;
+anglais|Complète : « Did you … your homework? »|do|did|does|done|Après « did », le verbe reste à la base.
+maths|Calcule : 2,5 × 4 × 1,7.|17|10,7|170|8,2|2,5 × 4 = 10, puis 10 × 1,7 = 17.
+maths|Quel nombre faut-il mettre : 3/5 = …/20 ?|12|15|18|9|On multiplie par 4 : 3 × 4 = 12.
+maths|Un sac contient 3 boules rouges et 5 vertes. Quelle est la probabilité de tirer une rouge ?|3/8|3/5|1/3|5/8|3 boules rouges sur 8 au total.
+maths|Une carte est à l’échelle 1/100 000. Combien de kilomètres représentent 5 cm ?|5 km|50 km|0,5 km|500 km|5 × 100 000 = 500 000 cm = 5 km.
+maths|La somme de deux nombres est 50 et leur différence est 12. Quel est le plus grand ?|31|38|19|25|31 + 19 = 50 et 31 − 19 = 12.
+maths|Combien font les 3/4 de 2/3 d’un gâteau ?|la moitié du gâteau|5/7 du gâteau|le quart du gâteau|le gâteau entier|2/3, c’est 4 parts de 1/6. On en garde 3 : 3/6, soit la moitié.
+geometrie|Un triangle a des angles de 48° et 67°. Combien mesure le troisième ?|65°|75°|115°|55°|180 − 48 − 67 = 65.
+geometrie|Un disque a un diamètre de 8 cm. À quelle distance du centre se trouvent les points de son bord ?|4 cm|8 cm|16 cm|2 cm|C’est le rayon, la moitié du diamètre.
+geometrie|Combien de cubes de 1 cm d’arête remplissent une boîte de 6 cm sur 4 cm sur 3 cm ?|72|13|24|144|6 × 4 × 3 = 72.
+geometrie|Combien d’axes de symétrie a un triangle équilatéral ?|3|1|0|6|Chaque axe passe par un sommet et le milieu du côté opposé.
+francais|« Il est fort comme un lion. » : quelle figure de style ?|une comparaison|une personnification|une énumération|une répétition|Le mot « comme » relie les deux éléments.
+francais|Complète au passé simple : « Ulysse … le cyclope. » (verbe vaincre)|vainquit|vainca|vaincit|vainquait|Vaincre au passé simple : il vainquit.
+francais|Que signifie « le talon d’Achille » ?|un point faible|une chaussure antique|une grande force|un pas rapide|Selon la légende, Achille n’était vulnérable qu’au talon.
+histoire_geo|Combien d’années séparent l’an 100 avant J.-C. de l’an 50 avant J.-C. ?|50|150|100|49|Avant J.-C., les années se comptent à rebours : 100 − 50 = 50.
+histoire_geo|Pourquoi l’agriculture change-t-elle la vie au Néolithique ?|on peut s’installer au même endroit|on n’a plus besoin d’eau|on arrête de fabriquer des outils|les villes disparaissent|Produire sa nourriture permet de former des villages.
+sciences_hg|Une voiture roule à 60 km/h. Quelle distance parcourt-elle en 20 minutes ?|20 km|3 km|40 km|12 km|20 minutes, c’est un tiers d’heure : 60 ÷ 3 = 20 km.
+sciences_hg|Un objet de 50 g est fondu sans perte. Quelle est sa masse une fois liquide ?|50 g|moins de 50 g|plus de 50 g|0 g|La masse se conserve pendant un changement d’état.
+logique|Continue la suite : 1, 3, 7, 15, 31, …|63|47|62|45|On double, puis on ajoute 1.
+logique|Un nénuphar double de surface chaque jour. Il couvre l’étang en 30 jours. Quand en couvrait-il la moitié ?|le 29e jour|le 15e jour|le 28e jour|le 20e jour|La veille, il était deux fois plus petit.
+anglais|Complète : « She … to Paris last summer. »|went|goes|go|gone|« Last summer » demande le prétérit de « go ».`;
 
 const BANKS = { ce1, ce2, cm1, cm2, '6e': sixieme };
 

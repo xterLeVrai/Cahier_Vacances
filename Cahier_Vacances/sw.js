@@ -70,12 +70,13 @@ const ASSETS_TO_CACHE = [
   './js/engine/doublons.js',
   './js/engine/doublonsListe.js',
   './js/engine/bank/plus/ce2b.js',
-  './js/engine/bank/plus/cm1b.js',
+  './js/engine/bank/plus/cm1b.js', './js/engine/bank/plus/cm1c.js',
   './js/engine/bank/plus/cm2b.js',
   './js/engine/bank/plus/sixiemeb.js',
   './js/engine/bank/plus/mots.js',
   './js/engine/bank/plus/grammaire.js',
   './js/engine/bank/plus/matiere.js',
+  './js/engine/bank/plus/suite-ce.js', './js/engine/bank/plus/suite-cm1.js', './js/engine/bank/plus/suite-cm2.js', './js/engine/bank/plus/suite-6e.js',
   './js/engine/puzzleModes.js',
   './js/ui/puzzleGames.js',
   './js/engine/lessons.js',
@@ -187,6 +188,7 @@ const ASSETS_TO_CACHE = [
   './js/ui/companion.js',
   './js/engine/corpus.js',
   './js/ui/speech.js',
+  './js/ui/voices.js',
   './js/engine/extraFacts.js',
   './js/engine/garden.js',
   './js/ui/screenGarden.js',
@@ -195,7 +197,9 @@ const ASSETS_TO_CACHE = [
   './assets/sounds/drum/C3.mp3',
   ...'albatros allee automne boheme ciel cigale corbeau demain grenouille lievre lionrat mirabeau printemps raisins saadi saltimbanques semailles sensation'.split(' ').map((p) => `./assets/sounds/poemes/${p}.mp3`),
   ...'animals dog cat horse cow pig sheep hen duck rabbit fish bird mouse food apple banana strawberry bread cheese egg carrot milk water cake rice ice-cream school book pen pencil ruler bag chair scissors computer colours red blue green yellow orange purple black white brown weather sun rain snow wind cloud rainbow storm body head eye ear nose mouth hand foot tooth transport bike car bus train plane boat numbers one two three four five six seven eight nine ten'
-    .split(' ').map((w) => `./assets/sounds/en/${w}.mp3`)
+    .split(' ').map((w) => `./assets/sounds/en/${w}.mp3`),
+  ...'allegro adagio andante largo presto vivace moderato piano forte pianissimo fortissimo mezzo-forte mezzo-piano crescendo decrescendo diminuendo legato staccato pizzicato a-cappella tutti ostinato'
+    .split(' ').map((w) => `./assets/sounds/it/${w}.mp3`)
 ];
 
 const isSound = (url) => url.includes('/sounds/');

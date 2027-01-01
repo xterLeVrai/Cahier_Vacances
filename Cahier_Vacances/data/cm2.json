@@ -11868,7 +11868,7 @@
       "type": "fill_blank",
       "subject": "anglais",
       "difficulty": "difficile",
-      "question": "Écris le nombre ordinal « 1er » (first) en toutes lettres.",
+      "question": "Écris le nombre ordinal « 1er » en toutes lettres, en anglais.",
       "promptBefore": "January is the ",
       "promptAfter": " month of the year.",
       "acceptedAnswers": [
@@ -11931,7 +11931,7 @@
       "type": "fill_blank",
       "subject": "anglais",
       "difficulty": "difficile",
-      "question": "Écris le nombre ordinal « 2e » (second) en toutes lettres.",
+      "question": "Écris le nombre ordinal « 2e » en toutes lettres, en anglais.",
       "promptBefore": "February is the ",
       "promptAfter": " month of the year.",
       "acceptedAnswers": [
@@ -11994,7 +11994,7 @@
       "type": "fill_blank",
       "subject": "anglais",
       "difficulty": "difficile",
-      "question": "Écris le nombre ordinal « 3e » (third) en toutes lettres.",
+      "question": "Écris le nombre ordinal « 3e » en toutes lettres, en anglais.",
       "promptBefore": "March is the ",
       "promptAfter": " month of the year.",
       "acceptedAnswers": [

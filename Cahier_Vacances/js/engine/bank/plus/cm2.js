@@ -599,4 +599,15 @@ Que peut-on faire dès 16 ans pour participer à la vie du pays ?|se faire recen
 À quoi sert la bande-son d’un film ?|à créer une ambiance et à faire entendre l’action|à éclairer la scène|à choisir les costumes|à agrandir l’image|Elle réunit voix, bruitages et musique.
 @sante moyen
 Quel effet a le manque de sommeil sur l’attention ?|on se concentre moins bien|on apprend plus vite|on voit la nuit|on grandit d’un coup|Le cerveau a besoin de repos pour mémoriser.
+@maths moyen
+# Quand il reste quelque chose, continue avec les dixièmes, puis les centièmes.
+Combien font 7 : 2, en nombre décimal ?|3,5|3,1|4,5|3,2|7 = 2 × 3 + 1 ; il reste 1 unité, soit 10 dixièmes : 10 : 2 = 5.
+Combien font 17 : 4, en nombre décimal ?|4,25|4,1|4,5|3,75|4 × 4,25 = 17.
+=Calcule le quotient décimal.|26 : 5 = ___|5,2|5 × 5,2 = 26.
+=Calcule le quotient décimal.|8,4 : 4 = ___|2,1|4 × 2,1 = 8,4.
+@maths difficile
+# Pose la division, puis vérifie avec une multiplication.
+=Calcule le quotient décimal.|9,6 : 8 = ___|1,2|8 × 1,2 = 9,6.
+Un ruban de 15 m est coupé en 4 morceaux égaux. Calcule la longueur d’un morceau : 15 : 4.|3,75 m|3,3 m|3,5 m|4,25 m|4 × 3,75 = 15.
+On partage 18 € entre 5 enfants, à parts égales. Combien chacun reçoit-il ? Calcule 18 : 5.|3,60 €|3,30 €|3,50 €|4,60 €|5 × 3,60 = 18.
 `;

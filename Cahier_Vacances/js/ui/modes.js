@@ -1,10 +1,11 @@
 // Modes de jeu appuyés sur des principes d'apprentissage établis :
 // revoir ses erreurs (rappel espacé), mélanger les matières (alternance) et
 // entraîner les automatismes (calcul mental, contre son propre record).
-import { loadSave } from '../storage/saveManager.js';
+import { loadSave, saveState } from '../storage/saveManager.js';
 import { generateGames } from '../engine/generators.js';
 import { applyProgramme } from '../engine/programme.js';
 import { expertExercises } from '../engine/bank/experts.js';
+import { getStem, getTopics } from '../engine/dataLoader.js';
 import { puzzleSeries } from '../engine/puzzleModes.js';
 import { mistakeKey as keyOf, unpackExercise } from '../engine/mistakes.js';
 import { exercisesForLesson } from '../engine/lessonMatch.js';
@@ -34,6 +35,48 @@ const shuffle = (list) => {
   }
   return a;
 };
+
+// Mémoire commune aux modes : ce qui vient d'être posé passe en dernier
+const MEMORY = 400;
+const memoryKey = (grade) => 'modes:' + grade;
+export const modeHistory = (grade) => loadSave().questionHistory?.[memoryKey(grade)] || [];
+
+function seenRanks(grade) {
+  const all = loadSave().questionHistory || {};
+  const ids = Object.keys(all).filter((k) => k.startsWith(grade + ':')).flatMap((k) => all[k].slice(-100));
+  return new Map([...ids, ...modeHistory(grade)].map((id, i) => [id, i + 1]));
+}
+
+function remember(grade, series) {
+  const ids = series.map((e) => e.id).filter((id) => id && !/^(sprint|gen)-/.test(id));
+  if (!ids.length) return;
+  const state = loadSave();
+  state.questionHistory = { ...state.questionHistory, [memoryKey(grade)]: [...modeHistory(grade).filter((id) => !ids.includes(id)), ...ids].slice(-MEMORY) };
+  saveState(state);
+}
+
+/** Jamais vues d'abord, puis les plus anciennes ; au hasard entre elles. */
+const freshFirst = (list, grade) => {
+  const ranks = seenRanks(grade);
+  return shuffle(list).sort((a, b) => (ranks.get(a.id) || 0) - (ranks.get(b.id) || 0));
+};
+
+/** Les premières de la liste, en écartant les tournures et les mots déjà pris. */
+function varied(list, count) {
+  const out = [];
+  const stems = new Set();
+  const topics = new Set();
+  for (const strict of [2, 1, 0]) {
+    for (const exo of list) {
+      if (out.length === count) return out;
+      if (out.includes(exo) || (strict && stems.has(getStem(exo))) || (strict === 2 && getTopics(exo).some((t) => topics.has(t)))) continue;
+      out.push(exo);
+      stems.add(getStem(exo));
+      getTopics(exo).forEach((t) => topics.add(t));
+    }
+  }
+  return out;
+}
 
 const mix = (exo) => {
   if (exo.type !== 'qcm') return exo;
@@ -110,10 +153,14 @@ export const today = () => new Date().toLocaleDateString('fr-CA');
 export const sessionDone = (grade) => loadSave().stats?.seance?.[grade] === today();
 
 function mixed(gradeData, grade) {
+  const types = {};
   return shuffle(gradeData.subjects).slice(0, 8).map((subject) => {
     const level = levelFor(grade, subject.id);
-    const pool = gradeData.exercises.filter((e) => e.subject === subject.id && e.difficulty === level);
-    return pool[rand(0, pool.length - 1)];
+    const pool = freshFirst(gradeData.exercises.filter((e) => e.subject === subject.id && e.difficulty === level), grade);
+    // Trois questions de la même forme au plus, tant qu'il reste du choix parmi les plus fraîches
+    const exo = pool.slice(0, 30).find((e) => (types[e.type] || 0) < 3) || pool[0];
+    if (exo) types[exo.type] = (types[exo.type] || 0) + 1;
+    return exo;
   }).filter(Boolean);
 }
 
@@ -196,28 +243,38 @@ function sprint(grade) {
   return out;
 }
 
-// Une question de chaque sorte à tour de rôle, pour varier la partie
-function words(gradeData, grammar) {
-  const groups = new Map();
-  for (const e of shuffle(gradeData.exercises.filter((x) => x.notion && x.notion.startsWith('g-') === grammar))) {
-    if (!groups.has(e.notion)) groups.set(e.notion, []);
-    groups.get(e.notion).push(e);
-  }
-  const lists = shuffle([...groups.values()]);
+// Les questions jamais vues d'abord, avec deux ou trois au plus de la même sorte pour varier la partie
+function words(gradeData, grade, grammar) {
+  const ranks = seenRanks(grade);
+  const list = freshFirst(gradeData.exercises.filter((x) => x.notion && x.notion.startsWith('g-') === grammar), grade);
   const out = [];
-  for (let i = 0; out.length < 8 && lists.some((l) => l[i]); i++) {
-    for (const list of lists) if (list[i] && out.length < 8) out.push(list[i]);
+  const used = {};
+  for (const fresh of [true, false]) {
+    for (const limit of [2, 3, 8]) {
+      for (const e of list) {
+        if (out.length === 8) return shuffle(out);
+        if (!ranks.has(e.id) !== fresh || out.includes(e) || (used[e.notion] || 0) >= limit) continue;
+        out.push(e);
+        used[e.notion] = (used[e.notion] || 0) + 1;
+      }
+    }
   }
-  return out;
+  return shuffle(out);
 }
 
 export function buildMode(mode, gradeData, grade, kind) {
-  if (mode === 'mots' || mode === 'grammaire') return words(gradeData, mode === 'grammaire').map(mix);
-  if (['piste', 'pont', 'intrus'].includes(mode)) return puzzleSeries(mode, gradeData, grade, levelFor);
+  const series = composeMode(mode, gradeData, grade, kind);
+  remember(grade, series);
+  return series;
+}
+
+function composeMode(mode, gradeData, grade, kind) {
+  if (mode === 'mots' || mode === 'grammaire') return words(gradeData, grade, mode === 'grammaire').map(mix);
+  if (['piste', 'pont', 'intrus'].includes(mode)) return puzzleSeries(mode, gradeData, grade, levelFor, (list) => freshFirst(list, grade), seenRanks(grade));
   if (mode === 'sprint') return sprint(grade);
-  if (mode === 'lecon') return shuffle(exercisesForLesson(gradeData, grade, kind)).slice(0, 8).map(mix);
+  if (mode === 'lecon') return varied(freshFirst(exercisesForLesson(gradeData, grade, kind), grade), 8).map(mix);
   if (mode === 'atelier') return workshop(grade, kind);
-  if (mode === 'expert') return shuffle(expertExercises(grade)).slice(0, 8).map(mix);
+  if (mode === 'expert') return varied(freshFirst(expertExercises(grade), grade), 8).map(mix);
   const build = { revoir: toReview, seance: session }[mode] || mixed;
   return build(gradeData, grade).map(mix);
 }

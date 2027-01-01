@@ -1,4 +1,5 @@
 // La géométrie a son propre cahier : on la sépare des nombres et calculs, et on la complète.
+import { fitsGrade } from './programme.js';
 import { PLAN } from './geometryAdvanced.js';
 
 export const GEO_SUBJECT = { id: 'geometrie', name: 'Géométrie', icon: '📐' };
@@ -88,6 +89,7 @@ export function geometryExercises(grade, count = 40) {
       if (!item) continue;
       const [question, good, wrong, explanation] = item;
       if (seen.has(question) || (g === 0 && question.includes('aire d’'))) continue;
+      if (!fitsGrade({ subject: GEO_SUBJECT.id, question, choices: [good, ...wrong], explanation }, grade)) continue;
       seen.add(question);
       const choices = shuffle([good, ...shuffle(wrong).slice(0, 3)]);
       out.push({ id: `geo-${grade}-${difficulty}-${out.length + 1}`, subject: GEO_SUBJECT.id, difficulty, type: 'qcm', question, choices, answerIndex: choices.indexOf(good), explanation, hint: 'Dessine la figure sur une feuille pour t’aider.', illustration: '📐' });
