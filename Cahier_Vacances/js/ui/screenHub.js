@@ -29,6 +29,7 @@ export async function renderHubScreen(container, params, navigate) {
         <nav class="hub-shortcuts" aria-label="Aller directement à">
           <button type="button" class="btn-secondary btn-sm" data-jump="subject-grid">Mes cahiers ↓</button>
           <button type="button" class="btn-secondary btn-sm" data-jump="mode-row">Modes de jeu ↓</button>
+          <button type="button" class="btn-secondary btn-sm" data-jump="discover-row">Expérimenter ↓</button>
         </nav>
       </div>
       <div class="hub-hero-side">
@@ -56,13 +57,6 @@ export async function renderHubScreen(container, params, navigate) {
           </button>
         </div>
       </div>
-    </section>
-
-    <h2 class="discover-title">Découvrir et expérimenter</h2>
-    <section class="discover-row">
-      ${[['maps', '', '🗺️', 'Cartes et planètes', 'Tous les continents, drapeaux, système solaire'], ['poetry', '', '🪶', 'Poésie', 'Lire, écouter, apprendre, rimer'], ['lab', 'geo', '📐', 'Géométrie', 'Tracés, angles, parallèles et solides'], ['lab', 'info', '💻', 'Informatique', 'Binaire, codes secrets, tri'], ['lab', 'robot', '🤖', 'Robotique', 'Programme ton robot'], ['lab', 'physique', '🔬', 'Physique', '12 expériences à tester'], ['lab', 'ia', '🧠', 'Intelligence artificielle', 'Entraîne un modèle et repère ses erreurs']]
-        .map(([screen, lab, icon, name, desc]) => `<button type="button" class="card card-interactive discover-card" data-screen="${screen}" data-lab="${lab}"><span aria-hidden="true">${icon}</span><strong>${name}</strong><small>${desc}</small></button>`)
-        .join('')}
     </section>
 
     <div class="subject-grid" role="group" aria-label="Mes cahiers">
@@ -120,6 +114,13 @@ export async function renderHubScreen(container, params, navigate) {
         .join('')}
     </div>
 
+    <h2 class="discover-title">Découvrir et expérimenter</h2>
+    <section class="discover-row">
+      ${[['maps', '', '🗺️', 'Cartes et planètes', 'Tous les continents, drapeaux, système solaire'], ['poetry', '', '🪶', 'Poésie', 'Lire, écouter, apprendre, rimer'], ['lab', 'geo', '📐', 'Géométrie', 'Tracés, angles, parallèles et solides'], ['lab', 'info', '💻', 'Informatique', 'Binaire, codes secrets, tri'], ['lab', 'robot', '🤖', 'Robotique', 'Programme ton robot'], ['lab', 'physique', '🔬', 'Physique', '16 expériences à tester'], ['lab', 'ia', '🧠', 'Intelligence artificielle', 'Entraîne un modèle et repère ses erreurs']]
+        .map(([screen, lab, icon, name, desc]) => `<button type="button" class="card card-interactive discover-card" data-screen="${screen}" data-lab="${lab}"><span aria-hidden="true">${icon}</span><strong>${name}</strong><small>${desc}</small></button>`)
+        .join('')}
+    </section>
+
     <h2 class="discover-title">Modes de jeu</h2>
     <section class="mode-row" aria-label="Modes de jeu">
       ${MODES.filter((m) => m.id !== 'expert' && !m.hidden).map((m) => `
@@ -154,7 +155,9 @@ export async function renderHubScreen(container, params, navigate) {
     button.addEventListener('click', () => {
       const section = container.querySelector(`.${button.dataset.jump}`);
       section.querySelector('button:not(:disabled)')?.focus({ preventScroll: true });
-      section.scrollIntoView({ block: 'start' });
+      // On garde le titre de la partie visible
+      const title = section.previousElementSibling;
+      (title?.matches('.discover-title') ? title : section).scrollIntoView({ block: 'start' });
     });
   });
   container.querySelector('#btn-open-garden').addEventListener('click', () => navigate('garden', { grade }));

@@ -295,13 +295,13 @@
 .subject-grid { gap: 12px; }
 .subject-grid .subject-book-card { padding-top: 14px; padding-bottom: 12px; gap: 8px; min-height: 0; }
 
-/* Page de la classe : activités à découvrir en tête, plus basses */
+/* Page de la classe : les cahiers d’abord, puis les activités à découvrir */
 .main-content:has(.hub-hero), .main-content:has(.home-hero) { gap: 14px; }
 .hub-hero { padding: 10px 16px; }
 .hub-hero-main .page-title { flex-basis: auto; font-size: clamp(1.25rem, 2.4vw, 1.65rem); }
 .hub-shortcuts { display: flex; flex-wrap: wrap; gap: 8px; flex-basis: 100%; margin-top: 4px; }
 .hub-hero ~ .discover-row { margin-bottom: 0; }
-.subject-grid, .mode-row { scroll-margin-top: 12px; }
+.subject-grid, .hub-hero ~ .discover-title { scroll-margin-top: 12px; }
 .hub-hero ~ .discover-title { margin: 0; font-size: 1.05rem; }
 .hub-hero ~ .discover-row .discover-card { padding: 10px 12px; }
 
