@@ -7,6 +7,7 @@ const ASSETS_TO_CACHE = [
   './bandeau-accueil.txt',
   './messages-partage.txt',
   './js/ui/partage.js',
+  './js/ui/apk.js',
   './js/ui/demenagement.js',
   './css/partage.css',
   ...['qr.png', 'story.png', 'apercu.png', ...['facebook','messenger','twitter-x','whatsapp','telegram','linkedin','instagram','tiktok','envelope','chat-dots','share','link-45deg'].map(name => name + '.svg')].map(file => './assets/partage/' + file),
@@ -235,6 +236,8 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
+  // L'APK vient toujours du réseau et n'est pas gardé hors connexion
+  if (new URL(request.url).pathname.endsWith('.apk')) return;
   // Les lectures partielles (sons sur iPad) passent par le réseau
   if (request.headers.has('range')) {
     event.respondWith(fetch(request).catch(async () => (await caches.match(request.url)) || Response.error()));

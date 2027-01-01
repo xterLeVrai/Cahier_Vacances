@@ -1,8 +1,10 @@
 import { openShare } from './ui/partage.js';
+import { openApkHelp } from './ui/apk.js';
 import { hasTransfer, receiveTransfer, transferWelcome } from './ui/demenagement.js';
 
 document.addEventListener('click', event => {
   if (event.target.closest?.('#share-footer, .note-share')) openShare();
+  if (event.target.closest?.('#apk-link')) openApkHelp();
 });
 import { loadSave } from './storage/saveManager.js';
 import { initDriveBackup } from './storage/driveBackup.js';

@@ -49,3 +49,10 @@ body:has(.share-box[open]) { overflow:hidden; }
   .sh-story { grid-template-columns:34% 1fr; gap:8px; }
   .sh-story div > :is(a,button) { padding:5px; font-size:.82rem; }
 }
+
+.footer-apk { display:flex; flex-direction:column; align-items:center; gap:2px; margin:4px 0; }
+.footer-apk a { padding:8px 16px; border-radius:999px; background:#dcf6ee; border:2px solid #0a7972; color:#085e58; font-weight:800; text-decoration:none; }
+.footer-apk span { font-size:.8rem; color:#4b4766; }
+.apk-box ol { margin:0 0 10px; padding-left:22px; line-height:1.45; }
+.apk-box li { margin-bottom:6px; }
+.apk-box p { margin:8px 0; }
