@@ -23,6 +23,7 @@ import cm2b from './cm2b.js';
 import sixiemeb from './sixiemeb.js';
 import mots from './mots.js';
 import grammaire from './grammaire.js';
+import matiere from './matiere.js';
 
 const SOURCES = { ce1, ce2: ce2 + '\n' + ce2b, cm1: cm1 + '\n' + cm1b, cm2: cm2 + '\n' + cm2b, '6e': sixieme + '\n' + sixiemeb };
 const ICONS = { francais: '📖', maths: '🔢', geometrie: '📐', histoire_geo: '🗺️', sciences_hg: '🔬', anglais: '🇬🇧', emc: '⚖️', logique: '🧩', musique: '🎵', arts: '🎨', sante: '🤸', nature: '🌱' };
@@ -128,7 +129,7 @@ export function plusExercises(grade) {
   let hint = '';
   let notion = ''; // « !rubrique » : questions du jeux « Les mots en famille » et « La grammaire en jeu » (g-…)
   const count = {}; // une même rubrique peut revenir plus bas dans le fichier
-  for (const raw of `${SOURCES[grade] || ''}\n${mots[grade] || ''}\n${grammaire[grade] || ''}`.split('\n')) {
+  for (const raw of `${SOURCES[grade] || ''}\n${mots[grade] || ''}\n${grammaire[grade] || ''}\n${matiere[grade] || ''}`.split('\n')) {
     const line = raw.trim();
     if (!line) continue;
     if (line[0] === '@') { [subject, difficulty] = line.slice(1).split(' '); hint = ''; notion = ''; continue; }

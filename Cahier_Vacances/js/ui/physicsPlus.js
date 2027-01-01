@@ -78,7 +78,7 @@ const labs = [
   }
 ];
 
-function experiment(body,lab) {
+export function experiment(body,lab) {
   const motion=lab===labs[0];
   body.innerHTML=`<div class="junior"><p class="disc-question">${lab.ask}</p>
     <svg class="science-view" viewBox="0 0 320 150" role="img" aria-label="${lab.name}"></svg>

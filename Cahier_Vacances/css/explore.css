@@ -340,3 +340,20 @@
   .discover-row .discover-card small { font-size: .8rem; }
 }
 @media (min-width: 781px) and (max-width: 1100px) { .home-hero-v2 .home-quick-actions { flex-direction: row; flex-basis: 100%; } }
+
+/* Labo : fondre et bouillir, fusée */
+.melt-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(118px, 1fr)); gap:8px; margin:8px 0 14px; }
+.melt-card { display:flex; flex-direction:column; align-items:center; gap:2px; min-height:92px; padding:8px 4px; font:inherit; line-height:1.25; color:#173655; background:#e8edf3; border:3px solid transparent; border-radius:14px; cursor:pointer; }
+.melt-card span { font-size:1.5rem; }
+.melt-card small { font-size:.85rem; font-weight:700; text-align:center; }
+.melt-card[aria-pressed='true'] { border-color:#173655; }
+.melt-card[data-state='melt'] { background:#ffe3b8; }
+.melt-card[data-state='liquid'] { background:#bfe3ff; }
+.melt-card[data-state='boil'] { background:#ffd0c2; }
+.melt-card[data-state='gas'] { background:#eadcff; }
+.melt-card[data-state='unknown'] { background:#fff; }
+.junior .rocket-view { max-width:420px; }
+.rocket-forces { font-weight:800; text-align:center; }
+.rocket-missions { margin:8px 0; padding-left:24px; }
+.rocket-missions .is-done { font-weight:800; color:#146c46; }
+.rocket-missions .is-done::marker { content:'✓ '; }

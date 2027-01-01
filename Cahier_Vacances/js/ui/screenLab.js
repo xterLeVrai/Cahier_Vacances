@@ -395,6 +395,7 @@ function lessonsTab(body, atelier) {
 }
 
 import { physicsTabs, physicsQuestions } from './physicsPlus.js';
+import { heatRocketTabs, heatRocketQuestions } from './heatRocket.js';
 import { aiLab } from './aiLab.js';
 
 const LABS = {
@@ -427,8 +428,9 @@ const LABS = {
       { label: '⚖️ Balançoire', render: leverTab },
       { label: '🧊 Les états de l’eau', render: waterTab },
       { label: '🌳 Les ombres', render: shadowTab },
+      ...heatRocketTabs,
       ...physicsTabs,
-      { label: '❓ Quiz', render: (b) => quiz(b, [...PHYSICS_QUIZ, ...physicsQuestions]) }
+      { label: '❓ Quiz', render: (b) => quiz(b, [...PHYSICS_QUIZ, ...physicsQuestions, ...heatRocketQuestions]) }
     ]
   }
 };

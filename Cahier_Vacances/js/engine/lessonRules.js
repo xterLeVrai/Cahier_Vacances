@@ -51,6 +51,8 @@ export const LESSON_RULES = {
   'Lire une carte': /carte|point cardinal|cardinaux|Nord|continent|fleuve|montagne/i,
   'Se déplacer et communiquer': /transport|train|avion|bateau|route|téléphone|lettre|Internet|voyage|communiqu/i,
   'Les cinq sens': /\bsens\b|oreille|\byeux\b|\bnez\b|langue|peau|corps à son rôle/i,
+  'La dilatation': /dilat|s’allonge|fils électriques pendent|couvercle en métal|montgolfière s’élève|eau d’un tuyau gèle|eau d’une piscine|piscine passe de/i,
+  'Les changements d’état': /fusion|solidifi|raclette|faire fondre|fait fondre|bougie allumée|vaporis|liquéf|\bfond(re|ent)?\b(?! bleu)|\bbout\b|changement d’état|dans quel état|°C.*(il|elle) est…/i,
   'L’eau': /\beau\b|liquide|solide|glace|vapeur/i,
   'Grandir : les dents et les os': /dent|\bos\b|squelette|muscle|grandir|articulation/i,
   'Le cycle de l’eau': /\beau\b|évapor|condens|nuage|pluie/i,
