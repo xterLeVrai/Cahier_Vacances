@@ -38,6 +38,7 @@ async function welcomeNote(hero) {
   note.innerHTML = `<button type="button" class="note-close" aria-label="Fermer le message pour cette visite">×</button>
     <div class="note-body"></div>
     <div class="note-actions"><button type="button" class="note-share">Partager le cahier</button>
+    <a class="web-only note-apk" href="./telechargement/CapSurLaRentree.apk" download="CapSurLaRentree.apk" aria-haspopup="dialog">📲 Application Android (APK)</a>
     <a href="./contact.html">Donner mon avis</a>
     <a class="web-only note-donate" href="https://fr.tipeee.com/cahier-de-vacances" target="_blank" rel="noopener noreferrer" aria-label="Faire un don sur Tipeee (pour les adultes, nouvel onglet)">Faire un don</a></div>`;
   lines.forEach((s, i) => {

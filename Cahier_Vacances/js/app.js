@@ -4,7 +4,7 @@ import { hasTransfer, receiveTransfer, transferWelcome } from './ui/demenagement
 
 document.addEventListener('click', event => {
   if (event.target.closest?.('#share-footer, .note-share')) openShare();
-  if (event.target.closest?.('#apk-link')) openApkHelp();
+  if (event.target.closest?.('#apk-link, .note-apk')) openApkHelp();
 });
 import { loadSave } from './storage/saveManager.js';
 import { initDriveBackup } from './storage/driveBackup.js';
