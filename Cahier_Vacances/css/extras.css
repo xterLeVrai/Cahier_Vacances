@@ -98,3 +98,6 @@ body:has(#modal-root:not(.hidden)) .update-bar { display: none; }
   }
   .app-footer .footer-links a { display: inline-flex; align-items: center; min-height: 36px; }
 }
+
+/* Dans l’APK du site : inutile de proposer de la télécharger. */
+.apk-app .footer-apk, .apk-app .note-apk { display: none !important; }

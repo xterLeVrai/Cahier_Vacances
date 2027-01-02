@@ -16,14 +16,19 @@ function save() {
 }
 apply();
 
-/** Application Android (Play Store) : pas de lien de soutien ni de compteur de visites. */
-export const inPlayApp = (() => {
+/* Application Android. L'APK du site garde le lien de soutien ; la version Play Store le masque. */
+const flag = (name, on) => {
   try {
-    if (new URLSearchParams(location.search).get('source') === 'play' || document.referrer.startsWith('android-app://')) sessionStorage.setItem('cap_play', '1');
-    return sessionStorage.getItem('cap_play') === '1';
-  } catch { return false; }
-})();
-document.documentElement.classList.toggle('play-app', inPlayApp);
+    if (on) sessionStorage.setItem(name, '1');
+    return sessionStorage.getItem(name) === '1';
+  } catch { return on; }
+};
+const source = new URLSearchParams(location.search).get('source');
+const siteApk = flag('cap_apk', source === 'apk');
+/** Ouvert dans une application Android : pas de compteur de visites. */
+export const inPlayApp = flag('cap_play', source === 'play' || source === 'apk' || document.referrer.startsWith('android-app://'));
+document.documentElement.classList.toggle('play-app', inPlayApp && !siteApk);
+document.documentElement.classList.toggle('apk-app', siteApk);
 
 export const isCalm = () => settings.calm;
 export const isDys = () => settings.dys;
