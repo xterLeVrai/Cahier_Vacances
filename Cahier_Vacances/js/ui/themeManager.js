@@ -14,6 +14,7 @@ export const THEMES = [
   { id: 'miel', name: 'Miel', desc: 'La douceur du cahier', bg: '#fff8ee', accent: '#ff8a3d' },
   { id: 'noel', name: 'Noël', desc: 'Sapins, neige et guirlandes', bg: '#e3f6ed', accent: '#b52639', icon: '🎄' },
   { id: 'nouvelan', name: 'Nouvel An', desc: 'Minuit et feux d’artifice', bg: '#272353', accent: '#ffd477', icon: '🎆' },
+  { id: 'galette', name: 'Galette des rois', desc: 'Couronnes et fève cachée', bg: '#fff4d6', accent: '#b8740f', icon: '👑' },
   { id: 'corail', name: 'Corail', desc: 'Chaleureux et joyeux', bg: '#fff0eb', accent: '#ff6b6b' },
   { id: 'soleil', name: 'Soleil', desc: 'Éclatant comme l’été', bg: '#fffae0', accent: '#f5b700' },
   { id: 'menthe', name: 'Menthe', desc: 'Frais et reposant', bg: '#ecfaf1', accent: '#22a06b' },

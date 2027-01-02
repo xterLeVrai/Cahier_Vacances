@@ -5,6 +5,7 @@ import { burst, floatText } from './fx.js';
 // Petit monde au sol, propre à chaque thème ; tout peut se toucher
 const GROUND = {
   noel: '🎄🎁⛄🦌🏠', nouvelan: '🎉🎊🎈🕛⭐',
+  galette: '🥧👑🍎🏰🥧',
   miel: '🌻🌷🍄🐌🌼', corail: '🌷🪀🌺🐿️', soleil: '🦀🐚🏖️⭐', menthe: '🍄🐸🌿🐌', ocean: '🪸🐚🦀⭐',
   ciel: '🎪🌳🏡🐑', lavande: '🔮🍄🌷🐇', rose: '🍩🍭🎂🍓', espace: '👽🛰️🌑🤖', jungle: '🐸🌴🐍🍌',
   banquise: '🐧🦭⛄🧊', dinos: '🥚🌴🦴🦎', nuit: '🦔🏕️🍄🐺', sakura: '🌷⛩️🐇🍡', ferme: '🐔🚜🌽🐑🥕', pirates: '🏝️💰🦀⚓🐚', aurore: '🦌⛺🌲🦊❄️'
@@ -25,7 +26,7 @@ function initTaps() {
     if (!hit) return;
     hit.firstElementChild?.animate([{ scale: 1, rotate: '0deg' }, { scale: 2.1, rotate: '200deg' }, { scale: 1, rotate: '360deg' }], { duration: 800, easing: 'ease-out' });
     burst(e.clientX, e.clientY, { count: 20, power: 7 });
-    floatText(e.clientX, e.clientY - 30, SOUNDS[Math.floor(Math.random() * SOUNDS.length)]);
+    floatText(e.clientX, e.clientY - 30, document.documentElement.dataset.theme === 'galette' && Math.random() < 0.3 ? 'La fève !' : SOUNDS[Math.floor(Math.random() * SOUNDS.length)]);
     sfx('click');
   });
 }
@@ -34,6 +35,7 @@ function initTaps() {
 const WORLDS = {
   noel: { sky: ['#10434d','#95d2c6'], hills: ['#c4e7ea','#fcfcff'], stars: 56, moon:true, mood:'foret', items:[['🛷','cross',1,40],['✨','twinkle',8,22]] },
   nouvelan: { sky: ['#101538','#563580'], hills: ['#35275e','#191638'], stars: 88, mood:'nuit', items:[['🎈','rise',5,26],['✨','twinkle',10,16]] },
+  galette: { sky: ['#7a1f3d', '#ffd98a'], hills: ['#e8b04b', '#b9772a'], mood: 'soleil', items: [['👑', 'fall', 9, 30], ['🥧', 'cross', 3, 46], ['✨', 'twinkle', 14, 18], ['🎺', 'cross', 1, 34]] },
   miel: { sky: ['#8fd3ff', '#fff1d6'], hills: ['#a8dd7a', '#6cbf5a'], mood: 'soleil', sun: '#ffd34d', items: [['☁️', 'cross', 5, 60], ['🦋', 'cross', 4, 26], ['🐝', 'cross', 2, 20], ['🌼', 'fall', 6, 18]] },
   corail: { sky: ['#ff9a8b', '#ffe3c2'], hills: ['#ff8577', '#e85d75'], mood: 'soleil', sun: '#fff0a8', items: [['🎈', 'rise', 8, 34], ['☁️', 'cross', 4, 60], ['🪁', 'cross', 2, 36]] },
   soleil: { sky: ['#4fc3ff', '#d9f4ff'], hills: ['#ffe08a', '#f5bd4f'], mood: 'soleil', sun: '#ffcf1f', sea: '#33b5e5', items: [['☁️', 'cross', 4, 60], ['⛵', 'cross', 2, 40], ['🐚', 'twinkle', 5, 22], ['🕊️', 'cross', 3, 24]] },

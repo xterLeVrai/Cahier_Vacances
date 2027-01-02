@@ -62,7 +62,7 @@
       "subject": "francais",
       "difficulty": "facile",
       "type": "qcm",
-      "question": "Choisis le bon homophone : « Juliette et Léo ... partis à la plage. »",
+      "question": "Choisis le bon homophone : « Océane et Léo ... partis à la plage. »",
       "illustration": "🏖️",
       "choices": [
         "son",
@@ -442,7 +442,7 @@
       "subject": "francais",
       "difficulty": "difficile",
       "type": "matching",
-      "question": "Associe chaque groupe nominal ou mot à sa fonction dans « Hier, Juliette a offert un livre à son frère » :",
+      "question": "Associe chaque groupe nominal ou mot à sa fonction dans « Hier, Océane a offert un livre à son frère » :",
       "pairs": [
         {
           "id": "p1",
@@ -451,7 +451,7 @@
         },
         {
           "id": "p2",
-          "left": "Juliette",
+          "left": "Océane",
           "right": "Sujet"
         },
         {
@@ -466,7 +466,7 @@
         }
       ],
       "hint": "« Hier » indique quand ; « à son frère » répond à « à qui ? ».",
-      "explanation": "Hier (CCT), Juliette (sujet), un livre (COD), à son frère (COI)."
+      "explanation": "Hier (CCT), Océane (sujet), un livre (COD), à son frère (COI)."
     },
     {
       "id": "cm2-fr-dif-04",
@@ -1834,9 +1834,9 @@
       "subject": "anglais",
       "difficulty": "facile",
       "type": "fill_blank",
-      "question": "Complète la présentation : « My ... is Juliette. »",
+      "question": "Complète la présentation : « My ... is Océane. »",
       "promptBefore": "My",
-      "promptAfter": "is Juliette.",
+      "promptAfter": "is Océane.",
       "acceptedAnswers": [
         "name"
       ],
